@@ -1,0 +1,1843 @@
+/**
+ * B-ACE Settings UI — split shell (DashboardSidebar + app topbar) + Figma index layout.
+ * Scope: body[data-parent="Settings"] / .mk-settings-ui-ready
+ */
+
+:root {
+	--mk-settings-accent: #0f62fe;
+	--mk-settings-accent-hover: #0b3fb0;
+	--mk-settings-bg: #f7f9fb;
+	--mk-settings-card: #ffffff;
+	--mk-settings-text: #0f172a;
+	--mk-settings-muted: rgba(15, 23, 42, 0.62);
+	--mk-settings-border: rgba(15, 23, 42, 0.08);
+	--mk-settings-sidebar-sub: rgba(15, 23, 42, 0.04);
+}
+
+/* ========================================================================== */
+/* Split shell — align with Campaigns / Sales pages                           */
+/* ========================================================================== */
+
+body[data-parent="Settings"] {
+	--mk-dash-sidebar-w: 256px;
+	--mk-dash-topbar-h: 64px;
+	--mk-dash-topbar-offset: 64px;
+	background: var(--mk-settings-bg) !important;
+}
+
+body[data-parent="Settings"] #page,
+body[data-parent="Settings"] #page.container-fluid {
+	background: var(--mk-settings-bg) !important;
+	padding: 0 !important;
+	margin: 0 !important;
+}
+
+body[data-parent="Settings"] .navbar.navbar-inverse.navbar-fixed-top.app-fixed-navbar,
+body[data-parent="Settings"] nav.navbar.navbar-inverse.navbar-fixed-top {
+	display: none !important;
+}
+
+body[data-parent="Settings"] #mk-dash-split-root.mk-dash-split-root {
+	position: relative;
+	display: block;
+	min-height: 100vh;
+}
+
+body[data-parent="Settings"] .mk-app-shell {
+	margin-left: var(--mk-dash-sidebar-w);
+	width: calc(100% - var(--mk-dash-sidebar-w));
+	max-width: calc(100% - var(--mk-dash-sidebar-w));
+	min-height: 100vh;
+	min-width: 0;
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: column;
+	background: var(--mk-settings-bg);
+	padding-top: var(--mk-dash-topbar-h);
+}
+
+body[data-parent="Settings"] .mk-dash-app-topbar,
+body[data-parent="Settings"] .mk-dash-app-topbar.navbar-fixed-top {
+	position: fixed;
+	top: 0;
+	left: var(--mk-dash-sidebar-w);
+	right: 0;
+	width: auto;
+	z-index: 1030;
+	background: #fff;
+	border-bottom: 1px solid var(--mk-settings-border);
+	box-shadow: 0 1px 0 rgba(15, 23, 42, 0.04);
+}
+
+body[data-parent="Settings"] header.mk-topbar {
+	position: fixed;
+	top: 0;
+	left: var(--mk-dash-sidebar-w);
+	right: 0;
+	z-index: 1030;
+	width: auto;
+	margin: 0;
+	padding: 0;
+	height: 0;
+	overflow: visible;
+	flex-shrink: 0;
+}
+
+body[data-parent="Settings"] header.mk-topbar .mk-dash-app-topbar {
+	position: fixed;
+	top: 0;
+	left: var(--mk-dash-sidebar-w);
+	right: 0;
+	width: auto;
+	min-height: var(--mk-dash-topbar-h);
+	height: var(--mk-dash-topbar-h);
+	z-index: 1030;
+	box-sizing: border-box;
+	border: none;
+	border-bottom: 1px solid #e2e8f0;
+	border-radius: 0;
+	box-shadow: none;
+	background: #ffffff !important;
+}
+
+body[data-parent="Settings"] .mk-dash-main.mk-settings-main {
+	flex: 1 1 auto;
+	min-height: 0;
+	min-width: 0;
+	display: block;
+	padding: 20px 28px 28px !important;
+	box-sizing: border-box;
+	background: var(--mk-settings-bg);
+}
+
+body[data-parent="Settings"] .mk-dashboard-sidebar {
+	position: fixed;
+	left: 0;
+	top: 0;
+	bottom: 0;
+	width: var(--mk-dash-sidebar-w);
+	z-index: 1040;
+}
+
+/* Hide legacy vtiger Settings chrome */
+body[data-parent="Settings"] .mk-settings-hide-legacy,
+body[data-parent="Settings"] .module-nav.settingsNav,
+body[data-parent="Settings"] #modnavigator.settingsNav {
+	display: none !important;
+}
+
+body[data-parent="Settings"] .settingsPageDiv,
+body[data-parent="Settings"] .mk-settings-content {
+	margin-left: 0 !important;
+	padding-left: 0 !important;
+	width: 100%;
+	float: none;
+	background: transparent;
+}
+
+/* Split shell: bỏ offset sidebar cũ (custom.css margin 230px / padding 296px) */
+body[data-parent="Settings"] .main-container.mk-settings-page .settingsPageDiv.content-area,
+body[data-parent="Settings"] .main-container.mk-settings-page .settingsPageDiv,
+body[data-parent="Settings"] .main-container.mk-settings-page .listViewPageDiv.content-area,
+body[data-parent="Settings"] .main-container.mk-settings-page .listViewPageDiv,
+body[data-parent="Settings"] .main-container.mk-settings-page .content-area,
+body[data-parent="Settings"] .main-container .settingsPageDiv.content-area,
+body[data-parent="Settings"] .main-container .settingsPageDiv,
+body[data-parent="Settings"] .main-container .listViewPageDiv {
+	margin-left: 0 !important;
+	margin-right: 0 !important;
+	padding-left: 0 !important;
+	padding-right: 0 !important;
+	width: 100% !important;
+	max-width: 100% !important;
+	float: none !important;
+	left: auto !important;
+}
+
+body[data-parent="Settings"] .mk-settings-page.main-container {
+	width: 100%;
+	max-width: none;
+	padding: 0;
+	margin: 0;
+}
+
+/* ========================================================================== */
+/* Sidebar — settings submenu (white, same as mk-dash-app / mk-dash-mod)      */
+/* ========================================================================== */
+
+.mk-settings-site-kicker {
+	margin: 4px 0 0;
+	padding: 0 4px;
+	font-size: 10px;
+	font-weight: 800;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--mk-settings-muted);
+	line-height: 1.2;
+}
+
+/* Force white — skin .settingsgroup defaults to dark #2C3B49 */
+body[data-parent="Settings"] .mk-dashboard-sidebar .mk-settings-subnav,
+body[data-parent="Settings"] .mk-dashboard-sidebar .mk-settings-subnav-groups,
+body[data-parent="Settings"] .mk-dashboard-sidebar .mk-settings-subnav-groups.settingsgroup,
+body[data-parent="Settings"] .mk-dashboard-sidebar .mk-settings-subnav .settingsgroup-panel,
+body[data-parent="Settings"] .mk-dashboard-sidebar .mk-settings-subnav .panel,
+body[data-parent="Settings"] .mk-dashboard-sidebar .mk-settings-subnav .panel-default,
+body[data-parent="Settings"] .mk-dashboard-sidebar .mk-settings-subnav .panel-collapse,
+body[data-parent="Settings"] .mk-dashboard-sidebar .mk-settings-subnav-panel,
+body[data-parent="Settings"] .mk-dashboard-sidebar .mk-settings-subnav .list-group {
+	background: transparent !important;
+	background-color: transparent !important;
+	border: none !important;
+	box-shadow: none !important;
+}
+
+.mk-settings-subnav {
+	margin: 0;
+	padding: 0;
+	border-top: none;
+}
+
+.mk-settings-subnav-kicker {
+	display: none;
+}
+
+.mk-settings-subnav-search {
+	position: relative;
+	margin: 0 0 8px;
+}
+
+.mk-settings-subnav-search-ic {
+	position: absolute;
+	left: 12px;
+	top: 50%;
+	transform: translateY(-50%);
+	font-size: 13px;
+	color: #94a3b8;
+	pointer-events: none;
+}
+
+.mk-settings-subnav-input {
+	width: 100%;
+	height: 40px;
+	padding: 0 12px 0 36px;
+	border: 1px solid #e2e8f0;
+	border-radius: 8px;
+	background: #fff;
+	color: #334155;
+	font-size: 13px;
+	box-sizing: border-box;
+}
+
+.mk-settings-subnav-input:focus {
+	outline: none;
+	border-color: #0F62FE;
+	box-shadow: 0 0 0 3px rgba(15, 98, 254, 0.15);
+}
+
+.mk-settings-subnav-groups {
+	display: flex;
+	flex-direction: column;
+	gap: 0;
+	padding: 0;
+}
+
+/* Category row — giống mk-dash-app-toggle */
+.mk-settings-subnav-group-toggle {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	width: 100%;
+	min-height: 44px;
+	padding: 12px 16px;
+	margin: 0;
+	border: 0;
+	border-radius: 8px;
+	background: transparent;
+	color: #475569 !important;
+	font-size: 14px;
+	font-weight: 500;
+	letter-spacing: 0;
+	text-transform: none;
+	text-align: left;
+	cursor: pointer;
+	transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.mk-settings-subnav-group-toggle:hover,
+.mk-settings-subnav-group-toggle:focus {
+	background: #f8fafc !important;
+	color: #475569 !important;
+	outline: none;
+}
+
+.mk-settings-subnav-group-toggle.is-open {
+	background: transparent;
+	color: #475569 !important;
+	font-weight: 500;
+	box-shadow: none;
+}
+
+body[data-parent="Settings"] .mk-settings-subnav-group:has(.mk-settings-subnav-link--active) .mk-settings-subnav-group-toggle,
+body[data-parent="Settings"] .mk-settings-subnav-group:has(.settingsgroup-menu-color) .mk-settings-subnav-group-toggle {
+	background: #ecfdf3 !important;
+	color: #0B3FB0 !important;
+	font-weight: 600;
+	box-shadow: inset -4px 0 0 #0F62FE;
+}
+
+.mk-settings-subnav-group-toggle.is-open .mk-settings-subnav-group-chevron {
+	transform: rotate(180deg);
+}
+
+.mk-settings-subnav-group-chevron {
+	display: inline-flex;
+	flex: 0 0 auto;
+	color: #475569 !important;
+	opacity: 0.7;
+	transition: transform 0.2s ease;
+}
+
+.mk-settings-subnav-group-chevron .mk-dash-svg {
+	color: #475569 !important;
+}
+
+.mk-settings-subnav-panel {
+	padding: 0 0 4px;
+}
+
+.mk-settings-subnav-links {
+	list-style: none;
+	margin: 0;
+	padding: 0 0 0 12px;
+}
+
+/* Sub-item — giống mk-dash-mod-link */
+.mk-settings-subnav-link,
+body[data-parent="Settings"] .mk-dashboard-sidebar .mk-settings-subnav a.menuItemLabel {
+	display: block;
+	padding: 8px 12px 8px 24px;
+	margin: 1px 0;
+	border-radius: 8px;
+	color: #475569 !important;
+	font-size: 13px;
+	font-weight: 500;
+	text-decoration: none !important;
+	transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.mk-settings-subnav-link:hover,
+body[data-parent="Settings"] .mk-dashboard-sidebar .mk-settings-subnav a.menuItemLabel:hover {
+	background: #f1f5f9 !important;
+	color: #475569 !important;
+}
+
+.mk-settings-subnav-link--active,
+.mk-settings-subnav-link.settingsgroup-menu-color,
+body[data-parent="Settings"] .mk-dashboard-sidebar .mk-settings-subnav a.menuItemLabel.settingsgroup-menu-color {
+	background: #ecfdf3 !important;
+	color: #0B3FB0 !important;
+	font-weight: 600;
+	box-shadow: inset -4px 0 0 #0F62FE;
+}
+
+.mk-settings-help-link {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin: 8px 0 0;
+	padding: 10px 12px;
+	border-radius: 8px;
+	color: #475569 !important;
+	font-size: 14px;
+	font-weight: 500;
+	text-decoration: none !important;
+	transition: background 0.18s ease, color 0.18s ease;
+}
+
+.mk-settings-help-link:hover {
+	background: #f8fafc;
+	color: #334155 !important;
+}
+
+.mk-settings-help-ic {
+	font-size: 16px;
+	color: #64748b;
+}
+
+/* Nút Settings chính — xanh (đồng bộ brand TDB) */
+body[data-parent="Settings"] .mk-dash-nav-item--active {
+	background: #ecfdf3 !important;
+	color: #0b3fb0 !important;
+	box-shadow: inset -4px 0 0 #0f62fe;
+}
+
+body[data-parent="Settings"] .mk-dash-nav-item--active .mk-dash-nav-ic,
+body[data-parent="Settings"] .mk-dash-nav-item--active .mk-dash-nav-label,
+body[data-parent="Settings"] .mk-dash-nav-item--active .mk-dash-svg {
+	color: #0b3fb0 !important;
+}
+
+body[data-parent="Settings"] .mk-dash-nav-item--active:hover {
+	background: #0b3fb0 !important;
+	color: #ffffff !important;
+	box-shadow: inset -4px 0 0 #4c8dff;
+}
+
+body[data-parent="Settings"] .mk-dash-nav-item--active:hover .mk-dash-nav-ic,
+body[data-parent="Settings"] .mk-dash-nav-item--active:hover .mk-dash-nav-label,
+body[data-parent="Settings"] .mk-dash-nav-item--active:hover .mk-dash-svg {
+	color: #ffffff !important;
+}
+
+/* ========================================================================== */
+/* Sidebar labels — never invisible on Settings                               */
+/* ========================================================================== */
+
+body[data-parent="Settings"] .mk-dashboard-sidebar .mk-dash-app-toggle,
+body[data-parent="Settings"] .mk-dashboard-sidebar .mk-dash-app-toggle .mk-dash-app-label,
+body[data-parent="Settings"] .mk-dashboard-sidebar .mk-dash-app-toggle .mk-dash-app-chevron,
+body[data-parent="Settings"] .mk-dashboard-sidebar .mk-dash-app-toggle .mk-dash-svg,
+body[data-parent="Settings"] .mk-dashboard-sidebar .mk-dash-nav-item,
+body[data-parent="Settings"] .mk-dashboard-sidebar .mk-dash-nav-item .mk-dash-nav-label,
+body[data-parent="Settings"] .mk-dashboard-sidebar .mk-dash-nav-item .mk-dash-svg,
+body[data-parent="Settings"] .mk-dashboard-sidebar .mk-dash-mod-link,
+body[data-parent="Settings"] .mk-dashboard-sidebar .mk-dash-mod-link .mk-dash-mod-label,
+body[data-parent="Settings"] .mk-dashboard-sidebar .mk-dash-mod-toggle .mk-dash-mod-label {
+	color: #475569 !important;
+	opacity: 1 !important;
+	visibility: visible !important;
+}
+
+body[data-parent="Settings"] .mk-dashboard-sidebar .mk-dash-app-group--active > .mk-dash-app-toggle,
+body[data-parent="Settings"] .mk-dashboard-sidebar .mk-dash-app-group--open > .mk-dash-app-toggle {
+	background: transparent !important;
+	box-shadow: none !important;
+	color: #475569 !important;
+}
+
+body[data-parent="Settings"] .mk-dashboard-sidebar .mk-dash-app-toggle:hover,
+body[data-parent="Settings"] .mk-dashboard-sidebar .mk-dash-nav-item:hover,
+body[data-parent="Settings"] .mk-dashboard-sidebar .mk-dash-mod-link:hover {
+	background: #0b3fb0 !important;
+	color: #ffffff !important;
+}
+
+body[data-parent="Settings"] .mk-dashboard-sidebar .mk-dash-app-toggle:hover .mk-dash-app-label,
+body[data-parent="Settings"] .mk-dashboard-sidebar .mk-dash-app-toggle:hover .mk-dash-app-chevron,
+body[data-parent="Settings"] .mk-dashboard-sidebar .mk-dash-app-toggle:hover .mk-dash-svg,
+body[data-parent="Settings"] .mk-dashboard-sidebar .mk-dash-nav-item:hover .mk-dash-nav-label,
+body[data-parent="Settings"] .mk-dashboard-sidebar .mk-dash-nav-item:hover .mk-dash-svg,
+body[data-parent="Settings"] .mk-dashboard-sidebar .mk-dash-mod-link:hover .mk-dash-mod-label {
+	color: #ffffff !important;
+}
+
+body[data-parent="Settings"] .mk-dashboard-sidebar .mk-dash-nav-item--active {
+	background: #ecfdf3 !important;
+	color: #0b3fb0 !important;
+	box-shadow: inset -4px 0 0 #0f62fe;
+}
+
+body[data-parent="Settings"] .mk-dashboard-sidebar .mk-dash-nav-item--active .mk-dash-nav-label,
+body[data-parent="Settings"] .mk-dashboard-sidebar .mk-dash-nav-item--active .mk-dash-svg {
+	color: #0b3fb0 !important;
+}
+
+body[data-parent="Settings"] .mk-dashboard-sidebar .mk-dash-nav-item--active:hover {
+	background: #0b3fb0 !important;
+	color: #ffffff !important;
+}
+
+body[data-parent="Settings"] .mk-dashboard-sidebar .mk-dash-nav-item--active:hover .mk-dash-nav-label,
+body[data-parent="Settings"] .mk-dashboard-sidebar .mk-dash-nav-item--active:hover .mk-dash-svg {
+	color: #ffffff !important;
+}
+
+/* Kill sticky :focus white-on-transparent after clicking accordion */
+body[data-parent="Settings"] .mk-dashboard-sidebar .mk-dash-app-toggle:focus,
+body[data-parent="Settings"] .mk-dashboard-sidebar .mk-dash-app-toggle:focus-visible,
+body[data-parent="Settings"] .mk-dashboard-sidebar .mk-dash-nav-item:focus,
+body[data-parent="Settings"] .mk-dashboard-sidebar .mk-dash-mod-toggle:focus {
+	outline: none;
+}
+
+body[data-parent="Settings"] .mk-dashboard-sidebar .mk-dash-app-toggle:focus:not(:hover),
+body[data-parent="Settings"] .mk-dashboard-sidebar .mk-dash-app-toggle:focus-visible:not(:hover) {
+	background: transparent !important;
+	color: #475569 !important;
+}
+
+body[data-parent="Settings"] .mk-dashboard-sidebar .mk-dash-app-toggle:focus:not(:hover) .mk-dash-app-label,
+body[data-parent="Settings"] .mk-dashboard-sidebar .mk-dash-app-toggle:focus:not(:hover) .mk-dash-app-chevron,
+body[data-parent="Settings"] .mk-dashboard-sidebar .mk-dash-app-toggle:focus:not(:hover) .mk-dash-svg,
+body[data-parent="Settings"] .mk-dashboard-sidebar .mk-dash-app-toggle:focus-visible:not(:hover) .mk-dash-app-label,
+body[data-parent="Settings"] .mk-dashboard-sidebar .mk-dash-app-toggle:focus-visible:not(:hover) .mk-dash-app-chevron,
+body[data-parent="Settings"] .mk-dashboard-sidebar .mk-dash-app-toggle:focus-visible:not(:hover) .mk-dash-svg {
+	color: #475569 !important;
+}
+
+
+/* ========================================================================== */
+/* Settings Index page                                                        */
+/* ========================================================================== */
+
+.mk-settings-index {
+	max-width: none;
+	width: 100%;
+}
+
+.mk-settings-breadcrumb__list {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin: 0 0 12px;
+	padding: 0;
+	list-style: none;
+	font-size: 13px;
+}
+
+.mk-settings-breadcrumb__item a {
+	color: var(--mk-settings-muted);
+	text-decoration: none;
+	font-weight: 600;
+}
+
+.mk-settings-breadcrumb__item a:hover {
+	color: var(--mk-settings-text);
+}
+
+.mk-settings-breadcrumb__item--current span {
+	color: var(--mk-settings-text);
+	font-weight: 700;
+}
+
+.mk-settings-breadcrumb__sep {
+	color: rgba(15, 23, 42, 0.35);
+}
+
+.mk-settings-index-header {
+	margin: 0 0 20px;
+}
+
+.mk-settings-index-header__title {
+	margin: 0;
+	font-size: 26px;
+	font-weight: 800;
+	color: var(--mk-settings-text);
+	letter-spacing: -0.02em;
+	line-height: 1.2;
+}
+
+.mk-settings-section-title {
+	margin: 0 0 10px;
+	font-size: 11px;
+	font-weight: 800;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	color: var(--mk-settings-muted);
+}
+
+.mk-settings-summary {
+	margin-bottom: 24px;
+}
+
+.mk-settings-summary-grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 14px;
+}
+
+.mk-settings-stat-card {
+	display: block;
+	padding: 16px 18px;
+	border-radius: 12px;
+	background: var(--mk-settings-card);
+	border: 1px solid var(--mk-settings-border);
+	box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+	text-decoration: none !important;
+	transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+.mk-settings-stat-card:hover {
+	transform: translateY(-3px);
+	box-shadow: 0 12px 28px rgba(15, 98, 254, 0.12);
+	border-color: rgba(15, 98, 254, 0.28);
+}
+
+.mk-settings-stat-card__value {
+	font-size: 32px;
+	font-weight: 800;
+	line-height: 1;
+	color: var(--mk-settings-text);
+}
+
+.mk-settings-stat-card__label {
+	margin-top: 8px;
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--mk-settings-muted);
+}
+
+.mk-settings-shortcuts {
+	margin-top: 4px;
+}
+
+.mk-settings-shortcuts-grid {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 14px;
+	min-height: 0;
+}
+
+@media (min-width: 1100px) {
+	.mk-settings-summary-grid {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 14px;
+	}
+}
+
+.mk-settings-shortcut-card {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: flex-start;
+	min-height: 0;
+	padding: 14px 12px 12px;
+	border-radius: 12px;
+	background: var(--mk-settings-card);
+	border: 1px solid var(--mk-settings-border);
+	box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+	text-align: center;
+	cursor: pointer;
+	transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.mk-settings-shortcut-card:hover {
+	transform: translateY(-3px);
+	box-shadow: 0 12px 28px rgba(15, 98, 254, 0.12);
+	border-color: rgba(15, 98, 254, 0.28);
+}
+
+.mk-settings-shortcut-card__icon {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 40px;
+	height: 40px;
+	margin-bottom: 8px;
+	border-radius: 10px;
+	background: rgba(15, 23, 42, 0.04);
+	color: rgba(15, 23, 42, 0.55);
+	font-size: 18px;
+}
+
+.mk-settings-shortcut-card__title {
+	display: block;
+	font-size: 11px;
+	font-weight: 800;
+	letter-spacing: 0.03em;
+	text-transform: uppercase;
+	color: var(--mk-settings-text);
+	line-height: 1.3;
+}
+
+.mk-settings-shortcut-card__desc {
+	display: block;
+	margin-top: 4px;
+	font-size: 11px;
+	line-height: 1.35;
+	color: var(--mk-settings-muted);
+}
+
+.mk-settings-shortcut-unpin {
+	position: absolute;
+	top: 8px;
+	right: 8px;
+	width: 24px;
+	height: 24px;
+	padding: 0;
+	border: 0;
+	border-radius: 6px;
+	background: transparent;
+	color: var(--mk-settings-muted);
+	opacity: 0;
+	transition: opacity 0.15s ease, background 0.15s ease;
+}
+
+.mk-settings-shortcut-card:hover .mk-settings-shortcut-unpin {
+	opacity: 1;
+}
+
+.mk-settings-shortcut-unpin:hover {
+	background: rgba(15, 23, 42, 0.06);
+}
+
+/* ========================================================================== */
+/* Settings sub-pages — same shell as Index (breadcrumb, card, tables)         */
+/* ========================================================================== */
+
+.mk-settings-subpage,
+.mk-settings-subpage-shell {
+	max-width: none;
+	width: 100%;
+	margin-bottom: 4px;
+}
+
+.mk-settings-subpage-header {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 20px;
+	flex-wrap: wrap;
+	margin-bottom: 0;
+	padding-bottom: 20px;
+	border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+}
+
+.mk-settings-subpage-header__text {
+	flex: 1 1 240px;
+	min-width: 0;
+}
+
+.mk-settings-subpage-header__title {
+	margin: 0 0 6px;
+	font-size: 26px;
+	font-weight: 800;
+	color: var(--mk-settings-text);
+	letter-spacing: -0.02em;
+	line-height: 1.2;
+}
+
+.mk-settings-subpage-header__subtitle {
+	margin: 0;
+	font-size: 14px;
+	line-height: 1.5;
+	color: var(--mk-settings-muted);
+	max-width: 52ch;
+}
+
+.mk-settings-subpage-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 10px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.mk-settings-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 40px;
+	padding: 0 16px;
+	border-radius: 10px;
+	font-size: 13px;
+	font-weight: 700;
+	line-height: 1.2;
+	cursor: pointer;
+	transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.mk-settings-btn--primary {
+	border: 1px solid var(--mk-settings-accent);
+	background: var(--mk-settings-accent);
+	color: #ffffff !important;
+}
+
+.mk-settings-btn--primary:hover {
+	background: var(--mk-settings-accent-hover);
+	border-color: var(--mk-settings-accent-hover);
+	color: #ffffff !important;
+}
+
+.mk-settings-btn--outline {
+	border: 1px solid #e2e8f0;
+	background: #ffffff;
+	color: #334155 !important;
+}
+
+.mk-settings-btn--outline:hover {
+	background: #f8fafc;
+	border-color: #cbd5e1;
+	color: #0f172a !important;
+}
+
+body[data-parent="Settings"] .mk-settings-subpage .listViewPageDiv,
+body[data-parent="Settings"] .mk-settings-subpage #moduleManagerContents,
+body[data-parent="Settings"] .mk-settings-subpage .detailViewContainer,
+body[data-parent="Settings"] .mk-settings-subpage .editViewPageDiv,
+body[data-parent="Settings"] .mk-settings-subpage .contents.tabbable,
+body[data-parent="Settings"] .mk-settings-subpage .layoutContent {
+	background: var(--mk-settings-card);
+	border: 1px solid rgba(15, 23, 42, 0.08);
+	border-radius: 18px;
+	padding: 28px 28px 32px;
+	box-shadow:
+		0 1px 2px rgba(15, 23, 42, 0.04),
+		0 8px 32px rgba(15, 23, 42, 0.06);
+}
+
+body[data-parent="Settings"] .mk-settings-subpage #moduleManagerContents h4.pull-left {
+	display: none !important;
+}
+
+body[data-parent="Settings"] .mk-settings-subpage .modulesTable {
+	border: none !important;
+}
+
+body[data-parent="Settings"] .mk-settings-subpage .modulesTable > tbody > tr > td,
+body[data-parent="Settings"] .mk-settings-subpage .modulesTable > tr > td {
+	border: none !important;
+	padding: 6px;
+	vertical-align: middle;
+}
+
+body[data-parent="Settings"] .mk-settings-subpage .moduleManagerBlock {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 12px 14px;
+	border-radius: 12px;
+	background: #f8fafc;
+	border: 1px solid rgba(15, 23, 42, 0.06);
+	min-height: 56px;
+}
+
+body[data-parent="Settings"] .mk-settings-subpage .moduleManagerBlock .moduleName h5 {
+	margin: 0;
+	font-size: 14px;
+	font-weight: 600;
+	color: var(--mk-settings-text);
+	line-height: 1.3;
+}
+
+body[data-parent="Settings"] .mk-settings-subpage #moduleManagerContents .pull-right .btn {
+	border-radius: 10px;
+	font-weight: 600;
+	border: 1px solid #e2e8f0;
+	background: #fff;
+	color: #334155;
+}
+
+body[data-parent="Settings"] .mk-settings-subpage .listview-table {
+	border-collapse: separate;
+	border-spacing: 0;
+	border: none;
+	border-radius: 0;
+	overflow: visible;
+	background: transparent;
+	width: max-content;
+	min-width: 100%;
+}
+
+body[data-parent="Settings"] .mk-settings-subpage .table-container,
+body[data-parent="Settings"] .mk-settings-subpage #table-content {
+	display: block;
+	width: 100%;
+	max-width: 100%;
+	min-width: 0;
+	overflow-x: auto !important;
+	overflow-y: visible !important;
+	-webkit-overflow-scrolling: touch;
+	overscroll-behavior-x: contain;
+	border: 1px solid var(--mk-settings-border);
+	border-radius: 12px;
+	background: var(--mk-settings-card);
+	scrollbar-gutter: stable;
+	padding-top: 0 !important;
+}
+
+body[data-parent="Settings"] .mk-settings-subpage .list-content,
+body[data-parent="Settings"] .mk-settings-subpage .listViewContentDiv {
+	max-width: 100%;
+	min-width: 0;
+	overflow: visible;
+}
+
+body[data-parent="Settings"] .mk-settings-subpage .listview-table thead th,
+body[data-parent="Settings"] .mk-settings-subpage .listview-table .listViewContentHeader th {
+	background: #f8fafc !important;
+	border-color: var(--mk-settings-border) !important;
+	color: var(--mk-settings-muted) !important;
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	padding: 12px 14px !important;
+}
+
+body[data-parent="Settings"] .mk-settings-subpage .listview-table tbody td {
+	padding: 12px 14px !important;
+	border-color: rgba(15, 23, 42, 0.06) !important;
+	color: var(--mk-settings-text);
+	font-size: 14px;
+	vertical-align: middle !important;
+	white-space: nowrap;
+}
+
+body[data-parent="Settings"] .mk-settings-subpage .listview-table thead th {
+	white-space: nowrap;
+}
+
+body[data-parent="Settings"] .mk-settings-subpage .listview-table tr td:first-child,
+body[data-parent="Settings"] .mk-settings-subpage .listview-table tr th:first-child {
+	width: auto !important;
+	min-width: 120px;
+	padding-left: 14px !important;
+}
+
+body[data-parent="Settings"] .mk-settings-subpage .listview-table tbody tr:hover td {
+	background: rgba(248, 250, 252, 0.85);
+}
+
+/* Scrollbar — table wrapper (Settings lists) */
+body[data-parent="Settings"] .mk-settings-subpage .table-container::-webkit-scrollbar,
+body[data-parent="Settings"] .mk-settings-subpage #table-content::-webkit-scrollbar {
+	height: 10px;
+}
+
+body[data-parent="Settings"] .mk-settings-subpage .table-container::-webkit-scrollbar-track,
+body[data-parent="Settings"] .mk-settings-subpage #table-content::-webkit-scrollbar-track {
+	background: rgba(15, 23, 42, 0.04);
+	border-radius: 0 0 12px 12px;
+}
+
+body[data-parent="Settings"] .mk-settings-subpage .table-container::-webkit-scrollbar-thumb,
+body[data-parent="Settings"] .mk-settings-subpage #table-content::-webkit-scrollbar-thumb {
+	background: rgba(100, 116, 139, 0.45);
+	border-radius: 5px;
+}
+
+body[data-parent="Settings"] .mk-settings-subpage .table-container::-webkit-scrollbar-thumb:hover,
+body[data-parent="Settings"] .mk-settings-subpage #table-content::-webkit-scrollbar-thumb:hover {
+	background: rgba(100, 116, 139, 0.65);
+}
+
+body[data-parent="Settings"] .mk-settings-subpage .listViewPageDiv {
+	overflow: visible;
+	max-width: 100%;
+	min-width: 0;
+}
+
+/* Một scroll dọc (trang) — bảng chỉ scroll ngang */
+body[data-parent="Settings"] .mk-app-shell,
+body[data-parent="Settings"] #page,
+body[data-parent="Settings"] #mk-dash-split-root,
+body[data-parent="Settings"] .mk-dash-main.mk-settings-main,
+body[data-parent="Settings"] .mk-settings-content,
+body[data-parent="Settings"] .listview-actions-container,
+body[data-parent="Settings"] .list-content,
+body[data-parent="Settings"] #listViewContent .col-sm-12.full-height {
+	overflow: visible !important;
+	max-height: none !important;
+	height: auto !important;
+}
+
+body[data-parent="Settings"] .mk-settings-subpage .table-container,
+body[data-parent="Settings"] .mk-settings-subpage #table-content,
+body[data-parent="Settings"] #listViewContent .table-container,
+body[data-parent="Settings"] #listViewContent #table-content {
+	overflow-x: auto !important;
+	overflow-y: visible !important;
+	height: auto !important;
+	max-height: none !important;
+}
+
+body[data-parent="Settings"] .table-container .ps__rail-y,
+body[data-parent="Settings"] #table-content .ps__rail-y,
+body[data-parent="Settings"] .floatThead-wrapper .ps__rail-y {
+	display: none !important;
+}
+
+body[data-parent="Settings"] .listview-table tbody.overflow-y {
+	overflow-y: visible !important;
+	max-height: none !important;
+	display: table-row-group;
+}
+
+body[data-parent="Settings"] .floatThead-wrapper .table-container {
+	height: auto !important;
+	max-height: none !important;
+	overflow-y: visible !important;
+}
+
+body[data-parent="Settings"] .listViewPageDiv {
+	padding: 0;
+	background: transparent;
+}
+
+body[data-parent="Settings"] .settingsIndexPage {
+	padding: 0;
+}
+
+body[data-parent="Settings"] .mk-settings-subpage .btn-success,
+body[data-parent="Settings"] .mk-settings-subpage .saveButton {
+	background: var(--mk-settings-accent) !important;
+	border-color: var(--mk-settings-accent) !important;
+	color: #ffffff !important;
+	border-radius: 10px;
+	font-weight: 700;
+}
+
+/* ========================================================================== */
+/* Roles hierarchy — modern org chart                                           */
+/* ========================================================================== */
+
+body[data-parent="Settings"] .mk-settings-roles-page.listViewPageDiv {
+	padding: 0 !important;
+	background: transparent !important;
+	border: none !important;
+	box-shadow: none !important;
+}
+
+body[data-parent="Settings"] .mk-settings-roles-panel {
+	background: linear-gradient(165deg, #fafbfc 0%, #ffffff 42%, #ffffff 100%);
+	border: 1px solid rgba(15, 23, 42, 0.08);
+	border-radius: 18px;
+	padding: 0;
+	overflow: hidden;
+	box-shadow:
+		inset 0 1px 0 rgba(255, 255, 255, 0.9),
+		0 8px 28px rgba(15, 23, 42, 0.06);
+}
+
+body[data-parent="Settings"] .mk-settings-roles-panel__top {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 16px;
+	flex-wrap: wrap;
+	padding: 20px 24px;
+	border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+	background: rgba(255, 255, 255, 0.65);
+}
+
+body[data-parent="Settings"] .mk-settings-roles-panel__title {
+	margin: 0 0 4px;
+	font-size: 15px;
+	font-weight: 800;
+	color: var(--mk-settings-text);
+	letter-spacing: -0.01em;
+}
+
+body[data-parent="Settings"] .mk-settings-roles-panel__intro {
+	flex: 1 1 200px;
+	min-width: 0;
+}
+
+body[data-parent="Settings"] .mk-settings-roles-panel__desc {
+	margin: 0;
+	font-size: 13px;
+	line-height: 1.45;
+	color: var(--mk-settings-muted);
+	max-width: 42ch;
+}
+
+body[data-parent="Settings"] .mk-settings-roles-panel__top .mk-settings-btn--primary {
+	gap: 8px;
+}
+
+body[data-parent="Settings"] .mk-settings-roles-panel__top .mk-settings-btn--primary .fa {
+	font-size: 12px;
+}
+
+body[data-parent="Settings"] .mk-settings-roles-tree {
+	padding: 28px 24px 32px;
+	min-height: 280px;
+	overflow-x: auto;
+}
+
+body[data-parent="Settings"] .mk-settings-roles-tree ul,
+body[data-parent="Settings"] .mk-settings-subpage .treeView ul {
+	margin: 0;
+	padding: 0 0 0 28px;
+	list-style: none;
+}
+
+body[data-parent="Settings"] .mk-settings-roles-tree > ul,
+body[data-parent="Settings"] .mk-settings-roles-tree__root,
+body[data-parent="Settings"] .mk-settings-subpage .treeView > ul {
+	padding-left: 0;
+}
+
+body[data-parent="Settings"] .mk-settings-roles-tree li,
+body[data-parent="Settings"] .mk-settings-subpage .treeView li {
+	position: relative;
+	border: none;
+	border-left: 2px solid #e2e8f0;
+	margin: 0;
+	padding: 12px 0 12px 24px;
+	list-style: none;
+}
+
+body[data-parent="Settings"] .mk-settings-roles-tree > ul > li,
+body[data-parent="Settings"] .mk-settings-subpage .treeView > ul > li {
+	border-left: none;
+	padding-left: 0;
+}
+
+body[data-parent="Settings"] .mk-settings-roles-tree li .toolbar-handle a:before,
+body[data-parent="Settings"] .mk-settings-subpage .treeView li .toolbar-handle a:before {
+	display: block;
+	content: "";
+	position: absolute;
+	left: -26px;
+	top: 22px;
+	width: 22px;
+	height: 2px;
+	background: #cbd5e1;
+	border-radius: 1px;
+}
+
+body[data-parent="Settings"] .mk-settings-roles-tree > ul > li > .toolbar-handle a:before,
+body[data-parent="Settings"] .mk-settings-subpage .treeView > ul > li > .toolbar-handle a:before {
+	display: none;
+}
+
+body[data-parent="Settings"] .mk-settings-roles-tree .toolbar-handle,
+body[data-parent="Settings"] .mk-settings-subpage .treeView .toolbar-handle {
+	display: inline-flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 0;
+	position: relative;
+}
+
+body[data-parent="Settings"] .mk-settings-role-node {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 42px;
+	padding: 10px 18px;
+	border-radius: 12px !important;
+	border: 1px solid #e2e8f0 !important;
+	background: #ffffff !important;
+	color: #334155 !important;
+	font-size: 14px !important;
+	font-weight: 600 !important;
+	line-height: 1.25 !important;
+	text-decoration: none !important;
+	white-space: nowrap;
+	box-shadow:
+		0 1px 2px rgba(15, 23, 42, 0.05),
+		0 2px 8px rgba(15, 23, 42, 0.04);
+	transition:
+		transform 0.16s ease,
+		box-shadow 0.16s ease,
+		border-color 0.16s ease,
+		background 0.16s ease;
+}
+
+body[data-parent="Settings"] .mk-settings-role-node:hover {
+	transform: translateY(-1px);
+	border-color: #cbd5e1 !important;
+	box-shadow:
+		0 4px 12px rgba(15, 23, 42, 0.08),
+		0 2px 4px rgba(15, 23, 42, 0.04);
+	color: #0f172a !important;
+}
+
+body[data-parent="Settings"] .mk-settings-role-node--root,
+body[data-parent="Settings"] .mk-settings-roles-tree > ul > li > .toolbar-handle > a.mk-settings-role-node--root {
+	background: linear-gradient(135deg, #4c8dff 0%, #0f62fe 55%, #0b3fb0 100%) !important;
+	border-color: #0b3fb0 !important;
+	color: #ffffff !important;
+	font-weight: 800 !important;
+	box-shadow:
+		0 4px 14px rgba(15, 98, 254, 0.28),
+		0 2px 4px rgba(11, 110, 79, 0.18);
+}
+
+body[data-parent="Settings"] .mk-settings-role-node--root:hover {
+	color: #ffffff !important;
+	transform: translateY(-2px);
+}
+
+body[data-parent="Settings"] .mk-settings-role-node--muted {
+	opacity: 0.55;
+	cursor: not-allowed;
+}
+
+body[data-parent="Settings"] .mk-settings-role-toolbar {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+}
+
+body[data-parent="Settings"] .mk-settings-subpage .treeView .toolbar {
+	display: none;
+}
+
+body[data-parent="Settings"] .mk-settings-role-toolbar__btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 32px;
+	height: 32px;
+	border-radius: 8px;
+	border: 1px solid #e2e8f0;
+	background: #fff;
+	color: #64748b !important;
+	text-decoration: none !important;
+	transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+body[data-parent="Settings"] .mk-settings-role-toolbar__btn:hover {
+	background: #ecfdf3;
+	border-color: #4C8DFF;
+	color: #b45309 !important;
+}
+
+body[data-parent="Settings"] .mk-settings-role-toolbar__btn--danger:hover {
+	background: #fef2f2;
+	border-color: #fecaca;
+	color: #dc2626 !important;
+}
+
+/* Transfer view — keep legacy buttons readable */
+body[data-parent="Settings"] .mk-settings-subpage .moduleManagerBlock {
+	background: #fff;
+	border: 1px solid rgba(15, 23, 42, 0.08);
+	box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+	transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+body[data-parent="Settings"] .mk-settings-subpage .moduleManagerBlock:hover {
+	transform: translateY(-1px);
+	box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+}
+
+body[data-parent="Settings"] .mk-settings-subpage .listview-table tbody tr {
+	transition: background 0.12s ease;
+}
+
+body[data-parent="Settings"] .mk-settings-subpage-header__actions:empty {
+	display: none;
+}
+
+body[data-parent="Settings"] .mk-settings-btn .fa {
+	margin-right: 4px;
+}
+
+/* ========================================================================== */
+/* Dark mode — Settings (full shell, sidebar, index, sub-pages, forms)        */
+/* ========================================================================== */
+
+html[data-theme="dark"] body[data-parent="Settings"] {
+	--mk-settings-accent: var(--mk-primary, #0f62fe);
+	--mk-settings-accent-hover: var(--mk-primary-hover, #0b3fb0);
+	--mk-settings-bg: var(--mk-bg-primary, #12151c);
+	--mk-settings-card: var(--mk-card-bg, #1c2330);
+	--mk-settings-card-hover: var(--mk-card-hover, #252d3d);
+	--mk-settings-text: var(--mk-text-primary, #f8fafc);
+	--mk-settings-muted: var(--mk-text-secondary, #cbd5e1);
+	--mk-settings-border: var(--mk-border-color, rgba(255, 255, 255, 0.1));
+	--mk-settings-sidebar-sub: rgba(255, 255, 255, 0.04);
+	--mk-settings-shadow: var(--mk-shadow-card, 0 4px 20px rgba(0, 0, 0, 0.35));
+	--mk-settings-inset: rgba(0, 0, 0, 0.2);
+}
+
+html[data-theme="dark"] body[data-parent="Settings"] #page,
+html[data-theme="dark"] body[data-parent="Settings"] #page.container-fluid,
+html[data-theme="dark"] body[data-parent="Settings"] .mk-app-shell,
+html[data-theme="dark"] body[data-parent="Settings"] .mk-dash-main.mk-settings-main {
+	background: var(--mk-settings-bg) !important;
+}
+
+html[data-theme="dark"] body[data-parent="Settings"] .mk-dashboard-sidebar {
+	background: var(--mk-sidebar-bg, #111827) !important;
+	border-right-color: var(--mk-settings-border) !important;
+}
+
+html[data-theme="dark"] body[data-parent="Settings"] .mk-dash-sidebar-brand,
+html[data-theme="dark"] body[data-parent="Settings"] .mk-dash-sidebar-footer {
+	background: var(--mk-sidebar-bg, #111827) !important;
+	border-color: var(--mk-settings-border) !important;
+}
+
+html[data-theme="dark"] body[data-parent="Settings"] .mk-dash-app-topbar,
+html[data-theme="dark"] body[data-parent="Settings"] header.mk-topbar .mk-dash-app-topbar {
+	background: var(--mk-topbar-bg, rgba(23, 27, 36, 0.92)) !important;
+	-webkit-backdrop-filter: var(--mk-topbar-blur, blur(12px));
+	backdrop-filter: var(--mk-topbar-blur, blur(12px));
+	border-bottom: 1px solid var(--mk-topbar-border, rgba(255, 255, 255, 0.06)) !important;
+	box-shadow: none !important;
+}
+
+html[data-theme="dark"] body[data-parent="Settings"] .mk-settings-site-kicker {
+	color: var(--mk-text-muted, #94a3b8);
+}
+
+/* Main Settings nav — accent xanh trên nền tối */
+html[data-theme="dark"] body[data-parent="Settings"] .mk-dash-nav-item {
+	color: var(--mk-sidebar-text, #cbd5e1) !important;
+}
+
+html[data-theme="dark"] body[data-parent="Settings"] .mk-dash-nav-item:hover {
+	background: var(--mk-sidebar-hover-bg, #0b3fb0) !important;
+	color: #ffffff !important;
+}
+
+html[data-theme="dark"] body[data-parent="Settings"] .mk-dash-nav-item--active {
+	background: rgba(15, 98, 254, 0.14) !important;
+	color: var(--mk-green-light, #4c8dff) !important;
+	box-shadow: inset -4px 0 0 var(--mk-primary, #0f62fe) !important;
+}
+
+html[data-theme="dark"] body[data-parent="Settings"] .mk-dash-nav-item--active .mk-dash-nav-ic,
+html[data-theme="dark"] body[data-parent="Settings"] .mk-dash-nav-item--active .mk-dash-nav-label,
+html[data-theme="dark"] body[data-parent="Settings"] .mk-dash-nav-item--active .mk-dash-svg {
+	color: var(--mk-green-light, #4c8dff) !important;
+}
+
+html[data-theme="dark"] body[data-parent="Settings"] .mk-dash-nav-item--active:hover {
+	background: var(--mk-primary-hover, #0b3fb0) !important;
+	color: #ffffff !important;
+}
+
+html[data-theme="dark"] body[data-parent="Settings"] .mk-dash-nav-item--active:hover .mk-dash-nav-ic,
+html[data-theme="dark"] body[data-parent="Settings"] .mk-dash-nav-item--active:hover .mk-dash-nav-label,
+html[data-theme="dark"] body[data-parent="Settings"] .mk-dash-nav-item--active:hover .mk-dash-svg {
+	color: #ffffff !important;
+}
+
+html[data-theme="dark"] body[data-parent="Settings"] .mk-dash-app-group--active > .mk-dash-app-toggle,
+html[data-theme="dark"] body[data-parent="Settings"] .mk-dash-app-group--open:not(.mk-dash-app-group--active) > .mk-dash-app-toggle,
+html[data-theme="dark"] body[data-parent="Settings"] .mk-dash-mod-link--active {
+	background: transparent !important;
+	color: var(--mk-sidebar-text, #94a3b8) !important;
+	box-shadow: none !important;
+}
+
+html[data-theme="dark"] body[data-parent="Settings"] .mk-dash-app-group--active > .mk-dash-app-toggle .mk-dash-svg,
+html[data-theme="dark"] body[data-parent="Settings"] .mk-dash-app-group--open > .mk-dash-app-toggle .mk-dash-svg {
+	color: var(--mk-sidebar-icon, #64748b) !important;
+}
+
+/* Settings submenu trong sidebar */
+html[data-theme="dark"] body[data-parent="Settings"] .mk-settings-subnav-search-ic {
+	color: var(--mk-text-muted, #64748b);
+}
+
+html[data-theme="dark"] body[data-parent="Settings"] .mk-settings-subnav-input {
+	background: var(--mk-input-bg, #1e2430) !important;
+	border-color: var(--mk-input-border, rgba(255, 255, 255, 0.08)) !important;
+	color: var(--mk-input-text, #f8fafc) !important;
+}
+
+html[data-theme="dark"] body[data-parent="Settings"] .mk-settings-subnav-input::placeholder {
+	color: var(--mk-input-placeholder, #64748b);
+}
+
+html[data-theme="dark"] body[data-parent="Settings"] .mk-settings-subnav-input:focus {
+	border-color: var(--mk-input-focus-border, #0F62FE) !important;
+	box-shadow: 0 0 0 3px var(--mk-input-focus-ring, rgba(15, 98, 254, 0.12)) !important;
+}
+
+html[data-theme="dark"] body[data-parent="Settings"] .mk-settings-subnav-group-toggle {
+	color: var(--mk-sidebar-text, #cbd5e1) !important;
+}
+
+html[data-theme="dark"] body[data-parent="Settings"] .mk-settings-subnav-group-toggle:hover,
+html[data-theme="dark"] body[data-parent="Settings"] .mk-settings-subnav-group-toggle:focus {
+	background: var(--mk-sidebar-hover-bg, #1e2430) !important;
+	color: var(--mk-text-primary, #f8fafc) !important;
+}
+
+html[data-theme="dark"] body[data-parent="Settings"] .mk-settings-subnav-group:has(.mk-settings-subnav-link--active) .mk-settings-subnav-group-toggle,
+html[data-theme="dark"] body[data-parent="Settings"] .mk-settings-subnav-group:has(.settingsgroup-menu-color) .mk-settings-subnav-group-toggle {
+	background: var(--mk-sidebar-active-bg, rgba(15, 98, 254, 0.12)) !important;
+	color: var(--mk-sidebar-active-text, #0F62FE) !important;
+	box-shadow: inset -4px 0 0 var(--mk-sidebar-active-border, #0F62FE) !important;
+}
+
+html[data-theme="dark"] body[data-parent="Settings"] .mk-settings-subnav-group-chevron,
+html[data-theme="dark"] body[data-parent="Settings"] .mk-settings-subnav-group-chevron .mk-dash-svg {
+	color: var(--mk-sidebar-icon, #94a3b8) !important;
+}
+
+html[data-theme="dark"] body[data-parent="Settings"] .mk-settings-subnav-link,
+html[data-theme="dark"] body[data-parent="Settings"] .mk-dashboard-sidebar .mk-settings-subnav a.menuItemLabel {
+	color: var(--mk-sidebar-text, #cbd5e1) !important;
+}
+
+html[data-theme="dark"] body[data-parent="Settings"] .mk-settings-subnav-link:hover,
+html[data-theme="dark"] body[data-parent="Settings"] .mk-dashboard-sidebar .mk-settings-subnav a.menuItemLabel:hover {
+	background: var(--mk-sidebar-hover-bg, #1e2430) !important;
+	color: var(--mk-text-primary, #f8fafc) !important;
+}
+
+html[data-theme="dark"] body[data-parent="Settings"] .mk-settings-subnav-link--active,
+html[data-theme="dark"] body[data-parent="Settings"] .mk-settings-subnav-link.settingsgroup-menu-color,
+html[data-theme="dark"] body[data-parent="Settings"] .mk-dashboard-sidebar .mk-settings-subnav a.menuItemLabel.settingsgroup-menu-color {
+	background: var(--mk-sidebar-active-bg, rgba(15, 98, 254, 0.12)) !important;
+	color: var(--mk-sidebar-active-text, #0F62FE) !important;
+	box-shadow: inset -4px 0 0 var(--mk-sidebar-active-border, #0F62FE) !important;
+}
+
+html[data-theme="dark"] body[data-parent="Settings"] .mk-settings-help-link {
+	color: var(--mk-sidebar-text, #cbd5e1) !important;
+}
+
+html[data-theme="dark"] body[data-parent="Settings"] .mk-settings-help-link:hover {
+	background: var(--mk-sidebar-hover-bg, #1e2430) !important;
+	color: var(--mk-text-primary, #f8fafc) !important;
+}
+
+html[data-theme="dark"] body[data-parent="Settings"] .mk-settings-help-ic {
+	color: var(--mk-sidebar-icon, #94a3b8);
+}
+
+/* Index — summary & shortcuts */
+html[data-theme="dark"] body[data-parent="Settings"] .mk-settings-breadcrumb__item a {
+	color: var(--mk-text-muted, #94a3b8);
+}
+
+html[data-theme="dark"] body[data-parent="Settings"] .mk-settings-breadcrumb__item a:hover {
+	color: var(--mk-text-primary, #f8fafc);
+}
+
+html[data-theme="dark"] body[data-parent="Settings"] .mk-settings-breadcrumb__sep {
+	color: rgba(248, 250, 252, 0.28);
+}
+
+html[data-theme="dark"] body[data-parent="Settings"] .mk-settings-stat-card,
+html[data-theme="dark"] body[data-parent="Settings"] .mk-settings-shortcut-card {
+	background: var(--mk-settings-card);
+	border-color: var(--mk-settings-border);
+	box-shadow: var(--mk-settings-shadow);
+}
+
+html[data-theme="dark"] body[data-parent="Settings"] .mk-settings-stat-card:hover,
+html[data-theme="dark"] body[data-parent="Settings"] .mk-settings-shortcut-card:hover {
+	background: var(--mk-settings-card-hover);
+	border-color: var(--mk-border-accent, rgba(15, 98, 254, 0.35));
+	box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+}
+
+html[data-theme="dark"] body[data-parent="Settings"] .mk-settings-shortcut-card__icon {
+	background: rgba(255, 255, 255, 0.06);
+	color: var(--mk-text-muted, #94a3b8);
+}
+
+html[data-theme="dark"] body[data-parent="Settings"] .mk-settings-shortcut-unpin {
+	color: var(--mk-text-muted, #94a3b8);
+}
+
+html[data-theme="dark"] body[data-parent="Settings"] .mk-settings-shortcut-unpin:hover {
+	background: rgba(255, 255, 255, 0.08);
+}
+
+/* Sub-pages — header, cards, buttons */
+html[data-theme="dark"] body[data-parent="Settings"] .mk-settings-subpage-header {
+	border-bottom-color: var(--mk-settings-border);
+}
+
+html[data-theme="dark"] body[data-parent="Settings"] .mk-settings-btn--primary {
+	background: var(--mk-settings-accent) !important;
+	border-color: var(--mk-settings-accent) !important;
+	color: var(--mk-btn-primary-text, #111827) !important;
+}
+
+html[data-theme="dark"] body[data-parent="Settings"] .mk-settings-btn--primary:hover {
+	background: var(--mk-settings-accent-hover) !important;
+	border-color: var(--mk-settings-accent-hover) !important;
+}
+
+html[data-theme="dark"] body[data-parent="Settings"] .mk-settings-btn--outline {
+	background: var(--mk-btn-secondary-bg, #1e2430) !important;
+	border-color: var(--mk-settings-border) !important;
+	color: var(--mk-text-primary, #f8fafc) !important;
+}
+
+html[data-theme="dark"] body[data-parent="Settings"] .mk-settings-btn--outline:hover {
+	background: var(--mk-bg-hover, #252d3d) !important;
+	border-color: rgba(255, 255, 255, 0.14) !important;
+	color: var(--mk-text-primary, #f8fafc) !important;
+}
+
+html[data-theme="dark"] body[data-parent="Settings"] .mk-settings-subpage .listViewPageDiv,
+html[data-theme="dark"] body[data-parent="Settings"] .mk-settings-subpage #moduleManagerContents,
+html[data-theme="dark"] body[data-parent="Settings"] .mk-settings-subpage .detailViewContainer,
+html[data-theme="dark"] body[data-parent="Settings"] .mk-settings-subpage .editViewPageDiv,
+html[data-theme="dark"] body[data-parent="Settings"] .mk-settings-subpage .contents.tabbable,
+html[data-theme="dark"] body[data-parent="Settings"] .mk-settings-subpage .layoutContent {
+	background: var(--mk-settings-card) !important;
+	border-color: var(--mk-settings-border) !important;
+	box-shadow: var(--mk-settings-shadow) !important;
+}
+
+html[data-theme="dark"] body[data-parent="Settings"] .mk-settings-subpage .moduleManagerBlock {
+	background: var(--mk-bg-elevated, #1a2230) !important;
+	border-color: var(--mk-settings-border) !important;
+}
+
+html[data-theme="dark"] body[data-parent="Settings"] .mk-settings-subpage .moduleManagerBlock:hover {
+	background: var(--mk-settings-card-hover) !important;
+	box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+}
+
+html[data-theme="dark"] body[data-parent="Settings"] .mk-settings-subpage .moduleManagerBlock .moduleName h5 {
+	color: var(--mk-settings-text);
+}
+
+html[data-theme="dark"] body[data-parent="Settings"] .mk-settings-subpage #moduleManagerContents .pull-right .btn {
+	background: var(--mk-btn-secondary-bg, #1e2430) !important;
+	border-color: var(--mk-settings-border) !important;
+	color: var(--mk-text-primary, #f8fafc) !important;
+}
+
+html[data-theme="dark"] body[data-parent="Settings"] .mk-settings-subpage .listview-table {
+	background: transparent !important;
+	border: none !important;
+}
+
+html[data-theme="dark"] body[data-parent="Settings"] .mk-settings-subpage .table-container,
+html[data-theme="dark"] body[data-parent="Settings"] .mk-settings-subpage #table-content {
+	background: var(--mk-table-bg, #171b24) !important;
+	border-color: var(--mk-settings-border) !important;
+	scrollbar-color: rgba(148, 163, 184, 0.45) rgba(30, 41, 59, 0.9);
+}
+
+html[data-theme="dark"] body[data-parent="Settings"] .mk-settings-subpage .table-container::-webkit-scrollbar-track,
+html[data-theme="dark"] body[data-parent="Settings"] .mk-settings-subpage #table-content::-webkit-scrollbar-track {
+	background: rgba(15, 23, 42, 0.5);
+}
+
+html[data-theme="dark"] body[data-parent="Settings"] .mk-settings-subpage .table-container::-webkit-scrollbar-thumb,
+html[data-theme="dark"] body[data-parent="Settings"] .mk-settings-subpage #table-content::-webkit-scrollbar-thumb {
+	background: rgba(148, 163, 184, 0.4);
+}
+
+html[data-theme="dark"] body[data-parent="Settings"] .mk-settings-subpage .listview-table {
+	background: var(--mk-table-bg, #171b24) !important;
+	border-color: var(--mk-settings-border) !important;
+}
+
+html[data-theme="dark"] body[data-parent="Settings"] .mk-settings-subpage .listview-table thead th,
+html[data-theme="dark"] body[data-parent="Settings"] .mk-settings-subpage .listview-table .listViewContentHeader th {
+	background: var(--mk-table-header-bg, #1e2430) !important;
+	border-color: var(--mk-settings-border) !important;
+	color: var(--mk-text-muted, #94a3b8) !important;
+}
+
+html[data-theme="dark"] body[data-parent="Settings"] .mk-settings-subpage .listview-table tbody td {
+	background: transparent !important;
+	border-color: var(--mk-border-subtle, rgba(255, 255, 255, 0.06)) !important;
+	color: var(--mk-settings-text) !important;
+}
+
+html[data-theme="dark"] body[data-parent="Settings"] .mk-settings-subpage .listview-table tbody tr:hover td {
+	background: var(--mk-table-row-hover, rgba(15, 98, 254, 0.05)) !important;
+}
+
+html[data-theme="dark"] body[data-parent="Settings"] .mk-settings-subpage .listview-table tbody tr.listViewEntries {
+	background: transparent;
+}
+
+html[data-theme="dark"] body[data-parent="Settings"] .mk-settings-subpage .listview-table a {
+	color: var(--mk-text-link, #5ee9ff);
+}
+
+html[data-theme="dark"] body[data-parent="Settings"] .mk-settings-subpage .listview-table a:hover {
+	color: var(--mk-text-link-hover, #a5f3fc);
+}
+
+/* List toolbar / vtiger actions trong Settings */
+html[data-theme="dark"] body[data-parent="Settings"] .listview-actions-container,
+html[data-theme="dark"] body[data-parent="Settings"] #listview-actions,
+html[data-theme="dark"] body[data-parent="Settings"] .listViewActionsDiv {
+	background: transparent !important;
+	border-color: var(--mk-settings-border) !important;
+}
+
+html[data-theme="dark"] body[data-parent="Settings"] .btn-default:not(.mk-settings-btn) {
+	background: var(--mk-btn-secondary-bg, #1e2430) !important;
+	border-color: var(--mk-settings-border) !important;
+	color: var(--mk-text-primary, #f8fafc) !important;
+}
+
+html[data-theme="dark"] body[data-parent="Settings"] .btn-default:not(.mk-settings-btn):hover {
+	background: var(--mk-bg-hover, #252d3d) !important;
+}
+
+html[data-theme="dark"] body[data-parent="Settings"] .btn-primary,
+html[data-theme="dark"] body[data-parent="Settings"] .mk-settings-subpage .btn-success,
+html[data-theme="dark"] body[data-parent="Settings"] .mk-settings-subpage .saveButton {
+	background: var(--mk-settings-accent) !important;
+	border-color: var(--mk-settings-accent) !important;
+	color: var(--mk-btn-primary-text, #111827) !important;
+}
+
+/* Edit / detail forms */
+html[data-theme="dark"] body[data-parent="Settings"] .editViewHeader,
+html[data-theme="dark"] body[data-parent="Settings"] .detailViewTitle,
+html[data-theme="dark"] body[data-parent="Settings"] .fieldBlockHeader {
+	background: transparent !important;
+	color: var(--mk-settings-text) !important;
+	border-color: var(--mk-settings-border) !important;
+}
+
+html[data-theme="dark"] body[data-parent="Settings"] .fieldBlockContainer,
+html[data-theme="dark"] body[data-parent="Settings"] .editViewContents,
+html[data-theme="dark"] body[data-parent="Settings"] .detailview-content,
+html[data-theme="dark"] body[data-parent="Settings"] .table-bordered {
+	background: var(--mk-settings-card) !important;
+	border-color: var(--mk-settings-border) !important;
+	color: var(--mk-settings-text);
+}
+
+html[data-theme="dark"] body[data-parent="Settings"] .fieldLabel label,
+html[data-theme="dark"] body[data-parent="Settings"] .fieldLabel,
+html[data-theme="dark"] body[data-parent="Settings"] .control-label {
+	color: var(--mk-text-secondary, #cbd5e1) !important;
+}
+
+html[data-theme="dark"] body[data-parent="Settings"] input.form-control,
+html[data-theme="dark"] body[data-parent="Settings"] select.form-control,
+html[data-theme="dark"] body[data-parent="Settings"] textarea.form-control,
+html[data-theme="dark"] body[data-parent="Settings"] .inputElement {
+	background: var(--mk-input-bg, #1e2430) !important;
+	border-color: var(--mk-input-border, rgba(255, 255, 255, 0.08)) !important;
+	color: var(--mk-input-text, #f8fafc) !important;
+}
+
+html[data-theme="dark"] body[data-parent="Settings"] input.form-control:focus,
+html[data-theme="dark"] body[data-parent="Settings"] select.form-control:focus,
+html[data-theme="dark"] body[data-parent="Settings"] textarea.form-control:focus {
+	border-color: var(--mk-input-focus-border, #0F62FE) !important;
+	box-shadow: 0 0 0 3px var(--mk-input-focus-ring, rgba(15, 98, 254, 0.12)) !important;
+}
+
+html[data-theme="dark"] body[data-parent="Settings"] .panel-default,
+html[data-theme="dark"] body[data-parent="Settings"] .panel-default > .panel-heading {
+	background: var(--mk-bg-elevated, #1a2230) !important;
+	border-color: var(--mk-settings-border) !important;
+	color: var(--mk-settings-text) !important;
+}
+
+html[data-theme="dark"] body[data-parent="Settings"] .panel-default > .panel-body {
+	background: var(--mk-settings-card) !important;
+	color: var(--mk-settings-text);
+}
+
+html[data-theme="dark"] body[data-parent="Settings"] .nav-tabs > li > a {
+	color: var(--mk-text-secondary, #cbd5e1);
+	background: transparent;
+}
+
+html[data-theme="dark"] body[data-parent="Settings"] .nav-tabs > li.active > a,
+html[data-theme="dark"] body[data-parent="Settings"] .nav-tabs > li.active > a:hover,
+html[data-theme="dark"] body[data-parent="Settings"] .nav-tabs > li.active > a:focus {
+	background: var(--mk-settings-card) !important;
+	border-color: var(--mk-settings-border) !important;
+	color: var(--mk-settings-accent) !important;
+}
+
+html[data-theme="dark"] body[data-parent="Settings"] .nav-tabs {
+	border-bottom-color: var(--mk-settings-border);
+}
+
+html[data-theme="dark"] body[data-parent="Settings"] hr {
+	border-top-color: var(--mk-settings-border);
+}
+
+html[data-theme="dark"] body[data-parent="Settings"] .muted,
+html[data-theme="dark"] body[data-parent="Settings"] .text-muted {
+	color: var(--mk-text-muted, #94a3b8) !important;
+}
+
+/* Roles hierarchy */
+html[data-theme="dark"] body[data-parent="Settings"] .mk-settings-roles-panel {
+	background: linear-gradient(165deg, rgba(26, 34, 48, 0.95) 0%, var(--mk-settings-card) 55%, var(--mk-settings-card) 100%) !important;
+	border-color: var(--mk-settings-border) !important;
+	box-shadow: var(--mk-settings-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.04) !important;
+}
+
+html[data-theme="dark"] body[data-parent="Settings"] .mk-settings-roles-panel__top {
+	background: var(--mk-settings-inset) !important;
+	border-bottom-color: var(--mk-settings-border) !important;
+}
+
+html[data-theme="dark"] body[data-parent="Settings"] .mk-settings-roles-tree li,
+html[data-theme="dark"] body[data-parent="Settings"] .mk-settings-subpage .treeView li {
+	border-left-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+html[data-theme="dark"] body[data-parent="Settings"] .mk-settings-roles-tree li .toolbar-handle a:before,
+html[data-theme="dark"] body[data-parent="Settings"] .mk-settings-subpage .treeView li .toolbar-handle a:before {
+	background: rgba(255, 255, 255, 0.2) !important;
+}
+
+html[data-theme="dark"] body[data-parent="Settings"] .mk-settings-role-node {
+	background: var(--mk-bg-elevated, #1a2230) !important;
+	border-color: var(--mk-settings-border) !important;
+	color: var(--mk-settings-text) !important;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25) !important;
+}
+
+html[data-theme="dark"] body[data-parent="Settings"] .mk-settings-role-node:hover {
+	background: var(--mk-settings-card-hover) !important;
+	border-color: rgba(255, 255, 255, 0.14) !important;
+	color: var(--mk-text-primary, #f8fafc) !important;
+}
+
+html[data-theme="dark"] body[data-parent="Settings"] .mk-settings-role-node--root,
+html[data-theme="dark"] body[data-parent="Settings"] .mk-settings-roles-tree > ul > li > .toolbar-handle > a.mk-settings-role-node--root {
+	background: linear-gradient(135deg, #4c8dff 0%, #0f62fe 50%, #0b3fb0 100%) !important;
+	border-color: rgba(15, 98, 254, 0.5) !important;
+	color: #ffffff !important;
+	box-shadow: 0 4px 18px rgba(15, 98, 254, 0.28) !important;
+}
+
+html[data-theme="dark"] body[data-parent="Settings"] .mk-settings-role-toolbar__btn {
+	background: var(--mk-btn-secondary-bg, #1e2430) !important;
+	border-color: var(--mk-settings-border) !important;
+	color: var(--mk-text-muted, #94a3b8) !important;
+}
+
+html[data-theme="dark"] body[data-parent="Settings"] .mk-settings-role-toolbar__btn:hover {
+	background: rgba(15, 98, 254, 0.12) !important;
+	border-color: rgba(15, 98, 254, 0.35) !important;
+	color: var(--mk-settings-accent) !important;
+}
+
+html[data-theme="dark"] body[data-parent="Settings"] .mk-settings-role-toolbar__btn--danger:hover {
+	background: rgba(239, 68, 68, 0.12) !important;
+	border-color: rgba(239, 68, 68, 0.35) !important;
+	color: #f87171 !important;
+}
+
+/* Modals / picklists opened from Settings */
+html[data-theme="dark"] body[data-parent="Settings"] .modal-content {
+	background: var(--mk-settings-card) !important;
+	border-color: var(--mk-settings-border) !important;
+	color: var(--mk-settings-text);
+}
+
+html[data-theme="dark"] body[data-parent="Settings"] .modal-header {
+	border-bottom-color: var(--mk-settings-border) !important;
+	background: var(--mk-bg-elevated, #1a2230) !important;
+}
+
+html[data-theme="dark"] body[data-parent="Settings"] .modal-footer {
+	border-top-color: var(--mk-settings-border) !important;
+	background: var(--mk-bg-elevated, #1a2230) !important;
+}
+
+html[data-theme="dark"] body[data-parent="Settings"] .select2-container--default .select2-selection--single,
+html[data-theme="dark"] body[data-parent="Settings"] .select2-container--default .select2-selection--multiple {
+	background: var(--mk-input-bg, #1e2430) !important;
+	border-color: var(--mk-input-border) !important;
+	color: var(--mk-input-text, #f8fafc) !important;
+}
+
+html[data-theme="dark"] body[data-parent="Settings"] .select2-dropdown {
+	background: var(--mk-settings-card) !important;
+	border-color: var(--mk-settings-border) !important;
+}
+
+html[data-theme="dark"] body[data-parent="Settings"] .select2-results__option {
+	color: var(--mk-settings-text);
+}
+
+html[data-theme="dark"] body[data-parent="Settings"] .select2-results__option--highlighted {
+	background: var(--mk-sidebar-active-bg, rgba(15, 98, 254, 0.12)) !important;
+	color: var(--mk-sidebar-active-text, #0F62FE) !important;
+}
+
+html[data-theme="dark"] body[data-parent="Settings"] .contentsBackground,
+html[data-theme="dark"] body[data-parent="Settings"] .listViewContentDiv {
+	background: var(--mk-settings-card) !important;
+	border-color: var(--mk-settings-border) !important;
+	color: var(--mk-settings-text);
+}
+
+html[data-theme="dark"] body[data-parent="Settings"] .listViewContentHeader,
+html[data-theme="dark"] body[data-parent="Settings"] tr.listViewContentHeader {
+	background: var(--mk-table-header-bg, #1e2430) !important;
+	color: var(--mk-text-muted, #94a3b8) !important;
+}
+
+html[data-theme="dark"] body[data-parent="Settings"] .listViewEntries,
+html[data-theme="dark"] body[data-parent="Settings"] .listViewEntries td {
+	background: transparent !important;
+	color: var(--mk-settings-text) !important;
+	border-color: var(--mk-border-subtle, rgba(255, 255, 255, 0.06)) !important;
+}
+
+html[data-theme="dark"] body[data-parent="Settings"] .listViewEntries:hover td {
+	background: var(--mk-table-row-hover, rgba(15, 98, 254, 0.05)) !important;
+}
+
+html[data-theme="dark"] body[data-parent="Settings"] .pagination,
+html[data-theme="dark"] body[data-parent="Settings"] .pageInfo,
+html[data-theme="dark"] body[data-parent="Settings"] .listViewPagingInput {
+	color: var(--mk-text-secondary, #cbd5e1) !important;
+}
+
+html[data-theme="dark"] body[data-parent="Settings"] .pagination > li > a,
+html[data-theme="dark"] body[data-parent="Settings"] .pagination > li > span {
+	background: var(--mk-btn-secondary-bg, #1e2430) !important;
+	border-color: var(--mk-settings-border) !important;
+	color: var(--mk-text-primary, #f8fafc) !important;
+}
+
+html[data-theme="dark"] body[data-parent="Settings"] .pagination > .active > a,
+html[data-theme="dark"] body[data-parent="Settings"] .pagination > .active > span {
+	background: var(--mk-settings-accent) !important;
+	border-color: var(--mk-settings-accent) !important;
+	color: var(--mk-btn-primary-text, #111827) !important;
+}
+
+@media (max-width: 991px) {
+	.mk-settings-summary-grid {
+		grid-template-columns: 1fr;
+	}
+
+	.mk-settings-shortcuts-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	body[data-parent="Settings"] .mk-app-shell {
+		margin-left: 0;
+		width: 100%;
+		max-width: 100%;
+	}
+
+	body[data-parent="Settings"] .mk-dash-app-topbar {
+		left: 0;
+	}
+}
+
+@media (max-width: 575px) {
+	.mk-settings-shortcuts-grid {
+		grid-template-columns: 1fr;
+	}
+
+	body[data-parent="Settings"] .mk-dash-main.mk-settings-main {
+		padding: 16px !important;
+	}
+}
+
+/* Content layout — wins over custom.css legacy settingsPageDiv offsets */
+body[data-parent="Settings"] .main-container .settingsPageDiv.content-area,
+body[data-parent="Settings"] .main-container .settingsPageDiv,
+body[data-parent="Settings"] .main-container .listViewPageDiv.content-area,
+body[data-parent="Settings"] .main-container .listViewPageDiv,
+body[data-parent="Settings"] .main-container .content-area,
+body[data-parent="Settings"] .main-container.mk-settings-page .settingsPageDiv.mk-settings-content {
+	margin-left: 0 !important;
+	margin-right: 0 !important;
+	padding: 0 !important;
+	width: 100% !important;
+	max-width: 100% !important;
+	float: none !important;
+	left: auto !important;
+}

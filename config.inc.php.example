@@ -1,0 +1,187 @@
+/*********************************************************************************
+ * The contents of this file are subject to the SugarCRM Public License Version 1.1.2
+ * ("License"); You may not use this file except in compliance with the
+ * License. You may obtain a copy of the License at http://www.sugarcrm.com/SPL
+ * Software distributed under the License is distributed on an  "AS IS"  basis,
+ * without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+ * The Original Code is:  SugarCRM Open Source
+ * The Initial Developer of the Original Code is  SugarCRM, Inc.
+ * Portions created by SugarCRM are Copyright (C) SugarCRM, Inc.;
+ * All Rights Reserved.
+ * Contributor(s): ______________________________________.
+********************************************************************************/
+
+/* =============================================================================
+ * TDB CRM — cấu hình cho hosting cPanel (bản marketing / demo)
+ *
+ * CÁCH DÙNG:
+ *   1. Copy file này thành `config.inc.php` ngay trên hosting:
+ *        cp config.inc.php.example config.inc.php
+ *   2. Điền thông tin MySQL do cPanel cung cấp (không giống dữ liệu local).
+ *   3. Import dữ liệu demo:
+ *        mysql -u <user> -p <db_name> < db/seed/TDB_CRM_demo.sql
+ *   4. Nếu muốn dùng API thật (không phải bản demo), sửa `config_features.php`:
+ *        'demo_mode'         => false,
+ *        'mock_integrations' => false,
+ *
+ * LƯU Ý QUAN TRỌNG:
+ *   - `config.inc.php` đã nằm trong .gitignore → KHÔNG bị push lên GitHub
+ *     (không lộ thông tin database).
+ *   - Bản marketing dùng MOCK INTEGRATIONS: MISA / Zalo OA / Google Sheet / Edubit
+ *     trả dữ liệu giả lập, không gọi mạng → an toàn để quay màn hình.
+ * ========================================================================== */
+
+// Adjust error_reporting favourable to deployment.
+version_compare(PHP_VERSION, '5.5.0') <= 0 ? error_reporting(E_WARNING & ~E_NOTICE & ~E_DEPRECATED & E_ERROR) : error_reporting(E_WARNING & ~E_NOTICE & ~E_DEPRECATED  & E_ERROR & ~E_STRICT); // PRODUCTION
+
+include('vtigerversion.php');
+
+// more than 8MB memory needed for graphics
+ini_set('memory_limit','512M');
+
+// show or hide calendar, world clock, calculator, chat and CKEditor
+$CALENDAR_DISPLAY = 'true';
+$USE_RTE = 'true';
+
+// helpdesk support email id and support name
+$HELPDESK_SUPPORT_EMAIL_ID = 'support@tdbsolution.com';
+$HELPDESK_SUPPORT_NAME = 'TDB Solution Support';
+$HELPDESK_SUPPORT_EMAIL_REPLY_ID = $HELPDESK_SUPPORT_EMAIL_ID;
+
+/* database configuration
+      db_server
+      db_port
+      db_hostname
+      db_username
+      db_password
+      db_name
+*/
+
+// --- PRODUCTION DATABASE CONFIGURATION (cPanel) ---
+$dbconfig['db_server'] = 'localhost';  // cPanel MySQL: luôn là 'localhost'
+$dbconfig['db_port'] = '';              // để trống = mặc định 3306
+$dbconfig['db_username'] = '';          // ⚠️ REQUIRED: user MySQL do cPanel cấp
+$dbconfig['db_password'] = '';          // ⚠️ REQUIRED: mật khẩu MySQL
+$dbconfig['db_name'] = '';              // ⚠️ REQUIRED: tên database (vd: cpanel123_tdbcrm)
+$dbconfig['db_type'] = 'mysqli';
+$dbconfig['db_status'] = 'true';
+
+$dbconfig['db_hostname'] = $dbconfig['db_server'].$dbconfig['db_port'];
+
+// log_sql default value = false
+$dbconfig['log_sql'] = false;
+
+// persistent default value = true
+$dbconfigoption['persistent'] = true;
+
+// autofree default value = false
+$dbconfigoption['autofree'] = false;
+
+// debug default value = 0
+$dbconfigoption['debug'] = 0;
+
+// seqname_format default value = '%s_seq'
+$dbconfigoption['seqname_format'] = '%s_seq';
+
+// portability default value = 0
+$dbconfigoption['portability'] = 0;
+
+// ssl default value = false
+$dbconfigoption['ssl'] = false;
+
+$host_name = $dbconfig['db_hostname'];
+
+// Site URL - auto-detect from server or set manually
+$site_URL = '';
+if (empty($site_URL)) {
+    $protocol = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https://' : 'http://';
+    $host = isset($_SERVER['HTTP_HOST']) ? $_SERVER['HTTP_HOST'] : (isset($_SERVER['SERVER_NAME']) ? $_SERVER['SERVER_NAME'] : '');
+    $site_URL = $protocol . $host . '/';
+}
+
+// url for customer portal
+$PORTAL_URL = $site_URL.'/customerportal';
+
+// root directory path
+$root_directory = dirname(__FILE__) . '/';
+
+// cache directory path
+$cache_dir = 'cache/';
+
+// tmp_dir default value prepended by cache_dir = images/
+$tmp_dir = 'cache/images/';
+
+// import_dir default value prepended by cache_dir = import/
+$import_dir = 'cache/import/';
+
+// upload_dir default value prepended by cache_dir = upload/
+$upload_dir = 'cache/upload/';
+
+// maximum file size for uploaded files in bytes
+$upload_maxsize = 52428800; // 50MB
+
+// 'all' | 'admin' | 'none'
+$allow_exports = 'all';
+
+$upload_badext = array('php', 'php3', 'php4', 'php5', 'pl', 'cgi', 'py', 'asp', 'cfm', 'js', 'vbs', 'html', 'htm', 'exe', 'bin', 'bat', 'sh', 'dll', 'phps', 'phtml', 'xhtml', 'rb', 'msi', 'jsp', 'shtml', 'shtm', 'htaccess');
+
+// list_max_entries_per_page default value = 20
+$list_max_entries_per_page = '20';
+
+// history_max_viewed default value = 5
+$history_max_viewed = '5';
+
+// default_action default value = index
+$default_action = 'index';
+
+// default theme
+$default_theme = 'softed';
+
+// default text that is placed initially in the login form for user name
+$default_user_name = '';
+$default_password = '';
+
+// create user with default username and password
+$create_default_user = false;
+
+// Master currency name
+$currency_name = 'VND, Đồng';
+
+// default charset
+$default_charset = 'UTF-8';
+
+// default language
+$default_language = 'en_us';
+
+// Option to hide empty home blocks if no entries.
+$display_empty_home_blocks = false;
+
+// Disable Stat Tracking of vtiger CRM instance
+$disable_stats_tracking = true;
+
+// Generating Unique Application Key — ĐỔI GIÁ TRỊ NÀY cho từng hosting
+$application_unique_key = 'tdbcrmdemo0123456789abcdef0123456789';
+
+// trim descriptions, titles in listviews to this value
+$listview_max_textlength = 40;
+
+// Maximum time limit for PHP script execution (in seconds)
+$php_max_execution_time = 0;
+
+// Set the default timezone as per your preference
+$default_timezone = 'Asia/Ho_Chi_Minh';
+
+/** If timezone is configured, try to set it */
+if(isset($default_timezone) && function_exists('date_default_timezone_set')) {
+	@date_default_timezone_set($default_timezone);
+}
+
+// Set the default layout
+$default_layout = 'v7';
+
+// Maximum Listview Fields Selection Size
+$maxListFieldsSelectionSize = 15;
+
+include_once 'config.security.php';
+
+?>

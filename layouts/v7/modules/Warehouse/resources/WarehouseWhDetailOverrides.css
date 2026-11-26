@@ -1,0 +1,2989 @@
+/**
+ * WhDetail — luxury inventory theme + inbound catalog form.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto,
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-modal {
+	font-family: "Be Vietnam Pro", Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] {
+	--mk-wh-gold: #c9a227;
+	--mk-wh-gold-light: #bbf7d0;
+	--mk-wh-indigo: #4338ca;
+	--mk-wh-violet: #7c3aed;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-suite {
+	border: 1px solid rgba(201, 162, 39, 0.28);
+	border-radius: 16px;
+	box-shadow:
+		0 10px 40px rgba(15, 23, 42, 0.07),
+		0 0 0 1px rgba(255, 255, 255, 0.85) inset;
+	background: linear-gradient(180deg, #fffdf8 0%, #ffffff 140px);
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-title__h1 {
+	color: #3730a3;
+	font-size: 20px;
+	font-weight: 800;
+	background: none;
+	-webkit-background-clip: unset;
+	background-clip: unset;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-role {
+	border-color: rgba(99, 102, 241, 0.2);
+	box-shadow: 0 4px 16px rgba(67, 56, 202, 0.08);
+	background: linear-gradient(180deg, #ffffff, #f8fafc);
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-actions {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 10px;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-perms {
+	background: linear-gradient(90deg, #eef2ff 0%, #faf5ff 100%);
+	border-color: rgba(99, 102, 241, 0.22);
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-banner {
+	background: linear-gradient(90deg, rgba(253, 230, 138, 0.35) 0%, rgba(254, 243, 199, 0.55) 100%);
+	border-color: rgba(201, 162, 39, 0.35);
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-kpi {
+	background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+	border: 1px solid rgba(99, 102, 241, 0.12);
+	box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+	transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-kpi:hover {
+	transform: translateY(-1px);
+	box-shadow: 0 8px 22px rgba(67, 56, 202, 0.1);
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-kpi__ic {
+	color: var(--mk-wh-indigo);
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-kpi__value {
+	color: #3730a3;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-kpi--danger .mk-wh-proto-kpi__value {
+	color: #dc2626;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-tabs {
+	background: linear-gradient(180deg, #f8fafc, #f1f5f9);
+	border-color: rgba(99, 102, 241, 0.14);
+	padding: 8px 10px;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-tab {
+	border-color: rgba(148, 163, 184, 0.35);
+	transition: all 0.15s ease;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-tab:hover {
+	border-color: rgba(201, 162, 39, 0.45);
+	background: #ecfdf3;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-tab.is-active {
+	border-color: rgba(201, 162, 39, 0.65);
+	background: linear-gradient(180deg, #ecfdf3 0%, #dcfce7 100%);
+	box-shadow: 0 2px 10px rgba(201, 162, 39, 0.2);
+	color: #78350f;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-tab.is-active .mk-wh-proto-tab__ic {
+	color: #b45309;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-stage {
+	border: 1px solid rgba(99, 102, 241, 0.1);
+	border-radius: 14px;
+	background: #fff;
+	box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
+	overflow: hidden;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-stage__head {
+	padding: 14px 16px;
+	background: linear-gradient(90deg, #f8fafc 0%, #eef2ff 100%);
+	border-bottom: 1px solid rgba(99, 102, 241, 0.1);
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-stage__title {
+	color: #3730a3;
+	font-size: 15px;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-btn--primary {
+	background: #eab308;
+	color: #1c1917;
+	border: 1px solid rgba(180, 130, 20, 0.55);
+	box-shadow: 0 4px 14px rgba(234, 179, 8, 0.35);
+	font-weight: 800;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-btn--primary:hover {
+	background: #ca8a04;
+	color: #0f172a;
+	box-shadow: 0 6px 16px rgba(202, 138, 4, 0.4);
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-table th {
+	background: linear-gradient(180deg, #f8fafc, #f1f5f9);
+	color: #4338ca;
+	font-size: 11px;
+	letter-spacing: 0.05em;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-filters {
+	background: linear-gradient(180deg, #f8fafc, #ffffff);
+	border-radius: 12px;
+	border: 1px solid rgba(99, 102, 241, 0.1);
+}
+
+/* ========== Inbound / Outbound create modal — large workspace CRM UI ========== */
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-modal__backdrop {
+	background: rgba(15, 23, 42, 0.35);
+	backdrop-filter: none;
+	-webkit-backdrop-filter: none;
+}
+
+/* Toast / lỗi luôn nằm trên popup nhập kho */
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .ui-pnotify,
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .notificationContainer,
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] #notificationContainer {
+	z-index: 10060 !important;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-modal-alert {
+	display: none;
+	position: relative;
+	z-index: 2;
+	margin: 0 0 12px;
+	padding: 10px 12px;
+	border-radius: 10px;
+	border: 1px solid #fecaca;
+	background: #fef2f2;
+	color: #991b1b;
+	font-size: 13px;
+	font-weight: 600;
+	line-height: 1.4;
+}
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-modal-alert.is-visible {
+	display: block;
+}
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-modal-alert.is-ok {
+	border-color: #bbf7d0;
+	background: #f0fdf4;
+	color: #166534;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-modal__dialog--lux,
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-modal__dialog--workspace {
+	border: 1px solid rgba(15, 23, 42, 0.08);
+	box-shadow:
+		0 40px 100px rgba(15, 23, 42, 0.28),
+		0 0 0 1px rgba(255, 255, 255, 0.6) inset;
+	background: #fff;
+	overflow: hidden;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-modal__dialog--workspace {
+	width: min(1280px, calc(100vw - 28px)) !important;
+	height: min(92vh, 940px) !important;
+	max-height: min(94vh, 980px) !important;
+	border-radius: 18px !important;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-modal__dialog--compact:not(.mk-wh-proto-modal__dialog--workspace) {
+	width: min(720px, calc(100vw - 32px)) !important;
+	max-height: min(86vh, 720px) !important;
+	height: auto !important;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-modal__dialog--lux .mk-wh-proto-modal__head {
+	padding: 18px 28px 16px !important;
+	background: #fff !important;
+	color: #0f172a !important;
+	border-bottom: 1px solid #eef2f5 !important;
+	gap: 16px;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-modal__dialog--inbound .mk-wh-proto-modal__eyebrow {
+	color: #067a37;
+	background: #ecfdf5;
+	border-color: rgba(15, 98, 254, 0.22);
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-modal__dialog--outbound .mk-wh-proto-modal__eyebrow {
+	color: #9a3412;
+	background: #fff7ed;
+	border-color: rgba(251, 146, 60, 0.35);
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-modal__dialog--lux .mk-wh-proto-modal__title {
+	font-size: 1.35rem !important;
+	font-weight: 700 !important;
+	color: #0b1f17 !important;
+	letter-spacing: -0.025em !important;
+	line-height: 1.25;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-modal__dialog--lux .mk-wh-proto-modal__sub {
+	font-size: 13.5px;
+	color: #64748b;
+	max-width: 48rem;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-modal__dialog--lux .mk-wh-proto-modal__close {
+	color: #64748b !important;
+	width: 40px;
+	height: 40px;
+	border-radius: 12px;
+	border: 1px solid #e5e9ef;
+	background: #fbfcfd;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-modal__dialog--lux .mk-wh-proto-modal__close:hover {
+	background: #f1f5f9;
+	color: #0f172a !important;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-modal__dialog--lux .mk-wh-proto-modal__body {
+	background: #f6f8fa !important;
+	padding: 20px 28px 16px !important;
+	flex: 1 1 auto;
+	min-height: 0;
+	display: flex !important;
+	flex-direction: column !important;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-modal__dialog--workspace .mk-wh-proto-form-grid {
+	display: grid !important;
+	grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+	gap: 14px 20px !important;
+	flex: 1 1 auto;
+	min-height: 0;
+	overflow-y: auto;
+	align-content: start;
+}
+
+/* Top meta fields as elevated cards */
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-modal__dialog--workspace .mk-wh-proto-form-grid > .mk-wh-proto-field:not(.mk-wh-proto-field--lines) {
+	background: #fff;
+	border: 1px solid #e8edf2;
+	border-radius: 14px;
+	padding: 14px 16px 16px;
+	box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-modal__dialog--lux .mk-wh-proto-field label {
+	font-size: 11px !important;
+	font-weight: 700 !important;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: #64748b !important;
+	margin-bottom: 2px;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-modal__dialog--lux .mk-wh-proto-field input,
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-modal__dialog--lux .mk-wh-proto-field select,
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-modal__dialog--lux .mk-wh-proto-field textarea {
+	border: 1px solid #dce3ea !important;
+	border-radius: 12px !important;
+	background: #fbfcfd !important;
+	min-height: 44px;
+	padding: 10px 14px !important;
+	font-size: 14px !important;
+	font-weight: 600 !important;
+	color: #0f172a !important;
+	transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-modal__dialog--lux .mk-wh-proto-field input:focus,
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-modal__dialog--lux .mk-wh-proto-field select:focus,
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-modal__dialog--lux .mk-wh-proto-field textarea:focus {
+	border-color: rgba(15, 98, 254, 0.55) !important;
+	box-shadow: 0 0 0 3px rgba(15, 98, 254, 0.14) !important;
+	background: #fff !important;
+	outline: none;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-modal__dialog--workspace .mk-wh-proto-lines-section__label {
+	font-size: 14px;
+	font-weight: 700;
+	color: #0f172a;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-modal__dialog--workspace .mk-wh-proto-lines-section__hint {
+	font-size: 12.5px;
+	color: #94a3b8;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-lines--catalog {
+	border: 1px solid #e5e9ef !important;
+	border-radius: 16px !important;
+	overflow: hidden;
+	box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(15, 23, 42, 0.04) !important;
+	background: #fff;
+	display: flex;
+	flex-direction: column;
+}
+
+/* When only 2 meta fields + lines: lines fill remaining vertical space */
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-modal__dialog--workspace .mk-wh-proto-field--lines {
+	grid-column: 1 / -1 !important;
+	min-height: min(480px, calc(92vh - 300px));
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	background: transparent;
+	border: none;
+	padding: 0;
+	box-shadow: none;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-modal__dialog--workspace .mk-wh-proto-lines-section {
+	flex: 1 1 auto;
+	min-height: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-modal__dialog--workspace .mk-wh-proto-lines--catalog {
+	flex: 1 1 auto;
+	min-height: 300px;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-modal__dialog--workspace .mk-wh-proto-lines__tableWrap {
+	flex: 1 1 auto;
+	min-height: 220px;
+	max-height: none;
+	overflow: auto;
+	overflow-x: auto;
+	overflow-y: auto;
+	background: #fff;
+	-webkit-overflow-scrolling: touch;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-lines__quick {
+	padding: 14px 16px !important;
+	border-bottom: 1px solid #eef2f5 !important;
+	background: #fcfdfd !important;
+	flex-shrink: 0;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-lines__quick-label {
+	font-size: 11px !important;
+	font-weight: 700 !important;
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+	color: #64748b !important;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-lines__quick .select2-choice,
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-lines__quick .select2-selection--single {
+	height: 46px !important;
+	line-height: 44px !important;
+	border-radius: 12px !important;
+	border: 1px solid #dce3ea !important;
+	background: #fbfcfd !important;
+	box-shadow: none !important;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-lines__quick .select2-container.select2-container-active .select2-choice,
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-lines__quick .select2-choice:hover {
+	border-color: rgba(15, 98, 254, 0.5) !important;
+	box-shadow: 0 0 0 3px rgba(15, 98, 254, 0.12) !important;
+	background: #fff !important;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-lines__table th {
+	background: #f8fafc !important;
+	color: #64748b !important;
+	font-size: 11px !important;
+	font-weight: 700 !important;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	border: none !important;
+	border-bottom: 1px solid #e8edf2 !important;
+	padding: 12px 10px !important;
+	position: sticky;
+	top: 0;
+	z-index: 2;
+	white-space: nowrap;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-lines__table td {
+	border-color: #f1f5f9 !important;
+	padding: 10px 8px !important;
+	vertical-align: middle;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-lines__table tbody tr:hover td {
+	background: #fafcfb;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-modal__dialog--workspace .mk-wh-proto-lines__table {
+	min-width: 1240px;
+	width: max-content;
+	max-width: none;
+	table-layout: auto;
+}
+
+/* Force full numeric/date digits in inbound line cells (no clip under calendar icon) */
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-lines__table .mk-wh-proto-col-date {
+	min-width: 162px !important;
+	width: 162px !important;
+	max-width: none !important;
+	white-space: nowrap;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-lines__table .mk-wh-proto-col-qty {
+	min-width: 88px !important;
+	width: 88px;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-lines__table .mk-wh-proto-col-lot {
+	min-width: 120px !important;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-lines__table .mk-wh-proto-col-date input,
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-lines__table .mk-wh-proto-col-date input[type="date"] {
+	min-width: 152px !important;
+	width: 100% !important;
+	padding: 6px 6px 6px 10px !important;
+	font-size: 13px !important;
+	font-weight: 600 !important;
+	font-variant-numeric: tabular-nums;
+	letter-spacing: 0.01em;
+	overflow: visible !important;
+	text-overflow: clip !important;
+	white-space: nowrap !important;
+	box-sizing: border-box !important;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-lines__table .mk-wh-proto-col-date input[type="date"]::-webkit-calendar-picker-indicator {
+	opacity: 0.72;
+	cursor: pointer;
+	margin: 0 0 0 2px;
+	padding: 0;
+	width: 16px;
+	height: 16px;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-lines__table .mk-wh-proto-col-qty input {
+	min-width: 72px !important;
+	overflow: visible !important;
+	text-overflow: clip !important;
+	font-variant-numeric: tabular-nums;
+	text-align: right;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-lines__table .mk-wh-proto-col-sku {
+	min-width: 280px !important;
+	width: 280px !important;
+}
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-lines__table .mk-wh-proto-col-lot input {
+	overflow: visible !important;
+	text-overflow: clip !important;
+}
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-lines__table .mk-wh-proto-col-sku input {
+	overflow: visible !important;
+	text-overflow: clip !important;
+	white-space: nowrap !important;
+	min-width: 260px !important;
+	text-align: left !important;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-col-loc {
+	min-width: 96px;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-col-loc input {
+	width: 100%;
+	min-width: 0;
+	overflow: visible;
+	text-overflow: clip;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-product-select {
+	width: 100%;
+	min-width: 0;
+	font-weight: 600;
+	color: #0f172a;
+	cursor: pointer;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-product-select-s2,
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-lot-select-s2 {
+	width: 100% !important;
+	min-width: 0;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-product-select-s2 .select2-choice,
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-lot-select-s2 .select2-choice,
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-product-select-s2 .select2-selection--single,
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-lot-select-s2 .select2-selection--single {
+	min-height: 40px;
+	border-radius: 10px;
+	border-color: #dce3ea;
+	background: #fff;
+	box-shadow: none;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-product-select-s2 .select2-chosen,
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-lot-select-s2 .select2-chosen,
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-product-select-s2 .select2-selection__rendered,
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-lot-select-s2 .select2-selection__rendered {
+	line-height: 38px;
+	font-weight: 600;
+	color: #0f172a;
+}
+
+.mk-wh-proto-s2-drop .select2-search input,
+.mk-wh-proto-s2-drop .select2-search__field {
+	min-height: 36px;
+	border-radius: 10px;
+	border-color: #dce3ea;
+	font-size: 14px;
+}
+
+.mk-wh-proto-s2-drop .select2-results .select2-result-label {
+	padding: 10px 12px;
+	font-size: 14px;
+}
+
+.mk-wh-proto-s2-drop .select2-results .select2-highlighted {
+	background: #ecfdf5;
+	color: #065f46;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-sku-readonly {
+	background: #f1f5f9 !important;
+	color: #334155 !important;
+	font-weight: 700;
+	text-align: center;
+	border-color: #e2e8f0 !important;
+	border-radius: 10px !important;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-line-name {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	min-width: 0;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-line-name .mk-wh-proto-sku-readonly {
+	flex: 1;
+	min-width: 0;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-qc-badge {
+	flex: 0 0 auto;
+	display: inline-block;
+	padding: 2px 7px;
+	border-radius: 6px;
+	font-size: 10px;
+	font-weight: 800;
+	letter-spacing: 0.04em;
+	line-height: 1.4;
+	color: #9a3412;
+	background: #ffedd5;
+	border: 1px solid #fdba74;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-lines__del {
+	color: #dc2626;
+	font-size: 16px;
+	font-weight: 700;
+	width: 36px;
+	height: 36px;
+	border-radius: 10px;
+	border: 1px solid transparent;
+	background: transparent;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-lines__del:hover {
+	background: #fef2f2;
+	border-color: #fecaca;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-check {
+	background: #f8fafc;
+	border-color: #e2e8f0;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-modal__dialog--lux .mk-wh-proto-modal__foot {
+	border-top: 1px solid #eef2f5 !important;
+	background: #fff !important;
+	padding: 14px 28px 16px !important;
+	margin-top: 0 !important;
+	flex-shrink: 0;
+	gap: 12px;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-modal__dialog--lux .mk-wh-proto-btn {
+	min-height: 42px;
+	padding: 0 18px;
+	border-radius: 11px;
+	font-size: 14px;
+	font-weight: 700;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-modal__dialog--lux .mk-wh-proto-btn--ghost {
+	background: #fff;
+	border: 1px solid #e2e8f0;
+	color: #334155;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-modal__dialog--lux .mk-wh-proto-btn--ghost:hover {
+	background: #f8fafc;
+	border-color: #cbd5e1;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-modal__dialog--lux .mk-wh-proto-btn--primary {
+	background: #0b1f17 !important;
+	color: #ecfdf5 !important;
+	border: 1px solid #0b1f17 !important;
+	box-shadow: 0 4px 14px rgba(11, 31, 23, 0.22) !important;
+	min-width: 140px;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-modal__dialog--lux .mk-wh-proto-btn--primary:hover {
+	background: #0f62fe !important;
+	border-color: #0f62fe !important;
+	color: #fff !important;
+	box-shadow: 0 6px 18px rgba(15, 98, 254, 0.28) !important;
+}
+
+@media (max-width: 900px) {
+	body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-modal__dialog--workspace {
+		width: calc(100vw - 16px) !important;
+		height: min(96vh, 100%) !important;
+		border-radius: 14px !important;
+	}
+
+	body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-modal__dialog--lux .mk-wh-proto-modal__head,
+	body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-modal__dialog--lux .mk-wh-proto-modal__body,
+	body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-modal__dialog--lux .mk-wh-proto-modal__foot {
+		padding-left: 16px !important;
+		padding-right: 16px !important;
+	}
+
+	body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-modal__dialog--workspace .mk-wh-proto-form-grid {
+		grid-template-columns: 1fr !important;
+		overflow-y: auto !important;
+	}
+}
+
+/* Inbound print preview (PHIẾU NHẬP KHO) */
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-actions {
+	white-space: nowrap;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-mini-btn--print {
+	margin-left: 6px;
+	border-color: rgba(15, 98, 254, 0.35);
+	color: #067a37;
+	background: #ecfdf5;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-mini-btn--print:hover {
+	background: #d1fae5;
+	border-color: #0F62FE;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-mini-btn--cancel {
+	margin-right: 6px;
+	border-color: rgba(185, 28, 28, 0.35);
+	color: #b91c1c;
+	background: #fef2f2;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-mini-btn--cancel:hover {
+	background: #fee2e2;
+	border-color: #dc2626;
+}
+
+/* Nút gửi MISA (phiếu xuất chuyển kho) */
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-mini-btn--misa {
+	margin-right: 6px;
+	border-color: rgba(15, 98, 254, 0.35);
+	color: #047857;
+	background: #ecfdf5;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-mini-btn--misa:hover {
+	background: #d1fae5;
+	border-color: #0F62FE;
+}
+
+body.mk-wh-inbound-print-open {
+	overflow: hidden;
+}
+
+.mk-wh-outbound-print-chooser {
+	display: none;
+	position: fixed;
+	inset: 0;
+	z-index: 12010;
+	background: rgba(15, 23, 42, 0.55);
+	align-items: center;
+	justify-content: center;
+	padding: 24px;
+}
+
+.mk-wh-outbound-print-chooser.is-open {
+	display: flex;
+}
+
+.mk-wh-outbound-print-chooser__dialog {
+	width: min(480px, 96vw);
+	background: #fff;
+	border-radius: 14px;
+	box-shadow: 0 24px 64px rgba(15, 23, 42, 0.28);
+	overflow: hidden;
+}
+
+.mk-wh-outbound-print-chooser__head,
+.mk-wh-outbound-print-chooser__foot {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 12px 16px;
+	border-bottom: 1px solid #e2e8f0;
+}
+
+.mk-wh-outbound-print-chooser__foot {
+	border-bottom: 0;
+	border-top: 1px solid #e2e8f0;
+	justify-content: flex-end;
+}
+
+.mk-wh-outbound-print-chooser__head h3 {
+	margin: 0;
+	font-size: 16px;
+	font-weight: 700;
+	color: #0f172a;
+}
+
+.mk-wh-outbound-print-chooser__close {
+	border: 0;
+	background: transparent;
+	font-size: 24px;
+	line-height: 1;
+	color: #64748b;
+	cursor: pointer;
+}
+
+.mk-wh-outbound-print-chooser__body {
+	padding: 16px;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.mk-wh-outbound-print-chooser__hint {
+	margin: 0 0 4px;
+	font-size: 13px;
+	color: #475569;
+}
+
+.mk-wh-outbound-print-chooser__opt {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 4px;
+	width: 100%;
+	text-align: left;
+	padding: 12px 14px;
+	border: 1px solid #cbd5e1;
+	border-radius: 10px;
+	background: #fff;
+	cursor: pointer;
+	transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.mk-wh-outbound-print-chooser__opt:hover {
+	border-color: #0f766e;
+	background: #f0fdfa;
+}
+
+.mk-wh-outbound-print-chooser__opt strong {
+	font-size: 14px;
+	color: #0f172a;
+}
+
+.mk-wh-outbound-print-chooser__opt span {
+	font-size: 12px;
+	color: #64748b;
+	line-height: 1.35;
+}
+
+.mk-wh-inbound-print-preview {
+	display: none;
+	position: fixed;
+	inset: 0;
+	z-index: 12000;
+	background: rgba(15, 23, 42, 0.55);
+	align-items: center;
+	justify-content: center;
+	padding: 24px;
+}
+
+.mk-wh-inbound-print-preview.is-open {
+	display: flex;
+}
+
+.mk-wh-inbound-print-preview__dialog {
+	width: min(980px, 98vw);
+	height: min(94vh, 980px);
+	background: #fff;
+	border-radius: 14px;
+	box-shadow: 0 24px 64px rgba(15, 23, 42, 0.28);
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+}
+
+.mk-wh-inbound-print-preview__head,
+.mk-wh-inbound-print-preview__foot {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 12px 16px;
+	border-bottom: 1px solid #e2e8f0;
+}
+
+.mk-wh-inbound-print-preview__foot {
+	border-bottom: 0;
+	border-top: 1px solid #e2e8f0;
+	justify-content: flex-end;
+}
+
+.mk-wh-inbound-print-preview__head h3 {
+	margin: 0;
+	font-size: 16px;
+	font-weight: 700;
+	color: #0f172a;
+}
+
+.mk-wh-inbound-print-preview__close {
+	border: 0;
+	background: transparent;
+	font-size: 24px;
+	line-height: 1;
+	color: #64748b;
+	cursor: pointer;
+}
+
+.mk-wh-inbound-print-preview__body {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	min-height: 0;
+	background: #e8eaed;
+}
+
+.mk-wh-inbound-print-preview__hint {
+	padding: 8px 16px;
+	font-size: 12px;
+	color: #475569;
+	background: #ecfdf5;
+	border-bottom: 1px solid #d1fae5;
+}
+
+.mk-wh-inbound-print-preview__frame {
+	flex: 1;
+	width: 100%;
+	border: 0;
+	background: #e8eaed;
+	min-height: 420px;
+}
+
+.mk-wh-inbound-print-preview__foot [data-mk-print-download="1"][disabled] {
+	opacity: 0.45;
+	cursor: not-allowed;
+}
+
+.mk-wh-inbound-print-download-frame {
+	position: absolute;
+	width: 0;
+	height: 0;
+	border: 0;
+	visibility: hidden;
+}
+
+/* Role card + audit history button */
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-role {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	min-width: 300px;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-btn--history {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	width: 100%;
+	border: 1px solid rgba(64, 98, 126, 0.22);
+	background: #fff;
+	color: #334155;
+	font-weight: 700;
+	border-radius: 10px;
+	padding: 9px 12px;
+	box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+	cursor: pointer;
+	transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-btn--history:hover {
+	background: #f8fafc;
+	border-color: rgba(15, 98, 254, 0.35);
+	color: #0f172a;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-btn--history .mk-wh-proto-btn__ic {
+	display: inline-flex;
+	color: #0f62fe;
+}
+
+/* Audit history modal (CRM-style activity log) */
+body.mk-wh-audit-open {
+	overflow: hidden;
+}
+
+.mk-wh-audit-modal {
+	position: fixed;
+	inset: 0;
+	z-index: 12050;
+	display: none;
+	align-items: center;
+	justify-content: center;
+	padding: 24px;
+	background: rgba(15, 23, 42, 0.55);
+	backdrop-filter: blur(3px);
+}
+
+.mk-wh-audit-modal.is-open {
+	display: flex;
+}
+
+.mk-wh-audit-modal__dialog {
+	width: min(920px, 100%);
+	max-height: min(860px, calc(100vh - 48px));
+	display: flex;
+	flex-direction: column;
+	background: #fff;
+	border-radius: 16px;
+	border: 1px solid rgba(15, 23, 42, 0.08);
+	box-shadow: 0 24px 64px rgba(15, 23, 42, 0.28);
+	overflow: hidden;
+}
+
+.mk-wh-audit-modal__head {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 18px 20px 14px;
+	border-bottom: 1px solid #eef2f7;
+	background: linear-gradient(180deg, #fffdf5 0%, #ffffff 100%);
+}
+
+.mk-wh-audit-modal__head h3 {
+	margin: 0 0 4px;
+	font-size: 18px;
+	font-weight: 800;
+	color: #0f172a;
+}
+
+.mk-wh-audit-modal__sub {
+	margin: 0;
+	font-size: 13px;
+	color: #64748b;
+	line-height: 1.4;
+}
+
+.mk-wh-audit-modal__close {
+	border: 0;
+	background: transparent;
+	font-size: 24px;
+	line-height: 1;
+	color: #64748b;
+	cursor: pointer;
+	padding: 0 4px;
+}
+
+.mk-wh-audit-modal__tabs {
+	display: flex;
+	gap: 8px;
+	padding: 12px 20px 0;
+	border-bottom: 1px solid #eef2f7;
+}
+
+.mk-wh-audit-tab {
+	appearance: none;
+	border: 0;
+	background: transparent;
+	padding: 10px 14px;
+	font-size: 13px;
+	font-weight: 700;
+	color: #64748b;
+	border-bottom: 2px solid transparent;
+	cursor: pointer;
+}
+
+.mk-wh-audit-tab.is-active {
+	color: #0f172a;
+	border-bottom-color: #eab308;
+}
+
+.mk-wh-audit-modal__toolbar {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	align-items: center;
+	padding: 12px 20px;
+	border-bottom: 1px solid #f1f5f9;
+}
+
+.mk-wh-audit-modal__search {
+	flex: 1 1 220px;
+	min-width: 180px;
+	height: 38px;
+	border: 1px solid #e2e8f0;
+	border-radius: 10px;
+	padding: 0 12px;
+	font-size: 13px;
+}
+
+.mk-wh-audit-modal__meta {
+	font-size: 12px;
+	font-weight: 600;
+	color: #64748b;
+}
+
+.mk-wh-audit-modal__body {
+	flex: 1;
+	overflow: auto;
+	padding: 8px 12px 20px;
+	background: #f8fafc;
+}
+
+.mk-wh-audit-empty {
+	margin: 40px 16px;
+	text-align: center;
+	color: #94a3b8;
+	font-size: 14px;
+}
+
+.mk-wh-audit-list {
+	list-style: none;
+	margin: 0;
+	padding: 8px 8px 4px;
+}
+
+.mk-wh-audit-item {
+	display: grid;
+	grid-template-columns: 18px minmax(0, 1fr);
+	gap: 12px;
+	position: relative;
+	padding: 0 8px 18px 4px;
+}
+
+.mk-wh-audit-item:not(:last-child)::before {
+	content: "";
+	position: absolute;
+	left: 11px;
+	top: 22px;
+	bottom: 0;
+	width: 2px;
+	background: #e2e8f0;
+}
+
+.mk-wh-audit-item__dot {
+	width: 12px;
+	height: 12px;
+	margin-top: 6px;
+	border-radius: 50%;
+	background: #eab308;
+	border: 2px solid #fff;
+	box-shadow: 0 0 0 2px rgba(234, 179, 8, 0.35);
+	z-index: 1;
+}
+
+.mk-wh-audit-item--cancel .mk-wh-audit-item__dot,
+.mk-wh-audit-item--reject .mk-wh-audit-item__dot {
+	background: #ef4444;
+	box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.25);
+}
+
+.mk-wh-audit-item--create .mk-wh-audit-item__dot {
+	background: #0f62fe;
+	box-shadow: 0 0 0 2px rgba(15, 98, 254, 0.25);
+}
+
+.mk-wh-audit-card {
+	background: #fff;
+	border: 1px solid #e8eef5;
+	border-radius: 12px;
+	padding: 12px 14px;
+	box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.mk-wh-audit-card__top {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 8px 12px;
+	margin-bottom: 6px;
+}
+
+.mk-wh-audit-card__action {
+	font-size: 14px;
+	font-weight: 700;
+	color: #0f172a;
+	line-height: 1.35;
+}
+
+.mk-wh-audit-card__time {
+	font-size: 12px;
+	font-weight: 600;
+	color: #64748b;
+	white-space: nowrap;
+}
+
+.mk-wh-audit-card__meta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px 10px;
+	align-items: center;
+	font-size: 12px;
+	color: #475569;
+	margin-bottom: 8px;
+}
+
+.mk-wh-audit-pill {
+	display: inline-flex;
+	align-items: center;
+	padding: 2px 8px;
+	border-radius: 999px;
+	font-size: 11px;
+	font-weight: 700;
+	background: #f1f5f9;
+	color: #334155;
+	border: 1px solid #e2e8f0;
+}
+
+.mk-wh-audit-pill--doc {
+	background: #eff6ff;
+	border-color: #bfdbfe;
+	color: #1d4ed8;
+}
+
+.mk-wh-audit-card__note {
+	font-size: 12.5px;
+	color: #334155;
+	background: #f8fafc;
+	border-radius: 8px;
+	padding: 8px 10px;
+	margin-top: 4px;
+	line-height: 1.45;
+}
+
+.mk-wh-audit-lines {
+	margin: 8px 0 0;
+	padding: 0;
+	list-style: none;
+	border-top: 1px dashed #e2e8f0;
+	padding-top: 8px;
+}
+
+.mk-wh-audit-lines li {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	gap: 8px;
+	font-size: 12px;
+	padding: 3px 0;
+	color: #475569;
+}
+
+.mk-wh-audit-lines strong {
+	color: #0f172a;
+	font-weight: 700;
+}
+
+.mk-wh-audit-lines__qty {
+	font-weight: 700;
+	color: #0f172a;
+	white-space: nowrap;
+}
+
+/* Chevron status path (phiếu xuất / nhập) — click previous step to revert */
+.mk-wh-status-path {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: stretch;
+	gap: 0;
+	margin: 0 0 12px;
+	width: 100%;
+}
+
+.mk-wh-status-path__step {
+	position: relative;
+	flex: 1 1 0;
+	min-width: 88px;
+	margin: 0;
+	padding: 9px 18px 9px 22px;
+	border: 1px solid #94a3b8;
+	border-right-width: 0;
+	background: #94a3b8;
+	color: #fff;
+	font: inherit;
+	font-size: 12.5px;
+	font-weight: 600;
+	line-height: 1.25;
+	text-align: center;
+	cursor: default;
+	clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 0 100%, 12px 50%);
+}
+
+.mk-wh-status-path__step:first-child {
+	padding-left: 14px;
+	clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 0 100%);
+	border-radius: 4px 0 0 4px;
+}
+
+.mk-wh-status-path__step:last-child {
+	border-right-width: 1px;
+	padding-right: 14px;
+	clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 12px 50%);
+	border-radius: 0 4px 4px 0;
+}
+
+.mk-wh-status-path__step:first-child:last-child {
+	clip-path: none;
+	border-radius: 4px;
+	border-right-width: 1px;
+}
+
+.mk-wh-status-path__step--done {
+	background: #64748b;
+	border-color: #64748b;
+}
+
+.mk-wh-status-path__step--current {
+	background: #e0f2fe;
+	border-color: #38bdf8;
+	color: #0c4a6e;
+	z-index: 1;
+	box-shadow: inset 0 0 0 1px #7dd3fc;
+}
+
+.mk-wh-status-path__step--todo {
+	background: #e2e8f0;
+	border-color: #cbd5e1;
+	color: #64748b;
+}
+
+.mk-wh-status-path__step.is-clickable {
+	cursor: pointer;
+	background: #475569;
+	border-color: #475569;
+}
+
+.mk-wh-status-path__step.is-clickable:hover {
+	background: #334155;
+	border-color: #334155;
+}
+
+.mk-wh-status-path__step:disabled:not(.is-clickable) {
+	opacity: 1;
+	cursor: default;
+}
+
+.mk-wh-status-path__label {
+	display: block;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.mk-wh-status-path__hint {
+	margin: -4px 0 12px;
+	font-size: 12px;
+	color: #64748b;
+}
+
+.mk-wh-status-path__branch {
+	margin: -6px 0 10px;
+	font-size: 12px;
+	font-weight: 600;
+	color: #b45309;
+}
+
+@media (max-width: 720px) {
+	.mk-wh-status-path__step {
+		min-width: 46%;
+		flex: 1 1 46%;
+		margin-bottom: 6px;
+		clip-path: none !important;
+		border-radius: 6px !important;
+		border-right-width: 1px !important;
+		padding: 8px 10px !important;
+	}
+}
+
+/* QC attachment gallery */
+.mk-wh-qc-attach {
+	margin-top: 10px;
+	padding: 10px 12px;
+	border: 1px dashed rgba(99, 102, 241, 0.25);
+	border-radius: 10px;
+	background: rgba(248, 250, 252, 0.85);
+}
+
+.mk-wh-qc-attach__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	margin-bottom: 8px;
+}
+
+.mk-wh-qc-attach__title {
+	font-size: 12px;
+	font-weight: 700;
+	color: #3730a3;
+	text-transform: uppercase;
+	letter-spacing: 0.03em;
+}
+
+.mk-wh-qc-attach__grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+	gap: 8px;
+}
+
+.mk-wh-qc-attach__item {
+	position: relative;
+	margin: 0;
+	border-radius: 8px;
+	overflow: hidden;
+	border: 1px solid rgba(15, 23, 42, 0.08);
+	background: #f1f5f9;
+	aspect-ratio: 1;
+}
+
+.mk-wh-qc-attach__link {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	height: 100%;
+	padding: 4px;
+	box-sizing: border-box;
+}
+
+.mk-wh-qc-attach__link img {
+	display: block;
+	max-width: 100%;
+	max-height: 100%;
+	width: auto;
+	height: auto;
+	object-fit: contain;
+}
+
+.mk-wh-qc-attach__remove {
+	position: absolute;
+	top: 2px;
+	right: 2px;
+	width: 20px;
+	height: 20px;
+	border: none;
+	border-radius: 999px;
+	background: rgba(15, 23, 42, 0.72);
+	color: #fff;
+	font-size: 14px;
+	line-height: 1;
+	cursor: pointer;
+	padding: 0;
+}
+
+.mk-wh-qc-attach__add {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	margin-top: 8px;
+	padding: 6px 12px;
+	border-radius: 8px;
+	border: 1px solid rgba(99, 102, 241, 0.35);
+	background: #fff;
+	color: #4338ca;
+	font-size: 12px;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.mk-wh-qc-attach__add:hover {
+	background: #eef2ff;
+}
+
+.mk-wh-qc-attach__hint {
+	margin-top: 8px;
+	font-size: 12px;
+}
+
+.mk-wh-qc-attach__add input[type="file"] {
+	display: none !important;
+}
+
+.mk-wh-qc-timeline-images {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+	margin-top: 8px;
+}
+
+.mk-wh-qc-timeline-thumb {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 44px;
+	height: 44px;
+	border-radius: 6px;
+	overflow: hidden;
+	border: 1px solid rgba(15, 23, 42, 0.1);
+	background: #f1f5f9;
+	padding: 2px;
+	box-sizing: border-box;
+}
+
+.mk-wh-qc-timeline-thumb img {
+	max-width: 100%;
+	max-height: 100%;
+	width: auto;
+	height: auto;
+	object-fit: contain;
+	display: block;
+}
+
+.mk-wh-qc-timeline-more {
+	font-size: 11px;
+	font-weight: 600;
+}
+
+/* QC dialog — viewport fit, no page scroll */
+body.mk-wh-dialog-open {
+	overflow: hidden;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-dialog.is-open {
+	overflow: hidden;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-dialog__panel {
+	width: min(1120px, calc(100vw - 32px));
+	max-width: min(1120px, calc(100vw - 32px));
+	max-height: calc(100vh - 24px);
+	margin: 12px auto;
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-dialog__body {
+	flex: 1 1 auto;
+	min-height: 0;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-dialog__head,
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-dialog__foot {
+	flex-shrink: 0;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-dialog__foot {
+	display: flex;
+	justify-content: flex-end;
+	align-items: center;
+	gap: 10px;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-qc-save-btn {
+	background: linear-gradient(180deg, #4338ca, #3730a3);
+	color: #fff;
+	border-color: transparent;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-qc-save-btn:hover {
+	filter: brightness(1.05);
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-dialog-timeline-col {
+	max-height: min(420px, 48vh);
+	overflow-x: hidden;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	padding-right: 4px;
+	min-width: 0;
+	isolation: isolate;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-dialog-main-col {
+	min-width: 0;
+	overflow: hidden;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-dialog-grid {
+	align-items: start;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-dialog-grid > * {
+	min-width: 0;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-dialog-table-wrap {
+	width: 100%;
+	max-width: 100%;
+	overflow-x: auto;
+	overscroll-behavior-x: contain;
+	-webkit-overflow-scrolling: touch;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-dialog-table-wrap .mk-wh-proto-dialog-table {
+	min-width: 560px;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-dialog-table th,
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-dialog-table td {
+	white-space: normal;
+	vertical-align: top;
+	word-break: break-word;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-dialog-table thead th {
+	white-space: nowrap !important;
+	word-break: keep-all !important;
+	overflow-wrap: normal !important;
+	letter-spacing: 0.04em;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-dialog-table .mk-wh-col-qty,
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-dialog-table .mk-wh-col-nowr {
+	white-space: nowrap !important;
+	word-break: keep-all !important;
+	overflow-wrap: normal !important;
+	width: 1%;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-dialog-table .mk-wh-col-qty {
+	text-align: right;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-dialog-table td:last-child {
+	white-space: nowrap;
+	width: 1%;
+	word-break: keep-all;
+	overflow-wrap: normal;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-dialog-table .mk-wh-proto-pill {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	white-space: nowrap !important;
+	word-break: keep-all !important;
+	overflow-wrap: normal !important;
+	max-width: none;
+	min-width: 3.25rem;
+	padding: 3px 10px;
+	line-height: 1.2;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-timeline {
+	overflow: hidden;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-timeline-item {
+	padding: 8px 0 14px;
+	clear: both;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-timeline-item__head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px 8px;
+	margin-bottom: 4px;
+	line-height: 1.35;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-timeline-item__action {
+	display: inline-block;
+	margin: 0;
+	font-size: 13px;
+	font-weight: 800;
+	color: #0f172a;
+	max-width: 100%;
+	word-break: break-word;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-timeline-item .mk-wh-proto-tag {
+	margin-left: 0;
+	flex: 0 0 auto;
+	max-width: 100%;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-timeline-item__photos {
+	flex: 0 0 auto;
+	white-space: nowrap;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-timeline-item .mk-wh-proto-quote,
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-timeline-item .mk-wh-qc-timeline-images {
+	position: relative;
+	z-index: 0;
+	margin-top: 6px;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-status-path {
+	position: relative;
+	z-index: 0;
+	overflow: visible;
+	margin-bottom: 16px;
+}
+
+/* QC image preview triggers */
+.mk-wh-qc-preview-trigger {
+	border: none;
+	padding: 0;
+	margin: 0;
+	background: transparent;
+	cursor: pointer;
+	display: block;
+}
+
+.mk-wh-qc-preview-trigger img {
+	display: block;
+}
+
+.mk-wh-qc-attach__link {
+	width: 100%;
+	height: 100%;
+}
+
+.mk-wh-qc-timeline-more-btn {
+	border: 1px dashed rgba(99, 102, 241, 0.35);
+	border-radius: 6px;
+	background: #fff;
+	color: #4338ca;
+	font-size: 11px;
+	font-weight: 700;
+	min-width: 44px;
+	height: 44px;
+	cursor: pointer;
+}
+
+/* QC lightbox */
+.mk-wh-qc-lightbox {
+	position: fixed;
+	inset: 0;
+	z-index: 3200;
+	display: none;
+}
+
+.mk-wh-qc-lightbox.is-open {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 12px;
+	box-sizing: border-box;
+}
+
+.mk-wh-qc-lightbox__backdrop {
+	position: absolute;
+	inset: 0;
+	background: rgba(15, 23, 42, 0.82);
+}
+
+.mk-wh-qc-lightbox__panel {
+	position: relative;
+	z-index: 1;
+	width: min(1100px, calc(100vw - 24px));
+	height: min(820px, calc(100vh - 24px));
+	display: grid;
+	grid-template-columns: 48px 1fr 48px;
+	grid-template-rows: auto 1fr auto;
+	grid-template-areas:
+		"tools tools tools"
+		"prev stage next"
+		"cap cap cap";
+	gap: 8px 10px;
+	align-items: center;
+	justify-items: center;
+}
+
+.mk-wh-qc-lightbox__tools {
+	grid-area: tools;
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 8px;
+	width: 100%;
+}
+
+.mk-wh-qc-lightbox__zoom-group {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 4px 6px;
+	border-radius: 999px;
+	background: rgba(30, 41, 59, 0.88);
+	box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+}
+
+.mk-wh-qc-lightbox__zoom-btn,
+.mk-wh-qc-lightbox__close {
+	border: none;
+	width: 36px;
+	height: 36px;
+	border-radius: 999px;
+	background: rgba(15, 23, 42, 0.72);
+	color: #fff;
+	font-size: 18px;
+	line-height: 1;
+	cursor: pointer;
+	flex-shrink: 0;
+}
+
+.mk-wh-qc-lightbox__zoom-group .mk-wh-qc-lightbox__zoom-btn {
+	background: rgba(15, 23, 42, 0.55);
+	font-size: 18px;
+	font-weight: 700;
+	min-width: 36px;
+}
+
+.mk-wh-qc-lightbox__zoom-label {
+	color: #fff;
+	font-size: 13px;
+	font-weight: 700;
+	min-width: 48px;
+	text-align: center;
+	cursor: pointer;
+	user-select: none;
+}
+
+.mk-wh-qc-lightbox__stage {
+	grid-area: stage;
+	width: 100%;
+	height: 100%;
+	min-height: 0;
+	min-width: 0;
+	overflow: hidden;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 10px;
+	background: rgba(2, 6, 23, 0.35);
+	overscroll-behavior: contain;
+	cursor: zoom-in;
+	touch-action: none;
+}
+
+.mk-wh-qc-lightbox__stage.is-zoomed {
+	cursor: grab;
+}
+
+.mk-wh-qc-lightbox__stage.is-zoomed.is-dragging {
+	cursor: grabbing;
+}
+
+.mk-wh-qc-lightbox__img {
+	max-width: 100%;
+	max-height: calc(100vh - 160px);
+	width: auto;
+	height: auto;
+	object-fit: contain;
+	border-radius: 8px;
+	box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+	transform-origin: center center;
+	will-change: transform;
+	user-select: none;
+	-webkit-user-drag: none;
+	pointer-events: none;
+}
+
+.mk-wh-qc-lightbox__stage.is-zoomed .mk-wh-qc-lightbox__img {
+	max-width: none;
+	max-height: none;
+	transition: none;
+}
+
+.mk-wh-qc-lightbox__nav {
+	border: none;
+	width: 44px;
+	height: 44px;
+	border-radius: 999px;
+	background: rgba(15, 23, 42, 0.72);
+	color: #fff;
+	font-size: 28px;
+	line-height: 1;
+	cursor: pointer;
+	align-self: center;
+}
+
+.mk-wh-qc-lightbox__nav:disabled {
+	opacity: 0.35;
+	cursor: default;
+}
+
+.mk-wh-qc-lightbox__nav--prev {
+	grid-area: prev;
+}
+
+.mk-wh-qc-lightbox__nav--next {
+	grid-area: next;
+}
+
+.mk-wh-qc-lightbox__caption {
+	grid-area: cap;
+	width: 100%;
+	text-align: center;
+	color: #e2e8f0;
+	font-size: 13px;
+	font-weight: 600;
+	padding: 4px 8px 0;
+}
+
+@media (max-width: 720px) {
+	.mk-wh-qc-lightbox__panel {
+		grid-template-columns: 40px 1fr 40px;
+		width: calc(100vw - 12px);
+		height: calc(100vh - 12px);
+	}
+	.mk-wh-qc-lightbox__nav {
+		width: 36px;
+		height: 36px;
+		font-size: 22px;
+	}
+}
+
+/* Return / recall create slip — workspace, pick qty from outbound issues */
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-modal__dialog--return {
+	width: min(1280px, calc(100vw - 28px)) !important;
+	height: min(92vh, 940px) !important;
+	max-height: min(94vh, 980px) !important;
+	display: flex !important;
+	flex-direction: column !important;
+	overflow: hidden !important;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-modal__dialog--return .mk-wh-proto-modal__head {
+	flex: 0 0 auto;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-return-title-row {
+	display: flex;
+	align-items: flex-end;
+	flex-wrap: wrap;
+	gap: 12px 16px;
+	margin: 4px 0 0;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-return-title-row .mk-wh-proto-modal__title {
+	margin: 0;
+	flex: 1 1 auto;
+	min-width: 200px;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-return-doctype {
+	margin: 0;
+	flex: 0 0 auto;
+	min-width: 160px;
+	max-width: 200px;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-return-doctype label {
+	display: block;
+	margin: 0 0 4px;
+	font-size: 10px;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: #64748b;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-return-doctype select {
+	width: 100%;
+	min-height: 36px;
+	border: 1px solid #e2e8f0;
+	border-radius: 10px;
+	padding: 0 12px;
+	background: #fff;
+	color: #0f172a;
+	font-size: 13px;
+	font-weight: 600;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-modal__dialog--return .mk-wh-proto-modal__body {
+	display: flex !important;
+	flex-direction: column !important;
+	min-height: 0;
+	flex: 1 1 auto;
+	overflow: hidden !important;
+	padding: 0 !important;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-modal__dialog--return .mk-wh-proto-modal__foot {
+	flex: 0 0 auto !important;
+	display: flex !important;
+	justify-content: flex-end;
+	align-items: center;
+	gap: 12px;
+	margin-top: auto !important;
+	padding: 14px 22px 16px !important;
+	border-top: 1px solid #e8edf2 !important;
+	background: #fff !important;
+	box-shadow: 0 -10px 24px rgba(15, 23, 42, 0.06);
+	position: relative;
+	z-index: 6;
+	min-height: 68px;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-return-workspace {
+	display: grid;
+	grid-template-columns: minmax(280px, 340px) minmax(0, 1fr);
+	gap: 0;
+	min-height: 0;
+	flex: 1 1 auto;
+	overflow: hidden;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-return-pane {
+	min-height: 0;
+	overflow: auto;
+	padding: 18px 22px 12px;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-return-pane--issues {
+	border-right: 1px solid #eef2f5;
+	background: #f8fafc;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-return-pane--lines {
+	background: #fff;
+	display: flex;
+	flex-direction: column;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-modal__dialog--return .mk-wh-proto-modal__eyebrow {
+	color: #067a37;
+	background: #ecfdf5;
+	border-color: rgba(15, 98, 254, 0.22);
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-return-hint {
+	margin: 6px 0 0;
+	font-size: 12px;
+	color: #64748b;
+	line-height: 1.4;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-return-search {
+	display: flex;
+	align-items: stretch;
+	min-height: 42px;
+	border: 1px solid #dce3ea;
+	border-radius: 12px;
+	background: #fff;
+	overflow: hidden;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-return-search:focus-within {
+	border-color: rgba(15, 98, 254, 0.55);
+	box-shadow: 0 0 0 3px rgba(15, 98, 254, 0.14);
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-modal__dialog--return .mk-wh-return-search input,
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-modal__dialog--return .mk-wh-return-search input:focus {
+	flex: 1 1 auto;
+	min-width: 0;
+	min-height: 42px !important;
+	border: none !important;
+	border-radius: 0 !important;
+	background: transparent !important;
+	box-shadow: none !important;
+	padding: 8px 12px !important;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-return-search button {
+	flex: 0 0 auto;
+	margin: 5px;
+	border: 0;
+	border-radius: 8px;
+	padding: 0 12px;
+	background: #eef2f6;
+	color: #0f172a;
+	font-size: 13px;
+	font-weight: 800;
+	cursor: pointer;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-return-search button:hover {
+	background: #e2e8f0;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-return-results {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	margin-top: 10px;
+	max-height: 280px;
+	overflow: auto;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-return-source {
+	text-align: left;
+	border: 1px solid #e2e8f0;
+	background: #fff;
+	border-radius: 12px;
+	padding: 10px 12px;
+	cursor: pointer;
+	font-size: 13px;
+	font-weight: 600;
+	color: #0f172a;
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-return-source__sub {
+	font-size: 12px;
+	font-weight: 500;
+	color: #64748b;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-return-source:hover,
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-return-source.is-active {
+	border-color: rgba(15, 98, 254, 0.45);
+	background: #ecfdf5;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-return-picked-head {
+	font-size: 11px;
+	font-weight: 800;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: #64748b;
+	margin-bottom: 8px;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-return-picked-list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-return-chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	border: 1px solid rgba(15, 98, 254, 0.28);
+	background: #ecfdf5;
+	color: #047857;
+	border-radius: 999px;
+	padding: 4px 10px;
+	font-size: 12px;
+	font-weight: 800;
+	cursor: pointer;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-return-pane--lines .mk-wh-proto-lines {
+	flex: 1 1 auto;
+	min-height: 0;
+	display: flex;
+	flex-direction: column;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-return-pane--lines .mk-wh-proto-lines__tableWrap {
+	flex: 1 1 auto;
+	min-height: 240px;
+	overflow: auto;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-return-lines .mk-wh-return-col-qty input {
+	width: 88px;
+	max-width: 100%;
+	text-align: right;
+	min-height: 34px;
+	border-radius: 8px;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-return-lines code {
+	font-size: 11px;
+	background: #f1f5f9;
+	padding: 2px 6px;
+	border-radius: 6px;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-modal__dialog--return .mk-wh-proto-field--check {
+	background: #fff;
+	border: 1px solid #e8edf2;
+	border-radius: 14px;
+	padding: 10px 12px;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-modal__dialog--return .mk-wh-proto-check {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	margin: 0;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-modal__dialog--return .mk-wh-proto-check__label {
+	font-weight: 700;
+	font-size: 13px;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-modal__dialog--return .mk-wh-proto-check__hint {
+	display: block;
+	font-size: 12px;
+	font-weight: 500;
+	color: #64748b;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-modal__dialog--return .mk-wh-proto-btn--ghost {
+	background: #fff;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-modal__dialog--return .mk-wh-proto-btn--ghost:hover {
+	background: #f8fafc;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-modal__dialog--return .mk-wh-proto-btn--primary {
+	background: linear-gradient(180deg, #22c55e, #16a34a);
+	border: none;
+	color: #fff;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-modal__dialog--return .mk-wh-proto-btn--primary:hover {
+	filter: brightness(0.97);
+}
+
+@media (max-width: 960px) {
+	body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-return-workspace {
+		grid-template-columns: 1fr;
+	}
+	body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-return-pane--issues {
+		border-right: 0;
+		border-bottom: 1px solid #eef2f5;
+		max-height: 42vh;
+	}
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-return-lines {
+	width: 100% !important;
+	min-width: 0 !important;
+	table-layout: fixed;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-return-col-name { width: auto; }
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-return-col-sku { width: 100px; }
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-return-col-lot { width: 96px; }
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-return-col-issue { width: 110px; }
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-return-col-max { width: 88px; }
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-return-col-qty { width: 100px; }
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-return-col-act { width: 128px; }
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-return-lines th,
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-return-lines td {
+	padding: 10px 8px !important;
+	vertical-align: middle;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-return-col-act {
+	white-space: nowrap;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-return-col-act .mk-wh-proto-mini-btn {
+	margin-right: 4px;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-return-remove {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 28px;
+	height: 28px;
+	padding: 0;
+	border: 1px solid #fecaca;
+	border-radius: 8px;
+	background: #fff;
+	color: #b91c1c;
+	font-size: 18px;
+	line-height: 1;
+	cursor: pointer;
+	vertical-align: middle;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-return-remove:hover {
+	background: #fef2f2;
+	border-color: #f87171;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-btn--fill {
+	border-color: rgba(15, 98, 254, 0.45);
+	color: #087a34;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-fill {
+	width: 100%;
+	max-width: 100%;
+	min-width: 0;
+	box-sizing: border-box;
+	border: 1px solid rgba(64, 98, 126, 0.28);
+	border-radius: 6px;
+	padding: 3px 6px;
+	min-height: 26px;
+	height: 26px;
+	font: inherit;
+	font-size: 12px;
+	line-height: 1.2;
+	color: #0f172a;
+	background: #fff;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-fill[type="date"] {
+	min-height: 26px;
+	height: 26px;
+	padding: 2px 4px;
+	font-size: 11.5px;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-fill:focus {
+	outline: none;
+	border-color: rgba(15, 98, 254, 0.6);
+	box-shadow: 0 0 0 2px rgba(15, 98, 254, 0.15);
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-table-wrap {
+	overflow-x: auto;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-table {
+	width: 100%;
+	min-width: 1350px;
+	table-layout: fixed;
+}
+
+/* Cột tên hàng co giãn theo phần dư, tối thiểu 220px */
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-table col.mk-wh-stock-col-name,
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-table th.mk-wh-stock-col-name,
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-table td.mk-wh-stock-col-name {
+	width: 280px;
+	min-width: 220px;
+}
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-table th,
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-table td {
+	vertical-align: middle;
+	overflow: hidden;
+	padding: 5px 10px;
+	line-height: 1.25;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-table th {
+	white-space: nowrap;
+	padding: 7px 10px;
+	line-height: 1.3;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-col-sku { width: 120px; }
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-col-name { width: 280px; }
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-col-lot { width: 110px; }
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-col-hsd { width: 200px; }
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-col-forecast { width: 120px; }
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-col-price { width: 90px; }
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-col-loc { width: 110px; }
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-col-unit { width: 70px; }
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-col-qty { width: 92px; }
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-col-recon-before { width: 92px; }
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-col-recon-in { width: 84px; }
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-col-recon-out { width: 84px; }
+
+/* Ô tên / lô / HSD / vị trí: 1 dòng, cắt bằng ellipsis (giữ title tooltip) */
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-table td.mk-wh-stock-col-sku,
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-table td.mk-wh-stock-col-name,
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-table td.mk-wh-stock-col-lot,
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-table td.mk-wh-stock-col-hsd,
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-table td.mk-wh-stock-col-forecast,
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-table td.mk-wh-stock-col-loc {
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	line-height: 1.25;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-table td.mk-wh-stock-col-price,
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-table td.mk-wh-stock-col-qty,
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-table td.mk-wh-stock-col-recon-before,
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-table td.mk-wh-stock-col-recon-in,
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-table td.mk-wh-stock-col-recon-out {
+	white-space: nowrap;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-table th.mk-wh-stock-col-lot,
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-table th.mk-wh-stock-col-hsd,
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-table th.mk-wh-stock-col-forecast,
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-table th.mk-wh-stock-col-price,
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-table th.mk-wh-stock-col-loc,
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-table th.mk-wh-stock-col-unit,
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-table th.mk-wh-stock-col-qty,
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-table td.mk-wh-stock-col-unit,
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-table td.mk-wh-stock-col-lot,
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-table td.mk-wh-stock-col-hsd,
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-table td.mk-wh-stock-col-forecast,
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-table td.mk-wh-stock-col-price,
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-table td.mk-wh-stock-col-loc,
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-table td.mk-wh-stock-col-qty {
+	text-align: center;
+}
+
+/* Cột đối soát (Tồn đầu / Nhập / Xuất) + Tồn cuối (qty thực tế) */
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-table th.mk-wh-stock-col-recon-before,
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-table th.mk-wh-stock-col-recon-in,
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-table th.mk-wh-stock-col-recon-out,
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-table th.mk-wh-stock-col-qty,
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-table td.mk-wh-stock-col-recon-before,
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-table td.mk-wh-stock-col-recon-in,
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-table td.mk-wh-stock-col-recon-out,
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-table td.mk-wh-stock-col-qty {
+	text-align: right;
+	font-variant-numeric: tabular-nums;
+}
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-table td.mk-wh-stock-col-recon-before,
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-table td.mk-wh-stock-col-qty {
+	font-weight: 700;
+	color: #0f172a;
+}
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-table td.mk-wh-stock-col-recon-in {
+	color: #16a34a;
+}
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-table td.mk-wh-stock-col-recon-out {
+	color: #dc2626;
+}
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-table td.mk-wh-stock-recon--none {
+	color: #cbd5e1;
+	font-weight: 500;
+}
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-table td.mk-wh-stock-recon--click {
+	cursor: pointer;
+}
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-table .mk-wh-stock-recon-btn {
+	appearance: none;
+	background: transparent;
+	border: 0;
+	padding: 0;
+	margin: 0;
+	font: inherit;
+	font-weight: 700;
+	color: inherit;
+	cursor: pointer;
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-table td.mk-wh-stock-recon--click:hover .mk-wh-stock-recon-btn {
+	opacity: 0.85;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-table .mk-wh-stock-fill {
+	display: block;
+	width: 100%;
+	max-width: 100%;
+	text-align: center;
+}
+
+/* Ô HSD: date + pill số ngày nằm cùng 1 hàng */
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-table td.mk-wh-stock-col-hsd .mk-wh-stock-fill {
+	display: inline-block;
+	width: auto;
+	min-width: 104px;
+	max-width: 108px;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-days,
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-date {
+	display: inline-block;
+	vertical-align: middle;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-days {
+	margin: 0 0 0 6px;
+	padding: 1px 7px;
+	border-radius: 999px;
+	background: #f1f5f9;
+	color: #475569;
+	font-size: 10.5px;
+	line-height: 1.55;
+	font-weight: 700;
+	white-space: nowrap;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-hsd--soon .mk-wh-stock-days {
+	background: #fff7ed;
+	color: #b45309;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-hsd--expired .mk-wh-stock-days {
+	background: #fef2f2;
+	color: #b91c1c;
+}
+
+/* —— Nhập kho: Mã MH + SL giao / thực tế + MISA —— */
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-modal__dialog--inbound.mk-wh-proto-modal__dialog--workspace,
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-modal__dialog--inbound-wide {
+	width: min(1480px, calc(100vw - 20px)) !important;
+	height: min(94vh, 980px) !important;
+	max-height: min(96vh, 1020px) !important;
+}
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-field-hint,
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-mh-autofill-status {
+	display: block;
+	margin-top: 6px;
+	font-size: 12px;
+	color: #64748b;
+	line-height: 1.35;
+}
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-mh-autofill-status.is-error {
+	color: #b91c1c;
+	font-weight: 600;
+}
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-field--suggest {
+	position: relative;
+}
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-suggest {
+	position: absolute;
+	z-index: 40;
+	left: 0;
+	right: 0;
+	top: calc(100% - 2px);
+	background: #fff;
+	border: 1px solid #d7e3dc;
+	border-radius: 12px;
+	box-shadow: 0 12px 28px rgba(16, 35, 28, 0.14);
+	max-height: 240px;
+	overflow: auto;
+}
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-suggest__item {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 2px;
+	width: 100%;
+	border: 0;
+	background: transparent;
+	padding: 10px 12px;
+	text-align: left;
+	cursor: pointer;
+	border-bottom: 1px solid #f0f4f2;
+	font-family: inherit;
+}
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-suggest__item:last-child {
+	border-bottom: 0;
+}
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-suggest__item:hover {
+	background: #f3faf7;
+}
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-suggest__item strong {
+	font-size: 13px;
+	color: #0f1f18;
+}
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-suggest__item span {
+	font-size: 11px;
+	color: #64748b;
+}
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-suggest__empty {
+	padding: 12px;
+	font-size: 12px;
+	color: #64748b;
+}
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-lines__table .mk-wh-proto-col-qty--ordered {
+	min-width: 84px !important;
+	width: 84px;
+	background: #f8fafc;
+}
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-lines__table .mk-wh-proto-col-qty--actual {
+	min-width: 100px !important;
+	width: 100px;
+}
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-lines__table .mk-wh-proto-col-qty--actual input {
+	border-color: rgba(15, 98, 254, 0.35) !important;
+	font-weight: 700;
+}
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-grn-misa {
+	margin-top: 16px;
+	padding: 14px 16px;
+	border: 1px solid #e2ebe6;
+	border-radius: 12px;
+	background: #f8fbf9;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	align-items: flex-start;
+}
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-grn-misa__chip {
+	font-size: 12px;
+	font-weight: 700;
+	color: #475569;
+	padding: 4px 10px;
+	border-radius: 999px;
+	background: #e2e8f0;
+}
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-grn-misa__chip.is-pending,
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-grn-misa__chip.is-active {
+	background: #ecfdf5;
+	color: #047857;
+}
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-grn-misa__chip.is-published {
+	background: #d1fae5;
+	color: #065f46;
+}
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-grn-misa__chip.is-rejected {
+	background: #fee2e2;
+	color: #b91c1c;
+}
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-grn-misa__hint {
+	margin: 0;
+	font-size: 12px;
+	color: #64748b;
+}
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-mini-btn--misa {
+	background: #0f766e !important;
+	color: #fff !important;
+	border-color: #0f766e !important;
+}
+
+/* ===== Stock move drill-down (Nhập / Xuất) ===== */
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-dialog.is-stock-move .mk-wh-proto-dialog__panel {
+	width: min(980px, calc(100vw - 28px));
+	max-width: min(980px, calc(100vw - 28px));
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-dialog.is-stock-move .mk-wh-proto-dialog__head {
+	padding: 18px 20px 14px;
+	background:
+		linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+	border-bottom: 1px solid #e2e8f0;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-dialog.is-stock-move-out .mk-wh-proto-dialog__head {
+	border-top: 3px solid #dc2626;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-dialog.is-stock-move-in .mk-wh-proto-dialog__head {
+	border-top: 3px solid #16a34a;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-dialog.is-stock-move .mk-wh-proto-dialog__title h3 {
+	font-size: 20px;
+	font-weight: 800;
+	letter-spacing: -0.02em;
+	color: #0f172a;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-dialog.is-stock-move .mk-wh-proto-dialog__body {
+	padding: 16px 20px 12px;
+	background: #f8fafc;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-proto-dialog.is-stock-move .mk-wh-proto-dialog__foot {
+	padding: 12px 20px 16px;
+	background: #fff;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-move__meta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-top: 6px;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-move__chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	max-width: 100%;
+	padding: 4px 10px;
+	border-radius: 999px;
+	border: 1px solid #e2e8f0;
+	background: #fff;
+	color: #0f172a;
+	font-size: 12px;
+	font-weight: 650;
+	line-height: 1.3;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-move__chip em {
+	font-style: normal;
+	font-weight: 700;
+	color: #64748b;
+	text-transform: uppercase;
+	font-size: 10px;
+	letter-spacing: 0.04em;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-move__chip--name {
+	max-width: min(420px, 70vw);
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-move {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-move__status {
+	padding: 10px 12px;
+	border-radius: 10px;
+	border: 1px solid #e2e8f0;
+	background: #fff;
+	color: #475569;
+	font-size: 13px;
+	font-weight: 600;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-move__status.is-loading {
+	border-color: #cbd5e1;
+	color: #64748b;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-move__summary {
+	display: grid;
+	grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+	gap: 10px;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-move__stat {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	padding: 12px 14px;
+	border-radius: 12px;
+	border: 1px solid #e2e8f0;
+	background: #fff;
+	box-shadow: 0 1px 0 rgba(15, 23, 42, 0.03);
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-move.is-out .mk-wh-stock-move__stat--qty {
+	border-color: #fecaca;
+	background: linear-gradient(180deg, #fff5f5 0%, #ffffff 100%);
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-move.is-in .mk-wh-stock-move__stat--qty {
+	border-color: #bbf7d0;
+	background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 100%);
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-move__stat-label {
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: #64748b;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-move__stat-value {
+	font-size: 26px;
+	font-weight: 800;
+	letter-spacing: -0.03em;
+	color: #0f172a;
+	font-variant-numeric: tabular-nums;
+	line-height: 1.1;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-move.is-out .mk-wh-stock-move__stat--qty .mk-wh-stock-move__stat-value {
+	color: #dc2626;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-move.is-in .mk-wh-stock-move__stat--qty .mk-wh-stock-move__stat-value {
+	color: #16a34a;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-move__table-wrap {
+	border: 1px solid #e2e8f0;
+	border-radius: 12px;
+	background: #fff;
+	overflow: auto;
+	max-height: min(52vh, 480px);
+	box-shadow: 0 1px 0 rgba(15, 23, 42, 0.03);
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-move__table {
+	width: 100%;
+	min-width: 720px;
+	border-collapse: separate;
+	border-spacing: 0;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-move__table thead th {
+	position: sticky;
+	top: 0;
+	z-index: 1;
+	padding: 11px 12px;
+	background: #f1f5f9;
+	border-bottom: 1px solid #e2e8f0;
+	color: #475569;
+	font-size: 11px;
+	font-weight: 800;
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+	text-align: left;
+	white-space: nowrap;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-move__th-qty,
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-move__td-qty {
+	text-align: right !important;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-move__table tbody td {
+	padding: 12px;
+	border-bottom: 1px solid #f1f5f9;
+	vertical-align: middle;
+	font-size: 13px;
+	color: #0f172a;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-move__row:last-child td {
+	border-bottom: 0;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-move__row:hover td {
+	background: #f8fafc;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-move__code {
+	display: inline-flex;
+	align-items: center;
+	padding: 3px 9px;
+	border-radius: 8px;
+	border: 1px solid #e2e8f0;
+	background: #f8fafc;
+	color: #0f172a;
+	font-weight: 750;
+	font-size: 12.5px;
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] a.mk-wh-stock-move__code:hover {
+	border-color: #94a3b8;
+	background: #fff;
+	color: #0f172a;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-move__td-date {
+	white-space: nowrap;
+	color: #475569;
+	font-variant-numeric: tabular-nums;
+	font-weight: 600;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-move__type {
+	display: inline-flex;
+	align-items: center;
+	max-width: 100%;
+	padding: 4px 10px;
+	border-radius: 999px;
+	font-size: 12px;
+	font-weight: 700;
+	line-height: 1.25;
+	white-space: nowrap;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-move__type--in {
+	background: #dcfce7;
+	color: #166534;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-move__type--out,
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-move__type--internal {
+	background: #fee2e2;
+	color: #991b1b;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-move__type--sale {
+	background: #ffedd5;
+	color: #9a3412;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-move__type--transfer {
+	background: #e0f2fe;
+	color: #075985;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-move__type--scrap {
+	background: #f3e8ff;
+	color: #6b21a8;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-move__qty {
+	display: inline-block;
+	min-width: 3rem;
+	font-weight: 800;
+	font-variant-numeric: tabular-nums;
+	font-size: 14px;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-move__qty--in {
+	color: #16a34a;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-move__qty--out {
+	color: #dc2626;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-move__so {
+	display: inline-flex;
+	font-weight: 750;
+	color: #0f172a;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-move__so-st {
+	display: inline-flex;
+	margin-left: 6px;
+	padding: 2px 8px;
+	border-radius: 999px;
+	background: #f1f5f9;
+	color: #475569;
+	font-size: 11px;
+	font-weight: 700;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-move__partner {
+	display: inline-block;
+	max-width: 180px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	color: #334155;
+	font-weight: 600;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-move__empty {
+	color: #cbd5e1;
+	font-weight: 600;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-move__empty-state {
+	padding: 36px 20px;
+	border: 1px dashed #cbd5e1;
+	border-radius: 12px;
+	background: #fff;
+	text-align: center;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-move__empty-title {
+	font-size: 15px;
+	font-weight: 800;
+	color: #0f172a;
+	margin-bottom: 4px;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-move__empty-hint {
+	font-size: 13px;
+	color: #64748b;
+	font-weight: 500;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-move__more {
+	display: flex;
+	justify-content: center;
+	padding-top: 2px;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-move__more-btn {
+	min-width: 160px;
+}
+
+@media (max-width: 720px) {
+	body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-move__summary {
+		grid-template-columns: 1fr;
+	}
+	body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-move__stat-value {
+		font-size: 22px;
+	}
+}
+
+/* ===== Nút đẩy tồn kho lên Google Sheet ===== */
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-push-sheet {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	margin-left: auto;
+	color: #1d4ed8;
+	border-color: #bfdbfe;
+	background: #eff6ff;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-push-sheet:hover:not(:disabled) {
+	background: #dbeafe;
+	border-color: #93c5fd;
+	color: #1e40af;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-push-sheet:disabled,
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-push-sheet.is-loading {
+	opacity: 0.6;
+	cursor: not-allowed;
+}
+
+body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-push-sheet.is-loading .fa {
+	animation: mkWhPushSpin 0.9s linear infinite;
+}
+
+@keyframes mkWhPushSpin {
+	from { transform: rotate(0deg); }
+	to { transform: rotate(360deg); }
+}
+
+@media (max-width: 720px) {
+	body[data-module="Warehouse"][data-view="WhDetail"][data-app="INVENTORY"] .mk-wh-stock-push-sheet {
+		margin-left: 0;
+	}
+}

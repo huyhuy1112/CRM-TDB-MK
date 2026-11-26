@@ -1,0 +1,105 @@
+/**
+ * SALES detail/edit — inline edit pencils + non-blocking overlay shell.
+ */
+
+body[data-app="SALES"] #overlayPageContent.fade:not(.in) {
+	pointer-events: none !important;
+	visibility: hidden !important;
+}
+
+/*
+ * Pencil: stock absolute slot (right of value cell).
+ * Reserved padding-right so text never hugs the icon; opacity-only reveal = no layout jump.
+ */
+body[data-view="Detail"][data-app="SALES"] #detailView td.fieldValue,
+body[data-view="Detail"][data-app="SALES"] table.summary-table td.fieldValue {
+	position: relative;
+	display: table-cell !important;
+	padding: 9px 36px 9px 0 !important;
+	vertical-align: top;
+	overflow: visible;
+}
+
+body[data-view="Detail"][data-app="SALES"] #detailView td.fieldValue .value,
+body[data-view="Detail"][data-app="SALES"] table.summary-table td.fieldValue .value {
+	display: inline;
+	max-width: 100%;
+	word-break: break-word;
+}
+
+body[data-view="Detail"][data-app="SALES"] #detailView td.fieldValue .action,
+body[data-view="Detail"][data-app="SALES"] table.summary-table td.fieldValue .action {
+	display: block !important;
+	position: absolute !important;
+	right: 6px;
+	top: 9px;
+	float: none !important;
+	margin: 0 !important;
+	padding: 0;
+	width: 24px;
+	height: 24px;
+	opacity: 0;
+	visibility: hidden;
+	pointer-events: none;
+	transition: opacity 0.12s ease;
+	z-index: 2;
+}
+
+body[data-view="Detail"][data-app="SALES"] #detailView td.fieldValue:hover .action,
+body[data-view="Detail"][data-app="SALES"] #detailView td.fieldValue:focus-within .action,
+body[data-view="Detail"][data-app="SALES"] table.summary-table td.fieldValue:hover .action,
+body[data-view="Detail"][data-app="SALES"] table.summary-table td.fieldValue:focus-within .action {
+	opacity: 1;
+	visibility: visible;
+	pointer-events: auto;
+}
+
+body[data-view="Detail"][data-app="SALES"] #detailView td.fieldValue .editAction,
+body[data-view="Detail"][data-app="SALES"] table.summary-table td.fieldValue .editAction {
+	display: inline-flex !important;
+	align-items: center;
+	justify-content: center;
+	width: 24px;
+	height: 24px;
+	min-width: 24px;
+	border-radius: 6px;
+	border: 1px solid #e2e8f0;
+	background: #fff;
+	color: #94a3b8;
+	font-size: 11px;
+	line-height: 1;
+	cursor: pointer;
+	pointer-events: auto;
+	text-decoration: none !important;
+	box-shadow: none;
+	padding: 0;
+}
+
+body[data-view="Detail"][data-app="SALES"] #detailView td.fieldValue .editAction:hover,
+body[data-view="Detail"][data-app="SALES"] table.summary-table td.fieldValue .editAction:hover {
+	color: #0F62FE;
+	border-color: #e8c56a;
+	background: #ecfdf3;
+}
+
+body[data-view="Detail"][data-app="SALES"] #detailView td.fieldLabel .action,
+body[data-view="Detail"][data-app="SALES"] table.summary-table td.fieldLabel .action {
+	display: none !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-qt-form-host input[name="subject"],
+body[data-view="Edit"][data-app="SALES"] .mk-qt-form-host textarea[name="subject"] {
+	position: relative;
+	z-index: 3;
+	pointer-events: auto !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-qt-form-host td.fieldValue[data-fieldname="subject"],
+body[data-view="Edit"][data-app="SALES"] .mk-qt-form-host #Quotes_editView_fieldName_subject {
+	position: relative;
+	z-index: 2;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-qt-form-host .select2-offscreen {
+	pointer-events: none !important;
+}

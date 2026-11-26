@@ -1,0 +1,556 @@
+/* Shared POS list chrome for Quotes / ServiceContracts / Accounts (Tuibao) */
+/* ====================================================================== */
+/* POS list chrome — match SalesOrder / Đơn hàng                          */
+/* ====================================================================== */
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"]) .mk-so-pos-page {
+	width: 100%;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"]) .mk-so-pos-page .mk-so-pos-actions-src,
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"]) .mk-so-pos-page #listview-actions,
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"]) .mk-so-pos-list-enabled .mk-so-pos-actions-src,
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"]) .mk-so-pos-list-enabled #listview-actions {
+	display: none !important;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"]) .mk-so-pos-layout {
+	display: flex;
+	align-items: flex-start;
+	gap: 0;
+	min-height: 0;
+	position: relative;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"]) .mk-so-pos-main {
+	flex: 1 1 auto;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 0;
+	border: 1px solid #d4c4ad;
+	border-radius: 12px;
+	background: #ffffff;
+	box-shadow: 0 4px 14px rgba(25, 28, 30, 0.06);
+	overflow: hidden;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"]) .mk-so-pos-main > .mk-so-table-card {
+	border: none !important;
+	border-radius: 0 !important;
+	box-shadow: none !important;
+	background: transparent !important;
+	overflow: visible;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"]) .mk-so-pos-toolbar {
+	display: grid;
+	grid-template-columns: auto minmax(220px, 1fr) auto;
+	align-items: center;
+	gap: 12px 18px;
+	padding: 14px 16px;
+	background: #ffffff;
+	border: none;
+	border-bottom: 1px solid #eef2f7;
+	border-radius: 0;
+	box-sizing: border-box;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"]) .mk-so-pos-toolbar__title {
+	margin: 0;
+	font-size: 20px;
+	font-weight: 700;
+	color: #0f172a;
+	line-height: 1.25;
+	letter-spacing: -0.02em;
+	white-space: nowrap;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"]) .mk-so-pos-toolbar__search-wrap {
+	flex: 1 1 auto;
+	min-width: 0;
+	max-width: 480px;
+	justify-self: center;
+	width: 100%;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"]) .mk-so-pos-search {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	height: 40px;
+	padding: 0 10px 0 12px;
+	border: 1px solid #e2e8f0;
+	border-radius: 10px;
+	background: #f8fafc;
+	box-shadow: none;
+	transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"]) .mk-so-pos-search:focus-within {
+	border-color: #cbd5e1;
+	background: #ffffff;
+	box-shadow: 0 0 0 3px rgba(148, 163, 184, 0.18);
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"]) .mk-so-pos-search__ic {
+	color: #94a3b8;
+	font-size: 14px;
+	flex: 0 0 auto;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"]) .mk-so-pos-search__input {
+	flex: 1 1 auto;
+	min-width: 0;
+	border: none !important;
+	outline: none !important;
+	box-shadow: none !important;
+	padding: 0 !important;
+	height: 100% !important;
+	font-size: 14px !important;
+	color: #1e293b !important;
+	background: transparent !important;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"]) .mk-so-pos-search__input::placeholder {
+	color: #94a3b8;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"]) .mk-so-pos-search__actions {
+	display: inline-flex;
+	align-items: center;
+	gap: 2px;
+	flex: 0 0 auto;
+	margin-left: 2px;
+	padding-left: 8px;
+	border-left: 1px solid #e2e8f0;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"]) .mk-so-pos-search__clear {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 30px;
+	height: 30px;
+	border: none;
+	background: transparent;
+	color: #64748b;
+	border-radius: 8px;
+	cursor: pointer;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"]) .mk-so-pos-search__clear:hover {
+	background: #eef2f7;
+	color: #334155;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"]) .mk-so-pos-toolbar__actions {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	flex-wrap: nowrap;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"]) .mk-so-pos-toolbar .mk-so-pos-mass-action {
+	display: none !important;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"]) .mk-so-pos-toolbar .mk-so-pos-mass-action.is-visible {
+	display: inline-flex !important;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"]) .mk-so-pos-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 7px;
+	height: 40px;
+	padding: 0 14px;
+	border-radius: 10px;
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 1;
+	cursor: pointer;
+	border: 1px solid transparent;
+	white-space: nowrap;
+	transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"]) .mk-so-pos-btn--primary {
+	background: #2563eb;
+	border-color: #1d4ed8;
+	color: #fff;
+	box-shadow: 0 1px 2px rgba(37, 99, 235, 0.2);
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"]) .mk-so-pos-btn--primary:hover {
+	background: #1d4ed8;
+	box-shadow: 0 2px 6px rgba(37, 99, 235, 0.24);
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"]) .mk-so-pos-icon-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 40px;
+	height: 40px;
+	border: 1px solid #e2e8f0;
+	border-radius: 10px;
+	background: #fff;
+	color: #475569;
+	cursor: pointer;
+	transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"]) .mk-so-pos-icon-btn:hover {
+	background: #f8fafc;
+	border-color: #cbd5e1;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"]) .mk-so-pos-settings-menu {
+	border-radius: 10px;
+	border-color: #e2e8f0;
+	box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+@media (max-width: 1100px) {
+	body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"]) .mk-so-pos-toolbar {
+		grid-template-columns: 1fr auto;
+		grid-template-areas:
+			"title actions"
+			"search search";
+	}
+	body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"]) .mk-so-pos-toolbar__title { grid-area: title; }
+	body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"]) .mk-so-pos-toolbar__search-wrap {
+		grid-area: search;
+		max-width: none;
+		justify-self: stretch;
+	}
+	body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"]) .mk-so-pos-toolbar__actions {
+		grid-area: actions;
+		justify-content: flex-end;
+	}
+}
+
+/* Hide legacy Quotes header when POS toolbar is present */
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"]) .mk-qt-header {
+	display: none !important;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"]) .mk-qt-table-card,
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"]) .mk-sc-table-card,
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"]) .mk-org-table-card {
+	border-radius: 0 !important;
+	border: none !important;
+	box-shadow: none !important;
+}
+
+/* Keep pagination footer inside the same rounded card */
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"]) .mk-so-pos-main .mk-so-filter-row__footer,
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"]) .mk-so-pos-main #table-content + .mk-so-filter-row__footer {
+	border-radius: 0 !important;
+	border-left: none !important;
+	border-right: none !important;
+	border-bottom: none !important;
+}
+
+/* Star / control column — checkbox + star (fixed 2-slot grid) */
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"]) .mk-so-pos-list-enabled #listview-table th.mk-so-pos-control-th,
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"]) .mk-so-pos-list-enabled #listview-table td.mk-so-pos-control-td,
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"]) .mk-so-pos-list-enabled #listview-table td.listViewRecordActions.mk-so-pos-control-td {
+	width: 76px !important;
+	min-width: 76px !important;
+	max-width: 76px !important;
+	padding: 0 12px !important;
+	text-align: left !important;
+	border-right: none !important;
+	overflow: visible !important;
+	vertical-align: middle !important;
+	box-sizing: border-box !important;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"]) .mk-so-pos-list-enabled #listview-table th.mk-so-pos-control-th #listColumnFilterContainer {
+	position: absolute !important;
+	left: -9999px !important;
+	width: 1px !important;
+	height: 1px !important;
+	overflow: hidden !important;
+}
+
+/* Beat MkSalesListTable `.table-actions { display:inline-flex }` via #listview-table */
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"]) .mk-so-pos-list-enabled #listview-table thead tr.listViewContentHeader th .mk-so-pos-row-actions.table-actions,
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"]) .mk-so-pos-list-enabled #listview-table tbody tr.listViewEntries td .mk-so-pos-row-actions.table-actions,
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"]) .mk-so-pos-list-enabled #listview-table .mk-so-pos-row-actions {
+	display: grid !important;
+	grid-template-columns: 18px 28px !important;
+	column-gap: 10px !important;
+	row-gap: 0 !important;
+	align-items: center !important;
+	justify-content: start !important;
+	justify-items: center !important;
+	width: 56px !important;
+	min-width: 56px !important;
+	max-width: 56px !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	gap: 10px !important; /* fallback; grid uses column-gap */
+	flex-wrap: nowrap !important;
+	box-sizing: border-box !important;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"]) .mk-so-pos-list-enabled #listview-table .mk-so-pos-row-actions > .mk-so-pos-check,
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"]) .mk-so-pos-list-enabled #listview-table .mk-so-pos-row-actions > .mk-so-pos-star-slot,
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"]) .mk-so-pos-list-enabled #listview-table .mk-so-pos-row-actions > .mk-so-pos-star-hdr,
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"]) .mk-so-pos-list-enabled #listview-table .table-actions > .mk-so-pos-check.input,
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"]) .mk-so-pos-list-enabled #listview-table .table-actions > .mk-so-pos-star-slot,
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"]) .mk-so-pos-list-enabled #listview-table .table-actions > .mk-so-pos-star-hdr {
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	width: 100% !important;
+	min-width: 0 !important;
+	height: 28px !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	float: none !important;
+	flex: none !important;
+	box-sizing: border-box !important;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"]) .mk-so-pos-list-enabled #listview-table .mk-so-pos-row-actions input[type="checkbox"] {
+	margin: 0 !important;
+	float: none !important;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"]) .mk-so-pos-list-enabled .mk-so-pos-star-hdr {
+	color: #cbd5e1;
+	font-size: 15px;
+	line-height: 1;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"]) .mk-so-pos-list-enabled .mk-so-pos-star-btn {
+	display: inline-flex !important;
+	align-items: center;
+	justify-content: center;
+	width: 28px !important;
+	height: 28px !important;
+	min-width: 28px !important;
+	border: none !important;
+	background: transparent !important;
+	color: #cbd5e1 !important;
+	font-size: 15px;
+	line-height: 1 !important;
+	box-shadow: none !important;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"]) .mk-so-pos-list-enabled .mk-so-pos-star-btn.active,
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"]) .mk-so-pos-list-enabled .mk-so-pos-star-btn.fa-star {
+	color: #f59e0b !important;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"]) .mk-so-pos-list-enabled #listview-table {
+	border-collapse: separate;
+	border-spacing: 0;
+	table-layout: fixed;
+	min-width: 1232px;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"]) .mk-so-pos-list-enabled #listview-table th,
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"]) .mk-so-pos-list-enabled #listview-table td {
+	border-left: none !important;
+	border-right: none !important;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"]) .mk-so-pos-list-enabled #listview-table thead tr.listViewContentHeader {
+	background: #eef4ff;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"]) .mk-so-pos-list-enabled #listview-table thead tr.listViewContentHeader th {
+	color: #475569 !important;
+	font-size: 11px !important;
+	font-weight: 700 !important;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	border-bottom: 1px solid #dbe4f0 !important;
+	padding: 10px 12px !important;
+	vertical-align: middle !important;
+	white-space: nowrap;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"]) .mk-so-pos-list-enabled #listview-table thead tr.listViewContentHeader th a .fa-sort,
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"]) .mk-so-pos-list-enabled #listview-table thead tr.listViewContentHeader th a .customsort {
+	display: none;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"]) .mk-so-pos-list-enabled #listview-table tbody tr.listViewEntries td {
+	height: 60px;
+	min-height: 56px;
+	max-height: 64px;
+	padding: 0 12px;
+	border-bottom: 1px solid #e2e8f0;
+	font-size: 14px;
+	overflow: hidden;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"]) .mk-so-pos-list-enabled #listview-table tbody tr.listViewEntries:hover td {
+	background: #f8fafc !important;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"]) .mk-so-pos-list-enabled #listview-table.mk-so-table-layout tbody td.listViewEntryValue .value {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	max-width: 100%;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"]) .mk-so-pos-list-enabled #listview-table tbody td.mk-so-col-order-no .mk-so-pos-order-no,
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"]) .mk-so-pos-list-enabled #listview-table tbody td[data-name="quote_no"] .mk-so-pos-order-no,
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"]) .mk-so-pos-list-enabled #listview-table tbody td[data-name="subject"] .mk-so-pos-order-no {
+	color: #1e293b !important;
+	font-weight: 600;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"]) .mk-so-pos-list-enabled #listview-table tbody td.mk-so-col-due,
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"]) .mk-so-pos-list-enabled #listview-table thead th.mk-so-col-due {
+	text-align: left !important;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"]) .mk-so-pos-list-enabled #listview-table thead th.mk-so-col-due .listViewContentHeaderValues,
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"]) .mk-so-pos-list-enabled #listview-table thead th.mk-so-col-due .mk-so-pos-th-label {
+	justify-content: flex-start;
+	text-align: left !important;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"]) .mk-so-pos-list-enabled #listview-table tbody td.mk-so-col-due .value,
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"]) .mk-so-pos-list-enabled #listview-table tbody td[data-name="hdnGrandTotal"] .value,
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"]) .mk-so-pos-list-enabled #listview-table tbody td[data-name="total"] .value {
+	font-family: 'Roboto Mono', ui-monospace, monospace;
+	font-size: 14px;
+	font-weight: 600;
+	text-align: left !important;
+}
+
+/* Summary row */
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"]) .mk-so-pos-list-enabled #listview-table thead tr.mk-so-summary-row th {
+	background: #f8fafc;
+	border-bottom: 1px solid #e2e8f0 !important;
+	padding: 6px 12px 8px !important;
+	font-weight: 600;
+	height: 36px;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"]) .mk-so-pos-list-enabled #listview-table thead tr.mk-so-summary-row th.mk-so-summary-cell--due {
+	text-align: right !important;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"]) .mk-so-summary-cell--label .mk-so-summary-label {
+	display: block;
+	font-size: 12px;
+	font-weight: 700;
+	color: #64748b;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"]) .mk-so-summary-cell--due .mk-so-summary-value {
+	display: block;
+	text-align: right;
+	font-family: ui-monospace, 'Roboto Mono', monospace;
+	font-size: 14px;
+	font-weight: 700;
+	color: #0f172a;
+	font-variant-numeric: tabular-nums;
+}
+
+/* Stage pills reuse existing mk-qt-stage-pill; align with SO status cell */
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"]) .mk-so-pos-list-enabled #listview-table tbody td.mk-so-col-status {
+	text-align: left !important;
+}
+
+/* ---- Inline detail (KiotViet expand under row) ---- */
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"]) .mk-so-pos-list-enabled #listview-table tbody tr.mk-so-inline-detail-row > td {
+	padding: 0 !important;
+	border-bottom: 1px solid #e2e8f0 !important;
+	background: #fafbfc;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"]) .mk-so-pos-list-enabled #listview-table tbody tr.listViewEntries.mk-so-row-expanded > td {
+	background: #fafbfc !important;
+	border-bottom-color: #e2e8f0 !important;
+	box-shadow: none !important;
+}
+
+/* Quotes / SalesOrder: many picker columns → native horizontal scroll */
+body[data-app="SALES"][data-module="Quotes"] .mk-so-pos-list-enabled #table-content.table-container,
+body[data-app="SALES"][data-module="SalesOrder"] .mk-so-pos-list-enabled #table-content.table-container {
+	overflow-x: auto !important;
+	-webkit-overflow-scrolling: touch;
+}
+body[data-app="SALES"][data-module="Quotes"] .mk-so-pos-list-enabled #listview-table,
+body[data-app="SALES"][data-module="SalesOrder"] .mk-so-pos-list-enabled #listview-table {
+	width: max-content !important;
+	min-width: 100% !important;
+	max-width: none !important;
+	table-layout: auto !important;
+}
+
+body[data-app="SALES"] .mk-so-pos-list-enabled #listview-table td.mk-list-addr-cell,
+body[data-app="SALES"] .mk-so-pos-list-enabled #listview-table th.mk-so-col-address,
+body[data-app="SALES"] .mk-so-pos-list-enabled #listview-table th.mk-qt-col-address {
+	width: 240px !important;
+	max-width: 240px !important;
+	min-width: 160px;
+}
+body[data-app="SALES"] .mk-so-pos-list-enabled #listview-table .mk-list-addr {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	min-width: 0;
+	max-width: 240px;
+}
+body[data-app="SALES"] .mk-so-pos-list-enabled #listview-table .mk-list-addr__clip {
+	display: block;
+	flex: 1 1 auto;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+body[data-app="SALES"] .mk-so-pos-list-enabled #listview-table .mk-list-addr__more {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex: 0 0 auto;
+	height: 20px;
+	padding: 0 6px;
+	border: 0;
+	border-radius: 999px;
+	background: #e7f3ec;
+	color: #1f4d32;
+	font-weight: 700;
+	line-height: 1;
+	cursor: pointer;
+}
+body[data-app="SALES"] .mk-so-pos-list-enabled #listview-table .mk-list-addr__more[hidden] {
+	display: none !important;
+}
+body[data-app="SALES"] .mk-so-pos-list-enabled #listview-table .mk-list-addr__more.is-open {
+	background: #0b1f17;
+	color: #fff;
+}
+.mk-list-addr-pop {
+	position: fixed;
+	z-index: 4000;
+	max-width: 360px;
+	padding: 10px 12px;
+	background: #fff;
+	border: 1px solid #d7e5db;
+	border-radius: 10px;
+	box-shadow: 0 8px 24px rgba(20, 35, 26, 0.14);
+	color: #14231a;
+	font-size: 13px;
+	line-height: 1.45;
+	white-space: normal;
+	word-break: break-word;
+}
+

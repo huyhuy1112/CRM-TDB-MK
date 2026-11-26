@@ -1,0 +1,1449 @@
+/* Settings → Tích hợp hệ thống (modern card UI) */
+
+/* Fallback sizing (works even if scoped rules fail to load) */
+.nk-integ-callout__ic {
+	width: 18px !important;
+	height: 18px !important;
+	max-width: 18px;
+	max-height: 18px;
+}
+.nk-integ-card__icon svg,
+.nk-integ-card__icon img {
+	width: 24px !important;
+	height: 24px !important;
+	max-width: 24px;
+	max-height: 24px;
+}
+.nk-integ-chip svg {
+	width: 14px !important;
+	height: 14px !important;
+	max-width: 14px;
+	max-height: 14px;
+}
+
+@keyframes nk-integ-in {
+	from {
+		opacity: 0;
+		transform: translateY(10px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+@keyframes nk-integ-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+body[data-parent="Settings"] .detailViewContainer.nk-integ {
+	width: 100%;
+	max-width: 1680px;
+	margin-inline: auto;
+	padding: 0 18px 28px;
+	background: transparent !important;
+	border: none !important;
+	box-shadow: none !important;
+}
+
+body[data-parent="Settings"] .nk-integ__intro {
+	margin: 0 0 22px;
+	font-size: 14px;
+	line-height: 1.55;
+	color: var(--mk-settings-muted, rgba(15, 23, 42, 0.62));
+	max-width: none;
+}
+
+body[data-parent="Settings"] .nk-integ__apidocs-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	border: 1px solid rgba(15, 23, 42, 0.12);
+	background: #fff;
+	border-radius: 8px;
+	padding: 8px 14px;
+	font-size: 13px;
+	font-weight: 600;
+	color: #2f6fed;
+	text-decoration: none;
+	margin-bottom: 16px;
+}
+
+body[data-parent="Settings"] .nk-integ__apidocs-link:hover {
+	border-color: #2f6fed;
+	background: #eaf1fe;
+}
+
+body[data-parent="Settings"] .nk-integ__list {
+	display: flex;
+	flex-direction: column;
+	gap: 18px;
+	width: 100%;
+}
+
+/* Card */
+body[data-parent="Settings"] .nk-integ-card {
+	position: relative;
+	overflow: hidden;
+	background: var(--mk-settings-card, #fff);
+	border: 1px solid var(--mk-settings-border, rgba(15, 23, 42, 0.08));
+	border-radius: 18px;
+	padding: 22px 24px 20px;
+	box-shadow:
+		0 1px 2px rgba(15, 23, 42, 0.04),
+		0 10px 28px rgba(15, 23, 42, 0.05);
+	transition: box-shadow 0.22s ease, border-color 0.22s ease, transform 0.22s ease;
+	animation: nk-integ-in 0.42s ease both;
+	animation-delay: var(--nk-integ-delay, 0ms);
+}
+
+body[data-parent="Settings"] .nk-integ-card::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	height: 3px;
+	background: linear-gradient(90deg, var(--mk-settings-accent, #0f62fe), rgba(15, 98, 254, 0.35));
+	opacity: 0.85;
+}
+
+body[data-parent="Settings"] .nk-integ-card[data-status="error"]::before {
+	background: linear-gradient(90deg, #ef4444, rgba(239, 68, 68, 0.35));
+}
+
+body[data-parent="Settings"] .nk-integ-card[data-status="coming_soon"]::before,
+body[data-parent="Settings"] .nk-integ-card[data-status="idle"]::before {
+	background: linear-gradient(90deg, #f59e0b, rgba(245, 158, 11, 0.35));
+}
+
+body[data-parent="Settings"] .nk-integ-card:hover {
+	box-shadow:
+		0 2px 4px rgba(15, 23, 42, 0.05),
+		0 16px 40px rgba(15, 23, 42, 0.08);
+	transform: translateY(-1px);
+}
+
+body[data-parent="Settings"] .nk-integ-card__head {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 16px;
+	margin-bottom: 14px;
+}
+
+body[data-parent="Settings"] .nk-integ-card__brand {
+	display: flex;
+	align-items: flex-start;
+	gap: 14px;
+	min-width: 0;
+	flex: 1;
+}
+
+body[data-parent="Settings"] .nk-integ-card__icon {
+	flex-shrink: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 46px;
+	height: 46px;
+	border-radius: 14px;
+	background: linear-gradient(145deg, rgba(15, 98, 254, 0.12), rgba(15, 98, 254, 0.04));
+	color: var(--mk-settings-accent, #0f62fe);
+}
+
+body[data-parent="Settings"] .nk-integ-card--google_sheet .nk-integ-card__icon {
+	background: linear-gradient(145deg, rgba(34, 197, 94, 0.14), rgba(34, 197, 94, 0.04));
+	color: #16a34a;
+}
+
+body[data-parent="Settings"] .nk-integ-card--misa .nk-integ-card__icon {
+	background: linear-gradient(145deg, rgba(59, 130, 246, 0.14), rgba(59, 130, 246, 0.04));
+	color: #2563eb;
+}
+
+body[data-parent="Settings"] .nk-integ-card.is-target {
+	box-shadow: 0 0 0 3px rgba(31, 107, 58, 0.25), 0 12px 32px rgba(15, 23, 42, 0.08);
+}
+
+body[data-parent="Settings"] .nk-integ-card--ecommerce .nk-integ-card__icon {
+	background: linear-gradient(145deg, rgba(168, 85, 247, 0.14), rgba(168, 85, 247, 0.04));
+	color: #9333ea;
+}
+
+body[data-parent="Settings"] .nk-integ-card__icon svg,
+body[data-parent="Settings"] .nk-integ-card__icon img {
+	display: block;
+	width: 24px;
+	height: 24px;
+	object-fit: contain;
+}
+
+body[data-parent="Settings"] .nk-integ-card__name {
+	margin: 0 0 4px;
+	font-size: 18px;
+	font-weight: 800;
+	letter-spacing: -0.02em;
+	color: var(--mk-settings-text, #0f172a);
+	line-height: 1.25;
+}
+
+body[data-parent="Settings"] .nk-integ-card__desc {
+	margin: 0;
+	font-size: 13px;
+	line-height: 1.45;
+	color: var(--mk-settings-muted, rgba(15, 23, 42, 0.62));
+}
+
+/* Badge */
+body[data-parent="Settings"] .nk-integ-badge {
+	flex-shrink: 0;
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 5px 11px 5px 8px;
+	border-radius: 999px;
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.02em;
+	background: #f1f5f9;
+	color: #475569;
+	transition: background 0.2s ease, color 0.2s ease;
+}
+
+body[data-parent="Settings"] .nk-integ-badge__dot {
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	background: currentColor;
+	opacity: 0.85;
+}
+
+body[data-parent="Settings"] .nk-integ-badge--ok {
+	background: #dcfce7;
+	color: #166534;
+}
+
+body[data-parent="Settings"] .nk-integ-badge--error {
+	background: #fee2e2;
+	color: #b91c1c;
+}
+
+body[data-parent="Settings"] .nk-integ-badge--coming_soon,
+body[data-parent="Settings"] .nk-integ-badge--idle {
+	background: #fef3c7;
+	color: #92400e;
+}
+
+body[data-parent="Settings"] .nk-integ-badge--not_configured,
+body[data-parent="Settings"] .nk-integ-badge--disabled {
+	background: #f1f5f9;
+	color: #64748b;
+}
+
+/* Callout */
+body[data-parent="Settings"] .nk-integ-callout {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	margin: 0 0 16px;
+	padding: 11px 13px;
+	border-radius: 12px;
+	background: rgba(15, 98, 254, 0.06);
+	border: 1px solid rgba(15, 98, 254, 0.12);
+}
+
+body[data-parent="Settings"] .nk-integ-callout__ic {
+	flex-shrink: 0;
+	width: 18px;
+	height: 18px;
+	margin-top: 1px;
+	color: var(--mk-settings-accent, #0f62fe);
+}
+
+body[data-parent="Settings"] .nk-integ-callout p {
+	margin: 0;
+	font-size: 12px;
+	line-height: 1.5;
+	color: var(--mk-settings-muted, rgba(15, 23, 42, 0.72));
+}
+
+/* Toggle */
+body[data-parent="Settings"] .nk-integ-toolbar {
+	margin-bottom: 16px;
+	padding-bottom: 16px;
+	border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+}
+
+body[data-parent="Settings"] .nk-integ-toggle {
+	display: inline-flex;
+	align-items: center;
+	gap: 12px;
+	cursor: pointer;
+	user-select: none;
+	margin: 0;
+}
+
+body[data-parent="Settings"] .nk-integ-toggle__input {
+	position: absolute;
+	opacity: 0;
+	width: 0;
+	height: 0;
+	pointer-events: none;
+}
+
+body[data-parent="Settings"] .nk-integ-toggle__track {
+	position: relative;
+	width: 44px;
+	height: 26px;
+	border-radius: 999px;
+	background: #cbd5e1;
+	transition: background 0.22s ease;
+}
+
+body[data-parent="Settings"] .nk-integ-toggle__thumb {
+	position: absolute;
+	top: 3px;
+	left: 3px;
+	width: 20px;
+	height: 20px;
+	border-radius: 50%;
+	background: #fff;
+	box-shadow: 0 1px 3px rgba(15, 23, 42, 0.18);
+	transition: transform 0.22s ease;
+}
+
+body[data-parent="Settings"] .nk-integ-toggle__input:checked + .nk-integ-toggle__track {
+	background: var(--mk-settings-accent, #0f62fe);
+}
+
+body[data-parent="Settings"] .nk-integ-toggle__input:checked + .nk-integ-toggle__track .nk-integ-toggle__thumb {
+	transform: translateX(18px);
+}
+
+body[data-parent="Settings"] .nk-integ-toggle__input:focus-visible + .nk-integ-toggle__track {
+	outline: 2px solid rgba(15, 98, 254, 0.45);
+	outline-offset: 2px;
+}
+
+body[data-parent="Settings"] .nk-integ-toggle__label {
+	font-size: 13px;
+	font-weight: 700;
+	color: var(--mk-settings-text, #0f172a);
+}
+
+/* Fields */
+body[data-parent="Settings"] .nk-integ-fields {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 14px 20px;
+	margin-bottom: 16px;
+}
+
+body[data-parent="Settings"] .nk-integ-field--wide {
+	grid-column: 1 / -1;
+}
+
+body[data-parent="Settings"] .nk-integ-field {
+	display: block;
+	margin: 0;
+	min-width: 0;
+}
+
+body[data-parent="Settings"] .nk-integ-field > span {
+	display: block;
+	margin-bottom: 6px;
+	font-size: 12px;
+	font-weight: 700;
+	color: var(--mk-settings-muted, rgba(15, 23, 42, 0.62));
+}
+
+body[data-parent="Settings"] .nk-integ-field__hint {
+	display: block;
+	margin-top: 5px;
+	font-size: 11px;
+	font-style: normal;
+	font-weight: 600;
+	color: #166534;
+}
+
+/* ——— 5 slot link QR điểm danh lớp ——— */
+body[data-parent="Settings"] .nk-integ-class-slots__list {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	margin-top: 10px;
+}
+
+body[data-parent="Settings"] .nk-integ-class-slot {
+	display: grid;
+	grid-template-columns: 26px minmax(110px, 0.8fr) minmax(180px, 1.5fr) minmax(84px, 0.6fr) minmax(120px, 1fr);
+	gap: 10px;
+	align-items: center;
+	padding: 10px 12px;
+	border: 1px solid rgba(15, 23, 42, 0.1);
+	border-radius: 12px;
+	background: linear-gradient(135deg, rgba(248, 250, 252, 0.9), rgba(255, 255, 255, 0.7));
+	box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+body[data-parent="Settings"] .nk-integ-class-slot__idx {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 26px;
+	height: 26px;
+	border-radius: 999px;
+	background: linear-gradient(135deg, #0f766e, #115e59);
+	color: #fff;
+	font-size: 12px;
+	font-weight: 800;
+}
+
+body[data-parent="Settings"] .nk-integ-class-slot input {
+	display: block;
+	width: 100%;
+	box-sizing: border-box;
+	border: 1px solid rgba(15, 23, 42, 0.12);
+	border-radius: 10px;
+	padding: 9px 12px;
+	font-size: 12.5px;
+	background: #fff;
+}
+
+body[data-parent="Settings"] .nk-integ-class-slot__ref {
+	background: rgba(240, 253, 250, 0.95) !important;
+	border-color: rgba(13, 148, 136, 0.28) !important;
+	color: #115e59;
+	font-weight: 700;
+}
+
+body[data-parent="Settings"] .nk-integ-class-slot__tags {
+	background: rgba(245, 243, 255, 0.95) !important;
+	border-color: rgba(109, 40, 217, 0.24) !important;
+	color: #5b21b6;
+	font-weight: 600;
+}
+
+/* Ô chọn tag của từng slot QR: chips + nút mở panel dùng chung. */
+body[data-parent="Settings"] .nk-integ-class-slot__tagwrap {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	min-width: 0;
+}
+
+body[data-parent="Settings"] .nk-integ-class-slot__tags {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 5px;
+	align-items: center;
+	min-height: 34px;
+	padding: 5px 8px;
+	border: 1px dashed rgba(109, 40, 217, 0.28);
+	border-radius: 10px;
+	background: rgba(245, 243, 255, 0.6);
+}
+
+body[data-parent="Settings"] .nk-integ-class-slot__tags .nk-integ-field__hint {
+	color: #7c3aed;
+	font-size: 11.5px;
+	opacity: 0.85;
+}
+
+body[data-parent="Settings"] .nk-integ-class-slot__tagbtn {
+	align-self: flex-start;
+	padding: 5px 11px;
+	border: 1px solid rgba(109, 40, 217, 0.32);
+	border-radius: 999px;
+	background: #fff;
+	color: #5b21b6;
+	font-size: 11.5px;
+	font-weight: 700;
+	cursor: pointer;
+	transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+body[data-parent="Settings"] .nk-integ-class-slot__tagbtn:hover {
+	background: rgba(109, 40, 217, 0.1);
+	border-color: rgba(109, 40, 217, 0.5);
+}
+
+body[data-parent="Settings"] .nk-integ-tagpicker--slot {
+	margin-top: 12px;
+	padding: 12px 14px;
+	border: 1px solid rgba(109, 40, 217, 0.22);
+	border-radius: 14px;
+	background: rgba(245, 243, 255, 0.45);
+}
+
+body[data-parent="Settings"] .nk-integ-tagpicker--slot .nk-integ-tagpicker__list {
+	max-height: 220px;
+}
+
+body[data-parent="Settings"] select.nk-integ-multi {
+	display: block;
+	width: 100%;
+	box-sizing: border-box;
+	border: 1px solid rgba(15, 23, 42, 0.12);
+	border-radius: 10px;
+	padding: 8px 10px;
+	font-size: 13px;
+	line-height: 1.5;
+	color: var(--mk-settings-text, #0f172a);
+	background: #fff;
+	min-height: 150px;
+}
+
+body[data-parent="Settings"] select.nk-integ-multi option {
+	padding: 4px 2px;
+}
+
+/* ——— Chip picker tag quét mã Zalo OA ——— */
+body[data-parent="Settings"] .nk-integ-tagpicker__label {
+	display: block;
+	margin-bottom: 5px;
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.02em;
+	text-transform: uppercase;
+	color: rgba(15, 23, 42, 0.5);
+}
+
+body[data-parent="Settings"] .nk-integ-tagpicker__selected {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+	min-height: 42px;
+	margin-bottom: 8px;
+	padding: 8px 10px;
+	border: 1px dashed rgba(15, 23, 42, 0.18);
+	border-radius: 10px;
+	background: rgba(245, 243, 255, 0.55);
+	transition: border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+}
+
+body[data-parent="Settings"] .nk-integ-tagpicker__selected.is-drop {
+	border-color: var(--mk-settings-accent, #0f62fe);
+	border-style: solid;
+	background: rgba(236, 253, 245, 0.9);
+	box-shadow: 0 0 0 3px rgba(15, 98, 254, 0.14);
+}
+
+body[data-parent="Settings"] .nk-integ-tagpicker__ph {
+	font-size: 12px;
+	font-weight: 600;
+	color: rgba(15, 23, 42, 0.45);
+	font-style: italic;
+}
+
+body[data-parent="Settings"] .nk-integ-tagpicker__chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	max-width: 100%;
+	padding: 5px 8px 5px 11px;
+	border: 1px solid rgba(109, 40, 217, 0.24);
+	border-radius: 999px;
+	background: #fff;
+	color: #5b21b6;
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 1.35;
+	cursor: pointer;
+	transition: background 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+}
+
+body[data-parent="Settings"] .nk-integ-tagpicker__chip span {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+body[data-parent="Settings"] .nk-integ-tagpicker__chip em {
+	font-style: normal;
+	font-size: 14px;
+	line-height: 1;
+	opacity: 0.55;
+}
+
+body[data-parent="Settings"] .nk-integ-tagpicker__chip:hover {
+	background: #f5f3ff;
+	border-color: rgba(109, 40, 217, 0.42);
+	transform: translateY(-1px);
+}
+
+body[data-parent="Settings"] .nk-integ-tagpicker__toolbar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin-bottom: 8px;
+}
+
+body[data-parent="Settings"] .nk-integ-tagpicker__search {
+	flex: 1 1 220px;
+	min-width: 0;
+	box-sizing: border-box;
+	border: 1px solid rgba(15, 23, 42, 0.12);
+	border-radius: 10px;
+	padding: 9px 12px;
+	font-size: 13px;
+	font-family: inherit;
+	color: var(--mk-settings-text, #0f172a);
+	background: #fff;
+}
+
+body[data-parent="Settings"] .nk-integ-tagpicker__search:focus {
+	outline: none;
+	border-color: var(--mk-settings-accent, #0f62fe);
+	box-shadow: 0 0 0 3px rgba(15, 98, 254, 0.14);
+}
+
+body[data-parent="Settings"] .nk-integ-tagpicker__all,
+body[data-parent="Settings"] .nk-integ-tagpicker__none {
+	flex: 0 0 auto;
+	white-space: nowrap;
+	font-size: 12px;
+	padding: 8px 12px;
+}
+
+body[data-parent="Settings"] .nk-integ-tagpicker__list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	max-height: 240px;
+	overflow-y: auto;
+	overflow-x: hidden;
+	padding: 10px;
+	border: 1px solid rgba(15, 23, 42, 0.1);
+	border-radius: 12px;
+	background: rgba(15, 23, 42, 0.02);
+	scrollbar-width: thin;
+	scrollbar-color: #cbd5e1 transparent;
+	overscroll-behavior: contain;
+}
+
+body[data-parent="Settings"] .nk-integ-tagpicker__pill {
+	display: inline-flex;
+	align-items: baseline;
+	gap: 6px;
+	max-width: 100%;
+	padding: 6px 11px;
+	border: 1px solid rgba(15, 23, 42, 0.12);
+	border-radius: 999px;
+	background: #fff;
+	color: var(--mk-settings-text, #0f172a);
+	font-size: 12.5px;
+	font-weight: 600;
+	line-height: 1.4;
+	text-align: left;
+	cursor: grab;
+	transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.16s ease;
+}
+
+body[data-parent="Settings"] .nk-integ-tagpicker__pill span {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+body[data-parent="Settings"] .nk-integ-tagpicker__pill em {
+	font-style: normal;
+	font-size: 11px;
+	font-weight: 500;
+	color: rgba(15, 23, 42, 0.42);
+	white-space: nowrap;
+}
+
+body[data-parent="Settings"] .nk-integ-tagpicker__pill:hover {
+	border-color: rgba(15, 98, 254, 0.4);
+	background: #f0fdf4;
+	transform: translateY(-1px);
+}
+
+body[data-parent="Settings"] .nk-integ-tagpicker__pill.is-on {
+	background: linear-gradient(180deg, #ecfdf3 0%, #d1fae5 100%);
+	border-color: var(--mk-settings-accent, #0f62fe);
+	color: #166534;
+	box-shadow: 0 0 0 2px rgba(15, 98, 254, 0.14);
+}
+
+body[data-parent="Settings"] .nk-integ-tagpicker__pill.is-on em {
+	color: rgba(22, 101, 52, 0.6);
+}
+
+body[data-parent="Settings"] .nk-integ-tagpicker__pill.is-dragging {
+	opacity: 0.5;
+	cursor: grabbing;
+}
+
+body[data-parent="Settings"] .nk-integ-tagpicker__pill.is-hidden {
+	display: none !important;
+}
+
+body[data-parent="Settings"] .nk-integ-tagpicker__empty {
+	margin: 4px 2px 0;
+	font-size: 12px;
+	font-weight: 600;
+	color: rgba(15, 23, 42, 0.5);
+}
+
+@media (max-width: 900px) {
+	body[data-parent="Settings"] .nk-integ-class-slot {
+		grid-template-columns: 26px 1fr;
+	}
+	body[data-parent="Settings"] .nk-integ-class-slot input {
+		grid-column: 2 / -1;
+	}
+	body[data-parent="Settings"] .nk-integ-class-slot__tagwrap {
+		grid-column: 2 / -1;
+	}
+}
+
+/* Laptop (1280–1500px): 5 cột slot bị tràn → tách thành 2 hàng. */
+@media (min-width: 901px) and (max-width: 1500px) {
+	body[data-parent="Settings"] .nk-integ-class-slot {
+		grid-template-columns: 26px minmax(120px, 1fr) minmax(200px, 1.4fr);
+		row-gap: 8px;
+	}
+	body[data-parent="Settings"] .nk-integ-class-slot input[data-slot-field="ref_code"],
+	body[data-parent="Settings"] .nk-integ-class-slot__tagwrap {
+		grid-column: 2 / -1;
+	}
+}
+
+/* Tablet/nhỏ: mọi ô xếp dọc. */
+@media (max-width: 720px) {
+	body[data-parent="Settings"] .nk-integ-class-slot {
+		grid-template-columns: 26px 1fr;
+	}
+	body[data-parent="Settings"] .nk-integ-class-slot input {
+		grid-column: 2 / -1;
+	}
+	body[data-parent="Settings"] .nk-integ-class-slot__tagwrap {
+		grid-column: 2 / -1;
+	}
+	body[data-parent="Settings"] .nk-integ-tagpicker__list {
+		max-height: 190px;
+	}
+}
+
+body[data-parent="Settings"] .nk-integ-field input,
+body[data-parent="Settings"] .nk-integ-field textarea {
+	display: block;
+	width: 100%;
+	box-sizing: border-box;
+	border: 1px solid rgba(15, 23, 42, 0.12);
+	border-radius: 10px;
+	padding: 10px 12px;
+	font-size: 13px;
+	line-height: 1.4;
+	color: var(--mk-settings-text, #0f172a);
+	background: #fff;
+	transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+body[data-parent="Settings"] .nk-integ-field input:hover,
+body[data-parent="Settings"] .nk-integ-field textarea:hover {
+	border-color: rgba(15, 23, 42, 0.22);
+}
+
+body[data-parent="Settings"] .nk-integ-field input:focus,
+body[data-parent="Settings"] .nk-integ-field textarea:focus {
+	outline: none;
+	border-color: var(--mk-settings-accent, #0f62fe);
+	box-shadow: 0 0 0 3px rgba(15, 98, 254, 0.14);
+}
+
+body[data-parent="Settings"] .nk-integ-field textarea {
+	font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+	font-size: 12px;
+	resize: vertical;
+	min-height: 88px;
+}
+
+/* Chip */
+body[data-parent="Settings"] .nk-integ-chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	margin: -4px 0 14px;
+	padding: 6px 11px;
+	border-radius: 999px;
+	font-size: 12px;
+	font-weight: 600;
+	background: #ecfdf5;
+	color: #166534;
+	border: 1px solid rgba(22, 101, 52, 0.15);
+}
+
+body[data-parent="Settings"] .nk-integ-chip svg {
+	width: 14px;
+	height: 14px;
+	flex-shrink: 0;
+}
+
+/* Advanced accordion */
+body[data-parent="Settings"] .nk-integ-advanced {
+	margin-bottom: 16px;
+	border: 1px solid rgba(15, 23, 42, 0.08);
+	border-radius: 12px;
+	background: rgba(15, 23, 42, 0.02);
+	overflow: hidden;
+}
+
+body[data-parent="Settings"] .nk-integ-advanced > summary {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 12px 14px;
+	font-size: 13px;
+	font-weight: 700;
+	color: var(--mk-settings-text, #0f172a);
+	cursor: pointer;
+	list-style: none;
+	user-select: none;
+	transition: background 0.18s ease;
+}
+
+body[data-parent="Settings"] .nk-integ-advanced > summary::-webkit-details-marker {
+	display: none;
+}
+
+body[data-parent="Settings"] .nk-integ-advanced > summary::before {
+	content: "";
+	width: 0;
+	height: 0;
+	border-top: 5px solid transparent;
+	border-bottom: 5px solid transparent;
+	border-left: 6px solid currentColor;
+	transition: transform 0.2s ease;
+	opacity: 0.6;
+}
+
+body[data-parent="Settings"] .nk-integ-advanced[open] > summary::before {
+	transform: rotate(90deg);
+}
+
+body[data-parent="Settings"] .nk-integ-advanced > summary:hover {
+	background: rgba(15, 23, 42, 0.03);
+}
+
+body[data-parent="Settings"] .nk-integ-advanced__body {
+	padding: 0 14px 14px;
+	border-top: 1px solid rgba(15, 23, 42, 0.06);
+}
+
+body[data-parent="Settings"] .nk-integ-advanced__body .nk-integ-field:first-child {
+	margin-top: 14px;
+}
+
+/* Danh sách nhãn Zalo OA */
+body[data-parent="Settings"] .nk-integ-taglist {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+body[data-parent="Settings"] .nk-integ-taglist > span {
+	font-size: 12px;
+	font-weight: 600;
+	color: rgba(15, 23, 42, 0.72);
+}
+
+body[data-parent="Settings"] .nk-integ-taglist__items {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin: 0;
+	padding: 10px;
+	list-style: none;
+	border: 1px solid rgba(15, 23, 42, 0.08);
+	border-radius: 12px;
+	background: rgba(15, 23, 42, 0.02);
+	max-height: 180px;
+	overflow: auto;
+}
+
+body[data-parent="Settings"] .nk-integ-taglist__items li {
+	padding: 3px 9px;
+	border-radius: 999px;
+	background: rgba(37, 99, 235, 0.08);
+	color: rgba(15, 23, 42, 0.82);
+	font-size: 12px;
+	line-height: 1.5;
+	white-space: nowrap;
+}
+
+body[data-parent="Settings"] .nk-integ-taglist__items li.nk-integ-taglist__empty {
+	background: transparent;
+	color: rgba(15, 23, 42, 0.5);
+	font-style: italic;
+}
+
+/* Status row */
+body[data-parent="Settings"] .nk-integ-status-row {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 12px;
+	margin-bottom: 14px;
+}
+
+body[data-parent="Settings"] .nk-integ-stat {
+	padding: 11px 13px;
+	border-radius: 12px;
+	background: rgba(15, 23, 42, 0.03);
+	border: 1px solid rgba(15, 23, 42, 0.06);
+	min-width: 0;
+}
+
+body[data-parent="Settings"] .nk-integ-stat--error.is-active {
+	background: #fef2f2;
+	border-color: rgba(185, 28, 28, 0.15);
+}
+
+body[data-parent="Settings"] .nk-integ-stat__label {
+	display: block;
+	margin-bottom: 4px;
+	font-size: 10px;
+	font-weight: 800;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	color: var(--mk-settings-muted, rgba(15, 23, 42, 0.55));
+}
+
+body[data-parent="Settings"] .nk-integ-stat__value {
+	display: block;
+	font-size: 12px;
+	line-height: 1.45;
+	word-break: break-word;
+	color: var(--mk-settings-text, #0f172a);
+}
+
+body[data-parent="Settings"] .nk-integ-stat--error.is-active .nk-integ-stat__value {
+	color: #b91c1c;
+	font-weight: 600;
+}
+
+/* Message */
+body[data-parent="Settings"] .nk-integ-msg {
+	margin: 0 0 14px;
+	padding: 10px 13px;
+	border-radius: 10px;
+	font-size: 13px;
+	font-weight: 600;
+	background: #ecfdf5;
+	color: #166534;
+	border: 1px solid rgba(22, 101, 52, 0.12);
+	animation: nk-integ-in 0.28s ease;
+}
+
+body[data-parent="Settings"] .nk-integ-msg.is-error {
+	background: #fef2f2;
+	color: #b91c1c;
+	border-color: rgba(185, 28, 28, 0.12);
+}
+
+/* Google Sheet multi-source manager */
+body[data-parent="Settings"] .nk-integ-callout--warn {
+	background: #fffbeb;
+	border-color: rgba(180, 83, 9, 0.2);
+	color: #92400e;
+}
+
+body[data-parent="Settings"] .nk-integ-gs-sources {
+	margin: 14px 0 18px;
+	padding: 14px;
+	border: 1px solid #e2e8f0;
+	border-radius: 12px;
+	background: #f8fafc;
+}
+
+body[data-parent="Settings"] .nk-integ-gs-sources__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin-bottom: 12px;
+}
+
+body[data-parent="Settings"] .nk-integ-gs-sources__head strong {
+	font-size: 14px;
+	color: #0f172a;
+}
+
+body[data-parent="Settings"] .nk-integ-gs-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+body[data-parent="Settings"] .nk-integ-gs-item {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 12px 14px;
+	border-radius: 10px;
+	background: #fff;
+	border: 1px solid #e2e8f0;
+	border-left: 3px solid #94a3b8;
+}
+
+body[data-parent="Settings"] .nk-integ-gs-item--ok {
+	border-left-color: #16a34a;
+}
+
+body[data-parent="Settings"] .nk-integ-gs-item--error {
+	border-left-color: #dc2626;
+	background: #fffafa;
+}
+
+body[data-parent="Settings"] .nk-integ-gs-item__main {
+	min-width: 0;
+	flex: 1;
+}
+
+body[data-parent="Settings"] .nk-integ-gs-item__title {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+	margin-bottom: 4px;
+}
+
+body[data-parent="Settings"] .nk-integ-gs-item__name {
+	font-weight: 700;
+	color: #0f172a;
+	font-size: 13px;
+}
+
+body[data-parent="Settings"] .nk-integ-gs-pill {
+	display: inline-flex;
+	align-items: center;
+	padding: 1px 8px;
+	border-radius: 999px;
+	font-size: 11px;
+	font-weight: 600;
+	background: #e2e8f0;
+	color: #334155;
+}
+
+body[data-parent="Settings"] .nk-integ-gs-pill--on {
+	background: #dcfce7;
+	color: #166534;
+}
+
+body[data-parent="Settings"] .nk-integ-gs-pill--off {
+	background: #f1f5f9;
+	color: #64748b;
+}
+
+body[data-parent="Settings"] .nk-integ-gs-item__meta {
+	font-size: 12px;
+	color: #64748b;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 8px;
+}
+
+body[data-parent="Settings"] .nk-integ-gs-item__meta code {
+	font-size: 11px;
+	background: #f1f5f9;
+	padding: 1px 6px;
+	border-radius: 4px;
+}
+
+body[data-parent="Settings"] .nk-integ-gs-item__err {
+	margin: 8px 0 0;
+	font-size: 12px;
+	line-height: 1.45;
+	color: #b91c1c;
+	font-weight: 600;
+	word-break: break-word;
+}
+
+body[data-parent="Settings"] .nk-integ-gs-item__err.is-empty {
+	color: #94a3b8;
+	font-weight: 500;
+}
+
+body[data-parent="Settings"] .nk-integ-gs-item__err.is-ok {
+	color: #166534;
+}
+
+body[data-parent="Settings"] .nk-integ-gs-empty {
+	margin: 0;
+	font-size: 13px;
+	color: #64748b;
+}
+
+body[data-parent="Settings"] .nk-integ-gs-test.is-busy,
+body[data-parent="Settings"] .nk-integ-gs-test-all.is-busy {
+	pointer-events: none;
+	opacity: 0.7;
+}
+
+@media (max-width: 720px) {
+	body[data-parent="Settings"] .nk-integ-gs-item {
+		flex-direction: column;
+	}
+	body[data-parent="Settings"] .nk-integ-gs-sources__head {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+}
+
+/* Actions */
+body[data-parent="Settings"] .nk-integ-actions {
+	display: flex;
+	justify-content: flex-end;
+	align-items: center;
+	gap: 10px;
+	padding-top: 4px;
+}
+
+body[data-parent="Settings"] .nk-integ-actions .mk-settings-btn {
+	min-width: 120px;
+	position: relative;
+}
+
+body[data-parent="Settings"] .nk-integ-actions .mk-settings-btn.is-busy {
+	pointer-events: none;
+	opacity: 0.78;
+}
+
+body[data-parent="Settings"] .nk-integ-actions .mk-settings-btn.is-busy .nk-integ-btn__label {
+	opacity: 0;
+}
+
+body[data-parent="Settings"] .nk-integ-actions .mk-settings-btn.is-busy::after {
+	content: "";
+	position: absolute;
+	width: 16px;
+	height: 16px;
+	border: 2px solid rgba(255, 255, 255, 0.35);
+	border-top-color: #fff;
+	border-radius: 50%;
+	animation: nk-integ-spin 0.65s linear infinite;
+}
+
+body[data-parent="Settings"] .nk-integ-test.is-busy::after {
+	border-color: rgba(51, 65, 85, 0.25);
+	border-top-color: #334155;
+}
+
+/* Responsive */
+@media (min-width: 1100px) {
+	body[data-parent="Settings"] .nk-integ-fields--2col {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+
+	body[data-parent="Settings"] .nk-integ-fields--2col .nk-integ-field--wide {
+		grid-column: 1 / -1;
+	}
+
+	body[data-parent="Settings"] .nk-integ__list {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		align-items: start;
+	}
+
+	body[data-parent="Settings"] .nk-integ-card--ecommerce,
+	body[data-parent="Settings"] .nk-integ-card--zalo_oa {
+		grid-column: 1 / -1;
+	}
+}
+
+/* Màn hình rộng (24 inch): tăng số cột cho phần còn lại. */
+@media (min-width: 1800px) {
+	body[data-parent="Settings"] .nk-integ__list {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+	body[data-parent="Settings"] .nk-integ-card--zalo_oa,
+	body[data-parent="Settings"] .nk-integ-card--ecommerce {
+		grid-column: 1 / -1;
+	}
+}
+
+@media (max-width: 720px) {
+	body[data-parent="Settings"] .nk-integ-fields,
+	body[data-parent="Settings"] .nk-integ-status-row {
+		grid-template-columns: 1fr;
+	}
+
+	body[data-parent="Settings"] .nk-integ-card__head {
+		flex-direction: column;
+	}
+
+	body[data-parent="Settings"] .nk-integ-actions {
+		flex-direction: column-reverse;
+	}
+
+	body[data-parent="Settings"] .nk-integ-actions .mk-settings-btn {
+		width: 100%;
+	}
+}
+
+/* Dark theme */
+html[data-theme="dark"] body[data-parent="Settings"] .nk-integ-field input,
+html[data-theme="dark"] body[data-parent="Settings"] .nk-integ-field textarea,
+html.mk-theme-dark body[data-parent="Settings"] .nk-integ-field input,
+html.mk-theme-dark body[data-parent="Settings"] .nk-integ-field textarea {
+	background: var(--mk-settings-card, #1c2330);
+	color: var(--mk-settings-text, #f8fafc);
+	border-color: var(--mk-settings-border, rgba(255, 255, 255, 0.1));
+}
+
+html[data-theme="dark"] body[data-parent="Settings"] .nk-integ-stat,
+html.mk-theme-dark body[data-parent="Settings"] .nk-integ-stat {
+	background: rgba(255, 255, 255, 0.04);
+	border-color: rgba(255, 255, 255, 0.08);
+}
+
+html[data-theme="dark"] body[data-parent="Settings"] .nk-integ-advanced,
+html.mk-theme-dark body[data-parent="Settings"] .nk-integ-advanced {
+	background: rgba(255, 255, 255, 0.03);
+	border-color: rgba(255, 255, 255, 0.08);
+}
+
+/* Chip picker — dark theme */
+html[data-theme="dark"] body[data-parent="Settings"] .nk-integ-tagpicker__selected,
+html.mk-theme-dark body[data-parent="Settings"] .nk-integ-tagpicker__selected {
+	background: rgba(255, 255, 255, 0.03);
+	border-color: rgba(255, 255, 255, 0.12);
+}
+
+html[data-theme="dark"] body[data-parent="Settings"] .nk-integ-tagpicker__selected.is-drop,
+html.mk-theme-dark body[data-parent="Settings"] .nk-integ-tagpicker__selected.is-drop {
+	background: rgba(15, 98, 254, 0.16);
+	border-color: rgba(15, 98, 254, 0.5);
+}
+
+/* Ô chọn tag của slot QR — dark theme */
+html[data-theme="dark"] body[data-parent="Settings"] .nk-integ-class-slot__tags,
+html.mk-theme-dark body[data-parent="Settings"] .nk-integ-class-slot__tags {
+	background: rgba(255, 255, 255, 0.03);
+	border-color: rgba(255, 255, 255, 0.14);
+}
+
+html[data-theme="dark"] body[data-parent="Settings"] .nk-integ-class-slot__tags .nk-integ-field__hint,
+html.mk-theme-dark body[data-parent="Settings"] .nk-integ-class-slot__tags .nk-integ-field__hint {
+	color: var(--mk-settings-text, #f8fafc);
+	opacity: 0.7;
+}
+
+html[data-theme="dark"] body[data-parent="Settings"] .nk-integ-class-slot__tagbtn,
+html.mk-theme-dark body[data-parent="Settings"] .nk-integ-class-slot__tagbtn {
+	background: var(--mk-settings-card, #1c2330);
+	color: var(--mk-settings-text, #f8fafc);
+	border-color: rgba(255, 255, 255, 0.16);
+}
+
+html[data-theme="dark"] body[data-parent="Settings"] .nk-integ-class-slot__tagbtn:hover,
+html.mk-theme-dark body[data-parent="Settings"] .nk-integ-class-slot__tagbtn:hover {
+	background: rgba(255, 255, 255, 0.07);
+	border-color: rgba(255, 255, 255, 0.28);
+}
+
+html[data-theme="dark"] body[data-parent="Settings"] .nk-integ-tagpicker--slot,
+html.mk-theme-dark body[data-parent="Settings"] .nk-integ-tagpicker--slot {
+	background: rgba(255, 255, 255, 0.03);
+	border-color: rgba(255, 255, 255, 0.14);
+}
+
+html[data-theme="dark"] body[data-parent="Settings"] .nk-integ-tagpicker__chip,
+html.mk-theme-dark body[data-parent="Settings"] .nk-integ-tagpicker__chip,
+html[data-theme="dark"] body[data-parent="Settings"] .nk-integ-tagpicker__pill,
+html.mk-theme-dark body[data-parent="Settings"] .nk-integ-tagpicker__pill {
+	background: var(--mk-settings-card, #1c2330);
+	color: var(--mk-settings-text, #f8fafc);
+	border-color: rgba(255, 255, 255, 0.12);
+}
+
+html[data-theme="dark"] body[data-parent="Settings"] .nk-integ-tagpicker__chip:hover,
+html.mk-theme-dark body[data-parent="Settings"] .nk-integ-tagpicker__chip:hover,
+html[data-theme="dark"] body[data-parent="Settings"] .nk-integ-tagpicker__pill:hover,
+html.mk-theme-dark body[data-parent="Settings"] .nk-integ-tagpicker__pill:hover {
+	background: rgba(255, 255, 255, 0.07);
+	border-color: rgba(15, 98, 254, 0.45);
+}
+
+html[data-theme="dark"] body[data-parent="Settings"] .nk-integ-tagpicker__pill.is-on,
+html.mk-theme-dark body[data-parent="Settings"] .nk-integ-tagpicker__pill.is-on {
+	background: rgba(15, 98, 254, 0.2);
+	border-color: rgba(15, 98, 254, 0.6);
+	color: #86efac;
+}
+
+html[data-theme="dark"] body[data-parent="Settings"] .nk-integ-tagpicker__search,
+html.mk-theme-dark body[data-parent="Settings"] .nk-integ-tagpicker__search {
+	background: var(--mk-settings-card, #1c2330);
+	color: var(--mk-settings-text, #f8fafc);
+	border-color: rgba(255, 255, 255, 0.12);
+}
+
+/* Zalo OA connection card */
+body[data-parent="Settings"] .nk-integ-card--zalo_oa .nk-integ-callout {
+	border-color: rgba(0, 104, 255, 0.22);
+	background: linear-gradient(180deg, rgba(0, 104, 255, 0.08), rgba(0, 104, 255, 0.03));
+}
+
+body[data-parent="Settings"] .nk-integ-zalo-meta {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	margin: 4px 0 14px;
+}
+
+body[data-parent="Settings"] .nk-integ-zalo-expiry {
+	margin: 0;
+	font-size: 12px;
+	color: var(--mk-settings-muted, rgba(15, 23, 42, 0.58));
+}
+
+body[data-parent="Settings"] .nk-integ-zalo-callback input[readonly] {
+	font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+	font-size: 12px;
+	cursor: text;
+	background: rgba(15, 23, 42, 0.03);
+}
+
+body[data-parent="Settings"] .nk-integ-copy-row {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+}
+
+body[data-parent="Settings"] .nk-integ-copy-row input {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+body[data-parent="Settings"] .nk-integ-copy-row .nk-integ-copy-callback {
+	flex: 0 0 auto;
+	white-space: nowrap;
+}
+
+body[data-parent="Settings"] .nk-integ-chip--muted {
+	opacity: 0.55;
+}
+
+body[data-parent="Settings"] .mk-settings-btn--zalo {
+	background: #0068ff;
+	border-color: #0052cc;
+	color: #fff;
+}
+
+body[data-parent="Settings"] .mk-settings-btn--zalo:hover {
+	background: #0052cc;
+	color: #fff;
+}
+
+body[data-parent="Settings"] .mk-settings-btn--zalo.is-busy {
+	opacity: 0.7;
+	cursor: wait;
+}
+
+body[data-parent="Settings"] .nk-integ-actions {
+	flex-wrap: wrap;
+	gap: 10px;
+}
+
+/* MISA — bảng ánh xạ kho CRM → kho MISA */
+body[data-parent="Settings"] .nk-integ-whmap {
+	margin: 12px 0 4px;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+body[data-parent="Settings"] .nk-integ-whmap__toolbar {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+body[data-parent="Settings"] .nk-integ-whmap__empty,
+body[data-parent="Settings"] .nk-integ-whmap__hint {
+	margin: 0;
+	font-size: 12px;
+	color: var(--mk-settings-muted, rgba(15, 23, 42, 0.58));
+}
+
+body[data-parent="Settings"] .nk-integ-whmap__table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 13px;
+}
+
+body[data-parent="Settings"] .nk-integ-whmap__table th {
+	text-align: left;
+	font-size: 11px;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	color: var(--mk-settings-muted, rgba(15, 23, 42, 0.58));
+	padding: 6px 8px;
+	border-bottom: 1px solid rgba(15, 23, 42, 0.1);
+}
+
+body[data-parent="Settings"] .nk-integ-whmap__table td {
+	padding: 8px;
+	border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+	vertical-align: top;
+}
+
+body[data-parent="Settings"] .nk-integ-whmap__code {
+	font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+body[data-parent="Settings"] .nk-integ-whmap__input {
+	width: 100%;
+	min-width: 130px;
+	padding: 6px 8px;
+	border-radius: 8px;
+	border: 1px solid rgba(15, 23, 42, 0.14);
+	font-size: 13px;
+}
+
+body[data-parent="Settings"] .nk-integ-whmap__status span {
+	display: inline-block;
+	font-size: 12px;
+	font-weight: 600;
+}
+
+body[data-parent="Settings"] .nk-integ-whmap__status.is-ok span {
+	color: #166534;
+}
+
+body[data-parent="Settings"] .nk-integ-whmap__status.is-warn span {
+	color: #b45309;
+}
+
+body[data-parent="Settings"] .nk-integ-whmap__status.is-error span {
+	color: #b91c1c;
+}
+
+body[data-parent="Settings"] .nk-integ-whmap__row-warn {
+	margin: 4px 0 0;
+	font-size: 11px;
+	line-height: 1.45;
+	color: var(--mk-settings-muted, rgba(15, 23, 42, 0.58));
+	max-width: 280px;
+}
+
+body[data-parent="Settings"] .nk-integ-whmap__actions {
+	white-space: nowrap;
+	display: flex;
+	gap: 6px;
+}
+

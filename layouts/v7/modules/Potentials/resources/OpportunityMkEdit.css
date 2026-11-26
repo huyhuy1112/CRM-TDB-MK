@@ -1,0 +1,2217 @@
+/**
+ * Potentials Create Opportunity — premium SALES workspace (content area only).
+ * Scope: body[data-module="Potentials"][data-view="Edit"][data-app="SALES"]
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+:root {
+	--mk-opp-yellow: #0F62FE;
+	--mk-opp-navy: #40627E;
+	--mk-opp-surface: #F7F9FB;
+	--mk-opp-surface-dim: #D8DADC;
+	--mk-opp-white: #FFFFFF;
+	--mk-opp-text: #1a2834;
+	--mk-opp-muted: #64748b;
+	--mk-opp-border: rgba(64, 98, 126, 0.14);
+	--mk-opp-radius: 16px;
+	--mk-opp-radius-sm: 10px;
+	--mk-opp-shadow: 0 8px 32px rgba(26, 40, 52, 0.08);
+	--mk-opp-shadow-lg: 0 20px 48px rgba(26, 40, 52, 0.12);
+	--mk-opp-font: 'Inter', system-ui, -apple-system, sans-serif;
+	--mk-opp-display: 'Space Grotesk', 'Inter', sans-serif;
+	--mk-dash-sidebar-w: 256px;
+	--mk-dash-topbar-h: 64px;
+}
+
+/* ========== Split shell ========== */
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] #mk-dash-split-root.mk-dash-split-root {
+	position: relative;
+	display: block;
+	min-height: 0;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-app-shell {
+	margin-left: var(--mk-dash-sidebar-w);
+	width: calc(100% - var(--mk-dash-sidebar-w));
+	max-width: calc(100% - var(--mk-dash-sidebar-w));
+	min-height: 100vh;
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: column;
+	background: var(--mk-opp-surface);
+	padding-top: var(--mk-dash-topbar-h);
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-topbar {
+	height: 0;
+	margin: 0;
+	padding: 0;
+	overflow: visible;
+	flex-shrink: 0;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-topbar .mk-dash-app-topbar {
+	position: fixed;
+	top: 0;
+	left: var(--mk-dash-sidebar-w);
+	right: 0;
+	width: auto;
+	min-height: var(--mk-dash-topbar-h);
+	height: var(--mk-dash-topbar-h);
+	z-index: 1030;
+	box-sizing: border-box;
+	border: none !important;
+	border-bottom: 1px solid var(--mk-opp-border) !important;
+	border-radius: 0;
+	box-shadow: none;
+	background: var(--mk-opp-white) !important;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] #page,
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] #page.container-fluid {
+	padding-top: 0 !important;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-dash-main.mk-opportunity-edit-main {
+	width: 100%;
+	max-width: none;
+	min-width: 0;
+	background:
+		radial-gradient(900px 420px at 8% -10%, rgba(15, 98, 254, 0.12), transparent 55%),
+		radial-gradient(700px 380px at 100% 0%, rgba(64, 98, 126, 0.1), transparent 50%),
+		linear-gradient(165deg, #f3f7f5 0%, #eef3f0 45%, #f5f3ee 100%);
+	box-sizing: border-box;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .main-container.mk-opportunity-edit-page {
+	width: 100%;
+	max-width: none;
+	margin: 0 !important;
+	padding: 0 !important;
+	background: transparent;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .editViewPageDiv.mk-opportunity-edit-inner {
+	padding: 0 !important;
+	margin: 0 !important;
+	background: transparent;
+	border: none;
+}
+
+/* ========== Workspace ========== */
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-create {
+	font-family: var(--mk-opp-font);
+	color: var(--mk-opp-text);
+	padding: 0;
+	width: 100%;
+	max-width: none;
+	margin: 0;
+	box-sizing: border-box;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-create-body,
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-create-body--edit,
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-create-body--solo {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 0;
+	align-items: start;
+	max-width: 920px;
+	margin: 0 auto;
+	box-sizing: border-box;
+	padding: 0 20px 48px;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-aside {
+	display: none !important;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-create-main {
+	min-width: 0;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-form-host form#EditView,
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-form-host .editViewContents,
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-form-host [name="editContent"] {
+	width: 100%;
+	max-width: none;
+	margin-left: 0;
+	margin-right: 0;
+	box-sizing: border-box;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-hide-legacy,
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] #mkOppFormHost #modnavigator,
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] #mkOppFormHost .editViewModNavigator {
+	display: none !important;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-form-host .mk-opp-form-container {
+	background: transparent !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	border: none !important;
+	box-shadow: none !important;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-form-host .editViewPageDiv,
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-form-host .content-area {
+	padding: 0 !important;
+	width: 100% !important;
+	max-width: 100% !important;
+}
+
+/* ========== Page header (create) ========== */
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-page-head {
+	margin-bottom: 20px;
+	padding: 22px 28px;
+	max-width: 920px;
+	margin-left: auto;
+	margin-right: auto;
+	border-radius: 18px;
+	background: linear-gradient(135deg, rgba(255,255,255,0.96) 0%, rgba(236, 253, 245, 0.9) 100%);
+	border: 1px solid var(--mk-opp-border);
+	box-shadow: var(--mk-opp-shadow);
+	position: relative;
+	overflow: hidden;
+}
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-page-head::before {
+	content: '';
+	position: absolute;
+	left: 0;
+	top: 0;
+	bottom: 0;
+	width: 5px;
+	background: linear-gradient(180deg, #0f62fe, #40627e);
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-page-head__crumb {
+	font-size: 12px;
+	color: var(--mk-opp-muted);
+	margin-bottom: 12px;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-page-head__crumb a {
+	color: var(--mk-opp-navy);
+	text-decoration: none;
+	font-weight: 500;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-page-head__crumb span {
+	margin: 0 6px;
+	opacity: 0.5;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-page-head__row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 16px 24px;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-page-head__title {
+	margin: 0 0 6px;
+	font-family: var(--mk-opp-display);
+	font-size: 1.5rem;
+	font-weight: 700;
+	line-height: 1.2;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-page-head__sub {
+	margin: 0;
+	font-size: 13px;
+	color: var(--mk-opp-muted);
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-page-head__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	align-items: center;
+}
+
+/* Legacy hero (unused on simplified create) */
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-hero {
+	margin-bottom: 24px;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-hero__panel {
+	padding: 28px 32px 24px;
+	border-radius: var(--mk-opp-radius);
+	background:
+		radial-gradient(ellipse 80% 60% at 100% 0%, rgba(15, 98, 254, 0.14), transparent 55%),
+		radial-gradient(ellipse 60% 50% at 0% 100%, rgba(64, 98, 126, 0.07), transparent 50%),
+		var(--mk-opp-white);
+	border: 1px solid var(--mk-opp-border);
+	box-shadow: var(--mk-opp-shadow);
+	backdrop-filter: blur(12px);
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-hero__crumb {
+	font-size: 12px;
+	color: var(--mk-opp-muted);
+	margin-bottom: 16px;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-hero__crumb a {
+	color: var(--mk-opp-navy);
+	text-decoration: none;
+	font-weight: 500;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-hero__crumb-sep {
+	margin: 0 8px;
+	opacity: 0.5;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-hero__top {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 20px;
+	align-items: flex-start;
+	justify-content: space-between;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-hero__kicker {
+	margin: 0 0 6px;
+	font-size: 11px;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+	color: var(--mk-opp-navy);
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-hero__title {
+	font-family: var(--mk-opp-display);
+	font-size: clamp(1.5rem, 2.4vw, 2rem);
+	font-weight: 700;
+	letter-spacing: -0.02em;
+	margin: 0 0 8px;
+	line-height: 1.15;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-hero__subtitle {
+	margin: 0;
+	font-size: 14px;
+	color: var(--mk-opp-muted);
+	max-width: 52ch;
+	line-height: 1.5;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-hero__eyebrow {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-bottom: 8px;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-pill {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 4px 12px;
+	border-radius: 999px;
+	font-size: 11px;
+	font-weight: 600;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-pill--ai {
+	background: rgba(64, 98, 126, 0.1);
+	color: var(--mk-opp-navy);
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-pill--draft {
+	background: rgba(15, 98, 254, 0.18);
+	color: #7a5a12;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-pill__dot {
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background: var(--mk-opp-yellow);
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-pill__pulse {
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background: var(--mk-opp-navy);
+	animation: mkOppPulse 1.4s ease infinite;
+}
+
+@keyframes mkOppPulse {
+	0%, 100% { opacity: 0.4; transform: scale(0.9); }
+	50% { opacity: 1; transform: scale(1.1); }
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-hero__actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-health {
+	text-align: center;
+	padding: 6px 12px;
+	background: var(--mk-opp-surface);
+	border-radius: var(--mk-opp-radius-sm);
+	border: 1px solid var(--mk-opp-border);
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-health__label {
+	display: block;
+	font-size: 10px;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	color: var(--mk-opp-muted);
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-health__chip {
+	display: inline-block;
+	margin-top: 4px;
+	padding: 4px 12px;
+	border-radius: 999px;
+	font-size: 12px;
+	font-weight: 600;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-health__chip--warm {
+	background: rgba(15, 98, 254, 0.2);
+	color: #7a5a12;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-health__chip--good {
+	background: rgba(34, 197, 94, 0.15);
+	color: #15803d;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-health__chip--cool {
+	background: rgba(64, 98, 126, 0.12);
+	color: var(--mk-opp-navy);
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-owner {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 8px 14px;
+	background: var(--mk-opp-surface);
+	border-radius: var(--mk-opp-radius-sm);
+	border: 1px solid var(--mk-opp-border);
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-owner__avatar {
+	width: 36px;
+	height: 36px;
+	border-radius: 10px;
+	background: linear-gradient(135deg, var(--mk-opp-navy), #2d4a5e);
+	color: #fff;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-weight: 700;
+	font-size: 13px;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-owner__label {
+	display: block;
+	font-size: 10px;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	color: var(--mk-opp-muted);
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-owner__name {
+	font-size: 13px;
+	font-weight: 600;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-forecast-preview {
+	padding: 8px 16px;
+	border-radius: var(--mk-opp-radius-sm);
+	background: rgba(15, 98, 254, 0.12);
+	border: 1px solid rgba(15, 98, 254, 0.35);
+	min-width: 120px;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-forecast-preview__label {
+	display: block;
+	font-size: 10px;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	color: var(--mk-opp-muted);
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-forecast-preview__value {
+	font-family: var(--mk-opp-display);
+	font-size: 18px;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-forecast-preview__sub {
+	display: block;
+	font-size: 11px;
+	color: var(--mk-opp-muted);
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-forecast-preview[hidden] {
+	display: none !important;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	padding: 10px 18px;
+	border-radius: var(--mk-opp-radius-sm);
+	font-size: 13px;
+	font-weight: 600;
+	font-family: inherit;
+	border: none;
+	cursor: pointer;
+	transition: transform 0.15s ease, box-shadow 0.15s ease;
+	text-decoration: none;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-btn--primary {
+	background: var(--mk-opp-yellow);
+	color: var(--mk-opp-text);
+	box-shadow: 0 4px 16px rgba(15, 98, 254, 0.45);
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-btn--primary:hover {
+	transform: translateY(-1px);
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-btn--secondary {
+	background: var(--mk-opp-white);
+	color: var(--mk-opp-navy);
+	border: 1px solid var(--mk-opp-border);
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-btn--ghost {
+	background: transparent;
+	color: var(--mk-opp-navy);
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-btn--sm {
+	padding: 8px 14px;
+	font-size: 12px;
+}
+
+/* ========== Pipeline (in hero) ========== */
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-pipeline-wrap {
+	margin: 22px 0 0;
+	padding-top: 20px;
+	border-top: 1px solid var(--mk-opp-border);
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-pipeline-wrap[hidden] {
+	display: none !important;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-pipeline-wrap__head {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 12px 20px;
+	flex-wrap: wrap;
+	margin-bottom: 14px;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-pipeline-wrap__label {
+	margin: 0;
+	font-size: 11px;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.07em;
+	color: var(--mk-opp-muted);
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-pipeline-wrap__hint {
+	margin: 0;
+	font-size: 14px;
+	font-weight: 600;
+	color: var(--mk-opp-navy);
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-pipeline {
+	display: flex;
+	justify-content: space-between;
+	gap: 4px;
+	position: relative;
+	padding-top: 12px;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-pipeline__track {
+	position: absolute;
+	top: 22px;
+	left: 8%;
+	right: 8%;
+	height: 4px;
+	background: var(--mk-opp-surface-dim);
+	border-radius: 4px;
+	overflow: hidden;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-pipeline__fill {
+	display: block;
+	height: 100%;
+	width: 20%;
+	background: linear-gradient(90deg, var(--mk-opp-navy), var(--mk-opp-yellow));
+	border-radius: 4px;
+	transition: width 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-pipeline__stage {
+	flex: 1;
+	min-width: 0;
+	background: none;
+	border: none;
+	cursor: pointer;
+	padding: 8px 4px;
+	text-align: center;
+	font-family: inherit;
+	position: relative;
+	z-index: 1;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-pipeline__stage:hover {
+	transform: translateY(-2px);
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-pipeline__dot {
+	display: block;
+	width: 14px;
+	height: 14px;
+	margin: 0 auto 8px;
+	border-radius: 50%;
+	background: var(--mk-opp-white);
+	border: 2px solid var(--mk-opp-surface-dim);
+	transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-pipeline__stage.is-passed .mk-opp-pipeline__dot,
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-pipeline__stage.is-active .mk-opp-pipeline__dot {
+	border-color: var(--mk-opp-navy);
+	background: var(--mk-opp-yellow);
+	box-shadow: 0 0 0 4px rgba(15, 98, 254, 0.25);
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-pipeline__name {
+	display: block;
+	font-size: 11px;
+	font-weight: 600;
+	color: var(--mk-opp-muted);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-pipeline__stage.is-active .mk-opp-pipeline__name {
+	color: var(--mk-opp-text);
+}
+
+/* Legacy virtual panel hidden */
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-create__layout,
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-create__insights,
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-float-bar {
+	display: none !important;
+}
+
+/* ========== Aside: quick tips + sales stage guide (colored cards) ========== */
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-aside {
+	display: flex !important;
+	flex-direction: column;
+	gap: 14px;
+	position: sticky;
+	top: calc(var(--mk-dash-topbar-h) + 16px);
+	max-height: calc(100vh - var(--mk-dash-topbar-h) - 48px);
+	overflow-y: auto;
+	padding-right: 2px;
+	font-family: var(--mk-opp-font) !important;
+	box-sizing: border-box;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-aside-card {
+	display: block !important;
+	border-radius: 14px !important;
+	overflow: hidden !important;
+	background: var(--mk-opp-white) !important;
+	box-shadow: 0 4px 16px rgba(26, 40, 52, 0.08) !important;
+	box-sizing: border-box;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-aside-card--tips {
+	border: 1px solid rgba(15, 98, 254, 0.55) !important;
+	box-shadow: 0 4px 18px rgba(15, 98, 254, 0.12) !important;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-aside-card--stages {
+	border: 1px solid rgba(64, 98, 126, 0.28) !important;
+	box-shadow: 0 4px 18px rgba(64, 98, 126, 0.1) !important;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-aside-card__head {
+	display: flex !important;
+	align-items: center;
+	gap: 10px;
+	padding: 14px 16px !important;
+	border-bottom: 1px solid var(--mk-opp-border) !important;
+	margin: 0 !important;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-aside-card--tips .mk-opp-aside-card__head {
+	background: linear-gradient(135deg, #ecfdf3 0%, #dcfce7 100%) !important;
+	border-bottom-color: rgba(15, 98, 254, 0.35) !important;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-aside-card--stages .mk-opp-aside-card__head {
+	background: linear-gradient(135deg, #f0f4f8 0%, #e2eaf2 100%) !important;
+	border-bottom-color: rgba(64, 98, 126, 0.2) !important;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-aside-card__icon {
+	flex: 0 0 auto;
+	width: 36px !important;
+	height: 36px !important;
+	border-radius: 10px !important;
+	display: inline-flex !important;
+	align-items: center;
+	justify-content: center;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-aside-card__icon--tips {
+	background: var(--mk-opp-yellow) !important;
+	color: #6d4d00 !important;
+	box-shadow: 0 4px 10px rgba(15, 98, 254, 0.35);
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-aside-card__icon--stages {
+	background: var(--mk-opp-navy) !important;
+	color: #fff !important;
+	box-shadow: 0 4px 10px rgba(64, 98, 126, 0.28);
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-aside-card__title {
+	margin: 0 !important;
+	padding: 0 !important;
+	font-size: 12px !important;
+	font-weight: 700 !important;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	line-height: 1.2;
+	border: none !important;
+	background: transparent !important;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-aside-card--tips .mk-opp-aside-card__title {
+	color: #071A3D !important;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-aside-card--stages .mk-opp-aside-card__title {
+	color: var(--mk-opp-navy) !important;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-aside-card__body {
+	display: block !important;
+	padding: 14px 16px 16px !important;
+	margin: 0 !important;
+	background: #fff !important;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-aside-card__text {
+	display: block !important;
+	margin: 0 0 10px !important;
+	padding: 0 !important;
+	font-size: 14px !important;
+	font-weight: 400 !important;
+	line-height: 1.6 !important;
+	color: #334155 !important;
+	font-family: var(--mk-opp-font) !important;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-aside-card__text:last-child {
+	margin-bottom: 0 !important;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-aside-card__text--muted {
+	font-size: 13px !important;
+	color: var(--mk-opp-muted) !important;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-aside-card__text strong {
+	font-weight: 600 !important;
+	color: var(--mk-opp-text) !important;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-stage-guide {
+	list-style: none !important;
+	margin: 0 !important;
+	padding: 12px 12px 14px !important;
+	display: flex !important;
+	flex-direction: column;
+	gap: 8px;
+	background: #fff !important;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-stage-guide__item {
+	display: flex !important;
+	flex-direction: row;
+	align-items: flex-start;
+	gap: 10px;
+	padding: 10px 12px !important;
+	margin: 0 !important;
+	border-radius: 10px !important;
+	border: 1px solid transparent !important;
+	list-style: none !important;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-stage-guide__badge {
+	display: inline-block !important;
+	flex: 0 0 auto;
+	min-width: 52px;
+	padding: 5px 10px !important;
+	border-radius: 999px !important;
+	font-size: 10px !important;
+	font-weight: 700 !important;
+	text-align: center;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	line-height: 1.2;
+	white-space: nowrap;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-stage-guide__desc {
+	display: block !important;
+	flex: 1 1 auto;
+	min-width: 0;
+	font-size: 13px !important;
+	font-weight: 400 !important;
+	line-height: 1.5 !important;
+	color: #475569 !important;
+	margin: 0 !important;
+	padding: 2px 0 0 !important;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-stage-guide__stage {
+	display: inline !important;
+	font-weight: 600 !important;
+	color: var(--mk-opp-text) !important;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-stage-guide__sep,
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-stage-guide__hint {
+	display: inline !important;
+	font-weight: 400 !important;
+	color: #64748b !important;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-stage-guide__item--early {
+	background: #f8fafc !important;
+	border-color: #e2e8f0 !important;
+}
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-stage-guide__item--early .mk-opp-stage-guide__badge {
+	background: #f1f5f9 !important;
+	color: #475569 !important;
+	border: 1px solid #cbd5e1 !important;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-stage-guide__item--qualify {
+	background: #eff6ff !important;
+	border-color: #bfdbfe !important;
+}
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-stage-guide__item--qualify .mk-opp-stage-guide__badge {
+	background: #dbeafe !important;
+	color: #1d4ed8 !important;
+	border: 1px solid #93c5fd !important;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-stage-guide__item--mid {
+	background: #ecfdf3 !important;
+	border-color: #bbf7d0 !important;
+}
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-stage-guide__item--mid .mk-opp-stage-guide__badge {
+	background: #dcfce7 !important;
+	color: #b45309 !important;
+	border: 1px solid #4C8DFF !important;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-stage-guide__item--won {
+	background: #f0fdf4 !important;
+	border-color: #bbf7d0 !important;
+}
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-stage-guide__item--won .mk-opp-stage-guide__badge {
+	background: #dcfce7 !important;
+	color: #166534 !important;
+	border: 1px solid #86efac !important;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-stage-guide__item--lost {
+	background: #fef2f2 !important;
+	border-color: #fecaca !important;
+}
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-stage-guide__item--lost .mk-opp-stage-guide__badge {
+	background: #fee2e2 !important;
+	color: #b91c1c !important;
+	border: 1px solid #fca5a5 !important;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-create__insights {
+	position: sticky;
+	top: calc(var(--mk-dash-topbar-h) + 16px);
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	max-height: calc(100vh - var(--mk-dash-topbar-h) - 48px);
+	overflow-y: auto;
+	padding-right: 4px;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-insight-card {
+	padding: 18px 20px;
+	border-radius: var(--mk-opp-radius);
+	background: var(--mk-opp-white);
+	border: 1px solid var(--mk-opp-border);
+	box-shadow: var(--mk-opp-shadow);
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-insight-card--hero {
+	background:
+		linear-gradient(160deg, rgba(15, 98, 254, 0.08), transparent 45%),
+		var(--mk-opp-white);
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-insight-card__title {
+	margin: 0 0 12px;
+	font-family: var(--mk-opp-display);
+	font-size: 14px;
+	font-weight: 600;
+	color: var(--mk-opp-navy);
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-insight-card__hint {
+	margin: 8px 0 0;
+	font-size: 12px;
+	color: var(--mk-opp-muted);
+	line-height: 1.4;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-gauge {
+	position: relative;
+	text-align: center;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-gauge__svg {
+	width: 100%;
+	max-width: 160px;
+	margin: 0 auto;
+	display: block;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-gauge__track {
+	fill: none;
+	stroke: var(--mk-opp-surface-dim);
+	stroke-width: 8;
+	stroke-linecap: round;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-gauge__fill {
+	fill: none;
+	stroke: var(--mk-opp-yellow);
+	stroke-width: 8;
+	stroke-linecap: round;
+	stroke-dasharray: 157;
+	stroke-dashoffset: 157;
+	transition: stroke-dashoffset 0.5s ease;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-gauge__value {
+	display: block;
+	font-family: var(--mk-opp-display);
+	font-size: 28px;
+	font-weight: 700;
+	margin-top: -8px;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-insight-metric {
+	margin: 0;
+	font-family: var(--mk-opp-display);
+	font-size: 24px;
+	font-weight: 700;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-rec-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-rec {
+	display: flex;
+	gap: 10px;
+	align-items: flex-start;
+	font-size: 13px;
+	color: var(--mk-opp-muted);
+	padding: 10px 12px;
+	border-radius: var(--mk-opp-radius-sm);
+	background: var(--mk-opp-surface);
+	border: 1px solid var(--mk-opp-border);
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-rec--done {
+	color: var(--mk-opp-text);
+	border-color: rgba(15, 98, 254, 0.35);
+	background: rgba(15, 98, 254, 0.08);
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-rec__icon {
+	color: var(--mk-opp-navy);
+	font-weight: 700;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-risk__bar {
+	display: block;
+	height: 8px;
+	background: var(--mk-opp-surface);
+	border-radius: 4px;
+	overflow: hidden;
+	margin-bottom: 8px;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-risk__fill {
+	display: block;
+	height: 100%;
+	width: 50%;
+	background: linear-gradient(90deg, var(--mk-opp-yellow), #e85d4c);
+	border-radius: 4px;
+	transition: width 0.4s ease;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-risk__label {
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--mk-opp-navy);
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-action-chips {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-action-chip {
+	padding: 8px 12px;
+	border-radius: 999px;
+	border: 1px solid var(--mk-opp-border);
+	background: var(--mk-opp-surface);
+	font-size: 12px;
+	font-weight: 600;
+	color: var(--mk-opp-navy);
+	cursor: not-allowed;
+	opacity: 0.7;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-timeline {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-timeline__item {
+	display: grid;
+	grid-template-columns: 12px 1fr auto;
+	gap: 10px;
+	align-items: start;
+	padding: 10px 0;
+	border-bottom: 1px solid var(--mk-opp-border);
+	font-size: 13px;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-timeline__item:last-child {
+	border-bottom: none;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-timeline__dot {
+	width: 10px;
+	height: 10px;
+	border-radius: 50%;
+	background: var(--mk-opp-surface-dim);
+	margin-top: 4px;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-timeline__item.is-active .mk-opp-timeline__dot {
+	background: var(--mk-opp-yellow);
+	box-shadow: 0 0 0 3px rgba(15, 98, 254, 0.35);
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-timeline__item time {
+	font-size: 11px;
+	color: var(--mk-opp-muted);
+}
+
+/* ========== Form blocks — Project Task–style (wide, label above field) ========== */
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-form-host .mk-opp-block {
+	margin-bottom: 28px;
+	padding: 28px 32px 32px;
+	border-radius: 18px;
+	background: var(--mk-opp-white);
+	border: 1px solid #e2e8f0;
+	box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.04);
+	width: 100%;
+	box-sizing: border-box;
+	position: relative;
+	overflow: hidden;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-form-host .mk-opp-block::before {
+	content: "";
+	position: absolute;
+	left: 0;
+	top: 0;
+	bottom: 0;
+	width: 4px;
+	background: linear-gradient(180deg, var(--mk-opp-yellow) 0%, var(--mk-opp-navy) 100%);
+	border-radius: 18px 0 0 18px;
+	opacity: 0.95;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-form-host .mk-opp-block .fieldBlockHeader,
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-form-host .mk-opp-block .mk-opp-block__header {
+	display: block !important;
+	font-family: var(--mk-opp-display);
+	font-size: 1.45rem;
+	font-weight: 700;
+	color: var(--mk-opp-navy);
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	margin: 0 0 28px 0 !important;
+	padding: 0 0 14px 10px !important;
+	border-bottom: 2px solid rgba(15, 98, 254, 0.45);
+	line-height: 1.3;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-form-host .mk-opp-block > table.table,
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-form-host .mk-opp-block > table.table-borderless {
+	display: block !important;
+	width: 100% !important;
+	margin: 0 !important;
+	border: none !important;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-form-host .mk-opp-block > table > tbody {
+	display: block !important;
+	width: 100%;
+}
+
+/* Each vtiger row → 2-column grid; label stacked above input */
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-form-host .mk-opp-block > table > tbody > tr {
+	display: grid !important;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	column-gap: 40px;
+	row-gap: 0;
+	width: 100%;
+	margin: 0 0 28px;
+	padding: 0;
+	border: none;
+	box-sizing: border-box;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-form-host .mk-opp-block > table > tbody > tr:last-child {
+	margin-bottom: 0;
+}
+
+/* Single full-width field (description, etc.) */
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-form-host .mk-opp-block > table > tbody > tr:has(> td.fieldValueWidth80),
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-form-host .mk-opp-block > table > tbody > tr:has(> td.fieldValue[colspan]) {
+	grid-template-columns: 1fr !important;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-form-host .mk-opp-block > table > tbody > tr:not(:has(> td.fieldLabel ~ td.fieldLabel)) {
+	grid-template-columns: 1fr !important;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-form-host .mk-opp-block td {
+	display: block !important;
+	width: 100% !important;
+	max-width: 100% !important;
+	padding: 0 !important;
+	margin: 0 !important;
+	border: none !important;
+	box-sizing: border-box;
+	float: none !important;
+	position: static !important;
+	vertical-align: top !important;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-form-host .mk-opp-block td:empty {
+	display: none !important;
+	height: 0 !important;
+	padding: 0 !important;
+	margin: 0 !important;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-form-host .mk-opp-block td.fieldLabel {
+	font-size: 14px !important;
+	font-weight: 600 !important;
+	color: #334155 !important;
+	line-height: 1.4;
+	padding: 0 0 10px !important;
+	text-align: left !important;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-form-host .mk-opp-block td.fieldValue {
+	padding: 0 0 4px !important;
+	min-width: 0;
+}
+
+/* Grid cell placement: col1 label row1, col1 value row2, col2 label row1, col2 value row2 */
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-form-host .mk-opp-block > table > tbody > tr > td.fieldLabel:nth-child(1) {
+	grid-column: 1;
+	grid-row: 1;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-form-host .mk-opp-block > table > tbody > tr > td.fieldValue:nth-child(2) {
+	grid-column: 1;
+	grid-row: 2;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-form-host .mk-opp-block > table > tbody > tr > td.fieldLabel:nth-child(3) {
+	grid-column: 2;
+	grid-row: 1;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-form-host .mk-opp-block > table > tbody > tr > td.fieldValue:nth-child(4) {
+	grid-column: 2;
+	grid-row: 2;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-form-host .mk-opp-block > table > tbody > tr:has(> td.fieldValueWidth80) > td.fieldLabel,
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-form-host .mk-opp-block > table > tbody > tr:not(:has(> td.fieldLabel ~ td.fieldLabel)) > td.fieldLabel {
+	grid-column: 1 !important;
+	grid-row: 1 !important;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-form-host .mk-opp-block > table > tbody > tr:has(> td.fieldValueWidth80) > td.fieldValue,
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-form-host .mk-opp-block > table > tbody > tr:not(:has(> td.fieldLabel ~ td.fieldLabel)) > td.fieldValue {
+	grid-column: 1 !important;
+	grid-row: 2 !important;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-form-host .mk-opp-block td.fieldValue > * {
+	max-width: 100%;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-form-host .mk-opp-block .referencefield-wrapper {
+	width: 100% !important;
+	max-width: 100% !important;
+	box-sizing: border-box;
+}
+
+/* Composite fields (amount $, reference search, date): one rounded box — no double rectangles */
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-form-host .mk-opp-block .input-group,
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-form-host .mk-opp-block .referencefield-wrapper .input-group {
+	display: flex !important;
+	align-items: center !important;
+	flex-wrap: nowrap;
+	width: 100% !important;
+	max-width: 100% !important;
+	margin: 0 !important;
+	border: 1px solid #e2e8f0 !important;
+	border-radius: 12px !important;
+	overflow: hidden;
+	background: #fafafa !important;
+	box-shadow: none !important;
+	box-sizing: border-box;
+	transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-form-host .mk-opp-block .input-group:focus-within,
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-form-host .mk-opp-block .referencefield-wrapper .input-group:focus-within {
+	border-color: var(--mk-opp-navy) !important;
+	box-shadow: 0 0 0 4px rgba(64, 98, 126, 0.1) !important;
+	background: #fff !important;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-form-host .mk-opp-block .input-group input,
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-form-host .mk-opp-block .input-group .form-control,
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-form-host .mk-opp-block .input-group .autoComplete,
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-form-host .mk-opp-block .input-group .currencyField,
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-form-host .mk-opp-block .input-group .dateField {
+	flex: 1 1 auto;
+	min-width: 0;
+	width: auto !important;
+	max-width: none !important;
+	height: 46px !important;
+	min-height: 46px !important;
+	margin: 0 !important;
+	padding: 0 14px !important;
+	border: none !important;
+	border-radius: 0 !important;
+	box-shadow: none !important;
+	background: transparent !important;
+	font-size: 15px !important;
+	line-height: 46px !important;
+	box-sizing: border-box !important;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-form-host .mk-opp-block .input-group .input-group-addon {
+	flex: 0 0 48px;
+	width: 48px;
+	min-width: 48px;
+	height: 46px !important;
+	min-height: 46px !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	border: none !important;
+	border-left: 1px solid #e2e8f0 !important;
+	border-radius: 0 !important;
+	background: #f1f5f9 !important;
+	display: flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	box-shadow: none !important;
+	line-height: 1 !important;
+	font-size: 15px !important;
+	font-weight: 600;
+	color: #64748b;
+	text-align: center;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-form-host .mk-opp-block .input-group .input-group-addon:first-child {
+	border-left: none !important;
+	border-right: 1px solid #e2e8f0 !important;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-form-host .mk-opp-block .input-group .input-group-addon .fa,
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-form-host .mk-opp-block .input-group .input-group-addon i {
+	display: block !important;
+	line-height: 1 !important;
+	margin: 0 !important;
+	font-size: 14px !important;
+	color: #64748b !important;
+	vertical-align: middle;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-form-host .mk-opp-block .input-group .input-group-addon.relatedPopup:hover,
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-form-host .mk-opp-block .input-group .input-group-addon.createReferenceRecord:hover {
+	background: var(--mk-opp-navy) !important;
+	color: #fff !important;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-form-host .mk-opp-block .input-group .clearReferenceSelection {
+	flex: 0 0 auto;
+	align-self: center;
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	margin: 0 4px;
+	padding: 0 10px;
+	height: 32px;
+	min-width: 28px;
+	border: none !important;
+	border-radius: 8px;
+	background: #e2e8f0;
+	color: #475569;
+	text-decoration: none;
+	line-height: 1;
+}
+
+/* Simple standalone inputs (text, select, textarea) */
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-form-host .mk-opp-block td.fieldValue > input.inputElement,
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-form-host .mk-opp-block td.fieldValue > select.inputElement,
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-form-host .mk-opp-block td.fieldValue > textarea.inputElement,
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-form-host .mk-opp-block td.fieldValue > .form-control {
+	width: 100% !important;
+	max-width: 100% !important;
+	min-height: 46px !important;
+	padding: 12px 16px !important;
+	border-radius: 12px !important;
+	border: 1px solid #e2e8f0 !important;
+	background: #fafafa !important;
+	font-size: 15px !important;
+	font-family: var(--mk-opp-font) !important;
+	box-sizing: border-box !important;
+	transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease !important;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-form-host .mk-opp-block td.fieldValue > textarea.inputElement,
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-form-host .mk-opp-block td.fieldValue > textarea.form-control {
+	min-height: 120px !important;
+	resize: vertical;
+}
+
+/* Select2 (single/multi): style outer container as the field; remove inner border to avoid double frames */
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-form-host .mk-opp-block td.fieldValue > .select2-container {
+	width: 100% !important;
+	max-width: 100% !important;
+	display: block !important;
+	position: relative;
+	box-sizing: border-box !important;
+	border: 1px solid #e2e8f0 !important;
+	border-radius: 12px !important;
+	background: #fafafa !important;
+	padding: 0 !important;
+	height: 46px !important;
+	min-height: 46px !important;
+	transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease !important;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-form-host .mk-opp-block td.fieldValue > .select2-container:hover {
+	background: #fff !important;
+	border-color: #cbd5e1 !important;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-form-host .mk-opp-block td.fieldValue > .select2-container.select2-container--focus,
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-form-host .mk-opp-block td.fieldValue > .select2-container:focus-within {
+	border-color: var(--mk-opp-navy) !important;
+	box-shadow: 0 0 0 4px rgba(64, 98, 126, 0.1) !important;
+	background: #fff !important;
+	outline: none !important;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-form-host .mk-opp-block .select2-container--default .select2-selection--single,
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-form-host .mk-opp-block .select2-container--default .select2-selection--multiple {
+	display: flex !important;
+	align-items: center !important;
+	height: 46px !important;
+	min-height: 46px !important;
+	padding: 0 36px 0 0 !important;
+	border-radius: 0 !important;
+	border: none !important;
+	background: transparent !important;
+	box-shadow: none !important;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-form-host .mk-opp-block .select2-container--default .select2-selection--single .select2-selection__rendered {
+	flex: 1 1 auto;
+	padding: 0 14px !important;
+	line-height: 46px !important;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-form-host .mk-opp-block .select2-container--default .select2-selection--single .select2-selection__arrow {
+	position: absolute !important;
+	top: 0 !important;
+	right: 0 !important;
+	bottom: 0 !important;
+	height: auto !important;
+	width: 36px !important;
+	display: flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-form-host .mk-opp-block .select2-container--default .select2-selection--single .select2-selection__arrow b {
+	margin-top: 0 !important;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-form-host .mk-opp-block td.fieldValue > input.inputElement:hover,
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-form-host .mk-opp-block td.fieldValue > select.inputElement:hover,
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-form-host .mk-opp-block td.fieldValue > textarea.inputElement:hover,
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-form-host .mk-opp-block .select2-container--default .select2-selection--single:hover {
+	background: #fff !important;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-form-host .mk-opp-block td.fieldValue > input.inputElement:focus,
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-form-host .mk-opp-block td.fieldValue > select.inputElement:focus,
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-form-host .mk-opp-block td.fieldValue > textarea.inputElement:focus,
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-form-host .mk-opp-block .select2-container--default.select2-container--focus .select2-selection--single {
+	background: #fff !important;
+	outline: none !important;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-form-host .mk-opp-block .select2-container {
+	width: 100% !important;
+	max-width: 100% !important;
+	display: block;
+	margin-bottom: 0;
+}
+
+/* No virtual chips/slider on create */
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-chips-wrap,
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-slider-wrap,
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-choice-row {
+	display: none !important;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-form-host .mk-opp-form-footer,
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-create-main .mk-opp-form-footer {
+	display: none !important;
+	margin: 32px auto 0;
+	padding: 28px 32px;
+	max-width: 1120px;
+	width: 100%;
+	box-sizing: border-box;
+	border: 1px solid rgba(15, 98, 254, 0.35);
+	border-radius: 18px;
+	background: linear-gradient(180deg, #ffffff 0%, #ecfdf3 100%);
+	box-shadow: 0 8px 28px rgba(64, 98, 126, 0.08);
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-form-host .mk-opp-form-footer .saveButton {
+	background: linear-gradient(135deg, var(--mk-opp-yellow) 0%, #0B3FB0 100%) !important;
+	border: none !important;
+	color: #1a2834 !important;
+	padding: 14px 32px !important;
+	font-size: 16px !important;
+	font-weight: 700 !important;
+	border-radius: 12px !important;
+	min-height: 48px;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-form-host .mk-opp-form-footer .cancelLink {
+	margin-left: 16px !important;
+	padding: 12px 22px !important;
+	border-radius: 12px !important;
+	border: 1px solid #e2e8f0 !important;
+	background: #fff !important;
+	font-weight: 600 !important;
+}
+
+/* Select2 v3 (vtiger default): single box + centered text & arrow */
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-form-host .mk-opp-block td.fieldValue > .select2-container .select2-choice,
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-form-host .mk-opp-block td.fieldValue > .select2-container .select2-choices {
+	display: flex !important;
+	align-items: center !important;
+	border: none !important;
+	border-radius: 0 !important;
+	background: transparent !important;
+	box-shadow: none !important;
+	height: 46px !important;
+	min-height: 46px !important;
+	line-height: normal !important;
+	padding: 0 40px 0 14px !important;
+	box-sizing: border-box !important;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-form-host .mk-opp-block td.fieldValue > .select2-container .select2-chosen,
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-form-host .mk-opp-block td.fieldValue > .select2-container .select2-choice > span:first-child {
+	display: block;
+	line-height: 46px !important;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-form-host .mk-opp-block td.fieldValue > .select2-container .select2-arrow {
+	position: absolute !important;
+	top: 0 !important;
+	right: 0 !important;
+	bottom: 0 !important;
+	width: 40px !important;
+	height: auto !important;
+	border: none !important;
+	background: transparent !important;
+	display: flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-form-host .mk-opp-block td.fieldValue > .select2-container .select2-arrow b {
+	position: static !important;
+	display: block !important;
+	margin: 0 auto !important;
+	background-position: center center !important;
+}
+
+/* Date field calendar addon */
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-form-host .mk-opp-block .input-group.inputElement .input-group-addon,
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-form-host .mk-opp-block .input-group:has(.dateField) .input-group-addon {
+	border-left: 1px solid #e2e8f0 !important;
+}
+
+/* Float bar removed on simplified create */
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-float-bar {
+	display: none !important;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-float-bar.is-elevated {
+	transform: translateY(-2px);
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-float-bar__status {
+	font-size: 12px;
+	color: var(--mk-opp-muted);
+	font-weight: 500;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-float-bar__right {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	flex-wrap: wrap;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-float-bar__keys {
+	font-size: 11px;
+	color: var(--mk-opp-muted);
+	margin-right: 8px;
+}
+
+body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-float-bar__keys kbd {
+	padding: 2px 5px;
+	border-radius: 4px;
+	background: var(--mk-opp-surface);
+	border: 1px solid var(--mk-opp-border);
+	font-size: 10px;
+}
+
+/* ========== Responsive ========== */
+@media (max-width: 1280px) {
+	body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-create-body {
+		grid-template-columns: 1fr;
+	}
+	body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-aside {
+		display: none !important;
+	}
+}
+
+@media (max-width: 900px) {
+	body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-create {
+		padding: 16px 16px 48px;
+	}
+
+	body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-form-host .mk-opp-block > table > tbody > tr {
+		grid-template-columns: 1fr !important;
+	}
+
+	body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-form-host .mk-opp-block > table > tbody > tr > td.fieldLabel:nth-child(3),
+	body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-form-host .mk-opp-block > table > tbody > tr > td.fieldValue:nth-child(4) {
+		grid-column: 1 !important;
+	}
+
+	body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-form-host .mk-opp-block > table > tbody > tr > td.fieldLabel:nth-child(3) {
+		grid-row: 3 !important;
+	}
+
+	body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-form-host .mk-opp-block > table > tbody > tr > td.fieldValue:nth-child(4) {
+		grid-row: 4 !important;
+	}
+	body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-choice-row--3,
+	body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-choice-row--4 {
+		grid-template-columns: 1fr 1fr;
+	}
+	body[data-module="Potentials"][data-view="Edit"][data-app="SALES"] .mk-opp-float-bar {
+		left: 16px;
+		right: 16px;
+		flex-direction: column;
+		align-items: stretch;
+	}
+}
+
+/* Hidden stock noise — class + native :has() so fields stay gone even if JS races */
+body[data-module="Potentials"][data-view="Edit"] .mk-opp-hide-field,
+body[data-module="Potentials"][data-view="Edit"] .mk-opp-hide-block,
+body[data-module="Potentials"][data-view="Edit"] .mk-opp-hide-legacy {
+	display: none !important;
+	height: 0 !important;
+	overflow: hidden !important;
+	padding: 0 !important;
+	margin: 0 !important;
+	border: 0 !important;
+}
+
+/* Hide stock CRM fields by input name (Create/Edit Opp slim form) */
+body[data-module="Potentials"][data-view="Edit"] #mkOppFormHost td.fieldValue:has([name="amount"]),
+body[data-module="Potentials"][data-view="Edit"] #mkOppFormHost td.fieldLabel:has(+ td.fieldValue [name="amount"]),
+body[data-module="Potentials"][data-view="Edit"] #mkOppFormHost td.fieldValue:has([name="opportunity_type"]),
+body[data-module="Potentials"][data-view="Edit"] #mkOppFormHost td.fieldLabel:has(+ td.fieldValue [name="opportunity_type"]),
+body[data-module="Potentials"][data-view="Edit"] #mkOppFormHost td.fieldValue:has([name="closingdate"]),
+body[data-module="Potentials"][data-view="Edit"] #mkOppFormHost td.fieldLabel:has(+ td.fieldValue [name="closingdate"]),
+body[data-module="Potentials"][data-view="Edit"] #mkOppFormHost td.fieldValue:has([name="leadsource"]),
+body[data-module="Potentials"][data-view="Edit"] #mkOppFormHost td.fieldLabel:has(+ td.fieldValue [name="leadsource"]),
+body[data-module="Potentials"][data-view="Edit"] #mkOppFormHost td.fieldValue:has([name="nextstep"]),
+body[data-module="Potentials"][data-view="Edit"] #mkOppFormHost td.fieldLabel:has(+ td.fieldValue [name="nextstep"]),
+body[data-module="Potentials"][data-view="Edit"] #mkOppFormHost td.fieldValue:has([name="sales_stage"]),
+body[data-module="Potentials"][data-view="Edit"] #mkOppFormHost td.fieldLabel:has(+ td.fieldValue [name="sales_stage"]),
+body[data-module="Potentials"][data-view="Edit"] #mkOppFormHost td.fieldValue:has([name="campaignid"]),
+body[data-module="Potentials"][data-view="Edit"] #mkOppFormHost td.fieldLabel:has(+ td.fieldValue [name="campaignid"]),
+body[data-module="Potentials"][data-view="Edit"] #mkOppFormHost td.fieldValue:has([name="campaignid_display"]),
+body[data-module="Potentials"][data-view="Edit"] #mkOppFormHost td.fieldLabel:has(+ td.fieldValue [name="campaignid_display"]),
+body[data-module="Potentials"][data-view="Edit"] #mkOppFormHost td.fieldValue:has([name="probability"]),
+body[data-module="Potentials"][data-view="Edit"] #mkOppFormHost td.fieldLabel:has(+ td.fieldValue [name="probability"]),
+body[data-module="Potentials"][data-view="Edit"] #mkOppFormHost td.fieldValue:has([name="forecast_amount"]),
+body[data-module="Potentials"][data-view="Edit"] #mkOppFormHost td.fieldLabel:has(+ td.fieldValue [name="forecast_amount"]),
+body[data-module="Potentials"][data-view="Edit"] #mkOppFormHost td.fieldValue:has([name="order_category"]),
+body[data-module="Potentials"][data-view="Edit"] #mkOppFormHost td.fieldLabel:has(+ td.fieldValue [name="order_category"]),
+body[data-module="Potentials"][data-view="Edit"] #mkOppFormHost td.fieldValue:has([name="related_to"]),
+body[data-module="Potentials"][data-view="Edit"] #mkOppFormHost td.fieldLabel:has(+ td.fieldValue [name="related_to"]),
+body[data-module="Potentials"][data-view="Edit"] #mkOppFormHost td.fieldValue:has([name="related_to_display"]),
+body[data-module="Potentials"][data-view="Edit"] #mkOppFormHost td.fieldLabel:has(+ td.fieldValue [name="related_to_display"]),
+body[data-module="Potentials"][data-view="Edit"] #mkOppFormHost td.fieldValue:has([name="contact_id"]),
+body[data-module="Potentials"][data-view="Edit"] #mkOppFormHost td.fieldLabel:has(+ td.fieldValue [name="contact_id"]),
+body[data-module="Potentials"][data-view="Edit"] #mkOppFormHost td.fieldValue:has([name="contact_id_display"]),
+body[data-module="Potentials"][data-view="Edit"] #mkOppFormHost td.fieldLabel:has(+ td.fieldValue [name="contact_id_display"]),
+body[data-module="Potentials"][data-view="Edit"] #mkOppFormHost td.fieldValue:has([name="cf_859"]),
+body[data-module="Potentials"][data-view="Edit"] #mkOppFormHost td.fieldLabel:has(+ td.fieldValue [name="cf_859"]),
+body[data-module="Potentials"][data-view="Edit"] #mkOppFormHost td.fieldValue:has([name="description"]),
+body[data-module="Potentials"][data-view="Edit"] #mkOppFormHost td.fieldLabel:has(+ td.fieldValue [name="description"]),
+body[data-module="Potentials"][data-view="Edit"] #mkOppFormHost .fieldBlockContainer[data-block="LBL_CUSTOM_INFORMATION"],
+body[data-module="Potentials"][data-view="Edit"] #mkOppFormHost .fieldBlockContainer[data-block="LBL_DESCRIPTION_INFORMATION"] {
+	display: none !important;
+}
+
+/* Personal strip: Khu vực / SĐT / Địa chỉ in main Opp block */
+body[data-module="Potentials"][data-view="Edit"] #mkOppFormHost tr.mk-opp-personal-fields td.fieldLabel {
+	width: 16%;
+	vertical-align: middle;
+	padding-top: 12px;
+	padding-bottom: 12px;
+	font-weight: 600;
+	color: #334155;
+}
+body[data-module="Potentials"][data-view="Edit"] #mkOppFormHost tr.mk-opp-personal-fields td.fieldValue {
+	vertical-align: middle;
+	padding-top: 12px;
+	padding-bottom: 12px;
+}
+body[data-module="Potentials"][data-view="Edit"] #mkOppFormHost .mk-opp-personal-input {
+	width: 100%;
+	max-width: 100%;
+	box-sizing: border-box;
+}
+
+/* Merged opportunity + list extras inside one card */
+body[data-module="Potentials"][data-view="Edit"] .mk-opp-block--merged {
+	position: relative;
+	overflow: hidden;
+}
+body[data-module="Potentials"][data-view="Edit"] .mk-opp-block--merged::before {
+	content: '';
+	position: absolute;
+	left: 0;
+	top: 0;
+	bottom: 0;
+	width: 4px;
+	background: linear-gradient(180deg, #0f62fe 0%, #40627e 55%, #f59e0b 100%);
+	border-radius: 4px 0 0 4px;
+}
+body[data-module="Potentials"][data-view="Edit"] .mk-opp-block__badge {
+	display: inline-block;
+	width: 10px;
+	height: 10px;
+	border-radius: 999px;
+	margin-right: 8px;
+	background: linear-gradient(135deg, #0f62fe, #34d399);
+	box-shadow: 0 0 0 3px rgba(15, 98, 254, 0.18);
+	vertical-align: middle;
+}
+
+body[data-module="Potentials"][data-view="Edit"] .mk-opp-extras {
+	margin: 28px 0 0;
+	padding: 0;
+}
+body[data-module="Potentials"][data-view="Edit"] .mk-opp-extras__divider {
+	height: 1px;
+	margin: 0 0 22px;
+	background: linear-gradient(90deg, rgba(15, 98, 254, 0.4), rgba(64, 98, 126, 0.14), transparent);
+}
+body[data-module="Potentials"][data-view="Edit"] .mk-opp-extras__head {
+	margin-bottom: 18px;
+}
+body[data-module="Potentials"][data-view="Edit"] .mk-opp-extras__title {
+	margin: 0 0 6px;
+	font-family: var(--mk-opp-display);
+	font-size: 1.05rem;
+	font-weight: 700;
+	color: var(--mk-opp-navy);
+	letter-spacing: 0.02em;
+	text-transform: uppercase;
+}
+body[data-module="Potentials"][data-view="Edit"] .mk-opp-extras__hint {
+	margin: 0;
+	font-size: 13px;
+	color: var(--mk-opp-muted);
+}
+
+body[data-module="Potentials"][data-view="Edit"] .mk-opp-list-parity__grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	column-gap: 40px;
+	row-gap: 22px;
+	margin-bottom: 22px;
+}
+body[data-module="Potentials"][data-view="Edit"] .mk-opp-list-parity__field {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	min-width: 0;
+}
+body[data-module="Potentials"][data-view="Edit"] .mk-opp-list-parity__label,
+body[data-module="Potentials"][data-view="Edit"] .mk-opp-list-parity__tags-label {
+	display: block;
+	font-size: 14px;
+	font-weight: 600;
+	color: #334155;
+	line-height: 1.4;
+}
+body[data-module="Potentials"][data-view="Edit"] .mk-opp-list-parity__tags-label {
+	margin: 4px 0 12px;
+}
+body[data-module="Potentials"][data-view="Edit"] .mk-opp-list-parity__field .inputElement {
+	width: 100%;
+	box-sizing: border-box;
+	font-weight: 400;
+	font-size: 15px;
+	color: var(--mk-opp-text);
+	border-radius: 12px;
+	border: 1px solid #e2e8f0;
+	min-height: 46px;
+	padding: 12px 16px;
+	background: #fafafa;
+	transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+body[data-module="Potentials"][data-view="Edit"] .mk-opp-list-parity__field .inputElement:focus {
+	outline: none;
+	border-color: var(--mk-opp-navy);
+	background: #fff;
+	box-shadow: 0 0 0 4px rgba(64, 98, 126, 0.1);
+}
+body[data-module="Potentials"][data-view="Edit"] .mk-opp-tag-group {
+	margin-bottom: 16px;
+	padding: 14px 16px 16px;
+	border-radius: 14px;
+	background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+	border: 1px solid rgba(64, 98, 126, 0.1);
+	box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset;
+}
+body[data-module="Potentials"][data-view="Edit"] .mk-opp-tag-group__title {
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+	color: #64748b;
+	margin-bottom: 12px;
+}
+body[data-module="Potentials"][data-view="Edit"] .mk-opp-tag-group__chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+/* Chăm sóc / trạng thái — đúng 2 hàng, mỗi hàng scroll ngang nếu dài */
+body[data-module="Potentials"][data-view="Edit"] .mk-opp-tag-group[data-group="care"] .mk-opp-tag-group__chips,
+body[data-module="Potentials"][data-view="Edit"] .mk-opp-tag-group__chips--cols2,
+body[data-module="Potentials"][data-view="Edit"] .mk-opp-tag-group__chips--wrap,
+body[data-module="Potentials"][data-view="Edit"] .mk-opp-tag-group__chips--2rows {
+	display: flex;
+	flex-direction: column;
+	flex-wrap: nowrap;
+	gap: 8px;
+	align-items: stretch;
+	max-width: 100%;
+	min-width: 0;
+	overflow: visible;
+	padding: 0;
+}
+body[data-module="Potentials"][data-view="Edit"] .mk-opp-tag-group__row {
+	display: flex;
+	flex-wrap: nowrap;
+	gap: 8px;
+	align-items: center;
+	min-width: 0;
+	max-width: 100%;
+	overflow-x: auto;
+	overflow-y: hidden;
+	-webkit-overflow-scrolling: touch;
+	overscroll-behavior-x: contain;
+	scrollbar-width: thin;
+	scrollbar-color: #94a3b8 #f1f5f9;
+	padding: 2px 2px 8px;
+}
+body[data-module="Potentials"][data-view="Edit"] .mk-opp-tag-group__row::-webkit-scrollbar {
+	height: 8px;
+}
+body[data-module="Potentials"][data-view="Edit"] .mk-opp-tag-group__row::-webkit-scrollbar-track {
+	background: #f1f5f9;
+	border-radius: 999px;
+}
+body[data-module="Potentials"][data-view="Edit"] .mk-opp-tag-group__row::-webkit-scrollbar-thumb {
+	background: #94a3b8;
+	border-radius: 999px;
+}
+body[data-module="Potentials"][data-view="Edit"] .mk-opp-tag-group[data-group="care"] .mk-opp-tag-group__col,
+body[data-module="Potentials"][data-view="Edit"] .mk-opp-tag-group__chips--cols2 .mk-opp-tag-group__col {
+	display: contents;
+}
+body[data-module="Potentials"][data-view="Edit"] .mk-opp-tag-group[data-group="care"] .mk-opp-tag-chip,
+body[data-module="Potentials"][data-view="Edit"] .mk-opp-tag-group__chips--2rows .mk-opp-tag-chip,
+body[data-module="Potentials"][data-view="Edit"] .mk-opp-tag-group__row .mk-opp-tag-chip {
+	flex: 0 0 auto;
+	max-width: none;
+	white-space: nowrap;
+	padding: 6px 11px;
+	font-size: 12.5px;
+	line-height: 1.25;
+}
+@media (max-width: 720px) {
+	body[data-module="Potentials"][data-view="Edit"] .mk-opp-tag-group[data-group="care"] .mk-opp-tag-group__chips,
+	body[data-module="Potentials"][data-view="Edit"] .mk-opp-tag-group__chips--2rows {
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+		overflow: visible;
+	}
+}
+body[data-module="Potentials"][data-view="Edit"] .mk-opp-tag-chip {
+	appearance: none;
+	border: 1px solid #e2e8f0;
+	background: #fff;
+	color: #334155;
+	border-radius: 999px;
+	padding: 7px 12px;
+	font-size: 13px;
+	font-weight: 600;
+	line-height: 1.25;
+	cursor: pointer;
+	transition: transform 0.12s ease, box-shadow 0.15s ease, filter 0.15s ease, opacity 0.15s ease, border-color 0.15s ease;
+	opacity: 0.92;
+	filter: saturate(0.92);
+	box-shadow: 0 1px 1px rgba(15, 23, 42, 0.03);
+}
+body[data-module="Potentials"][data-view="Edit"] .mk-opp-tag-chip:hover {
+	opacity: 1;
+	filter: saturate(1);
+	transform: translateY(-1px);
+	box-shadow: 0 4px 10px rgba(15, 23, 42, 0.06);
+}
+body[data-module="Potentials"][data-view="Edit"] .mk-opp-tag-chip.is-on {
+	opacity: 1;
+	filter: saturate(1.05);
+	font-weight: 700;
+	box-shadow: 0 0 0 1px rgba(15, 98, 254, 0.12), 0 4px 12px rgba(15, 98, 254, 0.1);
+	transform: translateY(-1px);
+}
+
+@media (max-width: 720px) {
+	body[data-module="Potentials"][data-view="Edit"] .mk-opp-list-parity__grid {
+		grid-template-columns: 1fr;
+	}
+}
+
+/* Tag color template (aligned with Contacts / list mk-tag palette) */
+body[data-module="Potentials"][data-view="Edit"] .mk-opp-tag-chip.mk-tag--facebook { background: #dbeafe; border-color: #93c5fd; color: #1d4ed8; }
+body[data-module="Potentials"][data-view="Edit"] .mk-opp-tag-chip.mk-tag--tiktok { background: #fce7f3; border-color: #f9a8d4; color: #be185d; }
+body[data-module="Potentials"][data-view="Edit"] .mk-opp-tag-chip.mk-tag--zalo { background: #e0f2fe; border-color: #7dd3fc; color: #0369a1; }
+body[data-module="Potentials"][data-view="Edit"] .mk-opp-tag-chip.mk-tag--website { background: #e0e7ff; border-color: #a5b4fc; color: #4338ca; }
+body[data-module="Potentials"][data-view="Edit"] .mk-opp-tag-chip.mk-tag--ladipage { background: #ede9fe; border-color: #c4b5fd; color: #6d28d9; }
+body[data-module="Potentials"][data-view="Edit"] .mk-opp-tag-chip.mk-tag--hotline { background: #ffedd5; border-color: #fdba74; color: #c2410c; }
+body[data-module="Potentials"][data-view="Edit"] .mk-opp-tag-chip.mk-tag--other { background: #f1f5f9; border-color: #cbd5e1; color: #475569; }
+body[data-module="Potentials"][data-view="Edit"] .mk-opp-tag-chip.mk-tag--individual { background: #e0f2fe; border-color: #7dd3fc; color: #0369a1; }
+body[data-module="Potentials"][data-view="Edit"] .mk-opp-tag-chip.mk-tag--company { background: #ede9fe; border-color: #c4b5fd; color: #6d28d9; }
+body[data-module="Potentials"][data-view="Edit"] .mk-opp-tag-chip.mk-tag--co-quan { background: #ffedd5; border-color: #fdba74; color: #9a3412; }
+body[data-module="Potentials"][data-view="Edit"] .mk-opp-tag-chip.mk-tag--chuan-bi-mo { background: #fce7f3; border-color: #f9a8d4; color: #be185d; }
+body[data-module="Potentials"][data-view="Edit"] .mk-opp-tag-chip.mk-tag--gia-dinh { background: #dcfce7; border-color: #86efac; color: #047857; }
+body[data-module="Potentials"][data-view="Edit"] .mk-opp-tag-chip.mk-tag--da-cap-bang { background: #ecfdf5; border-color: #6ee7b7; color: #047857; }
+body[data-module="Potentials"][data-view="Edit"] .mk-opp-tag-chip.mk-tag--da-cap-tai-khoan { background: #e0f2fe; border-color: #7dd3fc; color: #075985; }
+body[data-module="Potentials"][data-view="Edit"] .mk-opp-tag-chip.mk-tag--kv1 { background: #dcfce7; border-color: #86efac; color: #166534; }
+body[data-module="Potentials"][data-view="Edit"] .mk-opp-tag-chip.mk-tag--kv2 { background: #e0f2fe; border-color: #7dd3fc; color: #075985; }
+body[data-module="Potentials"][data-view="Edit"] .mk-opp-tag-chip.mk-tag--kv3 { background: #d1fae5; border-color: #6ee7b7; color: #047857; }
+body[data-module="Potentials"][data-view="Edit"] .mk-opp-tag-chip.mk-tag--free-online,
+body[data-module="Potentials"][data-view="Edit"] .mk-opp-tag-chip.mk-tag--mien_phi_online { background: #cffafe; border-color: #67e8f9; color: #0e7490; }
+body[data-module="Potentials"][data-view="Edit"] .mk-opp-tag-chip.mk-tag--free-offline,
+body[data-module="Potentials"][data-view="Edit"] .mk-opp-tag-chip.mk-tag--mien_phi_offline { background: #ccfbf1; border-color: #5eead4; color: #0f766e; }
+body[data-module="Potentials"][data-view="Edit"] .mk-opp-tag-chip.mk-tag--da-tg-free { background: #e0e7ff; border-color: #a5b4fc; color: #4338ca; }
+body[data-module="Potentials"][data-view="Edit"] .mk-opp-tag-chip.mk-tag--da-tg-fb1 { background: #e0e7ff; border-color: #a5b4fc; color: #4338ca; }
+body[data-module="Potentials"][data-view="Edit"] .mk-opp-tag-chip.mk-tag--thu-3 { background: #fef3c7; border-color: #fcd34d; color: #92400e; }
+body[data-module="Potentials"][data-view="Edit"] .mk-opp-tag-chip.mk-tag--chua-hoc { background: #dcfce7; border-color: #86efac; color: #071A3D; }
+body[data-module="Potentials"][data-view="Edit"] .mk-opp-tag-chip.mk-tag--da-hoc { background: #d1fae5; border-color: #6ee7b7; color: #047857; }
+body[data-module="Potentials"][data-view="Edit"] .mk-opp-tag-chip.mk-tag--pcth { background: #f3e8ff; border-color: #c4b5fd; color: #7e22ce; }
+body[data-module="Potentials"][data-view="Edit"] .mk-opp-tag-chip.mk-tag--nguyen-lieu-chuoi { background: #ecfccb; border-color: #bef264; color: #3f6212; }
+body[data-module="Potentials"][data-view="Edit"] .mk-opp-tag-chip.mk-tag--van-hanh { background: #e0f2fe; border-color: #7dd3fc; color: #0369a1; }
+body[data-module="Potentials"][data-view="Edit"] .mk-opp-tag-chip.mk-tag--mkt { background: #fae8ff; border-color: #e879f9; color: #a21caf; }
+body[data-module="Potentials"][data-view="Edit"] .mk-opp-tag-chip.mk-tag--lop-khac { background: #f1f5f9; border-color: #cbd5e1; color: #475569; }
+body[data-module="Potentials"][data-view="Edit"] .mk-opp-tag-chip.mk-tag--tiem-nang { background: #fef9c3; border-color: #fde047; color: #854d0e; }
+body[data-module="Potentials"][data-view="Edit"] .mk-opp-tag-chip.mk-tag--mua-lan-dau { background: #dbeafe; border-color: #93c5fd; color: #1d4ed8; }
+body[data-module="Potentials"][data-view="Edit"] .mk-opp-tag-chip.mk-tag--mua-lai { background: #ede9fe; border-color: #c4b5fd; color: #6d28d9; }
+body[data-module="Potentials"][data-view="Edit"] .mk-opp-tag-chip.mk-tag--mua-on-dinh { background: #ccfbf1; border-color: #5eead4; color: #0f766e; }
+body[data-module="Potentials"][data-view="Edit"] .mk-opp-tag-chip.mk-tag--dang-cham-soc { background: #e0f2fe; border-color: #7dd3fc; color: #0369a1; }
+body[data-module="Potentials"][data-view="Edit"] .mk-opp-tag-chip.mk-tag--dang-tu-van { background: #f0fdf4; border-color: #86efac; color: #15803d; }
+body[data-module="Potentials"][data-view="Edit"] .mk-opp-tag-chip.mk-tag--kh-can-nhac { background: #fff7ed; border-color: #fdba74; color: #c2410c; }
+body[data-module="Potentials"][data-view="Edit"] .mk-opp-tag-chip.mk-tag--khong-mua { background: #fee2e2; border-color: #fca5a5; color: #b91c1c; }
+body[data-module="Potentials"][data-view="Edit"] .mk-opp-tag-chip.mk-tag--ngung-mua { background: #fee2e2; border-color: #fca5a5; color: #b91c1c; }
+body[data-module="Potentials"][data-view="Edit"] .mk-opp-tag-chip.mk-tag--nhuong-quyen { background: #fce7f3; border-color: #f9a8d4; color: #be185d; }
+body[data-module="Potentials"][data-view="Edit"] .mk-opp-tag-chip.mk-tag--da-ky-quy { background: #dcfce7; border-color: #86efac; color: #166534; }
+body[data-module="Potentials"][data-view="Edit"] .mk-opp-tag-chip.mk-tag--xac-nhan { background: #dcfce7; border-color: #86efac; color: #166534; }
+body[data-module="Potentials"][data-view="Edit"] .mk-opp-tag-chip.mk-tag--khong-xac-nhan { background: #fee2e2; border-color: #fca5a5; color: #b91c1c; }
+body[data-module="Potentials"][data-view="Edit"] .mk-opp-tag-chip.mk-tag--vang { background: #fef3c7; border-color: #fbbf24; color: #92400e; }
+body[data-module="Potentials"][data-view="Edit"] .mk-opp-tag-chip.mk-tag--bac { background: #f1f5f9; border-color: #94a3b8; color: #334155; }
+body[data-module="Potentials"][data-view="Edit"] .mk-opp-tag-chip.mk-tag--dong { background: #ffedd5; border-color: #fb923c; color: #9a3412; }
+body[data-module="Potentials"][data-view="Edit"] .mk-opp-name-ref {
+	position: relative;
+	width: 100%;
+}
+body[data-module="Potentials"][data-view="Edit"] .mk-opp-name-bar {
+	display: flex;
+	align-items: stretch;
+	width: 100%;
+	min-height: 46px;
+	border: 1px solid #e2e8f0;
+	border-radius: 12px;
+	background: #fafafa;
+	overflow: hidden;
+	box-sizing: border-box;
+	transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+body[data-module="Potentials"][data-view="Edit"] .mk-opp-name-bar:focus-within {
+	border-color: var(--mk-opp-navy);
+	background: #fff;
+	box-shadow: 0 0 0 4px rgba(64, 98, 126, 0.1);
+}
+body[data-module="Potentials"][data-view="Edit"] .mk-opp-name-ref .mk-opp-name-display {
+	flex: 1 1 auto;
+	min-width: 0;
+	height: 46px !important;
+	min-height: 46px !important;
+	margin: 0 !important;
+	padding: 0 16px !important;
+	border: none !important;
+	border-radius: 0 !important;
+	background: transparent !important;
+	box-shadow: none !important;
+	font-size: 15px !important;
+	color: var(--mk-opp-text);
+}
+body[data-module="Potentials"][data-view="Edit"] .mk-opp-name-ref .mk-opp-name-display:focus {
+	outline: none !important;
+	box-shadow: none !important;
+}
+body[data-module="Potentials"][data-view="Edit"] .mk-opp-name-actions {
+	display: flex;
+	align-items: stretch;
+	flex: 0 0 auto;
+	border-left: 1px solid #e2e8f0;
+	background: #f8fafc;
+}
+body[data-module="Potentials"][data-view="Edit"] .mk-opp-name-btn {
+	appearance: none;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 44px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-right: 1px solid #e2e8f0;
+	background: transparent;
+	color: #64748b;
+	cursor: pointer;
+	transition: background 0.15s ease, color 0.15s ease;
+}
+body[data-module="Potentials"][data-view="Edit"] .mk-opp-name-btn:last-child {
+	border-right: 0;
+}
+body[data-module="Potentials"][data-view="Edit"] .mk-opp-name-btn:hover {
+	background: #ecfdf5;
+	color: #166534;
+}
+body[data-module="Potentials"][data-view="Edit"] .mk-opp-name-btn--accent {
+	background: rgba(15, 98, 254, 0.08);
+	color: #0a6b40;
+}
+body[data-module="Potentials"][data-view="Edit"] .mk-opp-name-btn--accent:hover {
+	background: #0f62fe;
+	color: #fff;
+}
+body[data-module="Potentials"][data-view="Edit"] .mk-opp-name-btn.hide {
+	display: none !important;
+}
+body[data-module="Potentials"][data-view="Edit"] .mk-opp-name-btn .fa {
+	font-size: 14px;
+	line-height: 1;
+}
+body[data-module="Potentials"][data-view="Edit"] .mk-opp-name-suggest {
+	position: absolute;
+	left: 0;
+	right: 0;
+	top: calc(100% + 6px);
+	z-index: 40;
+	max-height: 260px;
+	overflow: auto;
+	background: #fff;
+	border: 1px solid rgba(64, 98, 126, 0.16);
+	border-radius: 12px;
+	box-shadow: 0 16px 36px rgba(26, 40, 52, 0.14);
+	padding: 6px;
+}
+body[data-module="Potentials"][data-view="Edit"] .mk-opp-name-suggest__item {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 2px;
+	width: 100%;
+	border: 0;
+	background: transparent;
+	text-align: left;
+	padding: 10px 12px;
+	border-radius: 8px;
+	cursor: pointer;
+}
+body[data-module="Potentials"][data-view="Edit"] .mk-opp-name-suggest__item:hover {
+	background: #ecfdf5;
+}
+body[data-module="Potentials"][data-view="Edit"] .mk-opp-name-suggest__name {
+	font-size: 14px;
+	font-weight: 600;
+	color: #1a2834;
+}
+body[data-module="Potentials"][data-view="Edit"] .mk-opp-name-suggest__sub {
+	font-size: 12px;
+	color: #64748b;
+}
+
+/* Lead picker modal (magnifier on Tên Opp) */
+body.mk-opp-lead-picker-open {
+	overflow: hidden;
+}
+.mk-opp-lead-picker {
+	position: fixed;
+	inset: 0;
+	z-index: 12000;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 24px;
+}
+.mk-opp-lead-picker__backdrop {
+	position: absolute;
+	inset: 0;
+	background: rgba(15, 23, 42, 0.45);
+}
+.mk-opp-lead-picker__panel {
+	position: relative;
+	z-index: 1;
+	width: min(1100px, 100%);
+	max-height: min(82vh, 820px);
+	display: flex;
+	flex-direction: column;
+	background: #fff;
+	border-radius: 16px;
+	box-shadow: 0 24px 64px rgba(15, 23, 42, 0.28);
+	overflow: hidden;
+}
+.mk-opp-lead-picker__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 14px 18px;
+	background: #0f172a;
+	color: #fff;
+}
+.mk-opp-lead-picker__title {
+	margin: 0;
+	font-size: 16px;
+	font-weight: 700;
+}
+.mk-opp-lead-picker__close {
+	border: 0;
+	background: transparent;
+	color: #fff;
+	font-size: 28px;
+	line-height: 1;
+	cursor: pointer;
+	opacity: 0.85;
+}
+.mk-opp-lead-picker__close:hover { opacity: 1; }
+.mk-opp-lead-picker__toolbar {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 14px 16px;
+	border-bottom: 1px solid #e2e8f0;
+	background: #f8fafc;
+}
+.mk-opp-lead-picker__search {
+	flex: 1 1 auto;
+	min-height: 40px;
+	border-radius: 10px !important;
+}
+.mk-opp-lead-picker__count {
+	font-size: 12px;
+	font-weight: 600;
+	color: #64748b;
+	white-space: nowrap;
+}
+.mk-opp-lead-picker__table-wrap {
+	overflow: auto;
+	flex: 1 1 auto;
+}
+.mk-opp-lead-picker__table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 13px;
+}
+.mk-opp-lead-picker__table thead th {
+	position: sticky;
+	top: 0;
+	z-index: 1;
+	text-align: left;
+	padding: 12px 14px;
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: #64748b;
+	background: #f1ebe3;
+	border-bottom: 1px solid #e7dfd4;
+}
+.mk-opp-lead-picker__table tbody td {
+	padding: 12px 14px;
+	border-bottom: 1px solid #eef2f7;
+	vertical-align: middle;
+	color: #1e293b;
+}
+.mk-opp-lead-picker__row {
+	cursor: pointer;
+}
+.mk-opp-lead-picker__row:nth-child(even) {
+	background: #fbfaf7;
+}
+.mk-opp-lead-picker__row:hover,
+.mk-opp-lead-picker__row:focus {
+	outline: none;
+	background: #ecfdf5 !important;
+	box-shadow: inset 3px 0 0 #0f62fe;
+}
+.mk-opp-lead-picker__name {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	font-weight: 700;
+	color: #0f172a;
+}
+.mk-opp-lead-picker__avatar {
+	color: #94a3b8;
+	font-size: 18px;
+}
+.mk-opp-lead-picker__region {
+	display: inline-block;
+	min-width: 140px;
+	padding: 6px 10px;
+	border: 1px solid #d8dee6;
+	border-radius: 8px;
+	background: #fff;
+	color: #475569;
+	font-size: 12px;
+}
+.mk-opp-lead-pill {
+	display: inline-flex;
+	align-items: center;
+	padding: 4px 10px;
+	border-radius: 999px;
+	font-size: 12px;
+	font-weight: 600;
+	border: 1px solid transparent;
+}
+.mk-opp-lead-muted {
+	color: #94a3b8;
+}

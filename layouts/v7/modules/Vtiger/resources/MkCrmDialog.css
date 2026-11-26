@@ -1,0 +1,126 @@
+#mkCrmDialog {
+	position: fixed;
+	inset: 0;
+	z-index: 10050;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: rgba(15, 23, 42, 0.45);
+	padding: 24px;
+}
+
+#mkCrmDialog .mk-crm-dialog__card {
+	width: min(520px, 100%);
+	background: #fff;
+	border-radius: 16px;
+	box-shadow: 0 20px 50px rgba(15, 23, 42, 0.18);
+	padding: 22px 22px 18px;
+	font-family: inherit;
+	color: #111827;
+}
+
+#mkCrmDialog .mk-crm-dialog__title {
+	margin: 0 0 8px;
+	font-size: 18px;
+	font-weight: 700;
+	color: #14532d;
+}
+
+#mkCrmDialog .mk-crm-dialog__card--danger .mk-crm-dialog__title {
+	color: #991b1b;
+}
+
+#mkCrmDialog .mk-crm-dialog__body p {
+	margin: 0 0 8px;
+	font-size: 14px;
+	line-height: 1.45;
+	color: #374151;
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+#mkCrmDialog .mk-crm-dialog__input {
+	display: block;
+	width: 100%;
+	margin-top: 8px;
+	border: 1px solid #d1d5db;
+	border-radius: 10px;
+	padding: 9px 12px;
+	font-size: 14px;
+	color: #111827;
+	background: #fff;
+}
+
+#mkCrmDialog .mk-crm-dialog__input:focus {
+	outline: none;
+	border-color: #15803d;
+	box-shadow: 0 0 0 3px rgba(21, 128, 61, 0.15);
+}
+
+#mkCrmDialog .mk-crm-dialog__actions {
+	display: flex;
+	justify-content: flex-end;
+	gap: 8px;
+	margin-top: 16px;
+}
+
+#mkCrmDialog .mk-crm-dialog__btn {
+	border-radius: 999px;
+	padding: 8px 16px;
+	font-size: 14px;
+	font-weight: 600;
+	cursor: pointer;
+	border: 1px solid transparent;
+}
+
+#mkCrmDialog .mk-crm-dialog__btn--cancel {
+	background: #fff;
+	border-color: #d1d5db;
+	color: #374151;
+}
+
+#mkCrmDialog .mk-crm-dialog__btn--ok.mk-crm-dialog__btn--primary {
+	background: #15803d;
+	color: #fff;
+}
+
+#mkCrmDialog .mk-crm-dialog__btn--ok.mk-crm-dialog__btn--danger {
+	background: #dc2626;
+	color: #fff;
+}
+
+.mk-page-size {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	margin: 0 8px 0 0;
+	font-size: 12px;
+	font-weight: 600;
+	color: #475569;
+	white-space: nowrap;
+}
+
+.mk-page-size__select {
+	border: 1px solid #e2e8f0;
+	background: #fff;
+	border-radius: 8px;
+	padding: 5px 8px;
+	font-size: 12px;
+	font-weight: 600;
+	color: #0f172a;
+	cursor: pointer;
+	min-width: 64px;
+}
+
+.mk-so-pagination {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.mk-leads-pagination,
+.mk-ps-client-pagination {
+	flex-wrap: wrap;
+	gap: 8px;
+}

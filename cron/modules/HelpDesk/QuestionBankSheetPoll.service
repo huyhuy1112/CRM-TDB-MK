@@ -1,0 +1,25 @@
+<?php
+/*+***********************************************************************************
+ * Auto-sync bộ câu hỏi GD14 từ Google Sheet → CRM (mỗi 5 phút).
+ *************************************************************************************/
+
+require_once 'modules/Leads/models/QuestionBankExcelImportService.php';
+
+try {
+	global $current_user;
+	if (empty($current_user) || empty($current_user->id)) {
+		$current_user = Users::getActiveAdminUser();
+	}
+	$result = Leads_QuestionBankExcelImportService::pollOnce();
+	if (!empty($result['message'])) {
+		echo $result['message'];
+	} elseif (!empty($result['skipped'])) {
+		echo 'Question bank sheet poll skipped.';
+	} elseif (!empty($result['error'])) {
+		echo 'Question bank sheet poll error: ' . $result['error'];
+	} else {
+		echo 'Question bank sheet poll done.';
+	}
+} catch (Exception $e) {
+	echo 'Question bank sheet poll exception: ' . $e->getMessage();
+}

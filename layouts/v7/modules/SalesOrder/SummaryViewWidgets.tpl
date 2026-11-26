@@ -1,0 +1,98 @@
+{* SalesOrder SummaryViewWidgets: SALES 3-column grid (Leads v4 pattern). *}
+{strip}
+{foreach item=DETAIL_VIEW_WIDGET from=$DETAILVIEW_LINKS['DETAILVIEWWIDGET']}
+	{if ($DETAIL_VIEW_WIDGET->getLabel() eq 'Documents') }
+		{assign var=DOCUMENT_WIDGET_MODEL value=$DETAIL_VIEW_WIDGET}
+	{elseif ($DETAIL_VIEW_WIDGET->getLabel() eq 'LBL_UPDATES')}
+		{assign var=UPDATES_WIDGET_MODEL value=$DETAIL_VIEW_WIDGET}
+	{/if}
+{/foreach}
+
+{if (isset($SELECTED_MENU_CATEGORY) && $SELECTED_MENU_CATEGORY eq 'SALES') || (isset($smarty.get.app) && $smarty.get.app eq 'SALES')}
+	<div class="mk-so-summary-grid mk-crm-v4-3col">
+		<div class="mk-crm-v4-stack mk-crm-v4-stack--left">
+			<section class="mk-so-detail-card mk-so-detail-card--key mk-so-summary-grid__key" aria-labelledby="mk-so-detail-keyfields-title">
+				<div class="mk-so-detail-card__head">
+					<h2 id="mk-so-detail-keyfields-title" class="mk-so-detail-card__title">{vtranslate('LBL_KEY_FIELDS', $MODULE_NAME)}</h2>
+				</div>
+				<div class="summaryView mk-so-detail-summaryView">
+					<div class="summaryViewFields mk-so-detail-kv-wrap">
+						{$MODULE_SUMMARY}
+					</div>
+				</div>
+			</section>
+		</div>
+
+		<div class="mk-crm-v4-stack mk-crm-v4-stack--center">
+			<section class="mk-so-detail-card mk-so-detail-card--activities mk-so-summary-grid__activities">
+				<div id="relatedActivities" class="mk-so-detail-related-activities">
+					{$RELATED_ACTIVITIES}
+				</div>
+			</section>
+		</div>
+
+		<div class="mk-crm-v4-stack mk-crm-v4-stack--right">
+			{if $DOCUMENT_WIDGET_MODEL}
+			<section class="mk-so-detail-card mk-so-detail-card--documents mk-so-summary-grid__documents" aria-labelledby="mk-so-detail-documents-title">
+				<div class="summaryWidgetContainer mk-so-detail-widget-host">
+					<div class="widgetContainer_documents" data-url="{$DOCUMENT_WIDGET_MODEL->getUrl()}" data-name="{$DOCUMENT_WIDGET_MODEL->getLabel()}">
+						<div class="widget_header clearfix mk-so-detail-card__head mk-so-detail-documents__head">
+							<input type="hidden" name="relatedModule" value="{$DOCUMENT_WIDGET_MODEL->get('linkName')}" />
+							<span class="toggleButton pull-left"><i class="fa fa-angle-down"></i>&nbsp;&nbsp;</span>
+							<h2 id="mk-so-detail-documents-title" class="mk-so-detail-card__title"><span class="mk-so-heading-svg mk-so-heading-svg--file" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></span>{vtranslate($DOCUMENT_WIDGET_MODEL->getLabel(),$MODULE_NAME)}</h2>
+							{if $DOCUMENT_WIDGET_MODEL->get('action')}
+								{assign var=PARENT_ID value=$RECORD->getId()}
+								<div class="pull-right">
+									<div class="dropdown">
+										<button type="button" class="btn btn-default dropdown-toggle mk-so-detail-btn mk-so-detail-btn--ghost" data-toggle="dropdown">
+											<span class="fa fa-plus" title="{vtranslate('LBL_NEW_DOCUMENT', $MODULE_NAME)}"></span>&nbsp;{vtranslate('LBL_NEW_DOCUMENT', 'Documents')}&nbsp; <span class="caret"></span>
+										</button>
+										<ul class="dropdown-menu">
+											<li class="dropdown-header"><i class="fa fa-upload"></i> {vtranslate('LBL_FILE_UPLOAD', 'Documents')}</li>
+											<li id="VtigerAction">
+												<a href="javascript:Documents_Index_Js.uploadTo('Vtiger',{$PARENT_ID},'{$MODULE_NAME}')">
+													<img style="margin-top: -3px;margin-right: 4%;" title="Vtiger" alt="Vtiger" src="layouts/v7/skins//images/Vtiger.png">
+													{vtranslate('LBL_TO_SERVICE', 'Documents', {vtranslate('LBL_VTIGER', 'Documents')})}
+												</a>
+											</li>
+											<li role="separator" class="divider"></li>
+											<li class="dropdown-header"><i class="fa fa-link"></i> {vtranslate('LBL_LINK_EXTERNAL_DOCUMENT', 'Documents')}</li>
+											<li id="shareDocument"><a href="javascript:Documents_Index_Js.createDocument('E',{$PARENT_ID},'{$MODULE_NAME}')">&nbsp;<i class="fa fa-external-link"></i>&nbsp;&nbsp; {vtranslate('LBL_FROM_SERVICE', 'Documents', {vtranslate('LBL_FILE_URL', 'Documents')})}</a></li>
+											<li role="separator" class="divider"></li>
+											<li id="createDocument"><a href="javascript:Documents_Index_Js.createDocument('W',{$PARENT_ID},'{$MODULE_NAME}')"><i class="fa fa-file-text"></i> {vtranslate('LBL_CREATE_NEW', 'Documents', {vtranslate('SINGLE_Documents', 'Documents')})}</a></li>
+										</ul>
+									</div>
+								</div>
+							{/if}
+						</div>
+						<div class="widget_contents mk-so-detail-documents__body"></div>
+					</div>
+				</div>
+			</section>
+			{/if}
+		</div>
+	</div>
+{else}
+<div class="left-block col-lg-5">
+	<div class="summaryView">
+		<div class="summaryViewHeader"><h4>{vtranslate('LBL_KEY_FIELDS', $MODULE_NAME)}</h4></div>
+		<div class="summaryViewFields">{$MODULE_SUMMARY}</div>
+	</div>
+	{if $DOCUMENT_WIDGET_MODEL}
+	<div class="summaryWidgetContainer">
+		<div class="widgetContainer_documents" data-url="{$DOCUMENT_WIDGET_MODEL->getUrl()}" data-name="{$DOCUMENT_WIDGET_MODEL->getLabel()}">
+			<div class="widget_header clearfix">
+				<input type="hidden" name="relatedModule" value="{$DOCUMENT_WIDGET_MODEL->get('linkName')}" />
+				<span class="toggleButton pull-left"><i class="fa fa-angle-down"></i>&nbsp;&nbsp;</span>
+				<h3 class="display-inline-block pull-left">{vtranslate($DOCUMENT_WIDGET_MODEL->getLabel(),$MODULE_NAME)}</h3>
+			</div>
+			<div class="widget_contents"></div>
+		</div>
+	</div>
+	{/if}
+</div>
+<div class="middle-block col-lg-7">
+	<div id="relatedActivities">{$RELATED_ACTIVITIES}</div>
+</div>
+{/if}
+{/strip}

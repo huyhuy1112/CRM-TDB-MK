@@ -1,0 +1,3174 @@
+/* Shared POS inline detail dropdown */
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail {
+	padding: 10px 12px 12px;
+	background: #ffffff;
+	border: 1px solid #d1fae5;
+	border-radius: 10px;
+	margin: 6px 8px 10px;
+	box-shadow: 0 4px 16px rgba(15, 98, 254, 0.08);
+	max-width: 100%;
+	min-width: 0;
+	overflow: hidden;
+	box-sizing: border-box;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail--loading,
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail--error {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+	min-height: 120px;
+	color: #64748b;
+	font-size: 14px;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__spinner {
+	width: 18px;
+	height: 18px;
+	border: 2px solid #d1fae5;
+	border-top-color: #0F62FE;
+	border-radius: 50%;
+	animation: mk-so-inline-spin 0.8s linear infinite;
+}
+
+@keyframes mk-so-inline-spin {
+	to { transform: rotate(360deg); }
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__tabs {
+	display: flex;
+	gap: 18px;
+	border-bottom: 1px solid #e2e8f0;
+	margin-bottom: 10px;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__tab {
+	border: none;
+	background: transparent;
+	padding: 0 0 10px;
+	font-size: 14px;
+	font-weight: 600;
+	color: #64748b;
+	border-bottom: 2px solid transparent;
+	cursor: default;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__tab.is-active {
+	color: #0F62FE;
+	border-bottom-color: #0F62FE;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__hero {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 12px;
+	margin-bottom: 10px;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__customer {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__customer-name {
+	font-size: 18px;
+	font-weight: 700;
+	color: #0f172a;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__edit-toggle {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 28px;
+	height: 28px;
+	border-radius: 8px;
+	border: 1px solid #e2e8f0;
+	background: #fff;
+	color: #64748b;
+	font-size: 12px;
+	cursor: pointer;
+	padding: 0;
+	transition: color 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__edit-toggle:hover,
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail.is-edit-mode .mk-so-inline-detail__edit-toggle {
+	color: #0F62FE;
+	border-color: #6ee7a8;
+	background: #ecfdf5;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__order-no {
+	margin-top: 4px;
+	font-size: 13px;
+	font-weight: 600;
+	color: #0F62FE;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__hero-note {
+	margin-top: 6px;
+	font-size: 12.5px;
+	line-height: 1.4;
+	color: #64748b;
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__branch {
+	font-size: 13px;
+	color: #475569;
+	white-space: nowrap;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__branch--muted {
+	color: #94a3b8;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__sec-title {
+	display: none;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__fields {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px 10px;
+	margin-bottom: 10px;
+	align-items: flex-start;
+	justify-content: flex-start;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__field {
+	flex: 0 0 auto;
+	width: 148px;
+	max-width: 148px;
+	min-width: 0;
+}
+
+/* Địa chỉ / ghi chú dài hơn một chút */
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__field[data-field-name="mk_address"],
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__field[data-field-name="address"],
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__field[data-field-name="bill_street"],
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__field[data-field-name="business_note"],
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__field[data-field-name="referrer"] {
+	width: 200px;
+	max-width: 200px;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__field-label {
+	display: block;
+	margin-bottom: 3px;
+	font-size: 11px;
+	font-weight: 600;
+	color: #64748b;
+	line-height: 1.2;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__field-value,
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__field-view {
+	min-height: 30px;
+	padding: 4px 8px;
+	border: 1px solid #e2e8f0;
+	border-radius: 8px;
+	background: #f8fafc;
+	font-size: 13px;
+	color: #1e293b;
+	line-height: 1.3;
+	box-sizing: border-box;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__field-edit {
+	display: none;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail.is-edit-mode .mk-so-inline-detail__field[data-editable="1"] .mk-so-inline-detail__field-view {
+	display: none;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail.is-edit-mode .mk-so-inline-detail__field[data-editable="1"] .mk-so-inline-detail__field-edit {
+	display: block;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__input {
+	width: 100%;
+	max-width: 100%;
+	min-height: 30px;
+	height: 30px;
+	padding: 4px 8px;
+	border: 1px solid #cbd5e1;
+	border-radius: 8px;
+	background: #fff;
+	font-size: 13px;
+	color: #1e293b;
+	line-height: 1.3;
+	box-sizing: border-box;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) textarea.mk-so-inline-detail__input,
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) textarea.mk-so-inline-detail__textarea {
+	height: auto;
+	min-height: 40px;
+	resize: vertical;
+	white-space: pre-wrap;
+	line-height: 1.35;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail.is-edit-mode .mk-so-inline-detail__notes-input {
+	background: #fff;
+	border-color: #cbd5e1;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__cancel-edit {
+	display: none !important;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__action[disabled] {
+	opacity: 0.6;
+	cursor: not-allowed;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) button.mk-so-inline-detail__action {
+	cursor: pointer;
+	font-family: inherit;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__lines-wrap {
+	overflow-x: auto;
+	margin-bottom: 14px;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__lines {
+	width: 100%;
+	min-width: 980px;
+	table-layout: fixed;
+	border-collapse: collapse;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__lines thead th {
+	padding: 10px 12px;
+	background: #ecfdf5;
+	border-bottom: 1px solid #bbf7d0;
+	font-size: 12px;
+	font-weight: 700;
+	color: #067a37;
+	text-align: left;
+	white-space: nowrap;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__lines tbody td {
+	padding: 10px 12px;
+	border-bottom: 1px solid #f1f5f9;
+	font-size: 13px;
+	color: #1e293b;
+	vertical-align: middle;
+	overflow: hidden;
+}
+
+/* SKU compact one-line; name takes leftover; money cols stay compact */
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__lines th:nth-child(1),
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__lines td.is-code {
+	width: 132px;
+	min-width: 110px;
+	max-width: 160px;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__lines th:nth-child(2),
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__lines td.is-name {
+	width: auto;
+	min-width: 180px;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__lines th:nth-child(3),
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__lines td.is-num:nth-child(3) {
+	width: 8%;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__lines th:nth-child(4),
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__lines td.is-num:nth-child(4) {
+	width: 11%;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__lines th:nth-child(5),
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__lines td.is-num:nth-child(5),
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__lines td.is-disc {
+	width: 9%;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__lines th:nth-child(6),
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__lines td.is-total {
+	width: 12%;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__lines th.is-note,
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__lines td.is-note {
+	width: 14%;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__lines td.is-code {
+	display: table-cell;
+	vertical-align: middle;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__lines td.is-code a,
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__lines td.is-code .mk-line-sku {
+	display: inline-block;
+	max-width: 100%;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	overflow-wrap: normal;
+	word-break: keep-all;
+	white-space: nowrap;
+	line-height: inherit;
+	vertical-align: middle;
+	pointer-events: none;
+	cursor: default;
+	color: #0F62FE;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__lines td.is-name {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+/* Long money values: keep right-aligned tabular nums, no wrap-jank */
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__lines .is-num {
+	text-align: right;
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__lines .is-total {
+	font-weight: 700;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__lines .is-code a,
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__lines .is-code .mk-line-sku {
+	color: #0F62FE;
+	font-weight: 600;
+	text-decoration: none;
+	pointer-events: none;
+	cursor: default;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__totals .mk-so-inline-detail__total-value,
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__totals .mk-so-inline-detail__grand-input {
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+	min-width: 120px;
+	max-width: 100%;
+	box-sizing: border-box;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__empty-lines {
+	text-align: center;
+	color: #94a3b8;
+	padding: 18px 12px !important;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__bottom {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	gap: 8px;
+	margin-bottom: 10px;
+	max-width: 520px;
+	width: 100%;
+	box-sizing: border-box;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__bottom--split {
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	max-width: 520px;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__class-reg-hint {
+	margin: 0 0 8px;
+	font-size: 12px;
+	line-height: 1.4;
+	color: #64748b;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__class-reg-list {
+	list-style: none;
+	margin: 0 0 10px;
+	padding: 0;
+	max-height: 140px;
+	overflow-y: auto;
+	border: 1px solid #e2e8f0;
+	border-radius: 10px;
+	background: #f8fafc;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__class-reg-item {
+	display: flex;
+	align-items: flex-start;
+	gap: 8px;
+	padding: 8px 10px;
+	border-bottom: 1px solid #eef2f7;
+	font-size: 13px;
+	color: #1e293b;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__class-reg-item:last-child {
+	border-bottom: 0;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__class-reg-n {
+	flex: 0 0 auto;
+	padding: 2px 8px;
+	border-radius: 999px;
+	background: #ecfdf5;
+	border: 1px solid #a7f3d0;
+	color: #047857;
+	font-size: 11px;
+	font-weight: 700;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__class-reg-n.is-retake {
+	background: #eff6ff;
+	border-color: #bfdbfe;
+	color: #1d4ed8;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__class-reg-text {
+	flex: 1 1 auto;
+	line-height: 1.4;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__class-reg-empty {
+	padding: 14px 10px;
+	text-align: center;
+	color: #94a3b8;
+	font-size: 13px;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__class-reg-add {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__class-reg-date {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__class-reg-add-btn {
+	flex: 0 0 auto;
+	height: 38px;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__notes-label {
+	display: block;
+	margin-bottom: 6px;
+	font-size: 12px;
+	font-weight: 600;
+	color: #64748b;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__select-native {
+	appearance: auto;
+	-webkit-appearance: menulist;
+	cursor: pointer;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__notes-input {
+	width: 100%;
+	max-width: 100%;
+	min-height: 52px;
+	max-height: 72px;
+	padding: 6px 8px;
+	border: 1px solid #e2e8f0;
+	border-radius: 8px;
+	background: #f8fafc;
+	resize: vertical;
+	font-size: 12px;
+	line-height: 1.35;
+	color: #334155;
+	box-sizing: border-box;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__notes,
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__next-action {
+	min-width: 0;
+	max-width: 100%;
+	overflow: hidden;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__totals {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	min-width: 300px;
+	padding: 12px 14px;
+	border: 1px solid #e2e8f0;
+	border-radius: 10px;
+	background: #f8fafc;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__total-row {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 2px;
+	font-size: 13px;
+	line-height: 1.35;
+	color: #475569;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__total-label {
+	text-align: left;
+	white-space: nowrap;
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: #64748b;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__total-value,
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__total-row strong {
+	display: block;
+	width: auto;
+	text-align: left;
+	color: #0f172a;
+	font-variant-numeric: tabular-nums;
+	font-family: "Roboto Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+	font-size: 14px;
+	font-weight: 700;
+	letter-spacing: 0;
+	line-height: 1.35;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__total-row--grand {
+	margin-top: 4px;
+	padding-top: 8px;
+	border-top: 1px dotted #cbd5e1;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__total-row--grand .mk-so-inline-detail__total-label {
+	font-weight: 700;
+	color: #0f172a;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__total-row--grand strong,
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__total-row--grand .mk-so-inline-detail__total-value {
+	color: #0F62FE;
+	font-size: 13px;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__actions {
+	display: flex;
+	align-items: center;
+	justify-content: flex-start;
+	gap: 8px;
+	flex-wrap: wrap;
+	padding-top: 10px;
+	border-top: 1px solid #eef2f7;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__actions-left,
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__actions-right {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	flex-wrap: wrap;
+	max-width: 100%;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__actions-left {
+	margin-right: 0;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__actions-right:empty {
+	display: none;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__action {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 5px;
+	height: 30px;
+	padding: 0 10px;
+	border-radius: 7px;
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 1;
+	text-decoration: none;
+	border: 1px solid transparent;
+	white-space: nowrap;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__action > i {
+	font-size: 12px;
+	line-height: 1;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__action--ghost {
+	background: #fff;
+	border-color: #e2e8f0;
+	color: #475569;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__action--outline {
+	background: #fff;
+	border-color: #e2e8f0;
+	color: #334155;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__action--primary {
+	background: #0F62FE;
+	border-color: #067a37;
+	color: #fff;
+}
+
+/* Confirm + MISA dropdown split next to each other */
+body[data-view="List"][data-app="SALES"] .mk-so-inline-detail__confirm-split {
+	display: inline-flex;
+	align-items: stretch;
+	position: relative;
+	vertical-align: middle;
+	margin: 0;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-so-inline-detail__confirm-split > .mk-so-inline-detail__confirm-order-btn {
+	border-top-right-radius: 0;
+	border-bottom-right-radius: 0;
+	margin: 0;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-so-inline-detail__confirm-split > .mk-so-inline-detail__confirm-caret {
+	border-top-left-radius: 0;
+	border-bottom-left-radius: 0;
+	border-left: 1px solid rgba(255, 255, 255, 0.28);
+	padding: 0 8px;
+	min-width: 28px;
+	margin: 0;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-so-inline-detail__confirm-split > .mk-so-inline-detail__confirm-caret .caret {
+	margin: 0;
+	border-top-color: #fff;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-so-inline-detail__confirm-menu {
+	min-width: 220px;
+	padding: 6px 0;
+	margin-top: 4px;
+	border: 1px solid #e2e8f0;
+	border-radius: 10px;
+	box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12);
+	z-index: 50;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-so-inline-detail__confirm-menu > li > a {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 8px 12px;
+	color: #1e293b;
+	font-size: 13px;
+	font-weight: 500;
+	white-space: nowrap;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-so-inline-detail__confirm-menu > li > a:hover,
+body[data-view="List"][data-app="SALES"] .mk-so-inline-detail__confirm-menu > li > a:focus {
+	background: #f1f5f9;
+	color: #0b3fb0;
+	text-decoration: none;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-so-inline-detail__confirm-menu .fa {
+	width: 14px;
+	text-align: center;
+	color: #64748b;
+}
+
+/* Compact Last Touch panel (panel dropdown only — modal form stays larger) */
+body[data-view="List"][data-app="SALES"] .mk-so-inline-detail__last-touch {
+	margin: 0 0 14px;
+	padding: 10px 12px;
+	border: 1px solid #dbe4f0;
+	border-radius: 10px;
+	background: #f8fafc;
+	max-width: 480px;
+	width: 100%;
+	box-sizing: border-box;
+	min-width: 0;
+	overflow: hidden;
+	box-shadow: none;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-so-inline-detail__last-touch-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	margin-bottom: 6px;
+	flex-wrap: wrap;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-so-inline-detail__last-touch-title-wrap {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	min-width: 0;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-so-inline-detail__last-touch-title {
+	font-size: 13px;
+	font-weight: 700;
+	color: #0f172a;
+	letter-spacing: 0;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-so-inline-detail__last-touch-badge {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 36px;
+	padding: 2px 8px;
+	border-radius: 999px;
+	font-size: 11px;
+	font-weight: 700;
+	line-height: 1.4;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-so-inline-detail__last-touch-badge.is-open {
+	background: #ccfbf1;
+	color: #0f766e;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-so-inline-detail__last-touch-badge.is-done {
+	background: #e2e8f0;
+	color: #64748b;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-so-inline-detail__last-touch-hint {
+	margin: 0 0 8px;
+	font-size: 11px;
+	line-height: 1.4;
+	color: #64748b;
+	white-space: normal;
+	overflow-wrap: anywhere;
+	word-break: break-word;
+	max-width: 100%;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-so-inline-detail__last-touch-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	border: 1px solid #e2e8f0;
+	border-radius: 8px;
+	background: #fff;
+	overflow: hidden;
+	max-width: 100%;
+	min-height: 0;
+	box-shadow: none;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-so-inline-detail__last-touch-item {
+	display: flex;
+	align-items: flex-start;
+	gap: 8px;
+	padding: 8px 10px;
+	border-top: 1px solid #f1f5f9;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-so-inline-detail__last-touch-item:first-child {
+	border-top: 0;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-so-inline-detail__last-touch-n {
+	flex: 0 0 auto;
+	min-width: 48px;
+	padding: 2px 6px;
+	border-radius: 6px;
+	background: #ecfdf5;
+	color: #0f766e;
+	font-size: 11px;
+	font-weight: 700;
+	text-align: center;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-so-inline-detail__last-touch-text {
+	flex: 1 1 auto;
+	min-width: 0;
+	font-size: 12px;
+	line-height: 1.45;
+	color: #334155;
+	white-space: normal;
+	overflow-wrap: anywhere;
+	word-break: break-word;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-so-inline-detail__last-touch-empty {
+	padding: 8px 10px;
+	font-size: 12px;
+	color: #94a3b8;
+	white-space: normal;
+	overflow-wrap: anywhere;
+	word-break: break-word;
+	line-height: 1.4;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-so-inline-detail__last-touch .mk-so-inline-detail__call-btn {
+	flex: 0 0 auto;
+	white-space: nowrap;
+	height: 28px;
+	padding: 0 9px;
+	font-size: 11px;
+	font-weight: 600;
+	border-radius: 8px;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-so-inline-detail__last-touch-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 6px;
+	flex: 0 1 auto;
+	min-width: 0;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-so-inline-detail__unreachable-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	height: 28px;
+	padding: 0 9px;
+	font-size: 11px;
+	font-weight: 600;
+	border-radius: 8px;
+	white-space: nowrap;
+	color: #9a3412;
+	border-color: #fdba74;
+	background: #fff7ed;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-so-inline-detail__unreachable-btn:hover:not(:disabled):not(.is-locked) {
+	background: #ffedd5;
+	border-color: #fb923c;
+	color: #7c2d12;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-so-inline-detail__unreachable-btn.is-locked,
+body[data-view="List"][data-app="SALES"] .mk-so-inline-detail__unreachable-btn:disabled {
+	opacity: 0.72;
+	cursor: not-allowed;
+	background: #f8fafc;
+	border-color: #e2e8f0;
+	color: #64748b;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-so-inline-detail__unreachable-count {
+	display: inline-flex;
+	align-items: center;
+	height: 18px;
+	padding: 0 6px;
+	border-radius: 999px;
+	font-size: 10px;
+	font-weight: 700;
+	background: rgba(154, 52, 18, 0.12);
+	color: inherit;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-so-inline-detail__tags-list {
+	gap: 8px;
+}
+
+/* ServiceContracts: same dropdown look as Leads (no compact/cramped SC-only grid) */
+body[data-view="List"][data-app="SALES"] .mk-so-inline-detail[data-module="ServiceContracts"] {
+	max-width: 100%;
+	width: 100%;
+	box-sizing: border-box;
+	overflow-x: hidden;
+	background: #ffffff;
+	border: 1px solid #d1fae5;
+	box-shadow: 0 4px 16px rgba(15, 98, 254, 0.08);
+}
+
+body[data-view="List"][data-app="SALES"] .mk-so-inline-detail[data-module="ServiceContracts"] .mk-so-inline-detail__fields {
+	max-width: none;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-so-inline-detail[data-module="ServiceContracts"] .mk-so-inline-detail__last-touch {
+	max-width: 480px;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-so-inline-detail[data-module="ServiceContracts"] .mk-so-inline-detail__bottom--split {
+	max-width: 520px;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-so-inline-detail__notes--materials .mk-so-inline-detail__notes-label {
+	line-height: 1.3;
+	font-size: 11px;
+	text-transform: none;
+	letter-spacing: 0;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-so-inline-detail__action--call {
+	background: #0f766e;
+	border-color: #0f766e;
+	color: #fff;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-so-inline-detail__action--call:hover {
+	background: #0d9488;
+	border-color: #0f766e;
+	color: #fff;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-so-inline-detail__action--call.is-locked,
+body[data-view="List"][data-app="SALES"] .mk-so-inline-detail__action--call:disabled {
+	background: #e8edf4;
+	border-color: #c5d0de;
+	color: #64748b;
+	cursor: not-allowed;
+	opacity: 0.92;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-leads-lt-modal,
+body[data-view="List"][data-app="SALES"] .mk-sc-lt-modal,
+body[data-view="List"][data-app="SALES"] .mk-lt-modal--modern {
+	position: fixed;
+	inset: 0;
+	z-index: 13000;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-leads-lt-modal[hidden] {
+	display: none !important;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-leads-lt-modal .mk-lead-lt-modal__backdrop {
+	position: absolute;
+	inset: 0;
+	background: rgba(15, 23, 42, 0.45);
+}
+
+body[data-view="List"][data-app="SALES"] .mk-leads-lt-modal .mk-lead-lt-modal__dialog {
+	position: relative;
+	z-index: 1;
+	width: min(560px, calc(100vw - 28px));
+	background: #fff;
+	border-radius: 18px;
+	box-shadow: 0 28px 70px rgba(15, 23, 42, 0.28);
+	overflow: hidden;
+	border: 0;
+	box-sizing: border-box;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-leads-lt-modal .mk-lead-lt-modal__head {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 20px 22px 16px;
+	border-bottom: 1px solid #eef2f7;
+	background: linear-gradient(180deg, #f0fdf6, #fff);
+}
+
+body[data-view="List"][data-app="SALES"] .mk-leads-lt-modal .mk-lead-lt-modal__head-main {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	min-width: 0;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-leads-lt-modal .mk-lead-lt-modal__icon {
+	width: 44px;
+	height: 44px;
+	border-radius: 14px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	background: #0f766e;
+	color: #fff;
+	font-size: 18px;
+	flex-shrink: 0;
+	box-shadow: 0 8px 18px rgba(15, 118, 110, 0.28);
+}
+
+body[data-view="List"][data-app="SALES"] .mk-leads-lt-modal .mk-lead-lt-modal__head h3 {
+	margin: 0;
+	font-size: 18px;
+	font-weight: 800;
+	color: #0f172a;
+	letter-spacing: -0.02em;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-leads-lt-modal .mk-lead-lt-modal__sub {
+	margin: 3px 0 0;
+	font-size: 12.5px;
+	color: #64748b;
+	font-weight: 500;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-leads-lt-modal .mk-lead-lt-modal__x {
+	border: 0;
+	background: #f1f5f9;
+	width: 36px;
+	height: 36px;
+	border-radius: 10px;
+	font-size: 22px;
+	line-height: 1;
+	color: #64748b;
+	cursor: pointer;
+	flex-shrink: 0;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-leads-lt-modal .mk-lead-lt-modal__x:hover {
+	background: #e2e8f0;
+	color: #0f172a;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-leads-lt-modal .mk-lead-lt-modal__body {
+	padding: 20px 22px 8px;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-leads-lt-modal .mk-lead-lt-modal__meta,
+body[data-view="List"][data-app="SALES"] .mk-leads-lt-modal .mk-lead-lt-modal__meta-card {
+	margin: 0 0 16px;
+	padding: 12px 14px;
+	font-size: 13.5px;
+	line-height: 1.45;
+	color: #334155;
+	background: #f8fafc;
+	border-radius: 12px;
+	box-shadow: 0 0 0 1px #e2e8f0;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 12px;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-leads-lt-modal .mk-lead-lt-modal__meta-n {
+	display: inline-flex;
+	align-items: center;
+	padding: 4px 10px;
+	border-radius: 999px;
+	background: #ccfbf1;
+	color: #0f766e;
+	font-weight: 800;
+	font-size: 12px;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-leads-lt-modal .mk-lead-lt-modal__meta-text {
+	color: #64748b;
+	font-size: 13px;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-leads-lt-modal .mk-lead-lt-modal__label {
+	display: block;
+	margin: 0 0 8px;
+	font-size: 13px;
+	font-weight: 700;
+	color: #0f172a;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-leads-lt-modal .mk-lead-lt-modal__select-wrap {
+	margin-bottom: 16px;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-leads-lt-modal .mk-lead-lt-modal__select,
+body[data-view="List"][data-app="SALES"] .mk-leads-lt-modal .mk-lead-lt-modal__note {
+	width: 100%;
+	margin-bottom: 16px;
+	box-sizing: border-box;
+	color: #0f172a !important;
+	background: #fff !important;
+	border: 1px solid #d0d9e6 !important;
+	border-radius: 12px !important;
+	box-shadow: none !important;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-leads-lt-modal .mk-lead-lt-modal__select-wrap .mk-lead-lt-modal__select {
+	margin-bottom: 0;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-leads-lt-modal .mk-lead-lt-modal__select {
+	min-height: 48px !important;
+	height: 48px !important;
+	max-height: none !important;
+	padding: 12px 14px !important;
+	font-size: 15px !important;
+	line-height: 1.4 !important;
+	appearance: auto;
+	-webkit-appearance: menulist;
+	overflow: visible;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-leads-lt-modal .mk-lead-lt-modal__note {
+	min-height: 140px !important;
+	padding: 14px 16px !important;
+	font-size: 15px !important;
+	line-height: 1.5 !important;
+	resize: vertical;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-leads-lt-modal .mk-lead-lt-modal__tip {
+	margin: 0 0 8px;
+	font-size: 12.5px;
+	line-height: 1.5;
+	color: #64748b;
+	padding: 10px 12px;
+	background: #f8fafc;
+	border-radius: 10px;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-leads-lt-modal .mk-lead-lt-modal__foot {
+	display: flex;
+	justify-content: flex-end;
+	align-items: center;
+	gap: 10px;
+	padding: 16px 22px 20px;
+	border-top: 1px solid #eef2f7;
+	background: #fbfcfe;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-leads-lt-modal .mk-lead-lt-modal__btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	min-height: 44px;
+	padding: 0 18px;
+	border-radius: 12px;
+	font-size: 14px;
+	font-weight: 700;
+	border: 0;
+	cursor: pointer;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-leads-lt-modal .mk-lead-lt-modal__btn--ghost {
+	background: #fff;
+	color: #334155;
+	box-shadow: 0 0 0 1px #d0d9e6;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-leads-lt-modal .mk-lead-lt-modal__btn--ghost:hover {
+	background: #f8fafc;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-leads-lt-modal .mk-lead-lt-modal__btn--primary {
+	background: linear-gradient(180deg, #10b981, #059669);
+	color: #fff;
+	box-shadow: 0 8px 18px rgba(5, 150, 105, 0.28);
+}
+
+body[data-view="List"][data-app="SALES"] .mk-leads-lt-modal .mk-lead-lt-modal__btn--primary:hover {
+	filter: brightness(1.03);
+}
+
+body[data-view="List"][data-app="SALES"] .mk-leads-lt-modal .mk-lead-lt-modal__btn--primary:disabled {
+	opacity: 0.65;
+	cursor: not-allowed;
+}
+
+/* Keep bootstrap buttons in older modals looking decent */
+body[data-view="List"][data-app="SALES"] .mk-leads-lt-modal .mk-lead-lt-modal__foot .btn {
+	min-height: 44px;
+	padding: 0 18px;
+	border-radius: 12px;
+	font-weight: 700;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-leads-lt-modal .mk-lead-lt-modal__foot .btn-success {
+	background: linear-gradient(180deg, #10b981, #059669);
+	border-color: transparent;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-so-inline-detail__action--convert {
+	background: #1d4ed8;
+	border-color: #1e40af;
+	color: #fff;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-so-inline-detail__action--convert:hover {
+	background: #1e40af;
+	border-color: #1e3a8a;
+	color: #fff;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-so-inline-detail__action--convert.is-converted,
+body[data-view="List"][data-app="SALES"] .mk-so-inline-detail__action--convert:disabled,
+body[data-view="List"][data-app="SALES"] .mk-so-inline-detail__action--convert[hidden] {
+	display: none !important;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-so-inline-detail__action--to-customer {
+	background: #0f766e;
+	border-color: #0f766e;
+	color: #fff;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-so-inline-detail__action--to-customer:hover {
+	background: #0d9488;
+	border-color: #0f766e;
+	color: #fff;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-leads-bulk-btn--convert {
+	background: #ecfdf5;
+	border-color: #99f6e4;
+	color: #0f766e;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-leads-bulk-btn--convert:hover {
+	background: #ccfbf1;
+	border-color: #5eead4;
+	color: #115e59;
+}
+
+@media (max-width: 1100px) {
+	body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__field {
+		width: 140px;
+		max-width: 140px;
+	}
+}
+
+@media (max-width: 900px) {
+	body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__field,
+	body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__field[data-field-name="mk_address"] {
+		width: 100%;
+		max-width: 100%;
+		flex: 1 1 100%;
+	}
+	body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__bottom {
+		grid-template-columns: 1fr;
+	}
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail-backdrop {
+	display: none;
+	position: fixed;
+	inset: 0;
+	background: rgba(15, 23, 42, 0.42);
+	z-index: 10040;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail-backdrop.is-open {
+	display: block;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail.is-fullscreen {
+	position: fixed;
+	top: 24px;
+	right: 24px;
+	bottom: 24px;
+	left: 24px;
+	z-index: 10050;
+	margin: 0;
+	max-height: none;
+	overflow: auto;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__fullscreen-close {
+	position: absolute;
+	top: 12px;
+	right: 12px;
+	width: 34px;
+	height: 34px;
+	border: 1px solid #e2e8f0;
+	border-radius: 8px;
+	background: #fff;
+	color: #64748b;
+	cursor: pointer;
+	z-index: 2;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail.is-fullscreen .mk-so-inline-detail__hero {
+	padding-right: 44px;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-print-frame {
+	position: fixed;
+	width: 0;
+	height: 0;
+	border: 0;
+	visibility: hidden;
+}
+
+/* ---- Quotes inline print/excel preview (ported from SalesOrder) ---- */
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-excel-preview {
+	display: none;
+	position: fixed;
+	inset: 0;
+	z-index: 110040;
+	background: rgba(15, 23, 42, 0.45);
+	padding: 24px;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-excel-preview.is-open {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-excel-preview__dialog {
+	width: min(960px, 100%);
+	max-height: 90vh;
+	background: #fff;
+	border-radius: 12px;
+	box-shadow: 0 20px 48px rgba(15, 23, 42, 0.18);
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-excel-preview__head,
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-excel-preview__foot {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 14px 16px;
+	border-bottom: 1px solid #e2e8f0;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-excel-preview__foot {
+	border-bottom: 0;
+	border-top: 1px solid #e2e8f0;
+	justify-content: flex-end;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-excel-preview__head h3 {
+	margin: 0;
+	font-size: 16px;
+	font-weight: 700;
+	color: #0f172a;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-excel-preview__close {
+	border: 0;
+	background: transparent;
+	font-size: 24px;
+	line-height: 1;
+	color: #64748b;
+	cursor: pointer;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-excel-preview__body {
+	padding: 0 16px 16px;
+	overflow: auto;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-excel-preview__table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 13px;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-excel-preview__table td {
+	border: 1px solid #e2e8f0;
+	padding: 8px 10px;
+	color: #334155;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-excel-preview__table td.is-gap {
+	border: 0;
+	height: 8px;
+	padding: 0;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-excel-preview__cancel,
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-excel-preview__download {
+	height: 36px;
+	padding: 0 14px;
+	border-radius: 8px;
+	font-size: 13px;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-excel-preview__cancel {
+	border: 1px solid #e2e8f0;
+	background: #fff;
+	color: #475569;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-excel-preview__download {
+	border: 1px solid #067a37;
+	background: #0F62FE;
+	color: #fff;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-excel-preview__head {
+	border-bottom-color: #d1fae5;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-excel-preview__head h3 {
+	color: #067a37;
+}
+
+
+/* Mk custom list tables (Leads / Opp / Contacts) */
+body[data-view="List"][data-app="SALES"] .mk-leads-table tr.mk-so-row-expanded > td {
+	background: #f0fdf4;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-leads-table tr.mk-so-inline-detail-row > td {
+	padding: 0 !important;
+	background: #f0fdf4 !important;
+	border-bottom: 1px solid #d1fae5 !important;
+	width: 100%;
+	max-width: 0;
+	overflow: hidden;
+}
+
+/* Expanded panel fills available width without stretching the table */
+body[data-view="List"][data-app="SALES"] .mk-leads-table tr.mk-so-inline-detail-row .mk-so-inline-detail {
+	display: block;
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 100%;
+	min-width: 0;
+	margin: 8px 10px 12px;
+	overflow: hidden;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-leads-table tr.mk-leads-row {
+	cursor: pointer;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail[data-always-edit="1"] .mk-so-inline-detail__save-btn {
+	display: inline-flex !important;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail[data-always-edit="1"] .mk-so-inline-detail__field[data-editable="1"] .mk-so-inline-detail__field-view {
+	display: none;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail[data-always-edit="1"] .mk-so-inline-detail__field[data-editable="1"] .mk-so-inline-detail__field-edit {
+	display: block;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail[data-always-edit="1"] .mk-so-inline-detail__notes-input {
+	background: #fff;
+	border-color: #cbd5e1;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__save-btn {
+	display: none !important;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail.is-edit-mode .mk-so-inline-detail__save-btn {
+	display: inline-flex !important;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__tags {
+	margin: 0 0 14px;
+	padding: 12px 12px 10px;
+	background: #f8fafc;
+	border: 1px solid #e2e8f0;
+	border-radius: 10px;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-so-inline-detail__attendance {
+	margin: 0 0 14px;
+	padding: 12px 12px 10px;
+	background: #f8fafc;
+	border: 1px solid #e2e8f0;
+	border-radius: 10px;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-so-inline-detail__attendance-status {
+	margin: 0 0 8px;
+	font-size: 13px;
+	line-height: 1.4;
+	color: #334155;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-so-inline-detail__attendance-meta,
+body[data-view="List"][data-app="SALES"] .mk-so-inline-detail__attendance-hint,
+body[data-view="List"][data-app="SALES"] .mk-so-inline-detail__attendance-empty {
+	margin: 0;
+	font-size: 12px;
+	color: #64748b;
+	font-weight: 500;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-so-inline-detail__attendance-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-so-inline-detail__attendance-actions .mk-opps-checkin__btn {
+	margin: 0;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__tags-head {
+	display: flex;
+	align-items: center;
+	justify-content: flex-start;
+	gap: 12px;
+	margin-bottom: 8px;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__tags-head .mk-so-inline-detail__field-label {
+	margin-bottom: 0;
+	display: inline-flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 10px 14px;
+	row-gap: 8px;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__tags-toggle {
+	box-sizing: border-box;
+	border: 1px solid #cbd5e1;
+	background: #fff;
+	color: #334155;
+	border-radius: 8px;
+	padding: 4px 12px;
+	font-size: 12px;
+	font-weight: 600;
+	cursor: pointer;
+	line-height: 1.4;
+	flex-shrink: 0;
+	order: 0;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	vertical-align: middle;
+	min-height: 28px;
+	appearance: none;
+	-webkit-appearance: none;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__tags-toggle:hover {
+	border-color: #86efac;
+	color: #047857;
+	background: #f0fdf4;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-so-inline-detail__tags-hint,
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__tags-hint {
+	font-weight: 400;
+	color: #94a3b8;
+	font-size: 12px;
+	margin-left: 4px;
+	padding-left: 2px;
+	white-space: nowrap;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__tags .mk-so-inline-detail__field-label {
+	display: block;
+	margin-bottom: 8px;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__tags-list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	align-items: center;
+	min-height: 28px;
+}
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__tags-list .mk-tag {
+	font-size: 12px;
+	padding: 4px 10px;
+	border-radius: 999px;
+	margin: 0;
+	font-weight: 600;
+	line-height: 1.3;
+	border: 1px solid transparent;
+	/* KHÔNG set background ở đây — sẽ đè mất màu .mk-tag--vang / --website / ... */
+}
+
+/* Fallback xám chỉ khi --other hoặc thiếu data-tag — KHÔNG đè palette [data-tag] */
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__tags-list .mk-tag.mk-tag--other,
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__tags-list .mk-tag:not([data-tag]),
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__tags-list .mk-tag[data-tag=""] {
+	background: #f1f5f9;
+	border-color: #cbd5e1;
+	color: #475569;
+}
+
+/* Palette inline — specificity bằng container để màu luôn thắng */
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__tags-list .mk-tag--vang { background: #fef9c3; border-color: #fde047; color: #a16207; }
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__tags-list .mk-tag--bac { background: #f1f5f9; border-color: #94a3b8; color: #475569; }
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__tags-list .mk-tag--dong { background: #ffedd5; border-color: #fb923c; color: #9a3412; }
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__tags-list .mk-tag--mua-lan-dau { background: #dbeafe; border-color: #93c5fd; color: #1e40af; }
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__tags-list .mk-tag--mua-lai { background: #d1fae5; border-color: #6ee7b7; color: #065f46; }
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__tags-list .mk-tag--khong-mua { background: #ffedd5; border-color: #fdba74; color: #c2410c; }
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__tags-list .mk-tag--ngung-mua { background: #fee2e2; border-color: #fca5a5; color: #b91c1c; }
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__tags-list .mk-tag--website { background: #e0e7ff; border-color: #c7d2fe; color: #4338ca; }
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__tags-list .mk-tag--facebook { background: #dbeafe; border-color: #bfdbfe; color: #1d4ed8; }
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__tags-list .mk-tag--tiktok { background: #fce7f3; border-color: #fbcfe8; color: #be185d; }
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__tags-list .mk-tag--zalo { background: #e0f2fe; border-color: #bae6fd; color: #0369a1; }
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__tags-list .mk-tag--chua-hoc { background: #dcfce7; border-color: #86efac; color: #071A3D; }
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__tags-list .mk-tag--da-hoc { background: #d1fae5; border-color: #6ee7b7; color: #047857; }
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__tags-list .mk-tag--company { background: #ede9fe; border-color: #c4b5fd; color: #6d28d9; }
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__tags-list .mk-tag--individual { background: #e0f2fe; border-color: #7dd3fc; color: #0369a1; }
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__tags-list .mk-tag--kv1,
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__tags-list .mk-tag--kv2,
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__tags-list .mk-tag--kv3 { background: #ecfdf5; border-color: #6ee7b7; color: #047857; }
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__tags-list .mk-tag--co-quan { background: #fef3c7; border-color: #fcd34d; color: #b45309; }
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__tags-list .mk-tag--chuan-bi-mo { background: #fce7f3; border-color: #f9a8d4; color: #be185d; }
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__tags-list .mk-tag--gia-dinh { background: #dcfce7; border-color: #86efac; color: #047857; }
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__tags-list .mk-tag--tiem-nang { background: #f1f5f9; border-color: #cbd5e1; color: #475569; }
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__tags-list .mk-tag--dang-tu-van { background: #f0fdf4; border-color: #86efac; color: #15803d; }
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__tags-list .mk-tag--l1 { background: #e0f2fe; border-color: #7dd3fc; color: #0369a1; }
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__tags-list .mk-tag--l2 { background: #ede9fe; border-color: #c4b5fd; color: #6d28d9; }
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__tags-list .mk-tag--chua-990k { background: #fff7ed; border-color: #fdba74; color: #c2410c; }
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__tags-list .mk-tag--da-990k { background: #dcfce7; border-color: #86efac; color: #166534; }
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__tags-list .mk-tag--pcth { background: #f3e8ff; border-color: #c4b5fd; color: #7e22ce; }
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__tags-list .mk-tag--free-online,
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__tags-list .mk-tag--mien_phi_online { background: #cffafe; border-color: #67e8f9; color: #0e7490; }
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__tags-list .mk-tag--free-offline,
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__tags-list .mk-tag--mien_phi_offline { background: #ccfbf1; border-color: #5eead4; color: #0f766e; }
+
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__tags-empty {
+	font-size: 13px;
+	color: #94a3b8;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-so-inline-detail__tags-hint,
+body[data-view="List"][data-app="SALES"] .mk-so-inline-detail__lock-hint {
+	font-size: 11px;
+	font-weight: 500;
+	color: #94a3b8;
+	text-transform: none;
+	letter-spacing: 0;
+}
+body[data-view="List"][data-app="SALES"] .mk-so-inline-detail__tags-picker,
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-detail__tags-picker {
+	margin-top: 10px;
+	max-height: 280px;
+	overflow-x: auto;
+	overflow-y: auto;
+	padding: 10px 8px 8px;
+	border: 1px solid #e2e8f0;
+	border-radius: 10px;
+	background: #f8fafc;
+	box-sizing: border-box;
+	min-width: 0;
+	max-width: 100%;
+}
+body[data-view="List"][data-app="SALES"] .mk-so-inline-tag-group,
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-tag-group {
+	margin-bottom: 10px;
+	min-width: 0;
+	max-width: 100%;
+}
+body[data-view="List"][data-app="SALES"] .mk-so-inline-tag-group__title,
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-tag-group__title {
+	font-size: 11px;
+	font-weight: 700;
+	color: #64748b;
+	text-transform: uppercase;
+	margin-bottom: 6px;
+}
+/* Inline "Sửa thẻ" — scroll ngang khi tag dài (Leads/Contacts/…) */
+body[data-view="List"][data-app="SALES"] .mk-so-inline-tag-group__chips,
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-tag-group__chips {
+	display: flex;
+	flex-wrap: nowrap;
+	align-items: center;
+	gap: 6px;
+	max-width: 100%;
+	overflow-x: auto;
+	overflow-y: hidden;
+	padding: 2px 2px 8px;
+	-webkit-overflow-scrolling: touch;
+	overscroll-behavior-x: contain;
+	scrollbar-width: thin;
+	scrollbar-color: #cbd5e1 transparent;
+}
+/* Chăm sóc / trạng thái — đúng 2 hàng (dòng), mỗi hàng scroll ngang nếu dài */
+body[data-view="List"][data-app="SALES"] .mk-so-inline-tag-group[data-group="care"] .mk-so-inline-tag-group__chips,
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-tag-group[data-group="care"] .mk-so-inline-tag-group__chips,
+body[data-view="List"][data-app="SALES"] .mk-so-inline-tag-group__chips--cols2,
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-tag-group__chips--cols2,
+body[data-view="List"][data-app="SALES"] .mk-so-inline-tag-group__chips--wrap,
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-tag-group__chips--wrap,
+body[data-view="List"][data-app="SALES"] .mk-so-inline-tag-group__chips--2rows,
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-tag-group__chips--2rows {
+	display: flex;
+	flex-direction: column;
+	flex-wrap: nowrap;
+	gap: 8px;
+	overflow: visible;
+	padding: 0;
+	align-items: stretch;
+	max-width: 100%;
+	min-width: 0;
+}
+body[data-view="List"][data-app="SALES"] .mk-so-inline-tag-group__row,
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-tag-group__row {
+	display: flex;
+	flex-wrap: nowrap;
+	gap: 6px 8px;
+	align-items: center;
+	min-width: 0;
+	max-width: 100%;
+	overflow-x: auto;
+	overflow-y: hidden;
+	-webkit-overflow-scrolling: touch;
+	overscroll-behavior-x: contain;
+	scrollbar-width: thin;
+	scrollbar-color: #94a3b8 #f1f5f9;
+	padding: 2px 2px 8px;
+}
+body[data-view="List"][data-app="SALES"] .mk-so-inline-tag-group__row::-webkit-scrollbar,
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-tag-group__row::-webkit-scrollbar {
+	height: 8px;
+}
+body[data-view="List"][data-app="SALES"] .mk-so-inline-tag-group__row::-webkit-scrollbar-track,
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-tag-group__row::-webkit-scrollbar-track {
+	background: #f1f5f9;
+	border-radius: 999px;
+}
+body[data-view="List"][data-app="SALES"] .mk-so-inline-tag-group__row::-webkit-scrollbar-thumb,
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-tag-group__row::-webkit-scrollbar-thumb {
+	background: #94a3b8;
+	border-radius: 999px;
+}
+body[data-view="List"][data-app="SALES"] .mk-so-inline-tag-group__col,
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-tag-group__col {
+	display: contents;
+}
+body[data-view="List"][data-app="SALES"] .mk-so-inline-tag-group[data-group="care"] .mk-so-inline-tag-chip,
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-tag-group[data-group="care"] .mk-so-inline-tag-chip,
+body[data-view="List"][data-app="SALES"] .mk-so-inline-tag-group__chips--2rows .mk-so-inline-tag-chip,
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-tag-group__chips--2rows .mk-so-inline-tag-chip,
+body[data-view="List"][data-app="SALES"] .mk-so-inline-tag-group__row .mk-so-inline-tag-chip,
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-tag-group__row .mk-so-inline-tag-chip {
+	flex: 0 0 auto;
+	white-space: nowrap;
+	max-width: none;
+}
+body[data-view="List"][data-app="SALES"] .mk-so-inline-tag-group__chips::-webkit-scrollbar,
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-tag-group__chips::-webkit-scrollbar {
+	height: 6px;
+}
+body[data-view="List"][data-app="SALES"] .mk-so-inline-tag-group__chips::-webkit-scrollbar-thumb,
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-tag-group__chips::-webkit-scrollbar-thumb {
+	background: #cbd5e1;
+	border-radius: 999px;
+}
+body[data-view="List"][data-app="SALES"] .mk-so-inline-tag-chip,
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-tag-chip {
+	flex: 0 0 auto;
+	border: 1px solid #cbd5e1;
+	background: #fff;
+	color: #334155;
+	border-radius: 999px;
+	padding: 4px 10px;
+	font-size: 12px;
+	font-weight: 600;
+	cursor: pointer;
+	white-space: nowrap;
+	max-width: none;
+	overflow: visible;
+	text-overflow: clip;
+}
+body[data-view="List"][data-app="SALES"] .mk-so-inline-tag-chip.is-on,
+body[data-view="List"]:is([data-app="SALES"], [data-app="SUPPORT"], [data-app="INVENTORY"]) .mk-so-inline-tag-chip.is-on {
+	background: #dbeafe;
+	border-color: #93c5fd;
+	color: #1d4ed8;
+}
+body[data-view="List"][data-app="SALES"] .mk-so-inline-detail__next-action.is-locked .mk-so-inline-detail__next-action-input {
+	background: #f1f5f9 !important;
+	color: #64748b !important;
+	cursor: not-allowed;
+	opacity: 0.95;
+	resize: none;
+}
+body[data-view="List"][data-app="SALES"] .mk-so-inline-detail__next-action-meta {
+	margin-top: 8px;
+}
+body[data-view="List"][data-app="SALES"] .mk-so-inline-detail__next-action-time {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 5px 10px;
+	border-radius: 999px;
+	font-size: 12px;
+	font-weight: 700;
+	line-height: 1.2;
+	background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%);
+	color: #92400e;
+	border: 1px solid #fcd34d;
+}
+body[data-view="List"][data-app="SALES"] .mk-so-inline-detail__next-action-time.is-overdue {
+	background: #fee2e2;
+	color: #b91c1c;
+	border-color: #fecaca;
+}
+body[data-view="List"][data-app="SALES"] .mk-so-inline-detail__next-action-time-rule {
+	font-weight: 600;
+	opacity: 0.85;
+}
+
+/* Franchise / print preview modal — List + Detail (SALES / SUPPORT) */
+body:is([data-view="List"], [data-view="Detail"]):is([data-app="SALES"], [data-app="SUPPORT"]) .mk-so-inline-print-preview {
+	display: none;
+	position: fixed;
+	inset: 0;
+	z-index: 110040;
+	background: rgba(15, 23, 42, 0.55);
+	align-items: center;
+	justify-content: center;
+	padding: 12px;
+	box-sizing: border-box;
+}
+body:is([data-view="List"], [data-view="Detail"]):is([data-app="SALES"], [data-app="SUPPORT"]) .mk-so-inline-print-preview.is-open {
+	display: flex;
+}
+body:is([data-view="List"], [data-view="Detail"]):is([data-app="SALES"], [data-app="SUPPORT"]) .mk-so-inline-print-preview__dialog {
+	width: min(1480px, 98vw);
+	height: min(96vh, 1100px);
+	max-height: 96vh;
+	background: #fff;
+	border-radius: 14px;
+	box-shadow: 0 24px 80px rgba(0, 0, 0, 0.28);
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+}
+body:is([data-view="List"], [data-view="Detail"]):is([data-app="SALES"], [data-app="SUPPORT"]) .mk-so-inline-print-preview__head,
+body:is([data-view="List"], [data-view="Detail"]):is([data-app="SALES"], [data-app="SUPPORT"]) .mk-so-inline-print-preview__foot {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 14px 18px;
+	border-bottom: 1px solid #e5e7eb;
+	flex-shrink: 0;
+	flex-wrap: wrap;
+}
+body:is([data-view="List"], [data-view="Detail"]):is([data-app="SALES"], [data-app="SUPPORT"]) .mk-so-inline-print-preview__foot {
+	border-bottom: 0;
+	border-top: 1px solid #e5e7eb;
+	justify-content: flex-end;
+}
+body:is([data-view="List"], [data-view="Detail"]):is([data-app="SALES"], [data-app="SUPPORT"]) .mk-so-inline-print-preview__head h3 {
+	margin: 0;
+	font-size: 17px;
+	font-weight: 700;
+	color: #0f172a;
+}
+body:is([data-view="List"], [data-view="Detail"]):is([data-app="SALES"], [data-app="SUPPORT"]) .mk-so-inline-print-preview__hint {
+	flex: 1 1 100%;
+	order: 3;
+}
+body:is([data-view="List"], [data-view="Detail"]):is([data-app="SALES"], [data-app="SUPPORT"]) .mk-so-inline-print-preview__close {
+	border: 0;
+	background: transparent;
+	font-size: 28px;
+	line-height: 1;
+	cursor: pointer;
+	color: #64748b;
+	padding: 4px 8px;
+}
+body:is([data-view="List"], [data-view="Detail"]):is([data-app="SALES"], [data-app="SUPPORT"]) .mk-so-inline-print-preview__body {
+	flex: 1 1 auto;
+	min-height: 0;
+	height: auto;
+	background: #525659;
+	overflow: auto;
+}
+body:is([data-view="List"], [data-view="Detail"]):is([data-app="SALES"], [data-app="SUPPORT"]) .mk-so-inline-print-preview__frame {
+	width: 100%;
+	height: 100%;
+	min-height: calc(96vh - 140px);
+	border: 0;
+	background: #525659;
+	display: block;
+}
+body:is([data-view="List"], [data-view="Detail"]):is([data-app="SALES"], [data-app="SUPPORT"]) .mk-so-inline-print-preview__cancel,
+body:is([data-view="List"], [data-view="Detail"]):is([data-app="SALES"], [data-app="SUPPORT"]) .mk-so-inline-print-preview__print,
+body:is([data-view="List"], [data-view="Detail"]):is([data-app="SALES"], [data-app="SUPPORT"]) .mk-so-inline-print-preview__download,
+body:is([data-view="List"], [data-view="Detail"]):is([data-app="SALES"], [data-app="SUPPORT"]) .mk-so-inline-print-preview__download-word {
+	border-radius: 10px;
+	padding: 10px 18px;
+	font-size: 14px;
+	font-weight: 600;
+	cursor: pointer;
+	border: 1px solid #d1d5db;
+	background: #fff;
+}
+body:is([data-view="List"], [data-view="Detail"]):is([data-app="SALES"], [data-app="SUPPORT"]) .mk-so-inline-print-preview__print {
+	background: #16a34a;
+	border-color: #16a34a;
+	color: #fff;
+}
+body:is([data-view="List"], [data-view="Detail"]):is([data-app="SALES"], [data-app="SUPPORT"]) .mk-so-inline-print-preview__download {
+	background: #0f766e;
+	border-color: #0f766e;
+	color: #fff;
+}
+body:is([data-view="List"], [data-view="Detail"]):is([data-app="SALES"], [data-app="SUPPORT"]) .mk-so-inline-print-preview__download-word {
+	background: #1d4ed8;
+	border-color: #1d4ed8;
+	color: #fff;
+}
+body:is([data-view="List"], [data-view="Detail"]):is([data-app="SALES"], [data-app="SUPPORT"]) .mk-so-inline-detail__print-btn {
+	border-color: #0f766e;
+	color: #0f766e;
+}
+body:is([data-view="List"], [data-view="Detail"]):is([data-app="SALES"], [data-app="SUPPORT"]) .mk-so-inline-detail__word-btn {
+	border-color: #1d4ed8;
+	color: #1d4ed8;
+}
+
+/* SC: create AFF + referral lock */
+body[data-view="List"][data-app="SALES"] .mk-so-inline-detail__aff-pill {
+	display: inline-flex;
+	align-items: center;
+	padding: 6px 12px;
+	border-radius: 999px;
+	background: #ecfdf5;
+	border: 1px solid #86efac;
+	color: #047857;
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: 0.02em;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-so-inline-detail__aff-toggle {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0;
+	padding: 6px 10px;
+	border-radius: 999px;
+	border: 1px solid #e2e8f0;
+	background: #fff;
+	cursor: pointer;
+	font-size: 12px;
+	font-weight: 700;
+	color: #334155;
+	white-space: nowrap;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-so-inline-detail__aff-visible-input {
+	position: absolute;
+	opacity: 0;
+	pointer-events: none;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-so-inline-detail__aff-toggle-ui {
+	width: 32px;
+	height: 18px;
+	border-radius: 999px;
+	background: #cbd5e1;
+	position: relative;
+	flex: 0 0 32px;
+	transition: background 0.18s ease;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-so-inline-detail__aff-toggle-ui::after {
+	content: "";
+	position: absolute;
+	top: 2px;
+	left: 2px;
+	width: 14px;
+	height: 14px;
+	border-radius: 50%;
+	background: #fff;
+	box-shadow: 0 1px 3px rgba(15, 23, 42, 0.2);
+	transition: transform 0.18s ease;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-so-inline-detail__aff-visible-input:checked + .mk-so-inline-detail__aff-toggle-ui {
+	background: #16a34a;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-so-inline-detail__aff-visible-input:checked + .mk-so-inline-detail__aff-toggle-ui::after {
+	transform: translateX(14px);
+}
+}
+body[data-view="List"][data-app="SALES"] .mk-so-inline-detail__field-edit.is-locked .mk-so-inline-detail__input {
+	background: #f8fafc;
+	color: #0f172a;
+	cursor: not-allowed;
+}
+body[data-view="List"][data-app="SALES"] .mk-so-inline-detail__input--upper {
+	text-transform: uppercase;
+}
+
+/* ============================================================================
+ * Record sheet — right panel (rebuilt)
+ * ============================================================================ */
+body.mk-crm-inline-drawer-open {
+	overflow: hidden;
+}
+
+/* Confirm / toasts must sit above the record drawer (z-index 10080). */
+body[data-view="List"][data-app="SALES"] .bootbox,
+body[data-view="List"][data-app="SALES"] .bootbox.modal {
+	z-index: 110080 !important;
+}
+body[data-view="List"][data-app="SALES"] .vt-notification,
+body[data-view="List"][data-app="SALES"] [data-notify="container"] {
+	z-index: 110090 !important;
+}
+
+/* Shared POS confirm modal (SO→Quote, Quote→SO) — works on any SALES list. */
+body[data-view="List"][data-app="SALES"] .bootbox.mk-quote-convert-modal,
+.bootbox.mk-quote-convert-modal {
+	z-index: 110100 !important;
+}
+body[data-view="List"][data-app="SALES"] .bootbox.mk-quote-convert-modal .modal-dialog,
+.bootbox.mk-quote-convert-modal .modal-dialog {
+	max-width: 440px;
+	width: calc(100% - 32px);
+	margin: 10vh auto;
+}
+body[data-view="List"][data-app="SALES"] .bootbox.mk-quote-convert-modal .modal-content,
+.bootbox.mk-quote-convert-modal .modal-content {
+	border: none;
+	border-radius: 16px;
+	box-shadow: 0 24px 48px rgba(15, 23, 42, 0.18);
+	overflow: hidden;
+}
+body[data-view="List"][data-app="SALES"] .bootbox.mk-quote-convert-modal .modal-header,
+.bootbox.mk-quote-convert-modal .modal-header {
+	border-bottom: 1px solid #eef2f6;
+	padding: 18px 22px 14px;
+	background: #fff;
+}
+body[data-view="List"][data-app="SALES"] .bootbox.mk-quote-convert-modal .modal-title,
+.bootbox.mk-quote-convert-modal .modal-title {
+	font-size: 18px;
+	font-weight: 600;
+	color: #0f172a;
+}
+body[data-view="List"][data-app="SALES"] .bootbox.mk-quote-convert-modal .modal-body,
+.bootbox.mk-quote-convert-modal .modal-body {
+	padding: 8px 22px 6px;
+}
+.mk-quote-convert-modal__body {
+	text-align: center;
+	padding: 8px 4px 12px;
+}
+.mk-quote-convert-modal__icon {
+	width: 52px;
+	height: 52px;
+	margin: 0 auto 12px;
+	border-radius: 14px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: #ecfdf5;
+	color: #0f62fe;
+	font-size: 22px;
+}
+.mk-quote-convert-modal__title {
+	margin: 0 0 8px;
+	font-size: 17px;
+	font-weight: 700;
+	color: #0f172a;
+}
+.mk-quote-convert-modal__hint {
+	margin: 0;
+	font-size: 13px;
+	line-height: 1.45;
+	color: #64748b;
+}
+body[data-view="List"][data-app="SALES"] .bootbox.mk-quote-convert-modal .modal-footer,
+.bootbox.mk-quote-convert-modal .modal-footer {
+	border-top: 1px solid #eef2f6;
+	padding: 14px 22px 18px;
+	background: #f8fafc;
+	display: flex;
+	justify-content: flex-end;
+	gap: 10px;
+}
+body[data-view="List"][data-app="SALES"] .bootbox.mk-quote-convert-modal .modal-footer .btn,
+.bootbox.mk-quote-convert-modal .modal-footer .btn {
+	min-width: 108px;
+	height: 40px;
+	padding: 0 18px;
+	border-radius: 999px;
+	font-size: 14px;
+	font-weight: 600;
+	border: none;
+	box-shadow: none;
+}
+.mk-quote-convert-modal__btn--ghost {
+	background: #fff !important;
+	color: #475569 !important;
+	border: 1px solid #dbe3ee !important;
+}
+.mk-quote-convert-modal__btn--ghost:hover,
+.mk-quote-convert-modal__btn--ghost:focus {
+	background: #f8fafc !important;
+	color: #334155 !important;
+}
+.mk-quote-convert-modal__btn--primary {
+	background: linear-gradient(135deg, #0f62fe 0%, #067a37 100%) !important;
+	color: #fff !important;
+}
+.mk-quote-convert-modal__btn--primary:hover,
+.mk-quote-convert-modal__btn--primary:focus {
+	background: linear-gradient(135deg, #079a41 0%, #056b31 100%) !important;
+	color: #fff !important;
+}
+
+/* Drawer: confirm-order split button must not look clipped / left-cramped */
+#mk-crm-inline-drawer .mk-so-inline-detail--drawer .mk-so-inline-detail__confirm-split {
+	flex: 1 1 100%;
+	display: flex;
+	width: 100%;
+	max-width: none;
+}
+#mk-crm-inline-drawer .mk-so-inline-detail--drawer .mk-so-inline-detail__confirm-order-btn {
+	flex: 1 1 auto;
+	justify-content: center;
+	text-align: center;
+	min-width: 0;
+}
+#mk-crm-inline-drawer .mk-so-inline-detail--drawer .mk-so-inline-detail__confirm-caret {
+	flex: 0 0 40px;
+	width: 40px;
+	padding: 0;
+}
+
+.mk-crm-inline-drawer {
+	position: fixed;
+	inset: 0;
+	z-index: 10080;
+	display: block;
+	visibility: hidden;
+	pointer-events: none;
+}
+
+.mk-crm-inline-drawer.is-open {
+	visibility: visible;
+	pointer-events: auto;
+}
+
+.mk-crm-inline-drawer__backdrop {
+	position: absolute;
+	inset: 0;
+	background: rgba(15, 23, 42, 0.38);
+	opacity: 0;
+	transition: opacity 0.22s ease;
+}
+
+.mk-crm-inline-drawer.is-open .mk-crm-inline-drawer__backdrop {
+	opacity: 1;
+}
+
+.mk-crm-inline-drawer__panel {
+	position: absolute;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	width: min(440px, 100vw);
+	display: flex;
+	flex-direction: column;
+	background: #fff;
+	border-left: 1px solid #e5e7eb;
+	box-shadow: -16px 0 48px rgba(15, 23, 42, 0.12);
+	transform: translateX(100%);
+	transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+	overflow: hidden;
+}
+
+.mk-crm-inline-drawer.is-open .mk-crm-inline-drawer__panel {
+	transform: translateX(0);
+}
+
+.mk-crm-inline-drawer__head {
+	flex: 0 0 auto;
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+	padding: 16px 16px 14px;
+	padding-top: max(16px, env(safe-area-inset-top));
+	border-bottom: 1px solid #f1f5f9;
+	background: #fff;
+}
+
+.mk-crm-inline-drawer__who {
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+	min-width: 0;
+	flex: 1 1 auto;
+}
+
+.mk-crm-inline-drawer__avatar {
+	flex: 0 0 44px;
+	width: 44px;
+	height: 44px;
+	border-radius: 12px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 14px;
+	font-weight: 700;
+	letter-spacing: 0.02em;
+	color: #065f46;
+	background: #ecfdf5;
+	border: 1px solid #d1fae5;
+}
+
+.mk-crm-inline-drawer__who-text {
+	min-width: 0;
+	flex: 1 1 auto;
+}
+
+.mk-crm-inline-drawer__kicker {
+	display: inline-block;
+	margin: 0 0 3px;
+	font-size: 10px;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: #059669;
+}
+
+.mk-crm-inline-drawer__title {
+	margin: 0;
+	font-size: 16px;
+	font-weight: 700;
+	letter-spacing: -0.02em;
+	line-height: 1.3;
+	color: #0f172a;
+	overflow-wrap: anywhere;
+}
+
+.mk-crm-inline-drawer__sub {
+	margin: 3px 0 0;
+	font-size: 13px;
+	color: #64748b;
+	line-height: 1.35;
+}
+
+.mk-crm-inline-drawer__tools {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	flex: 0 0 auto;
+	margin-top: 2px;
+}
+
+.mk-crm-inline-drawer__nav-btn,
+.mk-crm-inline-drawer__close {
+	width: 32px;
+	height: 32px;
+	padding: 0;
+	border: 0;
+	border-radius: 8px;
+	background: transparent;
+	color: #64748b;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+}
+
+.mk-crm-inline-drawer__close {
+	font-size: 22px;
+	line-height: 1;
+}
+
+.mk-crm-inline-drawer__nav-btn:hover:not(:disabled),
+.mk-crm-inline-drawer__close:hover {
+	background: #f1f5f9;
+	color: #0f172a;
+}
+
+.mk-crm-inline-drawer__nav-btn:disabled {
+	opacity: 0.28;
+	cursor: default;
+}
+
+.mk-crm-inline-drawer__body {
+	flex: 1 1 auto;
+	min-height: 0;
+	overflow: hidden;
+	display: flex;
+	flex-direction: column;
+	background: #fff;
+}
+
+#mk-crm-inline-drawer .mk-so-inline-detail--drawer {
+	margin: 0 !important;
+	border: none !important;
+	border-radius: 0 !important;
+	box-shadow: none !important;
+	background: #fff !important;
+	padding: 0 !important;
+	max-width: none;
+	width: 100%;
+	height: 100%;
+	min-height: 0;
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	box-sizing: border-box;
+}
+
+#mk-crm-inline-drawer .mk-so-inline-detail--drawer.mk-so-inline-detail--loading,
+#mk-crm-inline-drawer .mk-so-inline-detail--drawer.mk-so-inline-detail--error {
+	padding: 56px 24px !important;
+	overflow: auto;
+	color: #64748b;
+	gap: 10px;
+}
+
+#mk-crm-inline-drawer .mk-so-inline-detail--drawer .mk-so-inline-detail__scroll {
+	flex: 1 1 auto;
+	min-height: 0;
+	overflow-x: hidden;
+	overflow-y: auto;
+	-webkit-overflow-scrolling: touch;
+	padding: 4px 0 20px;
+}
+
+#mk-crm-inline-drawer .mk-so-inline-detail--drawer .mk-so-inline-detail__tabs,
+#mk-crm-inline-drawer .mk-so-inline-detail--drawer .mk-so-inline-detail__hero,
+#mk-crm-inline-drawer .mk-so-inline-detail--drawer .mk-so-inline-detail__cancel-edit {
+	display: none !important;
+}
+
+#mk-crm-inline-drawer .mk-so-inline-detail__sec-title {
+	margin: 0;
+	display: block !important;
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: #94a3b8;
+}
+
+#mk-crm-inline-drawer .mk-so-inline-detail--drawer .mk-so-inline-detail__fields,
+#mk-crm-inline-drawer .mk-so-inline-detail--drawer .mk-so-inline-detail__tags,
+#mk-crm-inline-drawer .mk-so-inline-detail--drawer .mk-so-inline-detail__last-touch,
+#mk-crm-inline-drawer .mk-so-inline-detail--drawer .mk-so-inline-detail__bottom,
+#mk-crm-inline-drawer .mk-so-inline-detail--drawer .mk-so-inline-detail__notes,
+#mk-crm-inline-drawer .mk-so-inline-detail--drawer .mk-so-inline-detail__lines-wrap {
+	display: block;
+	width: 100%;
+	max-width: none;
+	margin: 0;
+	padding: 16px 20px;
+	background: transparent;
+	border: 0;
+	border-radius: 0;
+	box-shadow: none;
+	box-sizing: border-box;
+}
+
+#mk-crm-inline-drawer .mk-so-inline-detail--drawer .mk-so-inline-detail__fields,
+#mk-crm-inline-drawer .mk-so-inline-detail--drawer .mk-so-inline-detail__tags,
+#mk-crm-inline-drawer .mk-so-inline-detail--drawer .mk-so-inline-detail__last-touch,
+#mk-crm-inline-drawer .mk-so-inline-detail--drawer .mk-so-inline-detail__bottom,
+#mk-crm-inline-drawer .mk-so-inline-detail--drawer .mk-so-inline-detail__lines-wrap {
+	border-bottom: 1px solid #f1f5f9;
+}
+
+#mk-crm-inline-drawer .mk-so-inline-detail--drawer .mk-so-inline-detail__fields {
+	display: flex !important;
+	flex-direction: column;
+	flex-wrap: nowrap;
+	gap: 12px;
+	align-items: stretch;
+}
+
+#mk-crm-inline-drawer .mk-so-inline-detail--drawer .mk-so-inline-detail__sec-title {
+	margin-bottom: 4px;
+}
+
+#mk-crm-inline-drawer .mk-so-inline-detail--drawer .mk-so-inline-detail__field,
+#mk-crm-inline-drawer .mk-so-inline-detail--drawer .mk-so-inline-detail__field[data-field-name="mk_address"],
+#mk-crm-inline-drawer .mk-so-inline-detail--drawer .mk-so-inline-detail__field[data-field-name="address"],
+#mk-crm-inline-drawer .mk-so-inline-detail--drawer .mk-so-inline-detail__field[data-field-name="bill_street"],
+#mk-crm-inline-drawer .mk-so-inline-detail--drawer .mk-so-inline-detail__field[data-field-name="business_note"],
+#mk-crm-inline-drawer .mk-so-inline-detail--drawer .mk-so-inline-detail__field[data-field-name="referrer"] {
+	width: 100% !important;
+	max-width: none !important;
+	min-width: 0;
+	flex: none;
+}
+
+#mk-crm-inline-drawer .mk-so-inline-detail--drawer .mk-so-inline-detail__field-label {
+	margin-bottom: 6px;
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0;
+	text-transform: none;
+	color: #64748b;
+}
+
+#mk-crm-inline-drawer .mk-so-inline-detail--drawer .mk-so-inline-detail__field-edit {
+	display: block;
+	width: 100%;
+}
+
+#mk-crm-inline-drawer .mk-so-inline-detail--drawer .mk-so-inline-detail__input,
+#mk-crm-inline-drawer .mk-so-inline-detail--drawer .mk-so-inline-detail__select-native,
+#mk-crm-inline-drawer .mk-so-inline-detail--drawer input.inputElement,
+#mk-crm-inline-drawer .mk-so-inline-detail--drawer select.inputElement,
+#mk-crm-inline-drawer .mk-so-inline-detail--drawer textarea.inputElement,
+#mk-crm-inline-drawer .mk-so-inline-detail--drawer textarea.mk-so-inline-detail__notes-input {
+	width: 100% !important;
+	max-width: 100% !important;
+	height: 40px;
+	min-height: 40px;
+	padding: 8px 12px !important;
+	border: 1px solid #e5e7eb !important;
+	border-radius: 10px !important;
+	background: #f8fafc !important;
+	box-shadow: none !important;
+	font-size: 14px !important;
+	font-weight: 500;
+	color: #0f172a;
+	box-sizing: border-box;
+}
+
+#mk-crm-inline-drawer .mk-so-inline-detail--drawer textarea.mk-so-inline-detail__input,
+#mk-crm-inline-drawer .mk-so-inline-detail--drawer textarea.mk-so-inline-detail__notes-input,
+#mk-crm-inline-drawer .mk-so-inline-detail--drawer textarea.inputElement {
+	height: auto;
+	min-height: 72px;
+	resize: vertical;
+	line-height: 1.45;
+}
+
+#mk-crm-inline-drawer .mk-so-inline-detail--drawer .mk-so-inline-detail__input:focus,
+#mk-crm-inline-drawer .mk-so-inline-detail--drawer .mk-so-inline-detail__select-native:focus,
+#mk-crm-inline-drawer .mk-so-inline-detail--drawer input.inputElement:focus,
+#mk-crm-inline-drawer .mk-so-inline-detail--drawer select.inputElement:focus,
+#mk-crm-inline-drawer .mk-so-inline-detail--drawer textarea:focus {
+	outline: none;
+	border-color: #86efac !important;
+	background: #fff !important;
+	box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.12) !important;
+}
+
+#mk-crm-inline-drawer .mk-so-inline-detail--drawer .mk-so-inline-detail__tags-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	margin-bottom: 10px;
+}
+
+#mk-crm-inline-drawer .mk-so-inline-detail--drawer .mk-so-inline-detail__tags-head .mk-so-inline-detail__field-label {
+	margin: 0;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+#mk-crm-inline-drawer .mk-so-inline-detail--drawer .mk-so-inline-detail__tags-toggle {
+	border: 0;
+	background: transparent;
+	color: #059669;
+	font-size: 12px;
+	font-weight: 700;
+	padding: 0;
+	cursor: pointer;
+}
+
+#mk-crm-inline-drawer .mk-so-inline-detail--drawer .mk-so-inline-detail__tags-hint {
+	color: #94a3b8;
+	font-weight: 500;
+}
+
+#mk-crm-inline-drawer .mk-so-inline-detail--drawer .mk-so-inline-detail__tags-list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+#mk-crm-inline-drawer .mk-so-inline-detail--drawer .mk-so-inline-detail__last-touch-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	margin-bottom: 10px;
+}
+
+#mk-crm-inline-drawer .mk-so-inline-detail--drawer .mk-so-inline-detail__last-touch-title-wrap {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	min-width: 0;
+}
+
+#mk-crm-inline-drawer .mk-so-inline-detail--drawer .mk-so-inline-detail__last-touch-badge {
+	display: inline-flex;
+	align-items: center;
+	height: 20px;
+	padding: 0 7px;
+	border-radius: 999px;
+	font-size: 11px;
+	font-weight: 700;
+	background: #f1f5f9;
+	color: #475569;
+}
+
+#mk-crm-inline-drawer .mk-so-inline-detail--drawer .mk-so-inline-detail__last-touch-badge.is-open {
+	background: #ecfdf5;
+	color: #047857;
+}
+
+#mk-crm-inline-drawer .mk-so-inline-detail--drawer .mk-so-inline-detail__call-btn {
+	height: 32px !important;
+	min-width: 0 !important;
+	padding: 0 12px !important;
+	border-radius: 8px !important;
+	font-size: 12px !important;
+}
+
+#mk-crm-inline-drawer .mk-so-inline-detail--drawer .mk-so-inline-detail__last-touch-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 6px;
+}
+
+#mk-crm-inline-drawer .mk-so-inline-detail--drawer .mk-so-inline-detail__unreachable-btn {
+	height: 32px !important;
+	min-width: 0 !important;
+	padding: 0 10px !important;
+	border-radius: 8px !important;
+	font-size: 12px !important;
+}
+
+#mk-crm-inline-drawer .mk-so-inline-detail--drawer .mk-so-inline-detail__last-touch-hint {
+	display: none;
+}
+
+#mk-crm-inline-drawer .mk-so-inline-detail--drawer .mk-so-inline-detail__last-touch-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+#mk-crm-inline-drawer .mk-so-inline-detail--drawer .mk-so-inline-detail__last-touch-item {
+	display: grid;
+	grid-template-columns: auto 1fr;
+	gap: 8px 10px;
+	padding: 8px 10px;
+	border-radius: 10px;
+	background: #f8fafc;
+}
+
+#mk-crm-inline-drawer .mk-so-inline-detail--drawer .mk-so-inline-detail__last-touch-n {
+	font-size: 11px;
+	font-weight: 700;
+	color: #059669;
+}
+
+#mk-crm-inline-drawer .mk-so-inline-detail--drawer .mk-so-inline-detail__last-touch-text,
+#mk-crm-inline-drawer .mk-so-inline-detail--drawer .mk-so-inline-detail__last-touch-empty {
+	font-size: 13px;
+	color: #334155;
+}
+
+#mk-crm-inline-drawer .mk-so-inline-detail--drawer .mk-so-inline-detail__bottom,
+#mk-crm-inline-drawer .mk-so-inline-detail--drawer .mk-so-inline-detail__bottom--split {
+	display: flex !important;
+	flex-direction: column;
+	gap: 16px;
+	grid-template-columns: none;
+}
+
+#mk-crm-inline-drawer .mk-so-inline-detail--drawer .mk-so-inline-detail__notes {
+	padding: 0;
+	border: 0;
+	width: 100%;
+	max-width: none;
+}
+
+#mk-crm-inline-drawer .mk-so-inline-detail--drawer .mk-so-inline-detail__notes-label {
+	display: block;
+	margin-bottom: 6px;
+	font-size: 12px;
+	font-weight: 600;
+	color: #64748b;
+}
+
+#mk-crm-inline-drawer .mk-so-inline-detail--drawer .mk-so-inline-detail__actions {
+	flex: 0 0 auto;
+	margin-top: auto;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: stretch;
+	gap: 8px;
+	margin-left: 0;
+	margin-right: 0;
+	margin-bottom: 0;
+	padding: 12px 16px 14px;
+	padding-bottom: max(14px, env(safe-area-inset-bottom));
+	background: #fff;
+	border-top: 1px solid #f1f5f9;
+	position: sticky;
+	bottom: 0;
+	z-index: 6;
+	box-shadow: 0 -8px 20px rgba(15, 23, 42, 0.04);
+}
+
+#mk-crm-inline-drawer .mk-so-inline-detail--drawer .mk-so-inline-detail__actions-left,
+#mk-crm-inline-drawer .mk-so-inline-detail--drawer .mk-so-inline-detail__actions-right {
+	display: contents;
+}
+
+#mk-crm-inline-drawer .mk-so-inline-detail--drawer .mk-so-inline-detail__action {
+	height: 40px;
+	padding: 0 14px;
+	border-radius: 10px;
+	font-size: 13px;
+	font-weight: 700;
+	flex: 1 1 calc(50% - 4px);
+	min-width: 0;
+	max-width: none;
+	white-space: nowrap;
+}
+
+.mk-so-inline-detail__confirm-menu.is-floating {
+	display: block !important;
+	position: fixed !important;
+	z-index: 20000 !important;
+	min-width: 220px;
+	padding: 6px 0;
+	margin: 0;
+	background: #fff;
+	border: 1px solid #e2e8f0;
+	border-radius: 10px;
+	box-shadow: 0 10px 24px rgba(15, 23, 42, 0.16);
+}
+.mk-so-inline-detail__confirm-menu.is-floating > li > a {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 8px 12px;
+	color: #1e293b;
+	font-size: 13px;
+	font-weight: 600;
+	white-space: nowrap;
+	text-decoration: none;
+}
+.mk-so-inline-detail__confirm-menu.is-floating > li > a:hover {
+	background: #f1f5f9;
+	color: #0b3fb0;
+}
+
+/* Thứ tự nút cuối panel: Xác nhận → Huỷ/Sửa → Nhân bản/Báo giá → Export/Xem → In → Lưu */
+#mk-crm-inline-drawer .mk-so-inline-detail--drawer .mk-so-inline-detail__confirm-order-btn,
+#mk-crm-inline-drawer .mk-so-inline-detail--drawer .mk-so-inline-detail__misa-btn {
+	flex: 1 1 100%;
+}
+#mk-crm-inline-drawer .mk-so-inline-detail--drawer .mk-so-inline-detail__confirm-order-btn {
+	order: -20;
+}
+#mk-crm-inline-drawer .mk-so-inline-detail--drawer .mk-so-inline-detail__misa-btn {
+	order: -10;
+}
+#mk-crm-inline-drawer .mk-so-inline-detail--drawer .mk-so-inline-detail__confirm-split {
+	order: -20;
+	flex: 1 1 100%;
+	position: relative;
+	overflow: visible;
+	z-index: 8;
+}
+#mk-crm-inline-drawer .mk-so-inline-detail--drawer .mk-so-inline-detail__confirm-split.open {
+	z-index: 40;
+}
+#mk-crm-inline-drawer .mk-so-inline-detail--drawer .mk-so-inline-detail__confirm-split.open > .mk-so-inline-detail__confirm-menu {
+	display: block;
+	top: auto;
+	bottom: calc(100% + 6px);
+	left: 0;
+	right: auto;
+	margin: 0;
+	z-index: 41;
+}
+
+#mk-crm-inline-drawer .mk-so-inline-detail--drawer .mk-so-inline-detail__cancel-order-btn,
+#mk-crm-inline-drawer .mk-so-inline-detail--drawer .mk-so-inline-detail__process-btn {
+	order: 1;
+}
+
+#mk-crm-inline-drawer .mk-so-inline-detail--drawer .mk-so-inline-detail__dup-btn,
+#mk-crm-inline-drawer .mk-so-inline-detail--drawer .mk-so-inline-detail__to-quote-btn {
+	order: 2;
+}
+
+#mk-crm-inline-drawer .mk-so-inline-detail--drawer .mk-so-inline-detail__export-btn,
+#mk-crm-inline-drawer .mk-so-inline-detail--drawer .mk-so-inline-detail__view-full-btn,
+#mk-crm-inline-drawer .mk-so-inline-detail--drawer .mk-so-inline-detail__edit-btn {
+	order: 3;
+	background: #fff !important;
+	border: 1px solid #e5e7eb !important;
+	color: #334155 !important;
+	box-shadow: none !important;
+}
+
+#mk-crm-inline-drawer .mk-so-inline-detail--drawer .mk-so-inline-detail__print-btn,
+#mk-crm-inline-drawer .mk-so-inline-detail--drawer .mk-so-inline-detail__word-btn {
+	order: 20;
+	flex: 1 1 100%;
+}
+
+#mk-crm-inline-drawer .mk-so-inline-detail--drawer .mk-so-inline-detail__convert-btn,
+#mk-crm-inline-drawer .mk-so-inline-detail--drawer .mk-so-inline-detail__to-customer-btn,
+#mk-crm-inline-drawer .mk-so-inline-detail--drawer .mk-so-inline-detail__convert-contact-btn,
+#mk-crm-inline-drawer .mk-so-inline-detail--drawer .mk-so-inline-detail__create-quote-btn {
+	order: 21;
+	flex: 1 1 100%;
+	pointer-events: auto !important;
+	position: relative;
+	z-index: 2;
+}
+
+#mk-crm-inline-drawer .mk-so-inline-detail--drawer .mk-so-inline-detail__save-btn {
+	order: 30;
+	flex: 1 1 100%;
+	background: #059669 !important;
+	border: 1px solid #059669 !important;
+	color: #fff !important;
+	box-shadow: none !important;
+}
+
+#mk-crm-inline-drawer .mk-so-inline-detail--drawer .mk-so-inline-detail__save-btn:hover {
+	background: #047857 !important;
+	border-color: #047857 !important;
+}
+
+#mk-crm-inline-drawer .mk-so-inline-detail--drawer .mk-so-inline-detail__aff-toggle,
+#mk-crm-inline-drawer .mk-so-inline-detail--drawer .mk-so-inline-detail__aff-pill {
+	order: 40;
+	flex: 1 1 100%;
+}
+
+tr.mk-so-row-expanded,
+tr.mk-leads-row.mk-so-row-expanded {
+	background: #f0fdf4 !important;
+	box-shadow: inset 3px 0 0 #10b981;
+}
+
+@media (max-width: 720px) {
+	.mk-crm-inline-drawer__panel {
+		width: 100vw;
+		border-left: none;
+	}
+
+	#mk-crm-inline-drawer .mk-so-inline-detail--drawer .mk-so-inline-detail__action {
+		flex: 1 1 100%;
+	}
+}
+
+/* Dialogs opened from the order drawer must sit above the drawer (z-index 10080). */
+body.mk-crm-inline-drawer-open .modal-backdrop {
+	z-index: 110020 !important;
+}
+body.mk-crm-inline-drawer-open .bootbox.modal,
+body.mk-crm-inline-drawer-open .modal.bootbox,
+.bootbox.mk-quote-convert-modal {
+	z-index: 110050 !important;
+}
+
+.mk-so-action-pop {
+	position: fixed;
+	inset: 0;
+	z-index: 200000;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 24px;
+}
+.mk-so-action-pop__backdrop {
+	position: absolute;
+	inset: 0;
+	background: rgba(15, 23, 42, 0.45);
+}
+.mk-so-action-pop__card {
+	position: relative;
+	z-index: 1;
+	width: min(440px, 100%);
+	background: #fff;
+	border-radius: 16px;
+	box-shadow: 0 24px 48px rgba(15, 23, 42, 0.18);
+	overflow: hidden;
+}
+.mk-so-action-pop__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 18px 22px 14px;
+	border-bottom: 1px solid #eef2f6;
+}
+.mk-so-action-pop__title {
+	font-size: 18px;
+	font-weight: 600;
+	color: #0f172a;
+}
+.mk-so-action-pop__x {
+	border: 0;
+	background: transparent;
+	color: #94a3b8;
+	font-size: 24px;
+	line-height: 1;
+	cursor: pointer;
+}
+.mk-so-action-pop__body {
+	padding: 8px 22px 20px;
+	text-align: center;
+}
+.mk-so-action-pop__icon {
+	width: 56px;
+	height: 56px;
+	margin: 4px auto 14px;
+	border-radius: 50%;
+	background: linear-gradient(135deg, #e8f8ef 0%, #d4f1e3 100%);
+	color: #0f62fe;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 22px;
+}
+.mk-so-action-pop__question {
+	margin: 0 0 8px;
+	font-size: 16px;
+	font-weight: 600;
+	color: #1e293b;
+}
+.mk-so-action-pop__hint {
+	margin: 0;
+	font-size: 13px;
+	line-height: 1.55;
+	color: #64748b;
+}
+.mk-so-action-pop__foot {
+	display: flex;
+	justify-content: flex-end;
+	gap: 10px;
+	padding: 14px 22px 18px;
+	background: #f8fafc;
+	border-top: 1px solid #eef2f6;
+}
+.mk-so-action-pop__btn {
+	min-width: 108px;
+	height: 40px;
+	padding: 0 18px;
+	border-radius: 999px;
+	font-size: 14px;
+	font-weight: 600;
+	cursor: pointer;
+}
+.mk-so-action-pop__btn--ghost {
+	background: #fff;
+	color: #475569;
+	border: 1px solid #dbe3ee;
+}
+.mk-so-action-pop__btn--ok {
+	background: linear-gradient(135deg, #0f62fe 0%, #067a37 100%);
+	color: #fff;
+	border: none;
+}
+.bootbox.mk-quote-convert-modal .modal-dialog {
+	max-width: 440px;
+	width: calc(100% - 32px);
+	margin: 10vh auto;
+}
+.bootbox.mk-quote-convert-modal .modal-content {
+	border: none;
+	border-radius: 16px;
+	box-shadow: 0 24px 48px rgba(15, 23, 42, 0.18);
+	overflow: hidden;
+}
+.bootbox.mk-quote-convert-modal .modal-header {
+	border-bottom: 1px solid #eef2f6;
+	padding: 18px 22px 14px;
+	background: #fff;
+}
+.bootbox.mk-quote-convert-modal .modal-title {
+	font-size: 18px;
+	font-weight: 600;
+	color: #0f172a;
+}
+.bootbox.mk-quote-convert-modal .modal-body {
+	padding: 8px 22px 20px;
+	background: #fff;
+}
+.mk-quote-convert-modal__body {
+	text-align: center;
+}
+.mk-quote-convert-modal__icon {
+	width: 56px;
+	height: 56px;
+	margin: 4px auto 14px;
+	border-radius: 50%;
+	background: linear-gradient(135deg, #e8f8ef 0%, #d4f1e3 100%);
+	color: #0f62fe;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 22px;
+}
+.mk-quote-convert-modal__title {
+	margin: 0 0 8px;
+	font-size: 16px;
+	font-weight: 600;
+	color: #1e293b;
+}
+.mk-quote-convert-modal__hint {
+	margin: 0;
+	font-size: 13px;
+	line-height: 1.55;
+	color: #64748b;
+}
+.bootbox.mk-quote-convert-modal .modal-footer {
+	border-top: 1px solid #eef2f6;
+	padding: 14px 22px 18px;
+	background: #f8fafc;
+	display: flex;
+	justify-content: flex-end;
+	gap: 10px;
+}
+.bootbox.mk-quote-convert-modal .modal-footer .btn {
+	min-width: 108px;
+	height: 40px;
+	padding: 0 18px;
+	border-radius: 999px;
+	font-size: 14px;
+	font-weight: 600;
+}
+.mk-quote-convert-modal__btn--ghost {
+	background: #fff !important;
+	color: #475569 !important;
+	border: 1px solid #dbe3ee !important;
+}
+.mk-quote-convert-modal__btn--primary {
+	background: linear-gradient(135deg, #0f62fe 0%, #067a37 100%) !important;
+	color: #fff !important;
+	border: none !important;
+}
+.mk-nl-board { margin-top: 10px; }
+.mk-nl-board__status { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+.mk-nl-board__status div { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 12px; padding: 10px 12px; }
+.mk-nl-board__status em { display: block; font-style: normal; font-size: 11px; font-weight: 700; color: #166534; letter-spacing: .04em; text-transform: uppercase; }
+.mk-nl-board__status strong { display: block; margin-top: 3px; font-size: 14px; color: #14532d; }
+.mk-nl-board__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.mk-nl-tile { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 10px; min-width: 0; }
+.mk-nl-tile small { display: block; font-size: 11px; font-weight: 800; color: #0f62fe; letter-spacing: .06em; }
+.mk-nl-tile span { display: block; margin-top: 3px; font-size: 12px; color: #64748b; }
+.mk-nl-tile strong { display: block; margin-top: 4px; font-size: 14px; color: #0f172a; word-break: break-word; }
+.mk-nl-tile.is-empty strong { font-size: 12px; font-weight: 650; color: #94a3b8; }
+
+/* Care section title — rõ hơn chữ hoa xám mặc định drawer */
+.mk-so-inline-detail__sec-title--care,
+#mk-crm-inline-drawer .mk-so-inline-detail__sec-title--care {
+	display: flex !important;
+	align-items: center;
+	gap: 8px;
+	margin: 0 0 12px;
+	padding: 0 0 8px;
+	border-bottom: 1px solid #e2e8f0;
+	font-size: 13px !important;
+	font-weight: 800 !important;
+	letter-spacing: 0.02em !important;
+	text-transform: none !important;
+	color: #0f172a !important;
+	line-height: 1.3;
+}
+.mk-so-inline-detail__sec-title--care::before,
+#mk-crm-inline-drawer .mk-so-inline-detail__sec-title--care::before {
+	content: "";
+	width: 8px;
+	height: 8px;
+	border-radius: 999px;
+	background: #0f62fe;
+	box-shadow: 0 0 0 3px rgba(15, 98, 254, 0.18);
+	flex: 0 0 auto;
+}
+
+/* Care timeline — unscoped so List panel + Detail inline both get cards */
+.mk-so-inline-detail__care-log .mk-care-log-empty,
+.mk-care-log-empty {
+	margin: 10px 0 0;
+	padding: 12px 14px;
+	border-radius: 12px;
+	background: #f8fafc;
+	border: 1px dashed #cbd5e1;
+	color: #64748b;
+	font-size: 12px;
+}
+.mk-so-inline-detail__care-log .mk-care-log,
+.mk-care-log {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	margin-top: 10px;
+}
+.mk-care-log__item {
+	margin: 0;
+	padding: 10px 12px 10px 14px;
+	border-radius: 12px;
+	background: #fff;
+	border: 1px solid #e2e8f0;
+	border-left: 3px solid #94a3b8;
+	box-shadow: 0 1px 0 rgba(15, 23, 42, 0.03);
+}
+.mk-care-log__item.is-rose { border-left-color: #f43f5e; background: #fff1f2; border-color: #fecdd3; }
+.mk-care-log__item.is-amber { border-left-color: #f59e0b; background: #fffbeb; border-color: #fde68a; }
+.mk-care-log__item.is-blue { border-left-color: #3b82f6; background: #eff6ff; border-color: #bfdbfe; }
+.mk-care-log__item.is-slate { border-left-color: #64748b; background: #f8fafc; border-color: #e2e8f0; }
+.mk-care-log__item.is-violet { border-left-color: #8b5cf6; background: #f5f3ff; border-color: #ddd6fe; }
+.mk-care-log__item.is-stop { border-left-color: #b91c1c; background: #fef2f2; border-color: #fecaca; }
+.mk-care-log__head {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 10px;
+}
+.mk-care-log__label {
+	margin: 0;
+	color: #0f172a;
+	font-size: 13px;
+	font-weight: 700;
+	line-height: 1.35;
+}
+.mk-care-log__when {
+	flex: 0 0 auto;
+	color: #64748b;
+	font-size: 11px;
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+	line-height: 1.35;
+}
+.mk-care-log__note {
+	margin: 6px 0 0;
+	color: #334155;
+	font-size: 12px;
+	line-height: 1.45;
+	white-space: pre-wrap;
+}
+
+/* ---------------------------------------------------------------------------
+ * Lịch sử thay đổi người giới thiệu (ServiceContracts)
+ * ------------------------------------------------------------------------ */
+.mk-so-inline-detail__field-meta {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-top: 6px;
+	flex-wrap: wrap;
+}
+
+.mk-sc-ref-history-btn {
+	background: transparent;
+	border: 1px solid #cbd5e1;
+	border-radius: 8px;
+	color: #1d4ed8;
+	cursor: pointer;
+	font-size: 12px;
+	font-weight: 600;
+	padding: 3px 10px;
+}
+.mk-sc-ref-history-btn:hover {
+	background: #eff6ff;
+	border-color: #93c5fd;
+}
+
+.mk-sc-ref-history {
+	position: fixed;
+	inset: 0;
+	z-index: 99999;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+.mk-sc-ref-history[hidden] {
+	display: none;
+}
+.mk-sc-ref-history__backdrop {
+	position: absolute;
+	inset: 0;
+	background: rgba(15, 23, 42, 0.45);
+}
+.mk-sc-ref-history__dialog {
+	position: relative;
+	background: #fff;
+	border-radius: 14px;
+	box-shadow: 0 24px 60px rgba(15, 23, 42, 0.28);
+	max-width: 720px;
+	width: calc(100% - 40px);
+	max-height: 80vh;
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+}
+.mk-sc-ref-history__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 16px 20px;
+	border-bottom: 1px solid #e2e8f0;
+}
+.mk-sc-ref-history__head h3 {
+	margin: 0;
+	font-size: 15px;
+	font-weight: 700;
+	color: #0f172a;
+}
+.mk-sc-ref-history__close {
+	background: transparent;
+	border: 0;
+	color: #64748b;
+	cursor: pointer;
+	font-size: 24px;
+	line-height: 1;
+	padding: 0 4px;
+}
+.mk-sc-ref-history__close:hover {
+	color: #0f172a;
+}
+.mk-sc-ref-history__body {
+	padding: 16px 20px 20px;
+	overflow: auto;
+}
+.mk-sc-ref-history__empty {
+	margin: 0;
+	color: #64748b;
+	font-size: 13px;
+}
+.mk-sc-ref-history__table {
+	border-collapse: collapse;
+	width: 100%;
+	font-size: 13px;
+}
+.mk-sc-ref-history__table th,
+.mk-sc-ref-history__table td {
+	border-bottom: 1px solid #e2e8f0;
+	padding: 8px 10px;
+	text-align: left;
+	vertical-align: top;
+}
+.mk-sc-ref-history__table th {
+	color: #64748b;
+	font-size: 12px;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.03em;
+}

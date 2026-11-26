@@ -1,0 +1,26 @@
+---
+# =============================================================================
+# TDB CRM — cPanel Git Version Control deploy
+#
+# CÁCH DÙNG:
+#   1. Trong cPanel → Git™ Version Control → Clone a Repository
+#        Repository URL : https://github.com/huyhuy1112/CRM-TDB-MK.git
+#        Branch         : main
+#   2. Sửa DEPLOYPATH bên dưới cho đúng đường dẫn thư mục web của bạn.
+#      (cPanel thường có dạng: /home/<user>/<domain> hoặc /home/<user>/public_html)
+#   3. Deploy → Push DEPLOY
+#
+# LƯU Ý:
+#   - Repository root = document root của site.
+#   - File `config.inc.php` bị .gitignore bỏ qua → sau khi deploy lần đầu
+#     BẮT BUỘC copy từ `config.inc.php.example` và điền thông tin DB của hosting.
+#   - Dữ liệu demo nạp qua: db/seed/TDB_CRM_demo.sql (import bằng phpMyAdmin
+#     hoặc lệnh mysql).
+# =============================================================================
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/tdbsolution/public_html
+    - /bin/chmod -R 775 $DEPLOYPATH/cache $DEPLOYPATH/storage 2>/dev/null || true
+    - /bin/chmod 775 $DEPLOYPATH/config.inc.php 2>/dev/null || true
+    - /bin/find $DEPLOYPATH/cache -type f -name "*.php" -delete 2>/dev/null || true
+    - /bin/find $DEPLOYPATH/templates_c -type f -name "*.php" -delete 2>/dev/null || true

@@ -1,0 +1,20 @@
+<?php
+/*+***********************************************************************************
+ * SalesOrder — Cron nhắc thu tiền hằng ngày.
+ * Chạy 1 lần/ngày (86400s): quét đơn có "Hẹn thu tiền" <= hôm nay và còn lại > 0,
+ * gửi chuông cho nhân viên phụ trách (hoặc admin nếu đơn không có người nhận đặt).
+ *************************************************************************************/
+
+require_once 'modules/SalesOrder/helpers/PaymentDueService.php';
+
+try {
+	global $current_user;
+	if (empty($current_user) || empty($current_user->id)) {
+		$current_user = Users::getActiveAdminUser();
+	}
+	$result = SalesOrder_PaymentDueService::runReminder();
+	echo 'SalesOrder payment due: orders=' . (isset($result['orders']) ? (int) $result['orders'] : 0)
+		. ' notified=' . (isset($result['notified']) ? (int) $result['notified'] : 0);
+} catch (Exception $e) {
+	echo 'SalesOrder payment due exception: ' . $e->getMessage();
+}

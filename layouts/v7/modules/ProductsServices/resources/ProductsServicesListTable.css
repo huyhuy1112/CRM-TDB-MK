@@ -1,0 +1,965 @@
+/**
+ * ProductsServices list v2 — aligned columns + modern card table
+ * Load early; higher specificity than ProductsServicesList.css
+ */
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listViewContent #listview-table,
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listViewContent #listview-table,
+body.mk-ps-list-v2[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listViewContent #listview-table,
+body.mk-ps-list-v2[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listViewContent #listview-table {
+	width: 100% !important;
+	min-width: 780px !important;
+	table-layout: fixed !important;
+	border-collapse: separate !important;
+	border-spacing: 0 !important;
+	font-family: 'Be Vietnam Pro', Inter, system-ui, sans-serif !important;
+	background: #fff;
+}
+
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table thead tr.listViewContentHeader,
+body.mk-ps-list-v2[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table thead tr.listViewContentHeader {
+	background: linear-gradient(180deg, #313231 0%, #eef5f0 100%) !important;
+}
+
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table thead tr.listViewContentHeader th,
+body.mk-ps-list-v2[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table thead tr.listViewContentHeader th {
+	height: 48px !important;
+	padding: 12px 14px !important;
+	vertical-align: middle !important;
+	border-bottom: 1px solid #c9ddd0 !important;
+	font-family: 'Be Vietnam Pro', system-ui, sans-serif !important;
+	font-size: 12px !important;
+	font-weight: 700 !important;
+	letter-spacing: 0.04em !important;
+	text-transform: uppercase !important;
+	color: #2f5d3f !important;
+	text-align: left !important;
+	white-space: nowrap !important;
+	box-sizing: border-box !important;
+}
+
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table thead th a.listViewContentHeaderValues,
+body.mk-ps-list-v2[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table thead th a.listViewContentHeaderValues {
+	color: #2f5d3f !important;
+	font-weight: 700 !important;
+}
+
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table tbody tr.listViewEntries td,
+body.mk-ps-list-v2[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table tbody tr.listViewEntries td {
+	height: 52px !important;
+	padding: 10px 14px !important;
+	vertical-align: middle !important;
+	border-bottom: 1px solid #edf2ef !important;
+	font-size: 14px !important;
+	font-weight: 400 !important;
+	color: #14231a !important;
+	white-space: nowrap !important;
+	overflow: hidden !important;
+	text-overflow: ellipsis !important;
+	box-sizing: border-box !important;
+	background: #fff;
+}
+
+/* Star column: no ellipsis "..." — centered star only */
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table thead tr.listViewContentHeader th.mk-col-ps-star,
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table tbody tr.listViewEntries > td.mk-col-ps-star,
+body.mk-ps-list-v2[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table thead tr.listViewContentHeader th.mk-col-ps-star,
+body.mk-ps-list-v2[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table tbody tr.listViewEntries > td.mk-col-ps-star {
+	width: 44px !important;
+	min-width: 44px !important;
+	max-width: 44px !important;
+	padding: 0 !important;
+	text-align: center !important;
+	vertical-align: middle !important;
+	overflow: hidden !important;
+	text-overflow: clip !important;
+	white-space: nowrap !important;
+}
+
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table tbody tr.listViewEntries > td.mk-col-ps-star::before,
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table tbody tr.listViewEntries > td.mk-col-ps-star::after,
+body.mk-ps-list-v2[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table tbody tr.listViewEntries > td.mk-col-ps-star::before,
+body.mk-ps-list-v2[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table tbody tr.listViewEntries > td.mk-col-ps-star::after {
+	content: none !important;
+	display: none !important;
+}
+
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table tbody tr.listViewEntries > td.mk-col-ps-star .mk-ps-star,
+body.mk-ps-list-v2[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table tbody tr.listViewEntries > td.mk-col-ps-star .mk-ps-star {
+	margin: 0 auto;
+}
+
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table tbody tr.listViewEntries > td.mk-col-ps-star .mk-ps-star::before,
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table tbody tr.listViewEntries > td.mk-col-ps-star .mk-ps-star::after,
+body.mk-ps-list-v2[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table tbody tr.listViewEntries > td.mk-col-ps-star .mk-ps-star::before,
+body.mk-ps-list-v2[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table tbody tr.listViewEntries > td.mk-col-ps-star .mk-ps-star::after {
+	content: none !important;
+	display: none !important;
+}
+
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table tbody tr.listViewEntries:hover td,
+body.mk-ps-list-v2[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table tbody tr.listViewEntries:hover td {
+	background: #f4fbf6 !important;
+}
+
+/* Search row out — only global search */
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table tr.searchRow,
+body.mk-ps-list-v2[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table tr.searchRow {
+	display: none !important;
+}
+
+/* ---- Checkbox column: MUST match header + body (fixes value shift) ---- */
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listViewContent #listview-table thead tr.listViewContentHeader > th:first-child,
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listViewContent #listview-table thead tr.listViewContentHeader > th:first-child,
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listViewContent #listview-table thead tr.listViewContentHeader > th:first-child:has(.listViewEntriesMainCheckBox),
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listViewContent #listview-table thead tr.listViewContentHeader > th:first-child:has(.listViewEntriesMainCheckBox),
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listViewContent #listview-table thead tr.listViewContentHeader > th:first-child:has(.table-actions),
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listViewContent #listview-table thead tr.listViewContentHeader > th:first-child:has(.table-actions),
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listViewContent #listview-table tbody td.listViewRecordActions,
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listViewContent #listview-table tbody td.listViewRecordActions,
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listViewContent #listview-table tbody td.listViewRecordActions.mk-col-control,
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listViewContent #listview-table tbody td.listViewRecordActions.mk-col-control,
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listViewContent #listview-table th.mk-col-control,
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listViewContent #listview-table th.mk-col-control,
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listViewContent #listview-table td.mk-col-control,
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listViewContent #listview-table td.mk-col-control,
+body.mk-ps-list-v2[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listViewContent #listview-table thead tr.listViewContentHeader > th:first-child,
+body.mk-ps-list-v2[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listViewContent #listview-table thead tr.listViewContentHeader > th:first-child,
+body.mk-ps-list-v2[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listViewContent #listview-table tbody td.listViewRecordActions,
+body.mk-ps-list-v2[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listViewContent #listview-table tbody td.listViewRecordActions {
+	display: table-cell !important;
+	visibility: visible !important;
+	opacity: 1 !important;
+	width: 52px !important;
+	min-width: 52px !important;
+	max-width: 56px !important;
+	padding: 10px 6px !important;
+	text-align: center !important;
+	vertical-align: middle !important;
+	border-right: 1px solid #e8edf2 !important;
+	background: #fbfcfd !important;
+	overflow: visible !important;
+}
+
+/* Native checkboxes are wrapped into .mk-ps-check by List.js — keep base fallback visible */
+
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table td.listViewRecordActions .table-actions,
+body.mk-ps-list-v2[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table td.listViewRecordActions .table-actions {
+	display: flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	width: 100% !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	gap: 0 !important;
+	overflow: visible !important;
+	flex-wrap: nowrap !important;
+	position: relative !important;
+}
+
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table td.listViewRecordActions .quickView,
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table td.listViewRecordActions .markStar,
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table td.listViewRecordActions .more,
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table td.listViewRecordActions .mk-ps-qc-chip,
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table thead th .listColumnFilter,
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table thead th .dropdown-toggle:not(.input),
+body.mk-ps-list-v2[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table td.listViewRecordActions .quickView,
+body.mk-ps-list-v2[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table td.listViewRecordActions .markStar,
+body.mk-ps-list-v2[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table td.listViewRecordActions .more,
+body.mk-ps-list-v2[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table td.listViewRecordActions .mk-ps-qc-chip,
+body.mk-ps-list-v2[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table thead th .listColumnFilter {
+	display: none !important;
+}
+
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table td.listViewRecordActions .dropdown-menu,
+body.mk-ps-list-v2[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table td.listViewRecordActions .dropdown-menu {
+	display: none !important;
+}
+
+/* Data columns — identical % widths on th + td (table-layout:fixed + colgroup) */
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table th.mk-col-ps-name,
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table td.mk-col-ps-name,
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table th:has(a[data-columnname="productsservicesname"]),
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table td[data-name="productsservicesname"],
+body.mk-ps-list-v2[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table th.mk-col-ps-name,
+body.mk-ps-list-v2[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table td[data-name="productsservicesname"] {
+	width: 30% !important;
+	min-width: 140px !important;
+	max-width: none !important;
+}
+
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table td[data-name="productsservicesname"] a,
+body.mk-ps-list-v2[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table td[data-name="productsservicesname"] a {
+	color: #166534 !important;
+	font-weight: 600 !important;
+	text-decoration: none !important;
+}
+
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table td[data-name="productsservicesname"] a:hover,
+body.mk-ps-list-v2[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table td[data-name="productsservicesname"] a:hover {
+	color: #14532d !important;
+	text-decoration: underline !important;
+}
+
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table th.mk-col-ps-sku,
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table td.mk-col-ps-sku,
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table th:has(a[data-columnname="sku"]),
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table td[data-name="sku"],
+body.mk-ps-list-v2[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table th.mk-col-ps-sku,
+body.mk-ps-list-v2[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table td[data-name="sku"] {
+	width: 12% !important;
+	min-width: 90px !important;
+	max-width: none !important;
+}
+
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table th.mk-col-ps-type,
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table td.mk-col-ps-type,
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table th:has(a[data-columnname="item_type"]),
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table td[data-name="item_type"],
+body.mk-ps-list-v2[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table th.mk-col-ps-type,
+body.mk-ps-list-v2[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table td[data-name="item_type"] {
+	width: 12% !important;
+	min-width: 100px !important;
+	max-width: none !important;
+}
+
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table th.mk-col-ps-price,
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table td.mk-col-ps-price,
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table th:has(a[data-columnname="price"]),
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table td[data-name="price"],
+body.mk-ps-list-v2[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table th.mk-col-ps-price,
+body.mk-ps-list-v2[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table td[data-name="price"] {
+	width: 16% !important;
+	min-width: 110px !important;
+	max-width: none !important;
+	text-align: left !important;
+	font-variant-numeric: tabular-nums;
+	font-weight: 600 !important;
+	color: #0f172a !important;
+}
+
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table th.mk-col-ps-price a.listViewContentHeaderValues,
+body.mk-ps-list-v2[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table th.mk-col-ps-price a.listViewContentHeaderValues {
+	width: auto;
+	text-align: left;
+}
+
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table th.mk-col-ps-supplier,
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table td.mk-col-ps-supplier,
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table th:has(a[data-columnname="supplier"]),
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table td[data-name="supplier"],
+body.mk-ps-list-v2[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table th.mk-col-ps-supplier,
+body.mk-ps-list-v2[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table td[data-name="supplier"] {
+	width: 20% !important;
+	min-width: 120px !important;
+	max-width: none !important;
+}
+
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table th.mk-col-ps-unit,
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table td.mk-col-ps-unit,
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table th:has(a[data-columnname="unit"]),
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table td[data-name="unit"],
+body.mk-ps-list-v2[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table th.mk-col-ps-unit,
+body.mk-ps-list-v2[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table td[data-name="unit"] {
+	width: 10% !important;
+	min-width: 80px !important;
+	max-width: none !important;
+	text-align: left !important;
+}
+
+/* Never show legacy columns */
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table th:has(a[data-columnname="wholesale_price"]),
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table td[data-name="wholesale_price"],
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table th:has(a[data-columnname="warranty"]),
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table td[data-name="warranty"],
+body.mk-ps-list-v2[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table td[data-name="wholesale_price"],
+body.mk-ps-list-v2[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table td[data-name="warranty"] {
+	display: none !important;
+}
+
+/* Type pill */
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] .mk-ps-type-pill,
+body.mk-ps-list-v2[data-module="ProductsServices"][data-view="List"] .mk-ps-type-pill {
+	display: inline-flex;
+	align-items: center;
+	padding: 4px 12px;
+	border-radius: 999px;
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 1.2;
+	background: #e8f5e9;
+	color: #166534;
+	border: 1px solid #bbf7d0;
+}
+
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] .mk-ps-type-pill--service,
+body.mk-ps-list-v2[data-module="ProductsServices"][data-view="List"] .mk-ps-type-pill--service {
+	background: #eff6ff;
+	color: #1d4ed8;
+	border-color: #bfdbfe;
+}
+
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] .mk-ps-table-card,
+body.mk-ps-list-v2[data-module="ProductsServices"][data-view="List"] .mk-ps-table-card {
+	border: 1px solid #d7e6db !important;
+	border-radius: 14px !important;
+	background: #fff !important;
+	overflow: hidden !important;
+	box-shadow: 0 8px 24px rgba(22, 101, 52, 0.06) !important;
+}
+
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] td[data-name="unit"] .value .mk-ps-unit-chip,
+body.mk-ps-list-v2[data-module="ProductsServices"][data-view="List"] td[data-name="unit"] .mk-ps-unit-chip {
+	display: inline-block;
+	padding: 3px 10px;
+	border-radius: 8px;
+	background: #f1f5f9;
+	color: #334155;
+	font-size: 12px;
+	font-weight: 600;
+}
+
+/* Global search — modern pill */
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] #listview-actions .mk-ps-global-search {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	min-width: 280px;
+	max-width: 360px;
+	height: 40px;
+	padding: 0 12px;
+	border: 1px solid #cfe0d4;
+	border-radius: 999px;
+	background: #fff;
+	box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] #listview-actions .mk-ps-global-search:focus-within {
+	border-color: #16a34a;
+	box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.15);
+}
+
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] #listview-actions .mk-ps-global-search__ic {
+	color: #64748b;
+}
+
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] #listview-actions #mk-ps-global-search {
+	flex: 1;
+	border: 0;
+	outline: 0;
+	background: transparent;
+	font-size: 14px;
+	color: #0f172a;
+}
+
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] #listview-actions #mk-ps-global-search-clear {
+	border: 0;
+	background: transparent;
+	color: #94a3b8;
+	cursor: pointer;
+}
+
+/* Kill floatThead / sticky clones that break column sync (clone hidden = missing titles) */
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] .floatThead-container,
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] .floatThead-wrapper > .floatThead-container,
+body.mk-ps-list-v2[data-module="ProductsServices"][data-view="List"] .floatThead-container {
+	display: none !important;
+	visibility: hidden !important;
+	height: 0 !important;
+	overflow: hidden !important;
+	pointer-events: none !important;
+}
+
+/* Keep real thead visible — thead = header-group, tr = row (tr as header-group breaks col sync) */
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table > thead,
+body.mk-ps-list-v2[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table > thead {
+	display: table-header-group !important;
+	visibility: visible !important;
+	opacity: 1 !important;
+	height: auto !important;
+	position: relative !important;
+	width: 100% !important;
+}
+
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table thead tr.listViewContentHeader,
+body.mk-ps-list-v2[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table thead tr.listViewContentHeader {
+	display: table-row !important;
+	visibility: visible !important;
+	opacity: 1 !important;
+	width: 100% !important;
+}
+
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table thead tr.listViewContentHeader th,
+body.mk-ps-list-v2[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table thead tr.listViewContentHeader th {
+	display: table-cell !important;
+	visibility: visible !important;
+	opacity: 1 !important;
+	height: 48px !important;
+	color: #475569 !important;
+	background: #f8fafc !important;
+	border-bottom: 1px solid #e2e8f0 !important;
+	font-size: 11px !important;
+	font-weight: 700 !important;
+	letter-spacing: 0.06em !important;
+	text-transform: uppercase !important;
+	box-sizing: border-box !important;
+}
+
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table thead th a.listViewContentHeaderValues,
+body.mk-ps-list-v2[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table thead th a.listViewContentHeaderValues {
+	display: inline-flex !important;
+	align-items: center;
+	gap: 4px;
+	color: #475569 !important;
+	visibility: visible !important;
+	opacity: 1 !important;
+	font-size: inherit !important;
+	font-weight: 700 !important;
+	text-decoration: none !important;
+}
+
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table thead th a.listViewContentHeaderValues .fa-sort,
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table thead th a.listViewContentHeaderValues .customsort {
+	opacity: 0.45;
+	font-size: 11px;
+}
+
+/* Circular tick — polished round checkbox (header + rows synced) */
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table .mk-ps-check,
+body.mk-ps-list-v2[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table .mk-ps-check {
+	position: relative;
+	display: inline-flex !important;
+	align-items: center;
+	justify-content: center;
+	width: 18px;
+	height: 18px;
+	margin: 0;
+	cursor: pointer;
+	vertical-align: middle;
+	isolation: isolate;
+}
+
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table .mk-ps-check__input,
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table input.listViewEntriesMainCheckBox,
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table input.listViewEntriesCheckBox,
+body.mk-ps-list-v2[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table input.listViewEntriesMainCheckBox,
+body.mk-ps-list-v2[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table input.listViewEntriesCheckBox {
+	display: block !important;
+	position: absolute !important;
+	inset: 0;
+	width: 18px !important;
+	height: 18px !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	opacity: 0 !important;
+	cursor: pointer;
+	z-index: 2;
+	border: 0 !important;
+	background: transparent !important;
+	box-shadow: none !important;
+	-webkit-appearance: none !important;
+	appearance: none !important;
+}
+
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table .mk-ps-check__ui,
+body.mk-ps-list-v2[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table .mk-ps-check__ui {
+	width: 18px;
+	height: 18px;
+	border-radius: 999px;
+	border: 1.5px solid #c4b5a0;
+	background: #ffffff;
+	box-sizing: border-box;
+	display: inline-flex !important;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	color: transparent;
+	transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+	box-shadow: 0 0 0 1px rgba(196, 181, 160, 0.12);
+}
+
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table .mk-ps-check__tick,
+body.mk-ps-list-v2[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table .mk-ps-check__tick {
+	display: block;
+	width: 10px;
+	height: 10px;
+	opacity: 0;
+	transform: scale(0.75);
+	transition: opacity 0.12s ease, transform 0.12s ease;
+	pointer-events: none;
+}
+
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table .mk-ps-check:hover .mk-ps-check__ui,
+body.mk-ps-list-v2[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table .mk-ps-check:hover .mk-ps-check__ui {
+	border-color: #a89880;
+	box-shadow: 0 0 0 3px rgba(196, 181, 160, 0.18);
+}
+
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table .mk-ps-check__input:checked + .mk-ps-check__ui,
+body.mk-ps-list-v2[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table .mk-ps-check__input:checked + .mk-ps-check__ui {
+	background: #18181b;
+	border-color: #18181b;
+	color: #ffffff;
+	box-shadow: 0 1px 2px rgba(15, 23, 42, 0.18);
+}
+
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table .mk-ps-check__input:checked + .mk-ps-check__ui .mk-ps-check__tick,
+body.mk-ps-list-v2[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table .mk-ps-check__input:checked + .mk-ps-check__ui .mk-ps-check__tick {
+	opacity: 1;
+	transform: scale(1);
+	color: #ffffff;
+}
+
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table .mk-ps-check__input:indeterminate + .mk-ps-check__ui,
+body.mk-ps-list-v2[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table .mk-ps-check__input:indeterminate + .mk-ps-check__ui {
+	background: #18181b;
+	border-color: #18181b;
+	color: #ffffff;
+}
+
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table .mk-ps-check__input:indeterminate + .mk-ps-check__ui .mk-ps-check__tick,
+body.mk-ps-list-v2[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table .mk-ps-check__input:indeterminate + .mk-ps-check__ui .mk-ps-check__tick {
+	opacity: 1;
+	transform: scale(1);
+}
+
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table .mk-ps-check__input:focus-visible + .mk-ps-check__ui,
+body.mk-ps-list-v2[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table .mk-ps-check__input:focus-visible + .mk-ps-check__ui {
+	box-shadow: 0 0 0 3px rgba(15, 98, 254, 0.22);
+}
+
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table .table-actions > .input,
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table .table-actions > span.input,
+body.mk-ps-list-v2[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table .table-actions > .input {
+	display: inline-flex !important;
+	align-items: center;
+	justify-content: center;
+	visibility: visible !important;
+	opacity: 1 !important;
+	width: auto !important;
+	height: auto !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	float: none !important;
+	position: relative !important;
+}
+
+/* ---- Bulk selection bar (tick → Export / Xóa) ---- */
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] .mk-ps-bulk-bar,
+body.mk-ps-list-v2[data-module="ProductsServices"][data-view="List"] .mk-ps-bulk-bar {
+	border-bottom: 1px solid #e2e8f0;
+	background: #ffffff;
+}
+
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] .mk-ps-bulk-bar[hidden],
+body.mk-ps-list-v2[data-module="ProductsServices"][data-view="List"] .mk-ps-bulk-bar[hidden] {
+	display: none !important;
+}
+
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] .mk-ps-bulk-bar__inner,
+body.mk-ps-list-v2[data-module="ProductsServices"][data-view="List"] .mk-ps-bulk-bar__inner {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 12px 16px;
+	padding: 12px 16px;
+	background: #ffffff;
+}
+
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] .mk-ps-bulk-bar__left,
+body.mk-ps-list-v2[data-module="ProductsServices"][data-view="List"] .mk-ps-bulk-bar__left {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	flex: 0 0 auto;
+}
+
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] .mk-ps-bulk-badge,
+body.mk-ps-list-v2[data-module="ProductsServices"][data-view="List"] .mk-ps-bulk-badge {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 16px;
+	height: 16px;
+	border-radius: 999px;
+	background: #18181b;
+	color: #fff;
+	flex-shrink: 0;
+}
+
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] .mk-ps-bulk-bar__count,
+body.mk-ps-list-v2[data-module="ProductsServices"][data-view="List"] .mk-ps-bulk-bar__count {
+	font-size: 13px;
+	color: #334155;
+	white-space: nowrap;
+}
+
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] .mk-ps-bulk-bar__count strong,
+body.mk-ps-list-v2[data-module="ProductsServices"][data-view="List"] .mk-ps-bulk-bar__count strong {
+	font-weight: 700;
+	color: #0f172a;
+}
+
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] .mk-ps-bulk-bar__actions,
+body.mk-ps-list-v2[data-module="ProductsServices"][data-view="List"] .mk-ps-bulk-bar__actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	flex: 1 1 auto;
+}
+
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] .mk-ps-bulk-btn,
+body.mk-ps-list-v2[data-module="ProductsServices"][data-view="List"] .mk-ps-bulk-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	padding: 7px 14px;
+	border: 1px solid #e2e8f0;
+	border-radius: 999px;
+	background: #ffffff;
+	color: #0f172a;
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 1.2;
+	cursor: pointer;
+	transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] .mk-ps-bulk-btn__ic,
+body.mk-ps-list-v2[data-module="ProductsServices"][data-view="List"] .mk-ps-bulk-btn__ic {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+}
+
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] .mk-ps-bulk-btn:hover,
+body.mk-ps-list-v2[data-module="ProductsServices"][data-view="List"] .mk-ps-bulk-btn:hover {
+	background: #f8fafc;
+	border-color: #cbd5e1;
+}
+
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] .mk-ps-bulk-btn--danger,
+body.mk-ps-list-v2[data-module="ProductsServices"][data-view="List"] .mk-ps-bulk-btn--danger {
+	color: #dc2626;
+	border-color: #fecaca;
+	background: #ffffff;
+}
+
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] .mk-ps-bulk-btn--danger:hover,
+body.mk-ps-list-v2[data-module="ProductsServices"][data-view="List"] .mk-ps-bulk-btn--danger:hover {
+	background: #fef2f2;
+	border-color: #fca5a5;
+	color: #b91c1c;
+}
+
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] .mk-ps-bulk-clear,
+body.mk-ps-list-v2[data-module="ProductsServices"][data-view="List"] .mk-ps-bulk-clear {
+	margin-left: auto;
+	border: none;
+	background: transparent;
+	color: #64748b;
+	font-size: 12px;
+	font-weight: 600;
+	cursor: pointer;
+	padding: 6px 8px;
+	white-space: nowrap;
+}
+
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] .mk-ps-bulk-clear:hover,
+body.mk-ps-list-v2[data-module="ProductsServices"][data-view="List"] .mk-ps-bulk-clear:hover {
+	color: #0f172a;
+}
+
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"].mk-ps-has-bulk #listview-actions,
+body.mk-ps-list-v2[data-module="ProductsServices"][data-view="List"].mk-ps-has-bulk #listview-actions {
+	display: none !important;
+}
+
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] #listview-table tbody tr.listViewEntries.mk-ps-row-selected > td,
+body.mk-ps-list-v2[data-module="ProductsServices"][data-view="List"] #listview-table tbody tr.listViewEntries.mk-ps-row-selected > td {
+	background: rgba(15, 23, 42, 0.04) !important;
+}
+
+/* ===== Dự kiến hết hàng ===== */
+.mk-ps-stockout {
+    font-weight: 600;
+    white-space: nowrap;
+}
+.mk-ps-stockout--ok     { color: #16a34a; }
+.mk-ps-stockout--warn   { color: #d97706; }
+.mk-ps-stockout--danger { color: #dc2626; }
+/* ===== Inline dropdown chi tiết hàng hoá (Thông tin chung / Thẻ kho / Tồn kho) ===== */
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] #listview-table tr.mk-so-inline-detail-row > td,
+body.mk-ps-list-v2[data-module="ProductsServices"][data-view="List"] #listview-table tr.mk-so-inline-detail-row > td {
+	padding: 0 !important;
+	background: #f8fffb !important;
+	border-bottom: 1px solid #d1fae5 !important;
+	width: 100%;
+	max-width: 0;
+	overflow: hidden;
+}
+
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] #listview-table tr.mk-so-inline-detail-row .mk-so-inline-detail,
+body.mk-ps-list-v2[data-module="ProductsServices"][data-view="List"] #listview-table tr.mk-so-inline-detail-row .mk-so-inline-detail {
+	display: block;
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 100%;
+	min-width: 0;
+	margin: 8px 10px 12px;
+	overflow: hidden;
+}
+
+/* Tab strip */
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] .mk-so-inline-detail__tabs,
+body.mk-ps-list-v2[data-module="ProductsServices"][data-view="List"] .mk-so-inline-detail__tabs {
+	display: flex;
+	gap: 18px;
+	border-bottom: 1px solid #e2e8f0;
+	margin-bottom: 12px;
+	flex-wrap: wrap;
+}
+
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] .mk-so-inline-detail__tab,
+body.mk-ps-list-v2[data-module="ProductsServices"][data-view="List"] .mk-so-inline-detail__tab {
+	border: none;
+	background: transparent;
+	padding: 0 0 10px;
+	font-size: 13px;
+	font-weight: 600;
+	color: #64748b;
+	cursor: pointer;
+	border-bottom: 2px solid transparent;
+	line-height: 1.2;
+}
+
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] .mk-so-inline-detail__tab:hover,
+body.mk-ps-list-v2[data-module="ProductsServices"][data-view="List"] .mk-so-inline-detail__tab:hover {
+	color: #0F62FE;
+}
+
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] .mk-so-inline-detail__tab.is-active,
+body.mk-ps-list-v2[data-module="ProductsServices"][data-view="List"] .mk-so-inline-detail__tab.is-active {
+	color: #0F62FE;
+	border-bottom-color: #0F62FE;
+}
+
+/* Panel */
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] .mk-so-inline-detail__panel,
+body.mk-ps-list-v2[data-module="ProductsServices"][data-view="List"] .mk-so-inline-detail__panel {
+	display: block;
+	min-width: 0;
+}
+
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] .mk-so-inline-detail__panel[hidden],
+body.mk-ps-list-v2[data-module="ProductsServices"][data-view="List"] .mk-so-inline-detail__panel[hidden] {
+	display: none !important;
+}
+
+/* Tổng hợp tồn */
+.mk-ps-stock-summary {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	margin-bottom: 12px;
+}
+.mk-ps-stock-summary__item {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	padding: 8px 14px;
+	border: 1px solid #e2e8f0;
+	border-radius: 8px;
+	background: #f8fafc;
+	min-width: 130px;
+}
+.mk-ps-stock-summary__label {
+	font-size: 11px;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: .03em;
+	color: #64748b;
+}
+.mk-ps-stock-summary__value {
+	font-size: 16px;
+	font-weight: 700;
+	color: #0f172a;
+}
+.mk-ps-stock-summary__value.mk-is-in { color: #16a34a; }
+.mk-ps-stock-summary__value.mk-is-out { color: #dc2626; }
+
+/* Bảng thẻ kho / tồn kho */
+.mk-ps-stockcard-wrap {
+	overflow-x: auto;
+	max-width: 100%;
+}
+.mk-ps-stock-table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 12.5px;
+	min-width: 640px;
+}
+.mk-ps-stock-table thead th {
+	text-align: left;
+	font-weight: 700;
+	font-size: 11px;
+	text-transform: uppercase;
+	letter-spacing: .03em;
+	color: #64748b;
+	padding: 8px 10px;
+	border-bottom: 1px solid #e2e8f0;
+	background: #f8fafc;
+	white-space: nowrap;
+}
+.mk-ps-stock-table td {
+	padding: 8px 10px;
+	border-bottom: 1px solid #f1f5f9;
+	color: #334155;
+	vertical-align: middle;
+}
+.mk-ps-stock-table tbody tr:hover td {
+	background: #f0fdf4;
+}
+.mk-ps-stock-table th.is-num,
+.mk-ps-stock-table td.is-num {
+	text-align: right;
+	white-space: nowrap;
+	font-variant-numeric: tabular-nums;
+}
+.mk-ps-stock-table__doc a {
+	color: #0F62FE;
+	text-decoration: none;
+	font-weight: 600;
+}
+.mk-ps-stock-table__doc a:hover { text-decoration: underline; }
+.mk-ps-stock-table__qty { font-weight: 700; }
+.mk-ps-stock-table__balance { font-weight: 700; color: #0f172a; }
+.mk-ps-stock-table__partner { color: #475569; }
+.mk-ps-stock-table__wh { font-weight: 600; color: #0f172a; }
+.mk-ps-stock-table tr.is-in .mk-ps-stock-table__qty { color: #16a34a; }
+.mk-ps-stock-table tr.is-out .mk-ps-stock-table__qty { color: #dc2626; }
+.mk-ps-stock-table tr.is-opening td {
+	background: #fffbeb;
+	font-style: italic;
+	color: #92400e;
+}
+.mk-ps-stock-table__type {
+	display: inline-block;
+	padding: 2px 8px;
+	border-radius: 999px;
+	font-size: 11px;
+	font-weight: 600;
+	white-space: nowrap;
+}
+.mk-ps-stock-table__type--in { background: #dcfce7; color: #166534; }
+.mk-ps-stock-table__type--out { background: #fee2e2; color: #991b1b; }
+.mk-ps-stock-table__type--opening { background: #fef3c7; color: #92400e; }
+/* Giá vốn — pill bo gọn, nằm sát cột Tồn hiện tại */
+.mk-ps-stock-table__cost {
+	display: inline-block;
+	padding: 2px 8px;
+	border-radius: 999px;
+	background: #ecfdf5;
+	color: #047857;
+	box-shadow: inset 0 0 0 1px #a7f3d0;
+	font-size: 11.5px;
+	font-weight: 700;
+	white-space: nowrap;
+	font-variant-numeric: tabular-nums;
+}
+.mk-ps-stock-table__location { color: #475569; }
+.mk-ps-stock-empty {
+	margin: 6px 0 0;
+	font-size: 13px;
+	color: #94a3b8;
+	font-style: italic;
+}
+
+/* ===== Tab "Tồn kho" — card gọn, 4 cột không cuộn ngang ===== */
+.mk-ps-stock-card {
+	border: 1px solid #e2e8f0;
+	border-radius: 12px;
+	background: #fff;
+	overflow: hidden;
+	box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+.mk-ps-stock-card__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 8px 12px;
+	background: linear-gradient(180deg, #f8fafc, #f1f5f9);
+	border-bottom: 1px solid #e2e8f0;
+}
+.mk-ps-stock-card__title {
+	font-size: 11px;
+	font-weight: 800;
+	text-transform: uppercase;
+	letter-spacing: .06em;
+	color: #475569;
+}
+.mk-ps-stock-card__total {
+	font-size: 12px;
+	color: #64748b;
+	white-space: nowrap;
+}
+.mk-ps-stock-card__total strong {
+	color: #0f172a;
+	font-weight: 800;
+	font-variant-numeric: tabular-nums;
+}
+
+/* Bảng 4 cột: bỏ min-width 640px để không cuộn ngang trong dropdown hẹp */
+.mk-ps-stockcard-wrap--tight {
+	overflow-x: visible;
+}
+.mk-ps-stockwh-table {
+	min-width: 0;
+	table-layout: fixed;
+}
+.mk-ps-stockwh-table th,
+.mk-ps-stockwh-table td {
+	padding: 6px 10px;
+}
+.mk-ps-stockwh-table tbody tr:hover td {
+	background: #f8fafc;
+}
+.mk-ps-stockwh-table tbody tr:last-child td {
+	border-bottom: none;
+}
+.mk-ps-stockwh-table th:nth-child(1),
+.mk-ps-stockwh-table td:nth-child(1) { width: 32%; }
+.mk-ps-stockwh-table th:nth-child(2),
+.mk-ps-stockwh-table td:nth-child(2) { width: 19%; }
+.mk-ps-stockwh-table th:nth-child(3),
+.mk-ps-stockwh-table td:nth-child(3) { width: 19%; }
+.mk-ps-stockwh-table th:nth-child(4),
+.mk-ps-stockwh-table td:nth-child(4) { width: 30%; }
+
+/* Tên kho + mã kho 2 dòng gọn */
+.mk-ps-stock-table__wh-name {
+	display: block;
+	font-weight: 700;
+	color: #0f172a;
+	line-height: 1.3;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.mk-ps-stock-table__wh-code {
+	display: block;
+	font-size: 10.5px;
+	color: #94a3b8;
+	font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+	line-height: 1.3;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.mk-ps-stockwh-table td.mk-ps-stock-table__location {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}

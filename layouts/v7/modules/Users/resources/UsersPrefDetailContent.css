@@ -1,0 +1,636 @@
+/**
+ * Users Preference / Settings Detail — content area only.
+ * Scope: .bodyContents .bace-users-pref-detail | .bace-users-settings-detail
+ */
+
+/* Settings shell: avoid double card padding from SettingsUi.css */
+body[data-parent="Settings"] .mk-settings-subpage .bodyContents.mk-users-detail-page {
+	background: #f7f9fb;
+	padding: 0;
+	border: 0;
+	box-shadow: none;
+}
+
+body[data-parent="Settings"] .mk-settings-subpage .bodyContents.mk-users-detail-page > .detailViewContainer.bace-users-settings-detail,
+body[data-parent="Settings"] .mk-settings-subpage .detailViewContainer.bace-users-pref-detail,
+body[data-parent="Settings"] .mk-settings-subpage .bodyContents > .detailViewContainer.bace-users-pref-detail {
+	background: transparent !important;
+	border: 0 !important;
+	box-shadow: none !important;
+	padding: 18px 18px 28px !important;
+}
+
+/* Kill legacy floated field columns inside Users detail grid */
+.bodyContents .bace-users-settings-detail .mk-users-fields-grid .fieldLabel,
+.bodyContents .bace-users-settings-detail .mk-users-fields-grid .fieldValue,
+.bodyContents .bace-users-pref-detail .mk-users-fields-grid .fieldLabel,
+.bodyContents .bace-users-pref-detail .mk-users-fields-grid .fieldValue {
+	float: none !important;
+	width: auto !important;
+	max-width: none !important;
+	display: block !important;
+}
+
+.bodyContents .bace-users-settings-detail .mk-users-fields-grid .mk-users-field,
+.bodyContents .bace-users-pref-detail .mk-users-fields-grid .mk-users-field {
+	float: none !important;
+	clear: none !important;
+}
+
+.bodyContents .bace-users-pref-detail,
+.bodyContents .bace-users-settings-detail {
+	--mk-u-accent: #4f46e5;
+	--mk-u-accent-soft: rgba(79, 70, 229, 0.1);
+	--mk-u-card: #ffffff;
+	--mk-u-border: rgba(15, 23, 42, 0.08);
+	--mk-u-border-strong: rgba(15, 23, 42, 0.12);
+	--mk-u-text: #0f172a;
+	--mk-u-muted: #64748b;
+	--mk-u-radius: 16px;
+	--mk-u-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(15, 23, 42, 0.06);
+}
+
+/* Page wrapper */
+.bodyContents .bace-users-settings-detail,
+.bodyContents .bace-users-pref-detail {
+	background: #f7f9fb;
+	padding: 18px 18px 28px;
+}
+
+.bodyContents .bace-users-settings-detail > .col-sm-12,
+.bodyContents .bace-users-pref-detail > .col-sm-12 {
+	max-width: 1180px;
+	margin-left: auto;
+	margin-right: auto;
+}
+
+/* Settings: hide duplicate legacy module title on My Preferences */
+body[data-parent="Settings"][data-view="PreferenceDetail"] .module-action-bar.coloredBorderTop,
+body[data-parent="Settings"][data-view="PreferenceDetail"] .mk-settings-subpage > .module-action-bar {
+	display: none !important;
+}
+
+body[data-parent="Settings"][data-view="PreferenceDetail"] .mk-settings-subpage .bodyContents.mk-users-detail-page {
+	padding-top: 4px;
+}
+
+/* ── Profile hero ── */
+.bodyContents .mk-users-pref-hero {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 20px;
+	flex-wrap: wrap;
+	background: transparent;
+	border: 0;
+	border-radius: 0;
+	box-shadow: none;
+	padding: 4px 0 18px;
+	margin: 0 0 8px;
+	border-bottom: 1px solid var(--mk-u-border);
+}
+
+.bodyContents .mk-users-pref-hero__main {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	min-width: 0;
+	flex: 1 1 280px;
+}
+
+.bodyContents .mk-users-pref-hero__avatar {
+	flex: 0 0 auto;
+	width: 64px;
+	height: 64px;
+	border-radius: 16px;
+	overflow: hidden;
+	background: linear-gradient(145deg, var(--mk-u-accent-soft) 0%, rgba(99, 102, 241, 0.04) 100%);
+	border: 1px solid rgba(79, 70, 229, 0.18);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.bodyContents .mk-users-pref-hero__avatar img,
+.bodyContents .mk-users-pref-hero__avatar-img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+}
+
+.bodyContents .mk-users-pref-hero__initials--fallback {
+	width: 100%;
+	height: 100%;
+	display: none;
+	align-items: center;
+	justify-content: center;
+}
+
+.bodyContents .mk-users-pref-hero__initials {
+	font-size: 20px;
+	font-weight: 800;
+	letter-spacing: -0.03em;
+	color: var(--mk-u-accent);
+	line-height: 1;
+	text-transform: uppercase;
+}
+
+.bodyContents .mk-users-pref-hero__text {
+	min-width: 0;
+}
+
+.bodyContents .mk-users-pref-hero__title {
+	margin: 0 0 4px;
+	font-size: 22px;
+	font-weight: 800;
+	letter-spacing: -0.02em;
+	color: var(--mk-u-text);
+	line-height: 1.2;
+}
+
+.bodyContents .mk-users-pref-hero__subtitle {
+	margin: 0;
+	font-size: 13px;
+	line-height: 1.45;
+	color: var(--mk-u-muted);
+}
+
+.bodyContents .mk-users-pref-hero__subtitle strong {
+	color: var(--mk-u-text);
+	font-weight: 700;
+}
+
+.bodyContents .mk-users-pref-hero__actions .btn-group {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	justify-content: flex-end;
+}
+
+.bodyContents .mk-users-pref-hero__actions .btn {
+	border-radius: 10px;
+	border-color: var(--mk-u-border-strong);
+	background: #fff;
+	font-size: 13px;
+	font-weight: 600;
+	padding: 7px 12px;
+	box-shadow: 0 1px 0 rgba(15, 23, 42, 0.04);
+}
+
+.bodyContents .mk-users-pref-hero__actions .btn.btn-primary,
+.bodyContents .mk-users-pref-hero__actions .btn-primary {
+	background: var(--mk-u-accent);
+	border-color: var(--mk-u-accent);
+	color: #fff;
+}
+
+.bodyContents .mk-users-pref-hero__actions .btn.btn-primary:hover,
+.bodyContents .mk-users-pref-hero__actions .btn-primary:hover {
+	filter: brightness(0.97);
+}
+
+.bodyContents .mk-users-pref-hero__actions .btn:hover,
+.bodyContents .mk-users-pref-hero__actions .btn:focus {
+	background: #f8fafc;
+	border-color: rgba(79, 70, 229, 0.25);
+}
+
+/* ── Content shell ── */
+.bodyContents .bace-users-pref-detail .detailViewInfo.userPreferences,
+.bodyContents .bace-users-settings-detail .detailview-content.userPreferences {
+	padding: 0;
+	margin: 0;
+}
+
+.bodyContents .bace-users-pref-detail .detailViewInfo.userPreferences > .details,
+.bodyContents .bace-users-settings-detail .detailview-content.userPreferences > .details {
+	padding: 0;
+	margin: 0;
+}
+
+.bodyContents .bace-users-settings-detail > .col-sm-12 {
+	padding-left: 0;
+	padding-right: 0;
+}
+
+.bodyContents .bace-users-settings-detail hr {
+	display: none;
+}
+
+/* ── Section cards ── */
+.bodyContents .bace-users-pref-detail .detailViewInfo.userPreferences .block,
+.bodyContents .bace-users-settings-detail .detailview-content.userPreferences .block {
+	background: var(--mk-u-card);
+	border: 1px solid var(--mk-u-border);
+	border-radius: var(--mk-u-radius);
+	box-shadow: var(--mk-u-shadow);
+	margin: 0 0 12px;
+	overflow: hidden;
+}
+
+.bodyContents .bace-users-pref-detail .detailViewInfo.userPreferences .block > br,
+.bodyContents .bace-users-settings-detail .detailview-content.userPreferences .block > br {
+	display: none;
+}
+
+.bodyContents .bace-users-pref-detail .detailViewInfo.userPreferences .block > div:first-child > h4,
+.bodyContents .bace-users-settings-detail .detailview-content.userPreferences .block > div > h4 {
+	margin: 0;
+	padding: 14px 16px;
+	background: linear-gradient(180deg, #fafbfc 0%, #f8fafc 100%);
+	border-bottom: 1px solid var(--mk-u-border);
+	font-size: 14px;
+	font-weight: 800;
+	letter-spacing: -0.01em;
+	color: var(--mk-u-text);
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.bodyContents .bace-users-pref-detail .detailViewInfo.userPreferences .block > div:first-child > h4::before,
+.bodyContents .bace-users-settings-detail .detailview-content.userPreferences .block > div > h4::before {
+	content: "";
+	flex: 0 0 auto;
+	width: 4px;
+	height: 16px;
+	border-radius: 99px;
+	background: var(--mk-u-accent);
+}
+
+.bodyContents .bace-users-pref-detail .detailViewInfo.userPreferences .block > hr,
+.bodyContents .bace-users-settings-detail .detailview-content.userPreferences .block > hr {
+	display: none;
+}
+
+.bodyContents .bace-users-pref-detail .detailViewInfo.userPreferences .blockData,
+.bodyContents .bace-users-settings-detail .detailview-content.userPreferences .blockData {
+	padding: 16px;
+}
+
+/* ── Uniform field grid ── */
+.bodyContents .bace-users-pref-detail .mk-users-fields-grid,
+.bodyContents .bace-users-settings-detail .mk-users-fields-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 14px 20px;
+	width: 100%;
+}
+
+.bodyContents .bace-users-pref-detail .mk-users-field,
+.bodyContents .bace-users-settings-detail .mk-users-field {
+	display: flex;
+	flex-direction: column;
+	gap: 5px;
+	min-width: 0;
+	padding: 10px 12px;
+	background: #fff;
+	border: 1px solid rgba(15, 23, 42, 0.06);
+	border-radius: 10px;
+	transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.bodyContents .bace-users-pref-detail .mk-users-field:hover,
+.bodyContents .bace-users-settings-detail .mk-users-field:hover {
+	border-color: rgba(79, 70, 229, 0.18);
+	box-shadow: 0 2px 8px rgba(79, 70, 229, 0.06);
+}
+
+@media (min-width: 1200px) {
+	.bodyContents .bace-users-pref-detail .mk-users-fields-grid,
+	.bodyContents .bace-users-settings-detail .mk-users-fields-grid {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 12px 16px;
+	}
+}
+
+.bodyContents .bace-users-pref-detail .mk-users-field--full,
+.bodyContents .bace-users-settings-detail .mk-users-field--full {
+	grid-column: 1 / -1;
+}
+
+/* User photograph block */
+.bodyContents .bace-users-pref-detail .mk-users-field--image,
+.bodyContents .bace-users-settings-detail .mk-users-field--image {
+	padding: 0;
+	background: transparent;
+	border: 0;
+	box-shadow: none;
+}
+
+.bodyContents .mk-users-photo-card {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 20px 24px;
+	padding: 18px 20px;
+	background: #f8fafc;
+	border: 1px solid var(--mk-u-border);
+	border-radius: 14px;
+}
+
+.bodyContents .mk-users-photo {
+	flex: 0 0 auto;
+}
+
+.bodyContents .mk-users-photo--has-image {
+	width: 168px;
+	height: 168px;
+	border-radius: 20px;
+	overflow: hidden;
+	border: 1px solid var(--mk-u-border-strong);
+	background: #fff;
+	box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+.bodyContents .mk-users-photo__img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.bodyContents .mk-users-photo--empty {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 8px;
+	min-width: 0;
+	flex: 1 1 220px;
+}
+
+.bodyContents .mk-users-photo__placeholder {
+	width: 120px;
+	height: 120px;
+	border-radius: 20px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: linear-gradient(145deg, var(--mk-u-accent-soft) 0%, rgba(99, 102, 241, 0.04) 100%);
+	border: 1px dashed rgba(79, 70, 229, 0.28);
+}
+
+.bodyContents .mk-users-photo__initials {
+	font-size: 34px;
+	font-weight: 800;
+	letter-spacing: -0.03em;
+	color: var(--mk-u-accent);
+	text-transform: uppercase;
+	line-height: 1;
+}
+
+.bodyContents .mk-users-photo__empty-title {
+	margin: 0;
+	font-size: 14px;
+	font-weight: 700;
+	color: var(--mk-u-text);
+}
+
+.bodyContents .mk-users-photo__empty-hint {
+	margin: 0;
+	font-size: 13px;
+	line-height: 1.45;
+	color: var(--mk-u-muted);
+	max-width: 420px;
+}
+
+.bodyContents .mk-users-photo__actions {
+	flex: 0 0 auto;
+	margin-left: auto;
+}
+
+.bodyContents .mk-users-photo__edit-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	border-radius: 10px;
+	font-size: 13px;
+	font-weight: 600;
+	padding: 8px 14px;
+	border-color: var(--mk-u-border-strong);
+	background: #fff;
+	box-shadow: 0 1px 0 rgba(15, 23, 42, 0.04);
+}
+
+.bodyContents .mk-users-photo__edit-btn:hover,
+.bodyContents .mk-users-photo__edit-btn:focus {
+	background: #f8fafc;
+	border-color: rgba(79, 70, 229, 0.25);
+	color: var(--mk-u-text);
+	text-decoration: none;
+}
+
+@media (max-width: 640px) {
+	.bodyContents .mk-users-photo-card {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+
+	.bodyContents .mk-users-photo__actions {
+		margin-left: 0;
+		width: 100%;
+	}
+
+	.bodyContents .mk-users-photo__edit-btn {
+		width: 100%;
+		justify-content: center;
+	}
+}
+
+.bodyContents .bace-users-pref-detail .mk-users-field__label,
+.bodyContents .bace-users-settings-detail .mk-users-field__label {
+	width: auto !important;
+	text-align: left !important;
+	padding: 0 !important;
+	border: 0 !important;
+	background: transparent !important;
+	float: none !important;
+}
+
+.bodyContents .bace-users-pref-detail .mk-users-field__label .muted,
+.bodyContents .bace-users-settings-detail .mk-users-field__label .muted {
+	display: block;
+	color: #94a3b8;
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	line-height: 1.35;
+	white-space: normal !important;
+	overflow: visible !important;
+	text-overflow: unset !important;
+}
+
+.bodyContents .bace-users-pref-detail .mk-users-field__value,
+.bodyContents .bace-users-settings-detail .mk-users-field__value {
+	width: auto !important;
+	padding: 0 !important;
+	border: 0 !important;
+	background: transparent !important;
+	position: relative;
+	min-width: 0;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+}
+
+.bodyContents .bace-users-pref-detail .mk-users-field__value .value,
+.bodyContents .bace-users-settings-detail .mk-users-field__value .value {
+	flex: 1 1 auto;
+	min-width: 0;
+	color: var(--mk-u-text);
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 1.5;
+	word-break: break-word;
+	white-space: normal !important;
+	overflow: visible !important;
+	text-overflow: unset !important;
+}
+
+.bodyContents .bace-users-pref-detail .mk-users-field__value a,
+.bodyContents .bace-users-settings-detail .mk-users-field__value a {
+	color: var(--mk-u-accent);
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.bodyContents .bace-users-pref-detail .mk-users-field__value a:hover,
+.bodyContents .bace-users-settings-detail .mk-users-field__value a:hover {
+	text-decoration: underline;
+}
+
+/* Inline edit: only hide when .hide — do NOT blanket-hide .edit (breaks ajax edit) */
+.bodyContents .bace-users-pref-detail #detailView .mk-users-field__value .edit.hide,
+.bodyContents .bace-users-settings-detail #detailView .mk-users-field__value .edit.hide {
+	display: none !important;
+}
+
+.bodyContents .bace-users-pref-detail #detailView .mk-users-field__value .edit.ajaxEdited,
+.bodyContents .bace-users-settings-detail #detailView .mk-users-field__value .edit.ajaxEdited {
+	display: block !important;
+	flex: 1 1 100%;
+	width: 100%;
+	min-width: 0;
+	order: 2;
+}
+
+.bodyContents .bace-users-pref-detail #detailView .mk-users-field__value.mk-users-field__value--editing,
+.bodyContents .bace-users-settings-detail #detailView .mk-users-field__value.mk-users-field__value--editing {
+	flex-wrap: wrap;
+	align-items: flex-start;
+}
+
+.bodyContents .bace-users-pref-detail #detailView .mk-users-field__value.mk-users-field__value--editing .action,
+.bodyContents .bace-users-settings-detail #detailView .mk-users-field__value.mk-users-field__value--editing .action {
+	display: none !important;
+}
+
+.bodyContents .bace-users-pref-detail #detailView .mk-users-field__value .edit .editElement,
+.bodyContents .bace-users-settings-detail #detailView .mk-users-field__value .edit .editElement {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	width: 100%;
+}
+
+.bodyContents .bace-users-pref-detail #detailView .mk-users-field__value .edit .inputElement,
+.bodyContents .bace-users-settings-detail #detailView .mk-users-field__value .edit .inputElement {
+	flex: 1 1 160px;
+	min-width: 0;
+	max-width: 100%;
+}
+
+.bodyContents .bace-users-pref-detail #detailView .mk-users-field__value .edit .input-save-wrap,
+.bodyContents .bace-users-settings-detail #detailView .mk-users-field__value .edit .input-save-wrap {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	flex: 0 0 auto;
+}
+
+.bodyContents .bace-users-pref-detail #detailView .mk-users-field__value .action,
+.bodyContents .bace-users-settings-detail #detailView .mk-users-field__value .action {
+	flex: 0 0 auto;
+	display: inline-flex !important;
+	align-items: center;
+	justify-content: center;
+	position: static !important;
+	margin: 0 !important;
+	width: 28px;
+	height: 28px;
+	border-radius: 8px;
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 0.12s ease, background 0.12s ease, color 0.12s ease;
+}
+
+.bodyContents .bace-users-pref-detail #detailView .mk-users-field__value:hover .action,
+.bodyContents .bace-users-settings-detail #detailView .mk-users-field__value:hover .action {
+	opacity: 1;
+	pointer-events: auto;
+	background: rgba(79, 70, 229, 0.08);
+}
+
+.bodyContents .bace-users-pref-detail .mk-users-field__value .editAction,
+.bodyContents .bace-users-settings-detail .mk-users-field__value .editAction {
+	color: var(--mk-u-muted);
+	font-size: 13px;
+	line-height: 1;
+}
+
+.bodyContents .bace-users-pref-detail .mk-users-field__value .editAction:hover,
+.bodyContents .bace-users-settings-detail .mk-users-field__value .editAction:hover {
+	color: var(--mk-u-accent);
+}
+
+@media (max-width: 900px) {
+	.bodyContents .bace-users-pref-detail .mk-users-fields-grid,
+	.bodyContents .bace-users-settings-detail .mk-users-fields-grid {
+		grid-template-columns: 1fr;
+	}
+}
+
+/* Dark mode */
+html[data-theme="dark"] .bodyContents .bace-users-pref-detail,
+html[data-theme="dark"] .bodyContents .bace-users-settings-detail {
+	--mk-u-card: #1e293b;
+	--mk-u-border: rgba(148, 163, 184, 0.14);
+	--mk-u-border-strong: rgba(148, 163, 184, 0.22);
+	--mk-u-text: #f1f5f9;
+	--mk-u-muted: #94a3b8;
+	--mk-u-shadow: 0 1px 2px rgba(0, 0, 0, 0.2), 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+html[data-theme="dark"] .bodyContents .bace-users-settings-detail,
+html[data-theme="dark"] .bodyContents .bace-users-pref-detail {
+	background: #0b1220;
+}
+
+html[data-theme="dark"] .bodyContents .bace-users-pref-detail .detailViewInfo.userPreferences .block > div:first-child > h4,
+html[data-theme="dark"] .bodyContents .bace-users-settings-detail .detailview-content.userPreferences .block > div > h4 {
+	background: linear-gradient(180deg, rgba(30, 41, 59, 0.95) 0%, rgba(15, 23, 42, 0.6) 100%);
+}
+
+html[data-theme="dark"] .bodyContents .bace-users-pref-detail .mk-users-field,
+html[data-theme="dark"] .bodyContents .bace-users-settings-detail .mk-users-field {
+	background: rgba(15, 23, 42, 0.45);
+}
+
+html[data-theme="dark"] .bodyContents .mk-users-pref-hero__actions .btn {
+	background: rgba(15, 23, 42, 0.5);
+	border-color: var(--mk-u-border-strong);
+	color: #e2e8f0;
+}
+
+html[data-theme="dark"] .bodyContents .mk-users-photo-card {
+	background: rgba(15, 23, 42, 0.45);
+}
+
+html[data-theme="dark"] .bodyContents .mk-users-photo__edit-btn {
+	background: rgba(15, 23, 42, 0.5);
+	color: #e2e8f0;
+}

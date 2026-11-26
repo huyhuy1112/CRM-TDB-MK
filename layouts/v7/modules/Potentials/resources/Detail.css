@@ -1,0 +1,4170 @@
+/**
+ * Potentials → Opportunity Detail (Sales app only).
+ * Scope: body[data-module="Potentials"][data-view="Detail"][data-app="SALES"]
+ * Premium SaaS CRM look: beige/gold border system, soft cards, modern typography.
+ * Non-SALES Potentials Detail is untouched (template + CSS are scoped).
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] {
+	--mk-dash-sidebar-w: 256px;
+	--mk-dash-topbar-h: 64px;
+}
+
+/* ============================================================================
+ * APP SHELL: offset past fixed dashboard sidebar / topbar
+ * ========================================================================== */
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-app-shell {
+	margin-left: var(--mk-dash-sidebar-w, 256px);
+	width: calc(100vw - var(--mk-dash-sidebar-w, 256px));
+	max-width: calc(100vw - var(--mk-dash-sidebar-w, 256px));
+	min-width: 0;
+	box-sizing: border-box;
+	overflow-x: hidden;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-dash-main,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-main {
+	width: 100%;
+	max-width: none;
+	min-width: 0;
+	overflow-x: hidden;
+	background: #f7f9fb;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] #page,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] #page.container-fluid {
+	padding-top: 0 !important;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .main-container.main-container-Potentials,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .main-container.mk-opportunity-detail-page {
+	min-height: 0 !important;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-dash-main {
+	padding: 0 !important;
+	overflow-x: hidden;
+	box-sizing: border-box;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-dash-main.mk-opportunity-detail-main {
+	width: 100%;
+	max-width: none;
+	min-width: 0;
+	background: #f7f9fb;
+	box-sizing: border-box;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .main-container.mk-opportunity-detail-page {
+	width: 100%;
+	max-width: none;
+	margin-left: auto !important;
+	margin-right: auto !important;
+	padding-top: 24px !important;
+	padding-bottom: 8px !important;
+	padding-left: 48px !important;
+	padding-right: 40px !important;
+	box-sizing: border-box;
+	position: relative !important;
+	min-height: 0 !important;
+}
+
+/* Keep flex shell so fixed SALES topbar stays aligned after Lead convert redirect */
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-app-shell {
+	min-height: 0 !important;
+	flex: 1 1 auto;
+	display: flex !important;
+	flex-direction: column !important;
+	padding-top: var(--mk-dash-topbar-h) !important;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-topbar {
+	height: 0;
+	margin: 0;
+	padding: 0;
+	overflow: visible;
+	flex-shrink: 0;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-topbar .mk-dash-app-topbar {
+	position: fixed;
+	top: 0;
+	left: var(--mk-dash-sidebar-w);
+	right: 0;
+	width: auto;
+	min-height: var(--mk-dash-topbar-h);
+	height: var(--mk-dash-topbar-h);
+	z-index: 1030;
+	box-sizing: border-box;
+	border: none;
+	border-bottom: 1px solid #e2e8f0;
+	border-radius: 0;
+	box-shadow: none;
+	background: #ffffff !important;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-dashboard-sidebar {
+	top: 0;
+	height: 100vh;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-dash-main.mk-opportunity-detail-main {
+	flex: 1 1 auto;
+	min-height: 0;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] #page {
+	min-height: 100vh !important;
+	display: flex;
+	flex-direction: column;
+}
+
+@media (max-width: 1199px) {
+	body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .main-container.mk-opportunity-detail-page {
+		padding-left: 32px !important;
+		padding-right: 24px !important;
+	}
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .main-container,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .content-area {
+	width: 100% !important;
+	max-width: none !important;
+	margin-left: 0 !important;
+	padding-left: 0 !important;
+	min-width: 0 !important;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .main-container.mk-opportunity-detail-page .content-area,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-inner.detailViewContainer {
+	padding-left: 0 !important;
+	padding-right: 0 !important;
+	margin-left: 0 !important;
+	margin-right: 0 !important;
+	width: 100% !important;
+	max-width: none !important;
+	min-width: 0 !important;
+	left: auto !important;
+	position: relative !important;
+}
+
+@media (max-width: 991px) {
+	body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-app-shell {
+		margin-left: 0 !important;
+		width: 100% !important;
+		max-width: 100% !important;
+	}
+
+	body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-topbar .mk-dash-app-topbar {
+		left: 0;
+	}
+
+	body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .main-container.mk-opportunity-detail-page {
+		padding: 16px !important;
+	}
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] {
+	font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+	color: #2b2b2b;
+	min-height: auto !important;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] #mk-dash-split-root {
+	flex: 1 1 auto;
+	min-height: 0 !important;
+	height: auto !important;
+	display: flex;
+	flex-direction: row;
+	align-items: stretch;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-dash-main,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-main {
+	flex: 1 1 auto;
+	min-height: 0 !important;
+	height: auto !important;
+	padding-bottom: 0 !important;
+}
+
+/* Hide legacy navigators */
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .main-container.mk-opportunity-detail-page #modnavigator.module-nav,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .main-container.mk-opportunity-detail-page #sidebar-essentials.sidebar-essentials,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .main-container.mk-opportunity-detail-page .essentials-toggle,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-hide-legacy {
+	display: none !important;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-inner.detailViewContainer {
+	max-width: none;
+	width: 100%;
+	margin: 0;
+	padding: 0;
+	float: none;
+	overflow: visible;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detailview-content {
+	padding: 0;
+}
+
+/* ============================================================================
+ * BREADCRUMB
+ * ========================================================================== */
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-breadcrumb {
+	margin: 0 0 12px;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-breadcrumb__list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 2px 6px;
+	font-size: 12px;
+	font-weight: 500;
+	letter-spacing: 0.01em;
+	line-height: 1.35;
+	color: #94a3b8;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-breadcrumb__item,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-breadcrumb__sep {
+	display: inline-flex;
+	align-items: center;
+	margin: 0;
+	padding: 0;
+	line-height: 1.35;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-breadcrumb__item a {
+	color: #64748b;
+	text-decoration: none;
+	line-height: inherit;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-breadcrumb__item a:hover {
+	color: #0f766e;
+	text-decoration: none;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-breadcrumb__item--current .mk-opportunity-detail-breadcrumb__text {
+	color: #334155 !important;
+	font-weight: 600 !important;
+	max-width: min(520px, 55vw);
+	display: inline !important;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	line-height: inherit !important;
+	vertical-align: baseline !important;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-breadcrumb__sep {
+	color: #cbd5e1;
+	user-select: none;
+}
+
+/* ============================================================================
+ * HERO
+ * ========================================================================== */
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-hero-strip {
+	background: transparent;
+	border: none;
+	border-radius: 0;
+	box-shadow: none;
+	padding: 0;
+	margin: 0;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-hero {
+	border: none;
+	padding: 0;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-hero__row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 16px 24px;
+	margin: 0;
+	min-height: 0;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-hero__row::before,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-hero__row::after {
+	display: none;
+	content: none;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-hero__left {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-hero__identity {
+	display: flex;
+	flex-direction: row;
+	align-items: flex-start;
+	gap: 16px;
+	min-width: 0;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-hero__icon {
+	width: 48px;
+	height: 48px;
+	min-width: 48px;
+	border-radius: 14px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	background: #0f766e;
+	border: none;
+	color: #fff;
+	flex-shrink: 0;
+	overflow: hidden;
+	box-shadow: none;
+	margin-top: 2px;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-hero__icon .mk-opportunity-detail-hero__icon-glyph,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-hero__icon .mk-opportunity-detail-svg {
+	color: #fff !important;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-hero__icon strong,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-hero__icon i {
+	display: none !important;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-hero__text {
+	min-width: 0;
+	flex: 1;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-hero__name-row {
+	margin: 0 0 2px;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-hero__subtitle {
+	margin: 0 0 8px;
+	font-size: 14px;
+	font-weight: 500;
+	color: #64748b;
+	line-height: 1.35;
+	max-width: 640px;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-hero__title {
+	font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+	font-size: 1.625rem;
+	font-weight: 700;
+	margin: 0;
+	color: #2b2b2b;
+	letter-spacing: -0.02em;
+	line-height: 1.2;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-hero__title .recordLabel {
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	max-width: 100%;
+	word-break: break-word;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-hero__meta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px 0;
+	margin-top: 0;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-hero__meta-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 14px;
+	margin-top: 6px;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-hero__title-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 6px 12px;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-hero__title-row .mk-opportunity-detail-hero__subtitle {
+	margin: 0;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-hero__meta-item {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 13px;
+	font-weight: 500;
+	color: #64748b;
+	line-height: 1.35;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-hero__meta-item:not(:first-child)::before {
+	content: "·";
+	display: inline-block;
+	margin: 0 10px 0 8px;
+	color: #cbd5e1;
+	font-weight: 700;
+	line-height: 1;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-hero__meta-item:hover {
+	color: #334155;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-hero__meta-item i {
+	display: none;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-hero__meta-ic {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	color: #94a3b8;
+	flex-shrink: 0;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-hero__meta-item--amount .mk-opportunity-detail-hero__meta-ic {
+	color: #0F62FE;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-hero__meta-item--amount .mk-opportunity-detail-hero__meta-text {
+	font-weight: 700;
+	color: #0B3FB0;
+	font-size: 15px;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-hero__meta-item--amount i {
+	color: #0F62FE;
+}
+
+/* Stage pill (also used in Hero meta + list) */
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-stage-pill {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 4px 10px;
+	border-radius: 999px;
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	background: #f1f5f9;
+	color: #475569;
+	border: 1px solid transparent;
+	white-space: nowrap;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-stage-pill__dot {
+	display: inline-block;
+	width: 8px;
+	height: 8px;
+	border-radius: 999px;
+	background: currentColor;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-stage-pill--qualification,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-stage-pill--prospecting,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-stage-pill--needs-analysis {
+	background: #dcfce7;
+	color: #071A3D;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-stage-pill--proposal,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-stage-pill--value-proposition,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-stage-pill--id-decision-makers,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-stage-pill--perception-analysis {
+	background: #dceeff;
+	color: #1e5a8a;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-stage-pill--negotiation,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-stage-pill--negotiation-review {
+	background: #dcfce7;
+	color: #166534;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-stage-pill--closed-won {
+	background: #d1fae5;
+	color: #065f46;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-stage-pill--closed-lost {
+	background: #fee2e2;
+	color: #991b1b;
+}
+
+/* Tags inline with meta (Leads style) — no separator strip */
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] :is(.mk-opportunity-detail-hero__tags, .mk-opportunity-detail-kpi__tags),
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] :is(.mk-opportunity-detail-hero__tags, .mk-opportunity-detail-kpi__tags)--inline {
+	margin: 0;
+	padding: 0;
+	border: none;
+	border-bottom: none;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] :is(.mk-opportunity-detail-hero__tags, .mk-opportunity-detail-kpi__tags) .tagContainer {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px 10px;
+	margin: 0;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] :is(.mk-opportunity-detail-hero__tags, .mk-opportunity-detail-kpi__tags) .tag-contents,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] :is(.mk-opportunity-detail-hero__tags, .mk-opportunity-detail-kpi__tags) #addTagContainer {
+	margin: 0;
+	display: inline-flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] :is(.mk-opportunity-detail-hero__tags, .mk-opportunity-detail-kpi__tags) .detailTagList {
+	display: inline-flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] :is(.mk-opportunity-detail-hero__tags, .mk-opportunity-detail-kpi__tags) .detailTagList {
+	display: inline-flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+}
+
+/* Tag chips (make them colorful like Leads) */
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] :is(.mk-opportunity-detail-hero__tags, .mk-opportunity-detail-kpi__tags) .tag {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	margin: 0 6px 6px 0;
+	padding: 4px 10px;
+	border-radius: 999px;
+	font-size: 12px;
+	font-weight: 600;
+	background: #f1f5f9;
+	color: #475569;
+	border: 1px solid #e2e8f0;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] :is(.mk-opportunity-detail-hero__tags, .mk-opportunity-detail-kpi__tags) .tag .tagLabel {
+	max-width: none !important;
+	white-space: nowrap !important;
+	overflow: visible !important;
+	text-overflow: clip !important;
+	display: inline !important;
+	vertical-align: baseline !important;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] :is(.mk-opportunity-detail-hero__tags, .mk-opportunity-detail-kpi__tags) .moreTags {
+	display: none !important;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] :is(.mk-opportunity-detail-hero__tags, .mk-opportunity-detail-kpi__tags) .tag a {
+	color: inherit;
+	opacity: 0.65;
+	text-decoration: none;
+	margin-left: 2px;
+}
+
+/* Tag palette — MUST match Lead Create/Edit (LeadsMkEdit.css .mk-td-tag-pill[data-tag=...]) */
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] :is(.mk-opportunity-detail-hero__tags, .mk-opportunity-detail-kpi__tags) .tag[data-tag="individual"] { background: #dbeafe; border-color: #93c5fd; color: #1d4ed8; }
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] :is(.mk-opportunity-detail-hero__tags, .mk-opportunity-detail-kpi__tags) .tag[data-tag="company"] { background: #ede9fe; border-color: #c4b5fd; color: #6d28d9; }
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] :is(.mk-opportunity-detail-hero__tags, .mk-opportunity-detail-kpi__tags) .tag[data-tag="vang"] { background: #fef9c3; border-color: #facc15; color: #713f12; }
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] :is(.mk-opportunity-detail-hero__tags, .mk-opportunity-detail-kpi__tags) .tag[data-tag="bac"] { background: #f1f5f9; border-color: #94a3b8; color: #334155; }
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] :is(.mk-opportunity-detail-hero__tags, .mk-opportunity-detail-kpi__tags) .tag[data-tag="dong"] { background: #ffedd5; border-color: #fb923c; color: #9a3412; }
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] :is(.mk-opportunity-detail-hero__tags, .mk-opportunity-detail-kpi__tags) .tag[data-tag="facebook"] { background: #dbeafe; border-color: #60a5fa; color: #1d4ed8; }
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] :is(.mk-opportunity-detail-hero__tags, .mk-opportunity-detail-kpi__tags) .tag[data-tag="tiktok"] { background: #fce7f3; border-color: #f9a8d4; color: #9d174d; }
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] :is(.mk-opportunity-detail-hero__tags, .mk-opportunity-detail-kpi__tags) .tag[data-tag="website"] { background: #d1fae5; border-color: #6ee7b7; color: #047857; }
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] :is(.mk-opportunity-detail-hero__tags, .mk-opportunity-detail-kpi__tags) .tag[data-tag="zalo"] { background: #e0f2fe; border-color: #7dd3fc; color: #0369a1; }
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] :is(.mk-opportunity-detail-hero__tags, .mk-opportunity-detail-kpi__tags) .tag[data-tag="mua_lan_dau"] { background: #d1fae5; border-color: #6ee7b7; color: #047857; }
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] :is(.mk-opportunity-detail-hero__tags, .mk-opportunity-detail-kpi__tags) .tag[data-tag="mua_lai"] { background: #dbeafe; border-color: #93c5fd; color: #1d4ed8; }
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] :is(.mk-opportunity-detail-hero__tags, .mk-opportunity-detail-kpi__tags) .tag[data-tag="khong_mua"] { background: #fee2e2; border-color: #fca5a5; color: #b91c1c; }
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] :is(.mk-opportunity-detail-hero__tags, .mk-opportunity-detail-kpi__tags) .tag[data-tag="ngung_mua"] { background: #fef2f2; border-color: #fecaca; color: #991b1b; }
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] :is(.mk-opportunity-detail-hero__tags, .mk-opportunity-detail-kpi__tags) .tag[data-tag="chua_hoc"],
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] :is(.mk-opportunity-detail-hero__tags, .mk-opportunity-detail-kpi__tags) .tag[data-tag="da_hoc"],
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] :is(.mk-opportunity-detail-hero__tags, .mk-opportunity-detail-kpi__tags) .tag[data-tag="nguyen_lieu_chuoi"] { background: #eff6ff; border-color: #bfdbfe; color: #1d4ed8; }
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] :is(.mk-opportunity-detail-hero__tags, .mk-opportunity-detail-kpi__tags) .tag[data-tag="mien_phi_online"],
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] :is(.mk-opportunity-detail-hero__tags, .mk-opportunity-detail-kpi__tags) .tag[data-tag="mien_phi_offline"] { background: #e0e7ff; border-color: #a5b4fc; color: #4338ca; }
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] :is(.mk-opportunity-detail-hero__tags, .mk-opportunity-detail-kpi__tags) .tag[data-tag="pcth"] { background: #f3f4f6; border-color: #d1d5db; color: #374151; }
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] :is(.mk-opportunity-detail-hero__tags, .mk-opportunity-detail-kpi__tags) .tag[data-tag="kv1"],
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] :is(.mk-opportunity-detail-hero__tags, .mk-opportunity-detail-kpi__tags) .tag[data-tag="kv2"],
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] :is(.mk-opportunity-detail-hero__tags, .mk-opportunity-detail-kpi__tags) .tag[data-tag="kv3"] { background: #ecfdf5; border-color: #6ee7b7; color: #047857; }
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] :is(.mk-opportunity-detail-hero__tags, .mk-opportunity-detail-kpi__tags) .tag[data-tag="van_hanh"],
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] :is(.mk-opportunity-detail-hero__tags, .mk-opportunity-detail-kpi__tags) .tag[data-tag="mkt"],
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] :is(.mk-opportunity-detail-hero__tags, .mk-opportunity-detail-kpi__tags) .tag[data-tag="lop_khac"] { background: #ede9fe; border-color: #c4b5fd; color: #6d28d9; }
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] :is(.mk-opportunity-detail-hero__tags, .mk-opportunity-detail-kpi__tags) .tag[data-tag="nhuong_quyen"] { background: #ffe4e6; border-color: #fda4af; color: #be123c; }
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] :is(.mk-opportunity-detail-hero__tags, .mk-opportunity-detail-kpi__tags) .tag[data-tag^="offline_"] { background: #ffedd5; border-color: #fdba74; color: #9a3412; }
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] :is(.mk-opportunity-detail-hero__tags, .mk-opportunity-detail-kpi__tags) .tag[data-tag="offline_da_tham_gia"],
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] :is(.mk-opportunity-detail-hero__tags, .mk-opportunity-detail-kpi__tags) .tag[data-tag="offline_da_xac_nhan_lich"] { background: #dcfce7; border-color: #86efac; color: #166534; }
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] :is(.mk-opportunity-detail-hero__tags, .mk-opportunity-detail-kpi__tags) .tag[data-tag="offline_ngung_cskh"],
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] :is(.mk-opportunity-detail-hero__tags, .mk-opportunity-detail-kpi__tags) .tag[data-tag="offline_khong_tham_gia"] { background: #fee2e2; border-color: #fca5a5; color: #991b1b; }
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] :is(.mk-opportunity-detail-hero__tags, .mk-opportunity-detail-kpi__tags) .tag[data-tag="offline_ngung_cskh_tam"] { background: #ffedd5; border-color: #fdba74; color: #9a3412; }
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] :is(.mk-opportunity-detail-hero__tags, .mk-opportunity-detail-kpi__tags) .tag[data-tag="tiem_nang"] { background: #dbeafe; border-color: #93c5fd; color: #1d4ed8; }
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] :is(.mk-opportunity-detail-hero__tags, .mk-opportunity-detail-kpi__tags) .tag[data-tag="sieu_tiem_nang"] { background: #fef3c7; border-color: #fcd34d; color: #b45309; }
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] :is(.mk-opportunity-detail-hero__tags, .mk-opportunity-detail-kpi__tags) .tag .activeToggleIcon,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] :is(.mk-opportunity-detail-hero__tags, .mk-opportunity-detail-kpi__tags) .tag .editTag {
+	display: none !important;
+}
+
+/* Fallback: if a tag is unknown, keep neutral chip (no random colors). */
+
+/* "+ Thêm thẻ" add tag button: match Leads dashed chip */
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] :is(.mk-opportunity-detail-hero__tags, .mk-opportunity-detail-kpi__tags) #addTagContainer > a,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] :is(.mk-opportunity-detail-hero__tags, .mk-opportunity-detail-kpi__tags) #addTagContainer a,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] :is(.mk-opportunity-detail-hero__tags, .mk-opportunity-detail-kpi__tags) .mk-opp-add-tag-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0;
+	width: 28px;
+	height: 28px;
+	padding: 0;
+	border-radius: 999px;
+	border: 1px dashed rgba(15, 118, 110, 0.35) !important;
+	background: transparent !important;
+	color: #0f766e !important;
+	font-weight: 650;
+	font-size: 12px;
+	line-height: 1;
+	text-decoration: none;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] :is(.mk-opportunity-detail-hero__tags, .mk-opportunity-detail-kpi__tags) #addTagContainer a:hover,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] :is(.mk-opportunity-detail-hero__tags, .mk-opportunity-detail-kpi__tags) .mk-opp-add-tag-btn:hover {
+	background: #eef5f1 !important;
+	border-color: rgba(15, 118, 110, 0.5) !important;
+	color: #0f766e !important;
+}
+
+/* Dark mode: keep vibrant chips */
+html[data-theme="dark"] body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] :is(.mk-opportunity-detail-hero__tags, .mk-opportunity-detail-kpi__tags) .detailTagList .tag, :is(.mk-opportunity-detail-hero__tags, .mk-opportunity-detail-kpi__tags) .tagList .tag, :is(.mk-opportunity-detail-hero__tags, .mk-opportunity-detail-kpi__tags) .multiLevelTagList .tag,
+body[data-theme="dark"][data-module="Potentials"][data-view="Detail"][data-app="SALES"] :is(.mk-opportunity-detail-hero__tags, .mk-opportunity-detail-kpi__tags) .detailTagList .tag, :is(.mk-opportunity-detail-hero__tags, .mk-opportunity-detail-kpi__tags) .tagList .tag, :is(.mk-opportunity-detail-hero__tags, .mk-opportunity-detail-kpi__tags) .multiLevelTagList .tag,
+body.theme-dark[data-module="Potentials"][data-view="Detail"][data-app="SALES"] :is(.mk-opportunity-detail-hero__tags, .mk-opportunity-detail-kpi__tags) .detailTagList .tag, :is(.mk-opportunity-detail-hero__tags, .mk-opportunity-detail-kpi__tags) .tagList .tag, :is(.mk-opportunity-detail-hero__tags, .mk-opportunity-detail-kpi__tags) .multiLevelTagList .tag {
+	border-color: rgba(148, 163, 184, 0.22) !important;
+}
+
+html[data-theme="dark"] body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] :is(.mk-opportunity-detail-hero__tags, .mk-opportunity-detail-kpi__tags) .detailTagList .tag, :is(.mk-opportunity-detail-hero__tags, .mk-opportunity-detail-kpi__tags) .tagList .tag, :is(.mk-opportunity-detail-hero__tags, .mk-opportunity-detail-kpi__tags) .multiLevelTagList .tag a,
+body[data-theme="dark"][data-module="Potentials"][data-view="Detail"][data-app="SALES"] :is(.mk-opportunity-detail-hero__tags, .mk-opportunity-detail-kpi__tags) .detailTagList .tag, :is(.mk-opportunity-detail-hero__tags, .mk-opportunity-detail-kpi__tags) .tagList .tag, :is(.mk-opportunity-detail-hero__tags, .mk-opportunity-detail-kpi__tags) .multiLevelTagList .tag a,
+body.theme-dark[data-module="Potentials"][data-view="Detail"][data-app="SALES"] :is(.mk-opportunity-detail-hero__tags, .mk-opportunity-detail-kpi__tags) .detailTagList .tag, :is(.mk-opportunity-detail-hero__tags, .mk-opportunity-detail-kpi__tags) .tagList .tag, :is(.mk-opportunity-detail-hero__tags, .mk-opportunity-detail-kpi__tags) .multiLevelTagList .tag a {
+	color: rgba(226, 232, 240, 0.6) !important;
+}
+
+/* ============================================================================
+ * ACTION BUTTONS (Follow, basic actions, More, Send Email)
+ * ========================================================================== */
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-actions {
+	flex: 0 0 auto;
+	align-self: flex-start;
+	padding: 0;
+	margin: 0;
+	margin-left: auto;
+	width: auto;
+	float: none;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-actions__toolbar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 6px;
+	float: none;
+	width: auto;
+	max-width: 100%;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-actions__group {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 6px;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-btn {
+	border-radius: 10px;
+	font-weight: 650;
+	font-size: 10px;
+	padding: 6px 8px;
+	min-height: 0;
+	border: 1px solid transparent;
+	background: transparent;
+	color: #10231c;
+	line-height: 1.2;
+	transition: border-color 0.12s ease, background 0.12s ease, color 0.12s ease, transform 0.12s ease;
+	box-shadow: none !important;
+	text-shadow: none;
+	background-image: none !important;
+}
+
+/* Card-header / ghost buttons keep a light chip; hero --icon/--cta override below */
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-btn--ghost,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-card__actions .mk-opportunity-detail-btn:not(.mk-opportunity-detail-btn--icon):not(.mk-opportunity-detail-btn--cta),
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .widget_header .mk-opportunity-detail-btn:not(.mk-opportunity-detail-btn--icon):not(.mk-opportunity-detail-btn--cta) {
+	border: 1px solid rgba(15, 118, 110, 0.14);
+	background: rgba(255, 255, 255, 0.92);
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-btn:hover,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-btn:focus {
+	background: #eef5f1;
+	border-color: transparent;
+	color: #0f766e;
+	outline: none;
+	transform: translateY(-1px);
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-btn--ghost:hover {
+	border-color: rgba(15, 118, 110, 0.35);
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-btn--primary,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-btn--cta {
+	background: linear-gradient(135deg, #0f766e 0%, #115e59 100%) !important;
+	background-image: none !important;
+	border-color: transparent !important;
+	color: #fff !important;
+	font-weight: 700;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-btn--primary:hover,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-btn--cta:hover {
+	filter: brightness(1.05);
+	color: #fff !important;
+	background: linear-gradient(135deg, #0f766e 0%, #115e59 100%) !important;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] #starToggle.mk-opportunity-detail-btn {
+	min-width: auto;
+	width: auto;
+	padding-left: 8px;
+	padding-right: 8px;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] #starToggle[style*="width"] {
+	width: auto;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-actions__pager {
+	display: none !important;
+}
+
+/* ============================================================================
+ * TABS: minimal underline (Summary / Details / Updates) + right-side icons
+ * ========================================================================== */
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .related-tabs.row {
+	margin: 0 0 18px;
+	padding: 0;
+	border: none !important;
+	border-bottom: 1px solid #e9ddc4 !important;
+	box-shadow: none !important;
+	background: transparent;
+	width: 100%;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .related-tabs .navbar {
+	min-height: 0;
+	margin-bottom: 0;
+	background: transparent;
+	border: none;
+	box-shadow: none;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .related-tabs .navbar-collapse {
+	padding: 0;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .related-tabs .nav.nav-tabs {
+	border: none !important;
+	border-bottom: 0 !important;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0;
+	align-items: flex-end;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-related-tabs .nav.nav-tabs {
+	display: flex;
+	flex-wrap: nowrap;
+	align-items: center;
+	width: 100%;
+	min-height: 48px;
+	height: 48px;
+	overflow-x: auto;
+	overflow-y: hidden;
+	gap: 0;
+	scrollbar-width: thin;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-tabs-spacer {
+	flex: 1 1 auto;
+	min-width: 12px;
+	height: 48px;
+	margin: 0;
+	padding: 0;
+	border: none;
+	list-style: none;
+	pointer-events: none;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .related-tabs .nav.nav-tabs > li.tab-item,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .related-tabs .nav.nav-tabs > li.more-tab,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .related-tabs .nav.nav-tabs > li.related-tab-more-element {
+	margin-bottom: -1px !important;
+	margin-right: 4px;
+	float: none;
+	border: none !important;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .related-tabs .nav.nav-tabs > li.tab-item > a,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .related-tabs .nav.nav-tabs > li.more-tab > a,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .related-tabs .nav.nav-tabs > li.related-tab-more-element > a {
+	border: none !important;
+	border-radius: 0;
+	padding: 12px 14px 10px;
+	margin-bottom: 0;
+	font-weight: 600;
+	font-size: 13px;
+	color: #6b6358;
+	background: transparent;
+	border-bottom: none !important;
+	box-shadow: none !important;
+	text-decoration: none !important;
+	position: relative;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .related-tabs .nav.nav-tabs > li.tab-item.active > a,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .related-tabs .nav.nav-tabs > li.more-tab.active > a,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .related-tabs .nav.nav-tabs > li.tab-item.active > a:hover,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .related-tabs .nav.nav-tabs > li.tab-item.active > a:focus,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .related-tabs .nav.nav-tabs > li.more-tab.active > a:hover,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .related-tabs .nav.nav-tabs > li.more-tab.active > a:focus {
+	color: #2b2b2b;
+	background: transparent;
+	border-bottom: none !important;
+	box-shadow: none !important;
+	outline: none !important;
+	text-decoration: none !important;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .related-tabs .nav.nav-tabs > li.tab-item.active > a::after,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .related-tabs .nav.nav-tabs > li.more-tab.active > a::after {
+	content: "";
+	position: absolute;
+	left: 8px;
+	right: 8px;
+	bottom: -1px;
+	height: 2px;
+	border-radius: 2px;
+	background: #0F62FE;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .related-tabs .nav.nav-tabs > li.tab-item:not(.active) > a:hover {
+	color: #504533;
+	background: rgba(15, 98, 254, 0.08);
+}
+
+/* Related-module icon tabs (right side) */
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-related-tabs .nav.nav-tabs > li.tab-item[data-module] > a,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-related-tabs .nav.nav-tabs > li.more-tab[data-module] > a {
+	position: relative;
+	padding: 4px 4px !important;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0;
+	border-bottom: none !important;
+	overflow: visible;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-related-tabs .nav.nav-tabs > li.tab-item[data-module] > a .tab-icon,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-related-tabs .nav.nav-tabs > li.more-tab[data-module] > a .tab-icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 34px;
+	height: 34px;
+	border-radius: 10px;
+	background: transparent;
+	color: #94a3b8;
+	transition: background 0.12s ease, color 0.12s ease;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-related-tabs .nav.nav-tabs > li.tab-item[data-module] > a .tab-icon i,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-related-tabs .nav.nav-tabs > li.more-tab[data-module] > a .tab-icon i {
+	display: none;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-tab-svg {
+	width: 20px;
+	height: 20px;
+	display: block;
+	color: currentColor;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-tab-svg--calendar {
+	color: #0284c7;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-tab-svg--contacts {
+	color: #6366f1;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-tab-svg--documents {
+	color: #0B3FB0;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-tab-svg--quotes {
+	color: #2563eb;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-tab-svg--sales-order {
+	color: #059669;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-tab-svg--service-contract {
+	color: #7c3aed;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-tab-svg--invoice {
+	color: #dc2626;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-tab-svg--emails {
+	color: #ea580c;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-tab-svg--products {
+	color: #0891b2;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-tab-svg--project {
+	color: #4f46e5;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] li.mk-opp-service-contracts-tab .mk-opportunity-tab-svg--service-contract {
+	color: #7c3aed;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-related-tabs .nav.nav-tabs > li.tab-item[data-module] > a:hover .tab-icon,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-related-tabs .nav.nav-tabs > li.more-tab[data-module] > a:hover .tab-icon {
+	background: rgba(15, 98, 254, 0.12);
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-related-tabs .nav.nav-tabs > li.tab-item[data-module].active > a .tab-icon,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-related-tabs .nav.nav-tabs > li.more-tab[data-module].active > a .tab-icon {
+	background: rgba(15, 98, 254, 0.2);
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-related-tabs .nav.nav-tabs > li.tab-item[data-module].active > a::after,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-related-tabs .nav.nav-tabs > li.more-tab[data-module].active > a::after {
+	display: none;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-related-tabs .nav.nav-tabs > li.tab-item[data-module] > a .numberCircle,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-related-tabs .nav.nav-tabs > li.more-tab[data-module] > a .numberCircle {
+	display: inline-flex !important;
+	align-items: center;
+	justify-content: center;
+	visibility: visible !important;
+	position: absolute;
+	top: -2px;
+	right: -4px;
+	min-width: 18px;
+	height: 18px;
+	padding: 0 5px;
+	font-size: 10px;
+	font-weight: 700;
+	line-height: 1;
+	color: #ffffff;
+	background: #0B3FB0;
+	border: 2px solid #ffffff;
+	border-radius: 999px;
+	box-sizing: border-box;
+	pointer-events: none;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-related-tabs .nav.nav-tabs > li.tab-item[data-module] > a .numberCircle.hide,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-related-tabs .nav.nav-tabs > li.more-tab[data-module] > a .numberCircle.hide {
+	display: inline-flex !important;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-related-tabs .nav.nav-tabs > li.tab-item[data-module] > a .numberCircle[data-count="0"],
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-related-tabs .nav.nav-tabs > li.more-tab[data-module] > a .numberCircle[data-count="0"] {
+	background: #cbd5e1;
+	color: #475569;
+}
+
+/* ============================================================================
+ * SUMMARY GRID: 2-column (Key Fields | Activities) then bottom row
+ * ========================================================================== */
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row {
+	margin: 18px 0 8px;
+	padding-right: 8px;
+	width: 100%;
+	overflow: visible;
+	box-sizing: border-box;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-summary-form,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-summary-col {
+	margin: 0;
+	padding: 0;
+	width: 100%;
+	max-width: 100%;
+	min-width: 0;
+	float: none;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-summary-grid .row,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row > #detailView .row {
+	margin-left: 0;
+	margin-right: 0;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-summary-grid [class*="col-"],
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row > #detailView [class*="col-"] {
+	padding-left: 0;
+	padding-right: 0;
+	float: none;
+	min-height: 0;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-summary-grid {
+	display: grid;
+	grid-template-columns: minmax(260px, 0.95fr) minmax(360px, 1.35fr) minmax(260px, 0.95fr);
+	grid-template-areas: none;
+	gap: 14px;
+	align-items: stretch;
+	width: 100%;
+	max-width: none;
+	min-width: 0;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-grid__key,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-grid__activities,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-grid__interaction-log,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-grid__service-contracts,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-grid__documents,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-grid__products,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-grid__contacts {
+	grid-area: auto;
+	width: 100%;
+	max-width: none;
+}
+
+@media (max-width: 1199px) {
+	body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-summary-grid {
+		grid-template-columns: 1fr;
+		grid-template-areas: none;
+	}
+
+	body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-grid__activities {
+		grid-row: auto;
+	}
+
+	body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-grid__contacts {
+		grid-row: auto;
+	}
+}
+
+@media (max-width: 767px) {
+	body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-hero__row {
+		flex-wrap: wrap;
+		align-items: flex-start;
+	}
+
+	body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-actions {
+		width: 100%;
+		flex-basis: 100%;
+	}
+
+	body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-actions__toolbar {
+		justify-content: flex-start;
+		flex-wrap: wrap;
+	}
+}
+
+/* ============================================================================
+ * CARD CHROME
+ * ========================================================================== */
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-card {
+	background: #fff;
+	border: 1px solid #d4c4ad;
+	border-radius: 14px;
+	box-shadow: none;
+	padding: 0;
+	overflow: visible;
+	height: auto;
+	min-height: 0;
+	max-height: none;
+	align-self: start;
+	min-width: 0;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-card__head {
+	padding: 14px 20px 6px;
+	margin: 0;
+	border: none;
+	background: transparent;
+	box-shadow: none;
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-card__head::before,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-card__head::after {
+	content: none !important;
+	display: none !important;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-card__title {
+	font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+	font-size: 12px;
+	font-weight: 700;
+	margin: 0;
+	color: #94a3b8;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	line-height: 1.2;
+	flex: 0 1 auto;
+	margin-right: auto;
+	padding: 0 !important;
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	width: auto !important;
+	max-width: none !important;
+	background: transparent !important;
+	border: none !important;
+	border-radius: 0 !important;
+	box-shadow: none !important;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-card__title::before {
+	content: "";
+	width: 4px;
+	height: 16px;
+	border-radius: 2px;
+	background: #0F62FE;
+	flex: 0 0 4px;
+}
+
+/* Neutralize Vtiger widget chrome inside our cards */
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-card .summaryWidgetContainer,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-widget-host {
+	background: transparent;
+	border: none;
+	box-shadow: none;
+	margin: 0;
+	padding: 0;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-card .summaryView,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-summaryView {
+	padding: 0 24px 18px;
+	overflow: visible;
+}
+
+/* ============================================================================
+ * KEY FIELDS card: label-above-value, vertical rhythm
+ * ========================================================================== */
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-card--key .mk-opportunity-detail-card__head {
+	padding: 14px 20px 6px;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-card--key {
+	overflow: hidden;
+	min-width: 0;
+	max-width: 100%;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-card--key .mk-opportunity-detail-summaryView {
+	padding: 0;
+	overflow: visible;
+	min-width: 0;
+	max-width: 100%;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-kv-wrap .summary-table {
+	display: block;
+	width: 100%;
+	border: none;
+	margin: 0;
+	background: transparent;
+	table-layout: fixed;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-kv-wrap {
+	min-width: 0;
+	max-width: 100%;
+	overflow: visible;
+	padding: 0 20px 16px;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-kv-wrap .summary-table tbody {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 0 16px;
+}
+
+@media (max-width: 767px) {
+	body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-kv-wrap .summary-table tbody {
+		grid-template-columns: 1fr;
+	}
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-kv-wrap .summary-table tr.summaryViewEntries {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	row-gap: 2px;
+	align-items: start;
+	padding: 8px 0 10px;
+	border-bottom: none;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-kv-wrap .summary-table tr.summaryViewEntries:last-child {
+	border-bottom: none;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-kv-wrap .summary-table td {
+	display: block;
+	width: auto;
+	border: none;
+	padding: 0;
+	vertical-align: top;
+	background: transparent;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-kv-wrap .summary-table td.fieldLabel,
+body.mk-opportunity-detail-sales .mk-opportunity-detail-kv-wrap .summary-table td.fieldLabel {
+	display: block !important;
+	width: 100% !important;
+	font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: #94a3b8;
+	margin-bottom: 2px;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-kv-wrap .summary-table td.fieldValue,
+body.mk-opportunity-detail-sales .mk-opportunity-detail-kv-wrap .summary-table td.fieldValue {
+	display: block !important;
+	width: 100% !important;
+	max-width: 100%;
+	min-width: 0;
+	font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 1.35;
+	color: #1a1a1a;
+	text-align: left;
+	overflow: visible;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-kv-wrap .summary-table td.fieldValue > div,
+body.mk-opportunity-detail-sales .mk-opportunity-detail-kv-wrap .summary-table td.fieldValue > div {
+	min-width: 0;
+	max-width: 100%;
+	overflow: hidden;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-card--key .mk-opportunity-detail-card__title,
+body.mk-opportunity-detail-sales .mk-opportunity-detail-card--key .mk-opportunity-detail-card__title {
+	font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	color: #94a3b8;
+	text-transform: uppercase;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-key-address {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	margin: 4px 20px 16px;
+	padding-top: 12px;
+	border-top: 1px solid #f1ebde;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-key-address__label {
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: #94a3b8;
+	margin-bottom: 2px;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-key-address__text {
+	margin: 0;
+	font-size: 14px;
+	font-weight: 600;
+	color: #292524;
+	line-height: 1.4;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-kv-wrap .summary-table td.fieldValue .value,
+body.mk-opportunity-detail-sales .mk-opportunity-detail-kv-wrap .summary-table td.fieldValue .value {
+	font-weight: 600;
+	color: inherit;
+	font-size: inherit;
+	font-family: inherit;
+	display: block;
+	max-width: 100%;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-kv-wrap .summary-table td.fieldValue .value.textOverflowEllipsis,
+body.mk-opportunity-detail-sales .mk-opportunity-detail-kv-wrap .summary-table td.fieldValue .value.textOverflowEllipsis {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-kv-wrap .summary-table td.fieldValue .value[style*="word-wrap"],
+body.mk-opportunity-detail-sales .mk-opportunity-detail-kv-wrap .summary-table td.fieldValue .value[style*="word-wrap"] {
+	white-space: normal;
+	overflow: hidden;
+	text-overflow: clip;
+	word-break: break-word;
+	overflow-wrap: anywhere;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-kv-wrap .summary-table td.fieldLabel label,
+body.mk-opportunity-detail-sales .mk-opportunity-detail-kv-wrap .summary-table td.fieldLabel label {
+	margin: 0;
+	font-weight: inherit;
+	color: inherit;
+	font-family: inherit;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-kv-wrap .summary-table td.fieldValue a,
+body.mk-opportunity-detail-sales .mk-opportunity-detail-kv-wrap .summary-table td.fieldValue a {
+	color: #9a6700;
+	font-weight: 600;
+	text-decoration: none;
+	display: block;
+	max-width: 100%;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-kv-wrap .summary-table td.fieldValue a:hover,
+body.mk-opportunity-detail-sales .mk-opportunity-detail-kv-wrap .summary-table td.fieldValue a:hover {
+	color: #0F62FE;
+	text-decoration: underline;
+}
+
+/* Inline edit: keep save/cancel clickable inside the grid key-fields card */
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-kv-wrap .summary-table td.fieldValue:has(.ajaxEdited),
+body.mk-opportunity-detail-sales .mk-opportunity-detail-kv-wrap .summary-table td.fieldValue:has(.ajaxEdited) {
+	overflow: visible !important;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-kv-wrap .summary-table td.fieldValue .edit .editElement,
+body.mk-opportunity-detail-sales .mk-opportunity-detail-kv-wrap .summary-table td.fieldValue .edit .editElement {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	max-width: 100%;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-kv-wrap .summary-table td.fieldValue .edit .inputElement,
+body.mk-opportunity-detail-sales .mk-opportunity-detail-kv-wrap .summary-table td.fieldValue .edit .inputElement {
+	flex: 1 1 180px;
+	min-width: 0;
+	max-width: 100%;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-kv-wrap .summary-table td.fieldValue .input-save-wrap,
+body.mk-opportunity-detail-sales .mk-opportunity-detail-kv-wrap .summary-table td.fieldValue .input-save-wrap {
+	display: inline-flex !important;
+	align-items: center;
+	gap: 6px;
+	float: none !important;
+	position: relative;
+	z-index: 6;
+	pointer-events: auto !important;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-kv-wrap .summary-table td.fieldValue .inlineAjaxSave,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-kv-wrap .summary-table td.fieldValue .inlineAjaxCancel,
+body.mk-opportunity-detail-sales .mk-opportunity-detail-kv-wrap .summary-table td.fieldValue .inlineAjaxSave,
+body.mk-opportunity-detail-sales .mk-opportunity-detail-kv-wrap .summary-table td.fieldValue .inlineAjaxCancel {
+	pointer-events: auto !important;
+	cursor: pointer;
+}
+
+/* ============================================================================
+ * ACTIVITIES
+ * ========================================================================== */
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-card--activities {
+	padding-bottom: 0;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-related-activities .summaryWidgetContainer {
+	margin: 0;
+	border: none;
+	box-shadow: none;
+	background: transparent;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-related-activities .widget_header {
+	padding: 18px 24px 8px;
+	border: none;
+	background: transparent;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	min-height: 46px;
+	gap: 8px;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-related-activities .widget_header::before,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-related-activities .widget_header::after,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-documents__head::before,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-documents__head::after,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-products__head::before,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-products__head::after,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-contacts__head::before,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-contacts__head::after {
+	content: none !important;
+	display: none !important;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-related-activities .widget_header h4,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-related-activities .widget_header h4.display-inline-block {
+	font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+	font-size: 12px;
+	font-weight: 700;
+	line-height: 1.2;
+	margin: 0;
+	color: #94a3b8;
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 0 !important;
+	flex: 0 1 auto;
+	margin-right: auto;
+	width: auto !important;
+	max-width: none !important;
+	background: transparent !important;
+	border: none !important;
+	border-radius: 0 !important;
+	box-shadow: none !important;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-related-activities .widget_header h4::before {
+	content: "";
+	width: 4px;
+	height: 16px;
+	border-radius: 2px;
+	background: #0F62FE;
+	flex: 0 0 4px;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-related-activities .widget_contents {
+	padding: 0 24px 18px;
+	min-height: 0;
+	max-height: 360px;
+	overflow-y: auto;
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+	gap: 0;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-related-activities .widget_contents .noContent {
+	align-self: center;
+	width: 100%;
+	max-width: none;
+	border: none;
+	border-radius: 0;
+	padding: 12px 4px;
+	margin: 4px 0 0;
+	text-align: center;
+	background: transparent;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-related-activities .noContent p {
+	margin: 0 0 10px;
+	font-size: 13px;
+	font-weight: 500;
+	color: #5b5b5b;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-related-activities .noContent::before {
+	display: none !important;
+	content: none !important;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-related-activities .widget_header .pull-right {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	align-items: center;
+	gap: 8px;
+	float: none !important;
+	margin-top: 0 !important;
+	margin-left: auto;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-related-activities .widget_header .pull-right .btn {
+	flex: 0 1 auto;
+	min-width: 0;
+	border-radius: 8px;
+	font-weight: 600;
+	font-size: 12px;
+	padding: 8px 14px;
+	border: 1px solid #d4c4ad;
+	background: #fff;
+	color: #504533;
+	box-shadow: none;
+	background-image: none;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-related-activities .widget_header .pull-right .btn:hover {
+	background: rgba(15, 98, 254, 0.08);
+	color: #2b2b2b;
+	border-color: #c4af8d;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-related-activities .activityEntries {
+	padding: 10px 0;
+	border-bottom: 1px solid #f1ebde;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-related-activities .activityEntries:last-child {
+	border-bottom: none;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-related-activities .activityEntries .summaryViewEntries,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-related-activities .activityEntries .summaryViewEntries a {
+	font-size: 14px;
+	font-weight: 600;
+	color: #2b2b2b;
+	text-decoration: none;
+	line-height: 1.4;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-related-activities .activityEntries .summaryViewEntries a:hover {
+	color: #0F62FE;
+	text-decoration: underline;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-related-activities .activityEntries span strong {
+	font-size: 12px;
+	font-weight: 500;
+	color: #94a3b8;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-related-activities hr {
+	border-color: #f1ebde;
+	margin: 8px 0;
+}
+
+@media (max-width: 640px) {
+	body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-related-activities .widget_header .pull-right {
+		width: 100%;
+		justify-content: center;
+		margin-top: 6px;
+	}
+
+	body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-related-activities .widget_header .pull-right .btn {
+		flex: 1 1 100%;
+	}
+}
+
+/* ============================================================================
+ * DOCUMENTS card
+ * ========================================================================== */
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-documents__head {
+	padding: 18px 24px 8px;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	min-height: 46px;
+	gap: 8px;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-documents__head .mk-opportunity-detail-card__title,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-products__head .mk-opportunity-detail-card__title,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-contacts__head .mk-opportunity-detail-card__title {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	float: none !important;
+	flex: 0 1 auto;
+	margin-right: auto;
+	margin-top: 0;
+	margin-bottom: 0;
+	padding: 0;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-documents__head .toggleButton,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-products__head .toggleButton,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-contacts__head .toggleButton {
+	display: none !important;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-documents__head .pull-right,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-products__head .pull-right,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-contacts__head .pull-right {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	float: none !important;
+	margin-left: auto;
+	margin-top: 0 !important;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-documents__head .dropdown {
+	display: inline-flex;
+	align-items: center;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-documents__head .pull-right .btn,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-products__head .pull-right .btn,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-contacts__head .pull-right .btn {
+	border-radius: 8px;
+	font-weight: 600;
+	font-size: 12px;
+	padding: 8px 14px;
+	border: 1px solid #d4c4ad;
+	background: #fff;
+	color: #504533;
+	box-shadow: none;
+	background-image: none;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-documents__head .pull-right .btn:hover,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-products__head .pull-right .btn:hover,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-contacts__head .pull-right .btn:hover {
+	background: rgba(15, 98, 254, 0.08);
+	color: #2b2b2b;
+	border-color: #c4af8d;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-documents__body {
+	padding: 12px 16px 16px;
+	min-height: 0;
+	max-height: 280px;
+	overflow-y: auto;
+	border: none;
+	border-radius: 0;
+	margin: 0 8px 12px;
+	background: transparent;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-documents__body:not(:empty) {
+	display: block;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .widgetContainer_documents .widget_contents:empty,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .widgetContainer_products .widget_contents:empty,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .widgetContainer_contacts .widget_contents:empty {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	min-height: 64px;
+	text-align: center;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .widgetContainer_documents .widget_contents:empty::before {
+	content: "Drag files here or use New Document to upload.";
+	font-size: 13px;
+	font-weight: 500;
+	color: #94a3b8;
+	line-height: 1.5;
+	padding: 8px;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .widgetContainer_products .widget_contents,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .widgetContainer_contacts .widget_contents {
+	padding: 0 24px 18px;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .widgetContainer_products .widget_contents:empty::before {
+	content: "No products linked yet.";
+	font-size: 13px;
+	font-weight: 500;
+	color: #94a3b8;
+	padding: 8px 0;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .widgetContainer_contacts .widget_contents:empty::before {
+	content: "No related contacts yet.";
+	font-size: 13px;
+	font-weight: 500;
+	color: #94a3b8;
+	padding: 8px 0;
+}
+
+/* ============================================================================
+ * COMMENTS card
+ * ========================================================================== */
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-card--comments .widget_header {
+	padding: 18px 24px 6px;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-card--comments .widget_header h4,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-card--comments .widget_header .mk-opportunity-detail-card__title {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0;
+	padding: 0;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-card--comments .widget_contents {
+	padding: 0 24px 18px;
+	max-height: none;
+	overflow: hidden;
+	min-width: 0;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-card--comments,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-card--contacts {
+	min-width: 0;
+	max-width: 100%;
+	overflow: hidden;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-card--contacts .widget_contents {
+	padding: 0 24px 18px;
+	min-width: 0;
+	overflow: hidden;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-card--contacts .widgetContainer_contacts .commentContainer,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-card--comments .widgetContainer_contacts {
+	display: none !important;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-card--comments .addCommentBlock,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-card--comments .commentTextArea {
+	border: none;
+	background: transparent;
+	padding: 0;
+	margin: 0;
+	box-shadow: none;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-card--comments textarea,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-card--comments .commentTextArea textarea {
+	border-radius: 10px;
+	border: 1px solid #e0d8cc;
+	padding: 12px 14px;
+	font-size: 14px;
+	width: 100%;
+	box-sizing: border-box;
+	min-height: 64px;
+	background: #fafbfc;
+	box-shadow: none;
+	display: block;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-card--comments textarea:focus,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-card--comments .commentTextArea textarea:focus {
+	border-color: #0F62FE;
+	outline: none;
+	box-shadow: 0 0 0 3px rgba(15, 98, 254, 0.15);
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-card--comments .modal-comment-widgets-container {
+	margin-top: 10px;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-card--comments .saveComment,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-card--comments .postComment,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-card--comments button[name="saveButton"] {
+	border-radius: 8px;
+	font-weight: 700;
+	font-size: 13px;
+	background: #0F62FE !important;
+	background-image: none !important;
+	border: 1px solid #0B3FB0;
+	color: #6d4d00;
+	padding: 8px 18px;
+	min-height: 40px;
+	box-shadow: none;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-card--comments .saveComment:hover,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-card--comments .postComment:hover,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-card--comments button[name="saveButton"]:hover {
+	background: #f0a514 !important;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-card--comments .commentDetails {
+	border-color: #f1ebde;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-card--comments .mk-comment-attachments,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-card--comments .commentAttachmentName {
+	display: block !important;
+	visibility: visible !important;
+	margin-top: 6px;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-card--comments .mk-comment-attachment-img {
+	display: block;
+	max-width: 100%;
+	max-height: 220px;
+	width: auto;
+	height: auto;
+	margin: 6px 0 8px;
+	border-radius: 8px;
+	border: 1px solid #e2e8f0;
+	object-fit: contain;
+	background: #f8fafc;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-card--comments .mk-comment-link,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-card--comments .filePreview a.previewfile,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-card--comments a[name="downloadfile"] {
+	color: #2563eb !important;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-card--comments .filePreview .fa-download {
+	display: inline-block !important;
+	opacity: 0.85;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-card--comments a.mk-comment-delete-link {
+	color: #dc2626 !important;
+	font-weight: 600;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-card--comments a.mk-comment-delete-link:hover {
+	color: #b91c1c !important;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-card .toggleButton {
+	color: #a89882;
+}
+
+/* ============================================================================
+ * DETAILS TAB (full block view): cleaner card blocks
+ * ========================================================================== */
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row #detailView .block {
+	margin-bottom: 16px;
+	background: #fff;
+	border: 1px solid #d4c4ad;
+	border-radius: 14px;
+	padding: 18px 22px;
+	box-shadow: none;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row #detailView .block + br {
+	display: none;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row #detailView .block > div:first-child h4 {
+	font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+	font-size: 12px;
+	font-weight: 700;
+	margin: 0 0 12px;
+	padding-bottom: 10px;
+	border-bottom: 1px solid #f1ebde;
+	color: #94a3b8;
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row #detailView .block hr {
+	display: none;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row #detailView .blockData {
+	padding: 0;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .detailview-table {
+	border: none;
+	margin: 0;
+	background: transparent;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .detailview-table tbody tr {
+	border: none;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .detailview-table td.fieldLabel {
+	border: none;
+	padding: 9px 14px 9px 0;
+	vertical-align: top;
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: #7a7166;
+	background: transparent;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .detailview-table td.fieldLabel .muted {
+	color: inherit;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .detailview-table td.fieldValue {
+	border: none;
+	padding: 9px 0;
+	vertical-align: top;
+	font-size: 14px;
+	font-weight: 500;
+	color: #2b2b2b;
+	background: transparent;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .detailview-table td.fieldValue a {
+	color: #0B3FB0;
+	text-decoration: none;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .detailview-table td.fieldValue a:hover {
+	color: #0F62FE;
+	text-decoration: underline;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .blockToggle {
+	opacity: 0.65;
+}
+
+/* ============================================================================
+ * RELATED LIST — Expanded modern panel (detail-only, not list views)
+ * ========================================================================== */
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedContainer,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-inner .relatedContainer.mk-luxury-related-panel,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedContainer.mk-luxury-related-panel {
+	--mk-rel-accent: #0F62FE;
+	--mk-rel-accent-soft: #0F62FE;
+	--mk-rel-border: #e5dfd4;
+	--mk-rel-surface: #ffffff;
+	--mk-rel-muted: #94a3b8;
+	--mk-rel-text: #2b2b2b;
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+	min-width: 0;
+	min-height: 0;
+	margin-top: 8px;
+	background: var(--mk-rel-surface);
+	border: 1px solid var(--mk-rel-border);
+	border-radius: 16px;
+	box-shadow: 0 8px 28px rgba(25, 28, 30, 0.06);
+	overflow: hidden;
+	box-sizing: border-box;
+	position: relative;
+}
+
+/* Panel có dữ liệu — co theo nội dung, không giữ khoảng trống dưới bảng */
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedContainer.mk-luxury-related-panel:not(.mk-luxury-related-panel--empty),
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-inner .relatedContainer.mk-luxury-related-panel:not(.mk-luxury-related-panel--empty) {
+	min-height: 0;
+	height: auto;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedContainer.mk-luxury-related-panel:not(.mk-luxury-related-panel--empty) .relatedContents,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-inner .relatedContainer.mk-luxury-related-panel:not(.mk-luxury-related-panel--empty) .relatedContents {
+	flex: 0 0 auto;
+	padding-bottom: 16px;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedContainer.mk-luxury-related-panel:not(.mk-luxury-related-panel--empty) .relatedContents .bottomscroll-div,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-inner .relatedContainer.mk-luxury-related-panel:not(.mk-luxury-related-panel--empty) .relatedContents .bottomscroll-div {
+	flex: 0 0 auto;
+}
+
+/* Ít cột (vd. Sản phẩm & Dịch vụ) — bảng không giãn full width */
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedContainer.mk-luxury-related-panel--compact-cols .listview-table,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-inner .relatedContainer.mk-luxury-related-panel--compact-cols .listview-table {
+	width: max-content;
+	max-width: 100%;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedContainer.mk-luxury-related-panel--compact-cols .listview-table th:not(:first-child):not(.mk-rel-spacer-col),
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedContainer.mk-luxury-related-panel--compact-cols .listview-table td:not(:first-child):not(.mk-rel-spacer-col):not(.related-list-actions) {
+	min-width: 140px;
+	max-width: 300px;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedContainer::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	height: 3px;
+	background: linear-gradient(90deg, #4C8DFF 0%, var(--mk-rel-accent-soft) 45%, #0B3FB0 100%);
+	pointer-events: none;
+	z-index: 2;
+}
+
+/* Light action header */
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedHeader {
+	display: block;
+	width: 100%;
+	margin: 0;
+	padding: 14px 20px;
+	background: #fafbfc;
+	border-bottom: 1px solid #eef1f4;
+	box-sizing: border-box;
+	position: relative;
+	flex: 0 0 auto;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedHeader .btn-toolbar.row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: flex-start;
+	gap: 12px;
+	margin: 0;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedHeader .btn-toolbar.row > [class*="col-"] {
+	float: none;
+	width: auto !important;
+	max-width: none;
+	flex: 0 0 auto;
+	padding: 0;
+	min-height: 0;
+	margin-left: 0 !important;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedHeader .relatedViewActions {
+	display: none !important;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedHeader .btn-group {
+	display: inline-flex;
+	vertical-align: middle;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedHeader .btn,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedHeader button.addButton,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedHeader button.selectRelation {
+	display: inline-flex !important;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	height: 40px !important;
+	min-height: 40px !important;
+	padding: 0 16px !important;
+	border-radius: 10px !important;
+	font-family: Inter, system-ui, sans-serif !important;
+	font-size: 13px !important;
+	font-weight: 600 !important;
+	line-height: 1 !important;
+	border: 1.5px solid #40627e !important;
+	background: #fff !important;
+	background-image: none !important;
+	color: #40627e !important;
+	box-shadow: none !important;
+	text-shadow: none !important;
+	white-space: nowrap;
+	transition: background 0.12s ease, border-color 0.12s ease;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedHeader .btn:hover,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedHeader button.addButton:hover,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedHeader button.selectRelation:hover {
+	background: rgba(64, 98, 126, 0.06) !important;
+	color: #2c4a66 !important;
+	border-color: #40627e !important;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedHeader .btn .fa,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedHeader button.addButton .fa {
+	font-size: 11px;
+	opacity: 0.95;
+}
+
+/* Pagination hidden in detail related panel */
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedHeader #PageJump,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedHeader #PageJumpDropDown,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedHeader .relatedViewBasicAction,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedHeader .relatedViewActions,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedHeader #PreviousPageButton,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedHeader #NextPageButton {
+	display: none !important;
+}
+
+/* Table body — scroll ngang neo sát đáy panel */
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedContents {
+	display: flex;
+	flex-direction: column;
+	flex: 1 1 auto;
+	width: 100%;
+	min-height: 0;
+	background: #fff;
+	border: none;
+	border-radius: 0;
+	padding: 16px 20px 10px;
+	box-sizing: border-box;
+	box-shadow: none;
+	overflow: hidden;
+	margin-top: 0;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedContents .bottomscroll-div {
+	display: flex;
+	flex-direction: column;
+	flex: 1 1 auto;
+	width: 100%;
+	min-height: 0;
+	overflow-x: auto;
+	overflow-y: hidden;
+	padding: 0 2px 0 0;
+	margin: 0;
+	scrollbar-width: thin;
+	scrollbar-color: #d4c4ad #f1f5f9;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedContents .bottomscroll-div::-webkit-scrollbar {
+	height: 6px;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedContents .bottomscroll-div::-webkit-scrollbar-track {
+	background: #f1f5f9;
+	border-radius: 0 0 12px 12px;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedContents .bottomscroll-div::-webkit-scrollbar-thumb {
+	background: #d4c4ad;
+	border-radius: 999px;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedContainer .relatedContents[class*="col-"] {
+	float: none;
+	width: 100%;
+	padding-left: 0;
+	padding-right: 0;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedContents .table-container {
+	border: none;
+	margin-top: 0;
+	overflow: visible;
+}
+
+/* Inner table card */
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedContents .listview-table {
+	width: 100%;
+	margin: 0;
+	border: 1px solid #eef1f4;
+	border-radius: 12px;
+	border-collapse: separate;
+	border-spacing: 0;
+	overflow: hidden;
+	background: #fff;
+	flex: 0 0 auto;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedContents .listview-table thead tr.listViewHeaders th,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedContents .listview-table thead tr.listViewHeaders th a {
+	background: #f8fafc !important;
+	border: none !important;
+	border-bottom: 1px solid #eef1f4 !important;
+	padding: 12px 14px !important;
+	font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+	font-size: 11px !important;
+	font-weight: 700 !important;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: var(--mk-rel-muted) !important;
+	white-space: nowrap;
+	vertical-align: middle;
+	text-align: center !important;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedContents .listview-table thead tr.listViewHeaders th a {
+	display: inline-block;
+	width: auto;
+	max-width: 100%;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedContents .listview-table thead tr.listViewHeaders th a:hover {
+	color: #504533 !important;
+	text-decoration: none;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedContents .listview-table thead tr.listViewHeaders th .fa {
+	color: #c4af8d;
+	font-size: 10px;
+}
+
+/* Filter row — spacing + alignment */
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedContents .listview-table thead tr.searchRow {
+	background: #fff;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedContents .listview-table thead tr.searchRow th {
+	background: #fff !important;
+	border: none !important;
+	border-bottom: none !important;
+	padding: 12px 14px !important;
+	vertical-align: middle;
+	min-width: 96px;
+	text-align: center !important;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedContents .listview-table thead tr.searchRow th:first-child {
+	padding-left: 14px !important;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedContents .listview-table thead tr.searchRow th:last-child {
+	padding-right: 14px !important;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedContents .listview-table thead tr.searchRow th.inline-search-btn {
+	padding: 10px 14px !important;
+	width: 100px !important;
+	min-width: 100px !important;
+	max-width: 100px !important;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedContents .listview-table thead tr.searchRow th > div,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedContents .listview-table thead tr.searchRow th .row-fluid,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedContents .listview-table thead tr.searchRow th .select2_search_div {
+	width: 90% !important;
+	max-width: 280px !important;
+	min-width: 0;
+	margin: 0 auto !important;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedContents .listview-table thead tr.searchRow th.inline-search-btn [data-trigger="relatedListSearch"] {
+	display: inline-flex !important;
+	align-items: center;
+	justify-content: center;
+	width: 100% !important;
+	max-width: 88px;
+	height: 40px !important;
+	min-height: 40px !important;
+	padding: 0 12px !important;
+	border-radius: 10px !important;
+	font-family: Inter, sans-serif !important;
+	font-size: 13px !important;
+	font-weight: 700 !important;
+	border: 1px solid #0B3FB0 !important;
+	background: #0F62FE !important;
+	background-image: none !important;
+	color: #6d4d00 !important;
+	box-shadow: none !important;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedContents .listview-table thead tr.searchRow [data-trigger="relatedListSearch"]:hover {
+	background: #f0a514 !important;
+	border-color: #0B3FB0 !important;
+	color: #6d4d00 !important;
+}
+
+/* Hide Calendar time spacer columns */
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedContents .listview-table th.mk-rel-spacer-col,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedContents .listview-table td.mk-rel-spacer-col {
+	display: none !important;
+	width: 0 !important;
+	min-width: 0 !important;
+	max-width: 0 !important;
+	padding: 0 !important;
+	border: none !important;
+	overflow: hidden;
+}
+
+/* Select2 filter — single border (no double box) */
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedContents .listview-table thead tr.searchRow .select2_search_div {
+	width: 100% !important;
+	max-width: 280px !important;
+	margin: 0 auto !important;
+	padding: 0;
+	border: none !important;
+	background: transparent !important;
+	box-shadow: none !important;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedContents .listview-table thead tr.searchRow .select2_search_div > input.select2_input_element {
+	display: none !important;
+	width: 0 !important;
+	height: 0 !important;
+	border: none !important;
+	padding: 0 !important;
+	margin: 0 !important;
+	opacity: 0 !important;
+	position: absolute !important;
+	pointer-events: none !important;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedContents .listview-table thead tr.searchRow .select2-container {
+	width: 90% !important;
+	max-width: 280px !important;
+	margin: 0 auto !important;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedContents .listview-table thead tr.searchRow select.select2-offscreen {
+	border: none !important;
+	height: 0 !important;
+}
+
+/* Text filter inputs only (not select2/date internals) */
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedContents .listview-table thead tr.searchRow th input.listSearchContributor.inputElement:not(.select2_input_element):not(.dateField) {
+	width: 90% !important;
+	max-width: 280px !important;
+	margin: 0 auto !important;
+	display: block;
+	height: 40px !important;
+	min-height: 40px !important;
+	padding: 0 12px !important;
+	border: 1px solid #e2e8f0 !important;
+	border-radius: 10px !important;
+	background: #fafbfc !important;
+	font-size: 13px !important;
+	font-weight: 500;
+	color: var(--mk-rel-text);
+	text-align: center !important;
+	box-shadow: none !important;
+	box-sizing: border-box;
+	transition: border-color 0.12s ease, box-shadow 0.12s ease;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedContents .listview-table thead tr.searchRow th input.listSearchContributor.inputElement:not(.select2_input_element):not(.dateField):focus {
+	border-color: #0F62FE !important;
+	outline: none;
+	box-shadow: 0 0 0 3px rgba(15, 98, 254, 0.15) !important;
+}
+
+/* Override global .relatedContents .listSearchContributor { width:130px } */
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedContents .listview-table thead tr.searchRow .listSearchContributor {
+	width: 90% !important;
+	max-width: 280px !important;
+	margin-left: auto !important;
+	margin-right: auto !important;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedContents .listview-table thead tr.searchRow .select2-choices .select2-search-field input,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedContents .listview-table thead tr.searchRow .select2-choices input.select2-input {
+	width: auto !important;
+	min-width: 40px !important;
+	max-width: 100% !important;
+	height: 28px !important;
+	min-height: 0 !important;
+	padding: 0 4px !important;
+	margin: 0 !important;
+	border: none !important;
+	border-radius: 0 !important;
+	background: transparent !important;
+	box-shadow: none !important;
+	text-align: center !important;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedContents .listview-table thead tr.searchRow th input.listSearchContributor::-webkit-input-placeholder,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedContents .listview-table thead tr.searchRow th input.listSearchContributor::-moz-placeholder,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedContents .listview-table thead tr.searchRow th input.listSearchContributor::placeholder {
+	text-align: center;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedContents .listview-table thead tr.searchRow .select2-container-multi .select2-choices {
+	display: flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	flex-wrap: wrap;
+	min-height: 40px !important;
+	padding: 4px 8px !important;
+	border: 1px solid #e2e8f0 !important;
+	border-radius: 10px !important;
+	background: #fafbfc !important;
+	box-shadow: none !important;
+	text-align: center !important;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedContents .listview-table thead tr.searchRow .select2-container-multi .select2-choices .select2-search-field {
+	float: none !important;
+	display: inline-flex !important;
+	align-items: center;
+	justify-content: center;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedContents .listview-table thead tr.searchRow .select2-container-active .select2-choices,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedContents .listview-table thead tr.searchRow .select2-dropdown-open .select2-choices {
+	border-color: #0F62FE !important;
+	box-shadow: 0 0 0 3px rgba(15, 98, 254, 0.15) !important;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedContents .listview-table thead tr.searchRow th .row-fluid {
+	width: 100%;
+	margin: 0 !important;
+	padding: 0 !important;
+	border: none !important;
+	background: transparent !important;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedContents .listview-table thead tr.searchRow th .potentials-single-date-group {
+	display: flex !important;
+	align-items: stretch;
+	width: 92% !important;
+	max-width: 300px !important;
+	min-width: 0;
+	margin: 0 auto !important;
+	border: 1px solid #e2e8f0 !important;
+	border-radius: 10px !important;
+	overflow: hidden;
+	background: #fafbfc !important;
+	box-shadow: none !important;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedContents .listview-table thead tr.searchRow th .potentials-single-date-group:focus-within {
+	border-color: #0F62FE !important;
+	box-shadow: 0 0 0 3px rgba(15, 98, 254, 0.15) !important;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedContents .listview-table thead tr.searchRow th .potentials-single-date-group .input-group-addon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex: 0 0 40px;
+	width: 40px;
+	min-width: 40px;
+	padding: 0;
+	border: none !important;
+	border-right: 1px solid #e2e8f0 !important;
+	border-radius: 0 !important;
+	background: #f1f5f9 !important;
+	color: #94a3b8;
+	box-shadow: none !important;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedContents .listview-table thead tr.searchRow th .potentials-single-date-group input.listSearchContributor,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedContents .listview-table thead tr.searchRow th .potentials-single-date-group input.inputElement {
+	flex: 1 1 auto;
+	width: 100% !important;
+	min-width: 0 !important;
+	border: none !important;
+	border-radius: 0 !important;
+	box-shadow: none !important;
+	background: transparent !important;
+	height: 40px !important;
+	min-height: 40px !important;
+	padding: 0 12px !important;
+	font-size: 13px !important;
+	color: #3d3830;
+	text-align: center !important;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedContents .listview-table thead tr.searchRow th .potentials-single-date-group input::-webkit-input-placeholder,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedContents .listview-table thead tr.searchRow th .potentials-single-date-group input::-moz-placeholder,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedContents .listview-table thead tr.searchRow th .potentials-single-date-group input::placeholder {
+	text-align: center;
+}
+
+/* Single-select filter (boolean, recurring, …) — match text/date inputs */
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedContents .listview-table thead tr.searchRow .select2-container.select2-container-single,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedContents .listview-table thead tr.searchRow .select2-container:not(.select2-container-multi) {
+	width: 100% !important;
+	max-width: 100% !important;
+	display: block !important;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedContents .listview-table thead tr.searchRow th select.listSearchContributor.select2 {
+	width: 100% !important;
+	max-width: 100% !important;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedContents .listview-table thead tr.searchRow .select2-container .select2-choice {
+	width: 100% !important;
+	min-height: 40px !important;
+	height: 40px !important;
+	line-height: 38px !important;
+	border: 1px solid #e2e8f0 !important;
+	border-radius: 10px !important;
+	background: #fafbfc !important;
+	background-image: none !important;
+	box-shadow: none !important;
+	box-sizing: border-box !important;
+	padding: 0 28px 0 12px !important;
+	color: var(--mk-rel-text);
+	text-align: center !important;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedContents .listview-table thead tr.searchRow .select2-container .select2-chosen {
+	display: block !important;
+	width: 100% !important;
+	text-align: center !important;
+	margin-right: 0 !important;
+	padding-right: 28px !important;
+	font-size: 13px !important;
+	font-weight: 500;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedContents .listview-table thead tr.searchRow .select2-container .select2-arrow {
+	right: 8px;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedContents .listview-table thead tr.searchRow .select2-container-active .select2-choice,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedContents .listview-table thead tr.searchRow .select2-dropdown-open .select2-choice {
+	border-color: #0F62FE !important;
+	box-shadow: 0 0 0 3px rgba(15, 98, 254, 0.15) !important;
+}
+
+/* Filter text — force center (select2 default padding/float is left-heavy) */
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .mk-luxury-related-panel .searchRow.mk-rel-filter-row-centered th,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .mk-luxury-related-panel .searchRow.mk-rel-filter-row-centered th > div,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .mk-luxury-related-panel .searchRow.mk-rel-filter-row-centered th .row-fluid,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .mk-luxury-related-panel .searchRow.mk-rel-filter-row-centered th .select2_search_div {
+	text-align: center !important;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .mk-luxury-related-panel .searchRow.mk-rel-filter-row-centered input.listSearchContributor:not(.select2_input_element) {
+	text-align: center !important;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .mk-luxury-related-panel .searchRow.mk-rel-filter-row-centered .potentials-single-date-group input.listSearchContributor,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .mk-luxury-related-panel .searchRow.mk-rel-filter-row-centered .potentials-single-date-group input.inputElement {
+	padding-right: 40px !important;
+	text-align: center !important;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .mk-luxury-related-panel .searchRow.mk-rel-filter-row-centered .select2-container .select2-choice {
+	padding-left: 30px !important;
+	padding-right: 30px !important;
+	text-align: center !important;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .mk-luxury-related-panel .searchRow.mk-rel-filter-row-centered .select2-container .select2-choice > span,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .mk-luxury-related-panel .searchRow.mk-rel-filter-row-centered .select2-container .select2-chosen {
+	float: none !important;
+	display: block !important;
+	width: 100% !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	text-align: center !important;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .mk-luxury-related-panel .searchRow.mk-rel-filter-row-centered .select2-container-multi .select2-choices > li {
+	float: none !important;
+	list-style: none;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .mk-luxury-related-panel .searchRow.mk-rel-filter-row-centered .select2-container-multi .select2-search-field {
+	float: none !important;
+	width: 100% !important;
+	display: flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	margin: 0 !important;
+	padding: 0 !important;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .mk-luxury-related-panel .searchRow.mk-rel-filter-row-centered .select2-container-multi .select2-search-field input {
+	width: 100% !important;
+	min-width: 100% !important;
+	text-align: center !important;
+	padding-left: 0 !important;
+	padding-right: 0 !important;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .mk-luxury-related-panel .searchRow.mk-rel-filter-row-centered input::-webkit-input-placeholder,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .mk-luxury-related-panel .searchRow.mk-rel-filter-row-centered input::-moz-placeholder,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .mk-luxury-related-panel .searchRow.mk-rel-filter-row-centered input::placeholder {
+	text-align: center !important;
+}
+
+/* Data rows — căn giữa khớp tiêu đề + filter */
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedContents .listview-table tbody tr.listViewEntries td.relatedListEntryValues {
+	text-align: center !important;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedContents .listview-table tbody tr.listViewEntries td.relatedListEntryValues .value,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedContents .listview-table tbody tr.listViewEntries td.relatedListEntryValues .value.textOverflowEllipsis {
+	display: block;
+	width: 100%;
+	max-width: 100%;
+	margin: 0 auto;
+	text-align: center !important;
+	text-overflow: ellipsis;
+	overflow: hidden;
+	white-space: nowrap;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedContents .listview-table tbody tr.listViewEntries td {
+	border: none !important;
+	border-bottom: 1px solid rgba(201, 169, 98, 0.14) !important;
+	padding: 14px 14px !important;
+	font-size: 14px;
+	font-weight: 500;
+	color: #2f2a24;
+	vertical-align: middle;
+	background: transparent;
+	transition: background 0.12s ease;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedContents .listview-table tbody tr.listViewEntries {
+	position: relative;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedContents .listview-table tbody tr.listViewEntries:hover td {
+	background: rgba(15, 98, 254, 0.06);
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedContents .listview-table tbody tr.listViewEntries:hover td:first-child {
+	box-shadow: inset 3px 0 0 #0F62FE;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedContents .listview-table tbody tr.listViewEntries td a {
+	font-family: Inter, sans-serif;
+	color: #0B3FB0;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedContents .listview-table tbody tr.listViewEntries td a:hover {
+	color: #0F62FE;
+	text-decoration: underline;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedContents .listview-table td.related-list-actions .actionImages a {
+	color: #a89882;
+	margin-right: 6px;
+	opacity: 0.85;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedContents .listview-table td.related-list-actions .actionImages a:hover {
+	color: var(--mk-lux-gold-deep);
+	opacity: 1;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedContents .listview-table tr td:first-child,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedContents .listview-table tr th:first-child,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedContents .listview-table thead tr.searchRow th.inline-search-btn,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedContents .listview-table tbody tr.listViewEntries td.related-list-actions {
+	width: 100px !important;
+	min-width: 100px !important;
+	max-width: 100px !important;
+	text-align: center !important;
+	padding-left: 14px !important;
+	padding-right: 14px !important;
+	box-sizing: border-box;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedContents .listview-table td.related-list-actions .actionImages {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex-wrap: wrap;
+	gap: 4px;
+	margin: 0;
+	padding: 0;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedContents .picklist-color {
+	border-radius: 999px;
+	padding: 4px 12px;
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.03em;
+}
+
+/* Empty state — ngay dưới hàng filter */
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedContents.mk-luxury-related--empty {
+	min-height: 0;
+	padding-bottom: 16px;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedContainer.mk-luxury-related-panel--empty {
+	min-height: 360px;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedContents.mk-luxury-related--empty .listview-table {
+	border-radius: 12px 12px 0 0;
+	border-bottom: none;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .mk-luxury-related-empty {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+	margin: 0;
+	padding: 32px 24px 36px;
+	border: 1px solid #eef1f4;
+	border-top: 1px dashed #e2e8f0;
+	border-radius: 0 0 12px 12px;
+	background: #fafbfc;
+	box-sizing: border-box;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .mk-luxury-related-empty__title {
+	margin: 0 0 10px;
+	width: 100%;
+	text-align: center;
+	font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+	font-size: 20px;
+	font-weight: 700;
+	color: #2b2b2b;
+	letter-spacing: -0.01em;
+	line-height: 1.3;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .mk-luxury-related-empty__hint {
+	margin: 0 auto;
+	max-width: 440px;
+	width: 100%;
+	text-align: center;
+	font-size: 14px;
+	font-weight: 500;
+	line-height: 1.6;
+	color: #94a3b8;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedContents .mk-luxury-related-empty ~ .mk-luxury-related-empty,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedContents .emptyRecordsDiv,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedContents .noData {
+	display: none !important;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedContents .emptyRecordsDiv,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .relatedContents .noData {
+	padding: 36px 20px 28px;
+	text-align: center;
+	color: #a89882;
+	font-family: "Cormorant Garamond", Georgia, serif;
+	font-size: 16px;
+	font-weight: 500;
+	letter-spacing: 0.04em;
+}
+
+/* ============================================================================
+ * FOUC / Readiness — keep table hidden until Detail.js mounts classes.
+ * Use very narrow visibility shield to avoid blank page if JS fails.
+ * ========================================================================== */
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"].mk-opportunity-detail-ui-loading .mk-opportunity-detail-summary-grid {
+	opacity: 0;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-summary-grid {
+	opacity: 1;
+	transition: opacity 0.15s ease-out;
+}
+
+/* ============================================================================
+ * HERO ACTIONS — Leads v4 iconbtn (1 box: icon above + label below) + CTA
+ * ========================================================================== */
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-actions .pull-right,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-actions__toolbar .pull-right {
+	float: none !important;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-actions__group .btn-group,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-more {
+	display: inline-flex;
+	align-items: center;
+	vertical-align: middle;
+	position: relative;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-actions .mk-opportunity-detail-btn--icon,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-actions__group .btn.mk-opportunity-detail-btn--icon {
+	display: inline-flex !important;
+	flex-direction: column !important;
+	align-items: center !important;
+	justify-content: center !important;
+	gap: 2px !important;
+	min-width: 52px !important;
+	width: auto !important;
+	height: auto !important;
+	min-height: 44px !important;
+	max-height: none !important;
+	padding: 6px 8px !important;
+	box-sizing: border-box !important;
+	line-height: 1.15 !important;
+	white-space: nowrap;
+	border-radius: 10px !important;
+	border: 1px solid rgba(15, 118, 110, 0.14) !important;
+	background: rgba(255, 255, 255, 0.92) !important;
+	color: #10231c !important;
+	box-shadow: none !important;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-actions .mk-opportunity-detail-btn--icon:hover {
+	background: #eef5f1 !important;
+	border-color: rgba(15, 118, 110, 0.28) !important;
+	color: #0f766e !important;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-actions .mk-opportunity-detail-btn--cta {
+	display: inline-flex !important;
+	flex-direction: row !important;
+	align-items: center !important;
+	justify-content: center !important;
+	gap: 8px !important;
+	min-width: 0 !important;
+	min-height: 44px !important;
+	height: auto !important;
+	max-height: none !important;
+	padding: 0 14px !important;
+	border-radius: 10px !important;
+	border: none !important;
+	background: linear-gradient(135deg, #0f766e 0%, #115e59 100%) !important;
+	color: #fff !important;
+	font-size: 13px !important;
+	font-weight: 700 !important;
+	box-shadow: 0 6px 14px rgba(15, 118, 110, 0.24) !important;
+	white-space: nowrap;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-actions .mk-opportunity-detail-btn--cta:hover {
+	filter: brightness(1.05);
+	color: #fff !important;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-actions .mk-opportunity-detail-btn--cta .mk-opportunity-detail-btn__ic {
+	color: #fff !important;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-actions .mk-opportunity-detail-btn__ic {
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	flex-shrink: 0;
+	width: auto !important;
+	height: auto !important;
+	padding: 0 !important;
+	margin: 0 !important;
+	border: none !important;
+	background: transparent !important;
+	box-shadow: none !important;
+	color: #0f766e;
+	line-height: 1 !important;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-svg {
+	width: 18px;
+	height: 18px;
+	flex-shrink: 0;
+	display: block;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-actions .mk-opportunity-detail-btn__txt {
+	display: block !important;
+	max-width: 72px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	line-height: 1.2 !important;
+	font-size: 10px;
+	font-weight: 650;
+	background: transparent !important;
+	border: none !important;
+	box-shadow: none !important;
+	padding: 0 !important;
+	margin: 0 !important;
+	min-height: 0 !important;
+	border-radius: 0 !important;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-actions .mk-opportunity-detail-btn--cta .mk-opportunity-detail-btn__txt {
+	max-width: none;
+	font-size: 13px;
+	font-weight: 700;
+	display: inline !important;
+	color: #fff !important;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-btn .caret {
+	display: none !important;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] #starToggle.mk-opportunity-detail-btn {
+	width: auto !important;
+	min-width: 52px !important;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] #starToggle[style*="width"] {
+	width: auto !important;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] #starToggle .starredStatus,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] #starToggle .unstarredStatus .fa {
+	display: none !important;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] #starToggle .unstarredStatus,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] #starToggle.markStar.active .starredStatus {
+	display: flex !important;
+	flex-direction: column !important;
+	align-items: center !important;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] #starToggle.markStar.active .mk-opportunity-detail-btn__ic--follow {
+	color: #0f766e;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] #starToggle .starredStatus .unfollowMessage,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] #starToggle .starredStatus .followMessage {
+	display: none;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] #starToggle.markStar.active .starredStatus .followMessage {
+	display: block;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] #starToggle.markStar.active .starredStatus .unfollowMessage {
+	display: none;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] #starToggle:not(.active) .unstarredStatus {
+	display: flex !important;
+	flex-direction: column !important;
+	align-items: center !important;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] #starToggle.active .unstarredStatus {
+	display: none !important;
+}
+
+/* Card header buttons (Activities, Documents, Products, Contacts) — not hero iconbtns */
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-page .mk-opportunity-detail-btn:not(.mk-opportunity-detail-btn--icon):not(.mk-opportunity-detail-btn--cta),
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-related-activities .widget_header .pull-right .btn,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-documents__head .btn,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-products__head .btn,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-contacts__head .btn {
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	height: 36px !important;
+	min-height: 36px !important;
+	max-height: 36px !important;
+	padding: 0 12px !important;
+	box-sizing: border-box !important;
+	line-height: 1 !important;
+	font-size: 12px !important;
+	font-weight: 600 !important;
+	border-radius: 8px !important;
+	vertical-align: middle !important;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-related-activities .widget_header .pull-right .btn + .btn,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-documents__head .btn + .btn {
+	margin-left: 0;
+}
+
+/* Comments: Attach + Post same row, equal height */
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-card--comments .addCommentBlock > .row:last-child {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	margin: 0;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-card--comments .addCommentBlock > .row:last-child > [class*="col-"] {
+	float: none !important;
+	width: auto !important;
+	max-width: none !important;
+	flex: 0 1 auto;
+	padding: 0 !important;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-card--comments .addCommentBlock .col-xs-6.pull-right {
+	margin-left: auto;
+	order: 2;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-card--comments .addCommentBlock .col-xs-6.paddingTop10.pull-left {
+	order: 1;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-card--comments .addCommentBlock .col-xs-6.pull-right > div {
+	text-align: right;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 8px;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-card--comments .detailViewSaveComment,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-card--comments .saveComment,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-card--comments .postComment,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-card--comments button[name="saveButton"],
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-card--comments .addCommentBlock .btn-default:not(.detailViewSaveComment),
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-card--comments a.addFile,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-card--comments .attachFiles {
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	height: 36px !important;
+	min-height: 36px !important;
+	max-height: 36px !important;
+	padding: 0 14px !important;
+	box-sizing: border-box !important;
+	line-height: 1 !important;
+	font-size: 13px !important;
+	font-weight: 600 !important;
+	border-radius: 8px !important;
+	vertical-align: middle !important;
+	margin: 0 !important;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-card--comments .addCommentBlock .btn-default:not(.detailViewSaveComment),
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-card--comments a.addFile,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-card--comments .attachFiles {
+	background: #40627e !important;
+	border: 1px solid #40627e !important;
+	color: #ffffff !important;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-card--comments .addCommentBlock .btn-default:not(.detailViewSaveComment):hover,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-card--comments a.addFile:hover,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-card--comments .attachFiles:hover {
+	background: #2c4a66 !important;
+	border-color: #2c4a66 !important;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-card--comments .detailViewSaveComment,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-card--comments .btn-success.detailViewSaveComment {
+	background: #22c55e !important;
+	border: 1px solid #16a34a !important;
+	color: #ffffff !important;
+	font-weight: 700 !important;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-card--comments .detailViewSaveComment:hover,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-card--comments .btn-success.detailViewSaveComment:hover {
+	background: #16a34a !important;
+	border-color: #15803d !important;
+}
+
+/* ============================================================================
+ * PURCHASE HISTORY — Opportunity detail
+ * ========================================================================== */
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-card--purchases .mk-opp-purchase__head {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	flex-wrap: wrap;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opp-purchase__cart-ic {
+	display: inline-flex;
+	color: #2b2b2b;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-card--purchases .mk-opp-purchase__tabs {
+	padding: 0 24px 12px;
+	border-bottom: 1px solid #f1ebde;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opp-purchase__body {
+	padding: 4px 24px 20px;
+	overflow-x: auto;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opp-commerce-tabs {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opp-commerce-tabs__btn {
+	border: 1px solid #e8dcc8;
+	background: #fff;
+	color: #64748b;
+	font-size: 13px;
+	font-weight: 600;
+	padding: 6px 14px;
+	border-radius: 999px;
+	cursor: pointer;
+	transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opp-commerce-tabs__btn.is-active {
+	background: #0F62FE;
+	border-color: #0F62FE;
+	color: #1f2937;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opp-purchase__table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 14px;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opp-purchase__table thead th {
+	text-align: left;
+	font-size: 12px;
+	font-weight: 600;
+	color: #94a3b8;
+	padding: 10px 8px;
+	border-bottom: 1px solid #f1ebde;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opp-purchase__table tbody td {
+	padding: 10px 8px;
+	border-bottom: 1px solid #f8fafc;
+	color: #1f2937;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opp-purchase__table tfoot td {
+	padding: 10px 8px;
+	font-size: 13px;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opp-purchase__total-label {
+	text-align: right;
+	color: #64748b;
+	font-weight: 600;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opp-purchase__total-value {
+	font-weight: 700;
+	color: #1f2937;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opp-purchase__empty {
+	margin: 16px 0;
+	color: #94a3b8;
+	font-size: 14px;
+}
+
+/* ============================================================================
+ * SERVICE CONTRACTS — Opportunity detail
+ * ========================================================================== */
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-card--service-contracts .mk-opp-service-contracts__head {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	flex-wrap: wrap;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opp-service-contracts__ic {
+	display: inline-flex;
+	color: #2b2b2b;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opp-service-contracts__body {
+	padding: 4px 24px 20px;
+	overflow-x: auto;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opp-service-contracts__table a {
+	color: #2563eb;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opp-service-contracts__table a:hover {
+	text-decoration: underline;
+}
+
+/* ============================================================================
+ * UPDATES TAB — modern timeline for Opportunity detail
+ * ========================================================================== */
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-details-row .recentActivitiesContainer,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .detailview-content .recentActivitiesContainer {
+	background: #fff;
+	border: 1px solid #e9ddc4;
+	border-radius: 14px;
+	padding: 20px 24px 12px;
+	margin: 0;
+	box-shadow: 0 1px 2px rgba(43, 33, 24, 0.04);
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .recentActivitiesContainer .history {
+	margin: 0;
+	padding: 0;
+	max-width: none;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .updates_timeline {
+	position: relative;
+	padding: 4px 0 0;
+	margin: 0;
+	list-style: none;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .updates_timeline:before {
+	content: '';
+	position: absolute;
+	top: 8px;
+	bottom: 8px;
+	left: 118px;
+	width: 2px;
+	background: linear-gradient(180deg, #4C8DFF 0%, #f1ebde 100%);
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .updates_timeline > li {
+	position: relative;
+	display: grid;
+	grid-template-columns: 100px 36px minmax(0, 1fr);
+	gap: 0 16px;
+	align-items: start;
+	padding: 16px 0;
+	border-bottom: 1px solid #f5efe3;
+	min-height: 0;
+	top: auto !important;
+	z-index: auto;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .updates_timeline > li:last-child {
+	border-bottom: none;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .updates_timeline > li .update_time {
+	position: static !important;
+	width: auto !important;
+	margin: 0 !important;
+	padding: 4px 0 0 !important;
+	text-align: right;
+	font-size: 12px;
+	font-style: normal !important;
+	color: #a89882;
+	background: transparent !important;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .updates_timeline > li .update_time small {
+	font-size: 12px;
+	color: inherit;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .updates_timeline > li .update_icon {
+	position: static !important;
+	left: auto !important;
+	top: auto !important;
+	margin: 0 !important;
+	width: 32px;
+	height: 32px;
+	line-height: 32px;
+	border-radius: 50%;
+	background: #fff7e0;
+	border: 1px solid #4C8DFF;
+	color: #b8860b;
+	box-shadow: none;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .updates_timeline > li .update_icon .update_image {
+	font-size: 14px;
+	line-height: 32px;
+	position: static !important;
+	left: auto !important;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .updates_timeline > li .update_icon img.update_image {
+	position: static !important;
+	left: auto !important;
+	width: 32px;
+	height: 32px;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .updates_timeline > li .update_info {
+	position: static !important;
+	top: auto !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	line-height: 1.5;
+	display: block;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .updates_timeline > li .update_info h5 {
+	margin: 0 0 8px;
+	font-size: 14px;
+	font-weight: 600;
+	color: #2b2118;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .updates_timeline > li .update_info .field-name {
+	color: #2b2118;
+	font-weight: 600;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .updates_timeline > li .updateInfoContainer {
+	font-size: 13px;
+	color: #5c5348;
+	line-height: 1.55;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .updates_timeline > li .updateInfoContainer em {
+	color: #2563eb;
+	font-style: normal;
+	font-weight: 500;
+	word-break: break-word;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .updates_timeline #more_button {
+	display: block;
+	grid-column: 1 / -1;
+	padding-top: 8px;
+	text-align: center;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .updates_timeline #more_button .update_icon {
+	position: static;
+	margin: 0 auto;
+	width: auto;
+	height: auto;
+	line-height: normal;
+	background: transparent;
+	border: none;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .updates_timeline #more_button .moreRecentUpdates {
+	background: #fff;
+	border: 1px solid #e2d6bc;
+	color: #6b6358;
+	border-radius: 999px;
+	padding: 8px 20px;
+	font-size: 13px;
+	font-weight: 600;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .recentActivitiesContainer .summaryWidgetContainer p.textAlignCenter {
+	margin: 24px 0;
+	color: #94a3b8;
+	font-size: 14px;
+}
+
+/* ============================================================================
+ * MORE MENU — modern dropdown (Opportunity detail actions)
+ * ========================================================================== */
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-menu {
+	min-width: 220px;
+	padding: 8px;
+	margin-top: 8px;
+	border: 1px solid #e8dfd0;
+	border-radius: 14px;
+	background: #fff;
+	box-shadow: 0 16px 40px rgba(43, 33, 24, 0.12);
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-menu__item {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-menu__link {
+	display: block;
+	padding: 10px 14px;
+	border-radius: 10px;
+	font-size: 14px;
+	font-weight: 500;
+	color: #2b2118;
+	text-decoration: none;
+	line-height: 1.35;
+	transition: background 0.15s ease, color 0.15s ease;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-menu__link:hover,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-menu__link:focus {
+	background: #fff8eb;
+	color: #7a5c1e;
+	text-decoration: none;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-menu__divider {
+	height: 1px;
+	margin: 6px 4px;
+	background: #f0ebe3;
+	border: none;
+}
+
+/* ============================================================================
+ * CONVERT OPPORTUNITY MODAL — Create Project
+ * ========================================================================== */
+
+.mk-convert-potential-modal .modal-content,
+.mk-convert-potential-modal .mk-convert-potential {
+	border: none;
+	border-radius: 18px;
+	overflow: hidden;
+	box-shadow: 0 24px 64px rgba(43, 33, 24, 0.18);
+	background: #fff;
+}
+
+.mk-convert-potential-modal .modal-dialog.mk-convert-potential-dialog {
+	width: 560px;
+	max-width: calc(100vw - 32px);
+	margin: 48px auto;
+}
+
+.mk-convert-potential__header {
+	padding: 20px 24px 16px;
+	border-bottom: 1px solid #f0ebe3;
+	background: linear-gradient(180deg, #fffdf8 0%, #ffffff 100%);
+}
+
+.mk-convert-potential__header-inner {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 16px;
+}
+
+.mk-convert-potential__eyebrow {
+	display: block;
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: #a89882;
+	margin-bottom: 4px;
+}
+
+.mk-convert-potential__title {
+	margin: 0;
+	font-family: "Space Grotesk", Inter, system-ui, sans-serif;
+	font-size: 18px;
+	font-weight: 700;
+	color: #2b2118;
+	line-height: 1.35;
+	word-break: break-word;
+}
+
+.mk-convert-potential__close {
+	margin: 0;
+	padding: 4px;
+	opacity: 0.55;
+	font-size: 16px;
+}
+
+.mk-convert-potential__close:hover {
+	opacity: 1;
+}
+
+.mk-convert-potential__body {
+	padding: 20px 24px;
+	background: #faf9f7;
+	max-height: min(62vh, 520px);
+	overflow: auto;
+}
+
+.mk-convert-potential__card {
+	background: #fff;
+	border: 1px solid #e9ddc4;
+	border-radius: 14px;
+	padding: 16px 18px;
+	margin-bottom: 14px;
+	box-shadow: 0 1px 2px rgba(43, 33, 24, 0.04);
+}
+
+.mk-convert-potential__card:last-child {
+	margin-bottom: 0;
+}
+
+.mk-convert-potential__card-head {
+	display: flex;
+	align-items: center;
+	margin: 0;
+	cursor: pointer;
+}
+
+.mk-convert-potential__module-toggle {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin: 0;
+	cursor: pointer;
+	font-weight: 600;
+	color: #2b2118;
+}
+
+.mk-convert-potential__module-toggle input[type="checkbox"] {
+	position: absolute;
+	opacity: 0;
+	width: 0;
+	height: 0;
+}
+
+.mk-convert-potential__check {
+	flex: 0 0 auto;
+	width: 20px;
+	height: 20px;
+	border-radius: 6px;
+	border: 2px solid #d4c4ad;
+	background: #fff;
+	position: relative;
+	transition: all 0.15s ease;
+}
+
+.mk-convert-potential__module-toggle input:checked + .mk-convert-potential__check {
+	background: #22c55e;
+	border-color: #22c55e;
+}
+
+.mk-convert-potential__module-toggle input:checked + .mk-convert-potential__check:after {
+	content: '';
+	position: absolute;
+	left: 6px;
+	top: 2px;
+	width: 5px;
+	height: 10px;
+	border: solid #fff;
+	border-width: 0 2px 2px 0;
+	transform: rotate(45deg);
+}
+
+.mk-convert-potential__module-label {
+	font-size: 15px;
+	font-weight: 600;
+}
+
+.mk-convert-potential__fields {
+	margin-top: 16px;
+	padding-top: 16px;
+	border-top: 1px solid #f5efe3;
+}
+
+.mk-convert-potential__fields hr {
+	display: none;
+}
+
+.mk-convert-potential__field-row {
+	margin-bottom: 14px;
+}
+
+.mk-convert-potential__field-row:last-child {
+	margin-bottom: 0;
+}
+
+.mk-convert-potential__label {
+	display: block;
+	margin: 0;
+	padding-top: 8px;
+	font-size: 13px;
+	font-weight: 600;
+	color: #5c5348;
+	text-align: right;
+}
+
+.mk-convert-potential__req {
+	color: #dc2626;
+}
+
+.mk-convert-potential__card--assign .mk-convert-potential__assign-head {
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: #a89882;
+	margin-bottom: 12px;
+}
+
+.mk-convert-potential__fields .inputElement,
+.mk-convert-potential__fields input[type="text"],
+.mk-convert-potential__fields select,
+.mk-convert-potential__card--assign .inputElement,
+.mk-convert-potential__card--assign input[type="text"],
+.mk-convert-potential__card--assign select {
+	width: 100%;
+	min-height: 40px;
+	border: 1px solid #e2d6bc;
+	border-radius: 10px;
+	padding: 8px 12px;
+	font-size: 14px;
+	box-shadow: none;
+	background: #fff;
+}
+
+.mk-convert-potential__fields .inputElement:focus,
+.mk-convert-potential__card--assign .inputElement:focus {
+	border-color: #c9a227;
+	outline: none;
+	box-shadow: 0 0 0 3px rgba(232, 197, 106, 0.22);
+}
+
+.mk-convert-potential__footer {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 12px;
+	padding: 16px 24px 20px;
+	border-top: 1px solid #f0ebe3;
+	background: #fff;
+	text-align: right;
+}
+
+.mk-convert-potential__footer center {
+	display: contents;
+}
+
+.mk-convert-potential__btn-save {
+	min-width: 108px;
+	min-height: 42px;
+	padding: 0 22px;
+	border: none;
+	border-radius: 10px;
+	background: linear-gradient(180deg, #22c55e 0%, #16a34a 100%);
+	color: #fff;
+	font-size: 14px;
+	font-weight: 700;
+	box-shadow: 0 2px 8px rgba(22, 163, 74, 0.28);
+}
+
+.mk-convert-potential__btn-save:hover,
+.mk-convert-potential__btn-save:focus {
+	background: linear-gradient(180deg, #16a34a 0%, #15803d 100%);
+	color: #fff;
+}
+
+.mk-convert-potential__btn-cancel {
+	min-height: 42px;
+	padding: 0 18px;
+	border: 1px solid #e2d6bc;
+	border-radius: 10px;
+	background: #fff;
+	color: #6b5348;
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.mk-convert-potential__btn-cancel:hover,
+.mk-convert-potential__btn-cancel:focus {
+	background: #fff8f0;
+	border-color: #c9a227;
+	color: #2b2118;
+}
+
+@media (max-width: 767px) {
+	.mk-convert-potential-modal .modal-dialog.mk-convert-potential-dialog {
+		margin: 16px auto;
+	}
+
+	.mk-convert-potential__label {
+		text-align: left;
+		padding-top: 0;
+		margin-bottom: 6px;
+	}
+
+	.mk-convert-potential__field-row .fieldLabel,
+	.mk-convert-potential__field-row .fieldValue {
+		width: 100%;
+		float: none;
+	}
+}
+
+/* —— Opp address card —— */
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-hero__address {
+	display: flex;
+	align-items: flex-start;
+	gap: 6px;
+	margin: 4px 0 8px;
+	font-size: 13px;
+	color: #57534e;
+	line-height: 1.45;
+}
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-card--address .mk-opp-address-body {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	padding: 12px 16px 16px;
+}
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opp-address-text {
+	margin: 0;
+	font-size: 14px;
+	color: #292524;
+	line-height: 1.5;
+}
+
+/* —— Tag modal (Tags For …) —— */
+body[data-module="Potentials"] .mk-opp-tags-modal .modal-header {
+	background: linear-gradient(135deg, #1c1917 0%, #44403c 100%);
+	border-radius: 12px 12px 0 0;
+}
+body[data-module="Potentials"] .mk-opp-tags-modal .modal-title {
+	color: #fff;
+	font-weight: 600;
+}
+body[data-module="Potentials"] .mk-opp-tags-modal__body {
+	padding: 20px 24px 24px;
+}
+body[data-module="Potentials"] .mk-opp-tags-modal__hint {
+	margin: 0 0 14px;
+	font-size: 13px;
+	color: #78716c;
+}
+body[data-module="Potentials"] .mk-opp-tags-modal__label {
+	font-size: 12px;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	color: #57534e;
+}
+body[data-module="Potentials"] .mk-opp-tags-modal__grid,
+body[data-module="Potentials"] .mk-opp-tags-modal .currentTag.multiLevelTagList {
+	display: flex !important;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	min-height: 56px;
+	padding: 14px 16px !important;
+	border: 1px solid #e2e8f0 !important;
+	border-radius: 12px !important;
+	background: #f8fafc !important;
+	box-shadow: none !important;
+	height: auto !important;
+	max-height: none !important;
+	overflow: visible !important;
+}
+body[data-module="Potentials"] .mk-opp-tags-modal__scroll {
+	max-height: none;
+	overflow: visible;
+}
+body[data-module="Potentials"] .mk-opp-tags-modal .tag {
+	display: inline-flex !important;
+	align-items: center;
+	margin: 0 !important;
+	padding: 6px 12px !important;
+	border-radius: 999px !important;
+	font-size: 12px !important;
+	font-weight: 600 !important;
+	border: 1px solid transparent !important;
+}
+body[data-module="Potentials"] .mk-opp-tags-modal .tag .activeToggleIcon,
+body[data-module="Potentials"] .mk-opp-tags-modal .tag .editTag {
+	display: none !important;
+}
+body[data-module="Potentials"] .mk-opp-tags-modal .tag .deleteTag {
+	display: none !important;
+}
+body[data-module="Potentials"] .mk-opp-tags-modal .tag .tagLabel {
+	max-width: 180px;
+}
+body[data-module="Potentials"] .mk-opp-add-tag-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0;
+	width: 28px;
+	height: 28px;
+	padding: 0;
+	border-radius: 999px;
+	background: transparent !important;
+	border: 1px dashed rgba(15, 118, 110, 0.35) !important;
+	color: #0f766e !important;
+	font-weight: 650;
+	line-height: 1;
+}
+body[data-module="Potentials"] #mk-opp-section-purchases {
+	display: none !important;
+}
+
+/* Modal is appended to body — duplicate tag-modal rules without body[data-module] scope */
+.myModal .mk-opp-tags-modal .modal-header,
+.modal .mk-opp-tags-modal .modal-header {
+	background: linear-gradient(135deg, #1c1917 0%, #44403c 100%);
+	border-radius: 12px 12px 0 0;
+}
+.myModal .mk-opp-tags-modal .modal-title,
+.modal .mk-opp-tags-modal .modal-title {
+	color: #fff;
+	font-weight: 600;
+}
+.myModal .mk-opp-tags-modal__body,
+.modal .mk-opp-tags-modal__body {
+	padding: 20px 24px 24px;
+}
+.myModal .mk-opp-tags-modal__hint,
+.modal .mk-opp-tags-modal__hint {
+	margin: 0 0 14px;
+	font-size: 13px;
+	color: #78716c;
+}
+.myModal .mk-opp-tags-modal__grid,
+.myModal .mk-opp-tags-modal .currentTag.multiLevelTagList,
+.modal .mk-opp-tags-modal__grid,
+.modal .mk-opp-tags-modal .currentTag.multiLevelTagList {
+	display: flex !important;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	min-height: 56px;
+	padding: 14px 16px !important;
+	border: 1px solid #e2e8f0 !important;
+	border-radius: 12px !important;
+	background: #f8fafc !important;
+	box-shadow: none !important;
+	height: auto !important;
+	max-height: none !important;
+	overflow: visible !important;
+}
+.myModal .mk-opp-tags-modal .tag,
+.modal .mk-opp-tags-modal .tag {
+	display: inline-flex !important;
+	align-items: center;
+	margin: 0 !important;
+	padding: 6px 12px !important;
+	border-radius: 999px !important;
+	font-size: 12px !important;
+	font-weight: 600 !important;
+	border: 1px solid transparent !important;
+}
+.myModal .mk-opp-tags-modal .tag .activeToggleIcon,
+.myModal .mk-opp-tags-modal .tag .editTag,
+.modal .mk-opp-tags-modal .tag .activeToggleIcon,
+.modal .mk-opp-tags-modal .tag .editTag {
+	display: none !important;
+}
+.myModal .mk-opp-tags-modal .tag .tagLabel,
+.modal .mk-opp-tags-modal .tag .tagLabel {
+	max-width: 200px;
+}
+
+/* Interaction log + Call customer (Opp detail) */
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opp-interaction-log__head {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opp-interaction-log__ic {
+	font-size: 16px;
+}
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opp-interaction-log__hint {
+	margin: 0 16px 10px;
+	font-size: 12px;
+	color: #64748b;
+}
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opp-interaction-log__body {
+	padding: 0 16px 16px;
+	max-height: 420px;
+	overflow-y: auto;
+}
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opp-interaction-log__empty {
+	margin: 0;
+	padding: 12px 0;
+	color: #94a3b8;
+	font-size: 13px;
+}
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opp-ilog {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	border-left: 2px solid #e2e8f0;
+}
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opp-ilog__item {
+	position: relative;
+	padding: 0 0 14px 16px;
+}
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opp-ilog__item:last-child {
+	padding-bottom: 0;
+}
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opp-ilog__dot {
+	position: absolute;
+	left: -6px;
+	top: 4px;
+	width: 10px;
+	height: 10px;
+	border-radius: 50%;
+	background: #94a3b8;
+	border: 2px solid #fff;
+	box-shadow: 0 0 0 1px #e2e8f0;
+}
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opp-ilog__item--call .mk-opp-ilog__dot { background: #16a34a; }
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opp-ilog__item--stage .mk-opp-ilog__dot { background: #7c3aed; }
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opp-ilog__item--meeting .mk-opp-ilog__dot { background: #2563eb; }
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opp-ilog__item--note .mk-opp-ilog__dot { background: #f59e0b; }
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opp-ilog__meta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px 10px;
+	align-items: center;
+	margin-bottom: 2px;
+	font-size: 11px;
+	color: #64748b;
+}
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opp-ilog__stage {
+	display: inline-flex;
+	padding: 1px 8px;
+	border-radius: 999px;
+	font-weight: 600;
+	background: #f1f5f9;
+	color: #475569;
+}
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opp-ilog__stage--lead { background: #ecfdf5; color: #047857; }
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opp-ilog__stage--opportunity { background: #ede9fe; color: #6d28d9; }
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opp-ilog__title {
+	margin: 0;
+	font-size: 13px;
+	font-weight: 600;
+	color: #0f172a;
+	line-height: 1.35;
+}
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opp-ilog__text {
+	margin: 4px 0 0;
+	font-size: 12px;
+	color: #64748b;
+	white-space: pre-wrap;
+}
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opp-contact-call {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	margin-left: 8px;
+	padding: 2px 8px;
+	border-radius: 999px;
+	border: 1px solid #bbf7d0;
+	background: #f0fdf4;
+	color: #15803d;
+	font-size: 11px;
+	font-weight: 600;
+	cursor: pointer;
+	text-decoration: none;
+	vertical-align: middle;
+}
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opp-contact-call:hover {
+	background: #dcfce7;
+	color: #166534;
+	text-decoration: none;
+}
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] #mkOppCallCustomerBtn.mk-opportunity-detail-btn--icon {
+	/* Call is compact iconbtn like Leads secondary actions */
+}
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] #mkOppCallCustomerBtn.mk-opportunity-detail-btn--primary {
+	/* retired: Call no longer uses primary CTA style */
+}
+.mk-opp-call-modal-backdrop {
+	position: fixed;
+	inset: 0;
+	z-index: 10050;
+	background: rgba(15, 23, 42, 0.45);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 16px;
+}
+.mk-opp-call-modal {
+	width: 100%;
+	max-width: 420px;
+	background: #fff;
+	border-radius: 14px;
+	box-shadow: 0 20px 48px rgba(15, 23, 42, 0.2);
+	overflow: hidden;
+}
+.mk-opp-call-modal__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 14px 16px;
+	border-bottom: 1px solid #e2e8f0;
+}
+.mk-opp-call-modal__head h3 {
+	margin: 0;
+	font-size: 15px;
+	font-weight: 700;
+}
+.mk-opp-call-modal__body {
+	padding: 16px;
+}
+.mk-opp-call-modal__label {
+	display: block;
+	margin-bottom: 6px;
+	font-size: 12px;
+	font-weight: 600;
+	color: #475569;
+}
+.mk-opp-call-modal__body select,
+.mk-opp-call-modal__body textarea {
+	width: 100%;
+	margin-bottom: 12px;
+	border: 1px solid #e2e8f0;
+	border-radius: 10px;
+	padding: 8px 10px;
+	font-size: 13px;
+}
+.mk-opp-call-modal__foot {
+	display: flex;
+	justify-content: flex-end;
+	gap: 8px;
+	padding: 12px 16px 16px;
+}
+
+/* KPI strip — Thẻ / Nguồn / Khu vực */
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-kpi {
+	display: grid;
+	grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr);
+	gap: 12px;
+	margin: 4px 0 14px;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-kpi__card {
+	min-height: 84px;
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	gap: 6px;
+	padding: 14px 16px;
+	background: #fff;
+	border: 1px solid rgba(15, 118, 110, 0.14);
+	border-radius: 14px;
+	box-shadow: 0 1px 2px rgba(16, 35, 28, 0.04), 0 10px 24px rgba(16, 35, 28, 0.05);
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-kpi__label {
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: #5b7268;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-kpi__value {
+	font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+	font-size: 1.15rem;
+	font-weight: 700;
+	letter-spacing: -0.02em;
+	color: #10231c;
+	line-height: 1.2;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-kpi__card--tags {
+	justify-content: flex-start;
+	min-width: 0;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-kpi__tags {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px 8px;
+	min-width: 0;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-kpi__tags .tagContainer,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-kpi__tags .tag-contents,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-kpi__tags #addTagContainer,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-kpi__tags .detailTagList {
+	display: inline-flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+	margin: 0;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-kpi__tags .tag {
+	margin: 0;
+	line-height: 1.25;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-kpi__tags .mk-opp-add-tag-btn,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-kpi__tags #addTagContainer > a {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0;
+	width: 28px;
+	height: 28px;
+	padding: 0 !important;
+	border-radius: 999px;
+	border: 1px dashed rgba(15, 118, 110, 0.35) !important;
+	background: transparent !important;
+	color: #0f766e !important;
+	font-weight: 650;
+	font-size: 12px;
+	line-height: 1;
+	text-decoration: none;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-kpi__tags .mk-opp-add-tag-btn .fa,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-kpi__tags #addTagContainer > a .fa {
+	margin: 0;
+	font-size: 12px;
+	line-height: 1;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-hero__meta-ic,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-hero__meta-ic .mk-opportunity-detail-svg {
+	display: inline-flex !important;
+	color: #94a3b8 !important;
+}
+
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-hero__meta-item:hover .mk-opportunity-detail-hero__meta-ic,
+body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-hero__meta-item:hover .mk-opportunity-detail-hero__meta-ic .mk-opportunity-detail-svg {
+	color: #64748b !important;
+}
+
+@media (max-width: 900px) {
+	body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-kpi {
+		grid-template-columns: 1fr;
+	}
+}
+
+@media (max-width: 560px) {
+	body[data-module="Potentials"][data-view="Detail"][data-app="SALES"] .mk-opportunity-detail-kpi {
+		grid-template-columns: 1fr;
+	}
+}

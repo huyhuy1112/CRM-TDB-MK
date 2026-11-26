@@ -1,0 +1,3299 @@
+/**
+ * Leads → Lead Detail (Sales app only).
+ * Scope: body[data-module="Leads"][data-view="Detail"][data-app="SALES"]
+ * Premium SaaS CRM look: beige/gold border system, soft cards, modern typography.
+ * Non-SALES Leads Detail is untouched (template + CSS are scoped).
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+/* ============================================================================
+ * APP SHELL: offset past fixed dashboard sidebar / topbar
+ * ========================================================================== */
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-app-shell {
+	margin-left: var(--mk-dash-sidebar-w, 256px);
+	width: calc(100% - var(--mk-dash-sidebar-w, 256px));
+	max-width: calc(100% - var(--mk-dash-sidebar-w, 256px));
+	min-width: 0;
+	box-sizing: border-box;
+	overflow-x: hidden;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-dash-main,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-main {
+	width: 100%;
+	max-width: none;
+	min-width: 0;
+	overflow-x: hidden;
+	background: #f7f9fb;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] #page,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] #page.container-fluid {
+	padding-top: 0 !important;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .main-container.main-container-Leads,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .main-container.mk-lead-detail-page {
+	min-height: 0 !important;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-dash-main {
+	padding: 0 !important;
+	overflow-x: hidden;
+	box-sizing: border-box;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-dash-main.mk-lead-detail-main {
+	width: 100%;
+	max-width: none;
+	min-width: 0;
+	background: #f7f9fb;
+	box-sizing: border-box;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .main-container.mk-lead-detail-page {
+	width: 100%;
+	max-width: 1232px;
+	margin-left: auto !important;
+	margin-right: auto !important;
+	padding-top: 24px !important;
+	padding-bottom: 32px !important;
+	padding-left: 48px !important;
+	padding-right: 32px !important;
+	box-sizing: border-box;
+	position: relative !important;
+	min-height: 0 !important;
+}
+
+@media (max-width: 1199px) {
+	body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .main-container.mk-lead-detail-page {
+		padding-left: 32px !important;
+		padding-right: 24px !important;
+	}
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .main-container,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .content-area {
+	width: 100% !important;
+	max-width: none !important;
+	margin-left: 0 !important;
+	padding-left: 0 !important;
+	min-width: 0 !important;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .main-container.mk-lead-detail-page .content-area,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-inner.detailViewContainer {
+	padding-left: 0 !important;
+	padding-right: 0 !important;
+	margin-left: 0 !important;
+	margin-right: 0 !important;
+	width: 100% !important;
+	max-width: none !important;
+	min-width: 0 !important;
+	left: auto !important;
+	position: relative !important;
+}
+
+@media (max-width: 991px) {
+	body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-app-shell {
+		margin-left: 0 !important;
+		width: 100% !important;
+		max-width: 100% !important;
+	}
+
+	body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .main-container.mk-lead-detail-page {
+		padding: 16px !important;
+	}
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] {
+	font-family: Inter, system-ui, -apple-system, sans-serif;
+	color: #2b2b2b;
+}
+
+/* Hide legacy navigators */
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .main-container.mk-lead-detail-page #modnavigator.module-nav,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .main-container.mk-lead-detail-page #sidebar-essentials.sidebar-essentials,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .main-container.mk-lead-detail-page .essentials-toggle,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-hide-legacy {
+	display: none !important;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-inner.detailViewContainer {
+	max-width: none;
+	width: 100%;
+	margin: 0;
+	padding: 0;
+	float: none;
+	overflow: visible;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detailview-content {
+	padding: 0;
+}
+
+/* ============================================================================
+ * BREADCRUMB
+ * ========================================================================== */
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-breadcrumb {
+	margin: 0 0 10px;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-breadcrumb__list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px 8px;
+	font-size: 13px;
+	font-weight: 500;
+	color: #6b6358;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-breadcrumb__item a {
+	color: #504533;
+	text-decoration: none;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-breadcrumb__item a:hover {
+	color: #0F62FE;
+	text-decoration: underline;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-breadcrumb__item--current .mk-lead-detail-breadcrumb__text {
+	color: #8a7d6e;
+	max-width: 360px;
+	display: inline-block;
+	vertical-align: bottom;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-breadcrumb__sep {
+	color: #d4c4ad;
+	user-select: none;
+}
+
+/* ============================================================================
+ * HERO
+ * ========================================================================== */
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-hero-strip {
+	background: transparent;
+	border: none;
+	border-radius: 0;
+	box-shadow: none;
+	padding: 0;
+	margin: 0;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-hero {
+	border: none;
+	padding: 0;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-hero__row {
+	display: flex;
+	flex-wrap: nowrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px 24px;
+	margin: 0;
+	min-height: 96px;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-hero__row::before,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-hero__row::after {
+	display: none;
+	content: none;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-hero__left {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-hero__identity {
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	gap: 16px;
+	min-width: 0;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-hero__icon {
+	width: 64px;
+	height: 64px;
+	min-width: 64px;
+	border-radius: 14px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	background: linear-gradient(145deg, #4ade80 0%, #22c55e 55%, #16a34a 100%);
+	color: #ffffff;
+	flex-shrink: 0;
+	overflow: hidden;
+	box-shadow: 0 2px 8px rgba(22, 163, 74, 0.28);
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-hero__icon .mk-lead-detail-hero__icon-glyph,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-hero__icon .mk-lead-detail-svg {
+	color: #ffffff !important;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-hero__icon strong,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-hero__icon i {
+	display: none !important;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-hero__text {
+	min-width: 0;
+	flex: 1;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-hero__name-row {
+	margin: 0 0 2px;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-hero__subtitle {
+	margin: 0 0 8px;
+	font-size: 14px;
+	font-weight: 500;
+	color: #64748b;
+	line-height: 1.35;
+	max-width: 640px;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-hero__title {
+	font-family: "Space Grotesk", Inter, sans-serif;
+	font-size: 1.625rem;
+	font-weight: 700;
+	margin: 0;
+	color: #2b2b2b;
+	letter-spacing: -0.02em;
+	line-height: 1.2;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-hero__title .recordLabel {
+	white-space: normal;
+	max-width: none;
+	overflow: visible;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-hero__meta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px 14px;
+	margin-top: 4px;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-hero__meta-item {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 13px;
+	font-weight: 500;
+	color: #5b5b5b;
+	line-height: 1.35;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-hero__meta-item i {
+	display: none;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-hero__meta-ic {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	color: #94a3b8;
+	flex-shrink: 0;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-hero__meta-item--amount .mk-lead-detail-hero__meta-ic {
+	color: #0F62FE;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-hero__meta-item--amount .mk-lead-detail-hero__meta-text {
+	font-weight: 700;
+	color: #0B3FB0;
+	font-size: 15px;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-hero__meta-item--amount i {
+	color: #0F62FE;
+}
+
+/* Stage pill (also used in Hero meta + list) */
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-stage-pill {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 4px 10px;
+	border-radius: 999px;
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	background: #f1f5f9;
+	color: #475569;
+	border: 1px solid transparent;
+	white-space: nowrap;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-stage-pill__dot {
+	display: inline-block;
+	width: 8px;
+	height: 8px;
+	border-radius: 999px;
+	background: currentColor;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-stage-pill--qualification,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-stage-pill--prospecting,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-stage-pill--needs-analysis {
+	background: #dcfce7;
+	color: #071A3D;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-stage-pill--proposal,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-stage-pill--value-proposition,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-stage-pill--id-decision-makers,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-stage-pill--perception-analysis {
+	background: #dceeff;
+	color: #1e5a8a;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-stage-pill--negotiation,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-stage-pill--negotiation-review {
+	background: #dcfce7;
+	color: #166534;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-stage-pill--closed-won {
+	background: #d1fae5;
+	color: #065f46;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-stage-pill--closed-lost {
+	background: #fee2e2;
+	color: #991b1b;
+}
+
+/* Tags strip under hero meta */
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-hero__tags {
+	margin: 0;
+	padding: 6px 0 10px;
+	border-bottom: 1px solid #e9ddc4;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-hero__tags .tagContainer {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px 10px;
+	margin: 0;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-hero__tags .tag-contents,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-hero__tags #addTagContainer {
+	margin: 0;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-hero__tags .detailTagList {
+	display: inline-flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+}
+
+/* Override stock Vtiger .tag pill (blue half-circle) inside hero tag strip */
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-hero__tags #mk-ld-ui-tag-list .tag,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-hero__tags .tagList .tag {
+	border-radius: 999px !important;
+	width: auto !important;
+	background-color: transparent;
+	background-image: none;
+	color: inherit;
+	border-style: solid;
+}
+
+/* ============================================================================
+ * ACTION BUTTONS (Follow, basic actions, More, Send Email)
+ * ========================================================================== */
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-actions {
+	flex: 0 0 auto;
+	align-self: center;
+	padding: 0;
+	margin: 0;
+	width: auto;
+	float: none;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-actions__toolbar {
+	display: flex;
+	flex-wrap: nowrap;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 8px;
+	float: none;
+	width: auto;
+	max-width: 100%;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-actions__group {
+	display: flex;
+	flex-wrap: nowrap;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 8px;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-btn {
+	border-radius: 10px;
+	font-weight: 600;
+	font-size: 13px;
+	padding: 10px 16px;
+	min-height: 42px;
+	border: 1.5px solid #40627e;
+	background: #fff;
+	color: #40627e;
+	line-height: 1.2;
+	transition: border-color 0.12s ease, background 0.12s ease, color 0.12s ease;
+	box-shadow: none !important;
+	text-shadow: none;
+	background-image: none !important;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-btn:hover,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-btn:focus {
+	background: rgba(64, 98, 126, 0.06);
+	color: #2c4a66;
+	outline: none;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-btn--ghost:hover {
+	border-color: #40627e;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-btn--primary {
+	background: #16a34a !important;
+	background-image: none !important;
+	border-color: #15803d;
+	color: #ffffff;
+	font-weight: 700;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-btn--primary:hover {
+	background: #15803d !important;
+	border-color: #166534;
+	color: #ffffff;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] #starToggle.mk-lead-detail-btn {
+	min-width: auto;
+	width: auto;
+	padding-left: 12px;
+	padding-right: 12px;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] #starToggle[style*="width"] {
+	width: auto;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-actions__pager {
+	margin-left: 2px;
+}
+
+/* ============================================================================
+ * TABS: minimal underline (Summary / Details / Updates) + right-side icons
+ * ========================================================================== */
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .related-tabs.row {
+	margin: 0 0 18px;
+	padding: 0;
+	border: none !important;
+	border-bottom: 1px solid #e9ddc4 !important;
+	box-shadow: none !important;
+	background: transparent;
+	width: 100%;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .related-tabs .navbar {
+	min-height: 0;
+	margin-bottom: 0;
+	background: transparent;
+	border: none;
+	box-shadow: none;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .related-tabs .navbar-collapse {
+	padding: 0;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .related-tabs .nav.nav-tabs {
+	border: none !important;
+	border-bottom: 0 !important;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0;
+	align-items: flex-end;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-related-tabs .nav.nav-tabs {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	width: 100%;
+	min-height: 48px;
+	height: auto;
+	overflow: visible;
+	gap: 0;
+}
+
+/* skins/sales/style.css forces .related-tabs.row .nav > li { width: 90px } — gây chèn chữ tab dài */
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-related-tabs.related-tabs.row .nav > li {
+	width: auto !important;
+	max-width: none !important;
+	min-width: 0;
+	text-align: left !important;
+	padding: 0 !important;
+	flex: 0 0 auto;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-related-tabs .nav.nav-tabs > li.tab-item[data-mk-ui-tab],
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-related-tabs .nav.nav-tabs > li.tab-item.mk-lead-detail-tab--commerce-text {
+	flex: 0 0 auto;
+	width: auto !important;
+	max-width: none !important;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-related-tabs.related-tabs.row .nav > li.mk-lead-detail-tabs-spacer {
+	flex: 1 1 8px !important;
+	width: auto !important;
+	min-width: 8px;
+	height: 48px;
+	margin: 0;
+	padding: 0;
+	border: none;
+	list-style: none;
+	pointer-events: none;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .related-tabs .nav.nav-tabs > li.tab-item,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .related-tabs .nav.nav-tabs > li.more-tab,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .related-tabs .nav.nav-tabs > li.related-tab-more-element {
+	margin-bottom: -1px !important;
+	margin-right: 4px;
+	float: none;
+	border: none !important;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .related-tabs .nav.nav-tabs > li.tab-item > a,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .related-tabs .nav.nav-tabs > li.more-tab > a,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .related-tabs .nav.nav-tabs > li.related-tab-more-element > a {
+	border: none !important;
+	border-radius: 0;
+	padding: 12px 14px 10px;
+	margin-bottom: 0;
+	font-weight: 600;
+	font-size: 13px;
+	color: #6b6358;
+	background: transparent;
+	border-bottom: none !important;
+	box-shadow: none !important;
+	text-decoration: none !important;
+	position: relative;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .related-tabs .nav.nav-tabs > li.tab-item.active > a,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .related-tabs .nav.nav-tabs > li.more-tab.active > a,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .related-tabs .nav.nav-tabs > li.tab-item.active > a:hover,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .related-tabs .nav.nav-tabs > li.tab-item.active > a:focus,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .related-tabs .nav.nav-tabs > li.more-tab.active > a:hover,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .related-tabs .nav.nav-tabs > li.more-tab.active > a:focus {
+	color: #2b2b2b;
+	background: transparent;
+	border-bottom: none !important;
+	box-shadow: none !important;
+	outline: none !important;
+	text-decoration: none !important;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .related-tabs .nav.nav-tabs > li.tab-item.active > a::after,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .related-tabs .nav.nav-tabs > li.more-tab.active > a::after {
+	content: "";
+	position: absolute;
+	left: 8px;
+	right: 8px;
+	bottom: -1px;
+	height: 2px;
+	border-radius: 2px;
+	background: #0F62FE;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .related-tabs .nav.nav-tabs > li.tab-item:not(.active) > a:hover {
+	color: #504533;
+	background: rgba(15, 98, 254, 0.08);
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-related-tabs .nav.nav-tabs > li.tab-item.mk-lead-detail-tab--commerce-text > a {
+	display: inline-block;
+	overflow: visible !important;
+	text-overflow: clip !important;
+	white-space: nowrap !important;
+	max-width: none !important;
+	width: auto !important;
+	flex-shrink: 0;
+	padding-left: 10px !important;
+	padding-right: 10px !important;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-related-tabs .nav.nav-tabs > li.tab-item.mk-lead-detail-tab--commerce-text > a .tab-label {
+	display: inline-block;
+	height: auto !important;
+	line-height: 1.35 !important;
+	white-space: nowrap;
+	max-width: none !important;
+}
+
+/* Related module icon tabs on main nav row */
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-related-tabs .nav.nav-tabs > li.tab-item[data-module] > a,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-related-tabs .nav.nav-tabs > li.more-tab[data-module] > a {
+	position: relative;
+	padding: 4px 4px !important;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0;
+	border-bottom: none !important;
+	overflow: visible;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-related-tabs .nav.nav-tabs > li.tab-item[data-module] > a .tab-icon,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-related-tabs .nav.nav-tabs > li.more-tab[data-module] > a .tab-icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 34px;
+	height: 34px;
+	border-radius: 10px;
+	background: transparent;
+	color: #94a3b8;
+	transition: background 0.12s ease, color 0.12s ease;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-related-tabs .nav.nav-tabs > li.tab-item[data-module] > a .tab-icon i,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-related-tabs .nav.nav-tabs > li.more-tab[data-module] > a .tab-icon i {
+	display: none;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-tab-svg {
+	width: 20px;
+	height: 20px;
+	display: block;
+	color: currentColor;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-related-tabs .nav.nav-tabs > li.tab-item[data-module] > a:hover .tab-icon,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-related-tabs .nav.nav-tabs > li.more-tab[data-module] > a:hover .tab-icon {
+	background: rgba(15, 98, 254, 0.12);
+	color: #2b2b2b;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-related-tabs .nav.nav-tabs > li.tab-item[data-module].active > a .tab-icon,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-related-tabs .nav.nav-tabs > li.more-tab[data-module].active > a .tab-icon {
+	background: rgba(15, 98, 254, 0.2);
+	color: #2b2b2b;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-related-tabs .nav.nav-tabs > li.tab-item[data-module].active > a::after,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-related-tabs .nav.nav-tabs > li.more-tab[data-module].active > a::after {
+	display: none;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-related-tabs .nav.nav-tabs > li.tab-item[data-module] > a .numberCircle,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-related-tabs .nav.nav-tabs > li.more-tab[data-module] > a .numberCircle {
+	display: inline-flex !important;
+	align-items: center;
+	justify-content: center;
+	visibility: visible !important;
+	position: absolute;
+	top: -2px;
+	right: -4px;
+	min-width: 18px;
+	height: 18px;
+	padding: 0 5px;
+	font-size: 10px;
+	font-weight: 700;
+	line-height: 1;
+	color: #ffffff;
+	background: #0B3FB0;
+	border: 2px solid #ffffff;
+	border-radius: 999px;
+	box-sizing: border-box;
+	pointer-events: none;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-related-tabs .nav.nav-tabs > li.tab-item[data-module] > a .numberCircle.hide,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-related-tabs .nav.nav-tabs > li.more-tab[data-module] > a .numberCircle.hide {
+	display: inline-flex !important;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-related-tabs .nav.nav-tabs > li.tab-item[data-module] > a .numberCircle[data-count="0"],
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-related-tabs .nav.nav-tabs > li.more-tab[data-module] > a .numberCircle[data-count="0"] {
+	background: #cbd5e1;
+	color: #475569;
+}
+
+/* ============================================================================
+ * SUMMARY GRID: 2-column (Key Fields | Activities) then bottom row
+ * ========================================================================== */
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-details-row {
+	margin: 18px 0 0;
+	width: 100%;
+	overflow: visible;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-summary-form,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-summary-col {
+	margin: 0;
+	padding: 0;
+	width: 100%;
+	max-width: 100%;
+	min-width: 0;
+	float: none;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-page .row {
+	margin-left: 0;
+	margin-right: 0;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-page [class*="col-"] {
+	padding-left: 0;
+	padding-right: 0;
+	float: none;
+	min-height: 0;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-summary-grid {
+	display: grid;
+	grid-template-columns: minmax(300px, 1fr) minmax(480px, 1.35fr);
+	gap: 20px;
+	align-items: start;
+	width: 100%;
+	min-width: 0;
+}
+
+/* Two independent stacks — right column cards sit under purchases (no row stretch gap). */
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-summary-stack {
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+	min-width: 0;
+	align-items: stretch;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-summary-stack > .mk-lead-detail-card {
+	width: 100%;
+}
+
+@media (max-width: 1199px) {
+	body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-summary-grid {
+		grid-template-columns: 1fr;
+	}
+}
+
+@media (max-width: 767px) {
+	body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-hero__row {
+		flex-wrap: wrap;
+		align-items: flex-start;
+	}
+
+	body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-actions {
+		width: 100%;
+		flex-basis: 100%;
+	}
+
+	body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-actions__toolbar {
+		justify-content: flex-start;
+		flex-wrap: wrap;
+	}
+}
+
+/* ============================================================================
+ * CARD CHROME
+ * ========================================================================== */
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-card {
+	background: #fff;
+	border: 1px solid #d4c4ad;
+	border-radius: 14px;
+	box-shadow: none;
+	padding: 0;
+	overflow: visible;
+	height: auto;
+	min-height: 0;
+	max-height: none;
+	align-self: start;
+	min-width: 0;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-card__head {
+	padding: 18px 24px 8px;
+	margin: 0;
+	border: none;
+	background: transparent;
+	box-shadow: none;
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-card__head::before,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-card__head::after {
+	content: none !important;
+	display: none !important;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-card__title {
+	font-family: "Space Grotesk", Inter, sans-serif;
+	font-size: 12px;
+	font-weight: 700;
+	margin: 0;
+	color: #94a3b8;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	line-height: 1.2;
+	flex: 0 1 auto;
+	margin-right: auto;
+	padding: 0;
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-card__title::before {
+	content: "";
+	width: 4px;
+	height: 16px;
+	border-radius: 2px;
+	background: #0F62FE;
+	flex: 0 0 4px;
+}
+
+/* Neutralize Vtiger widget chrome inside our cards */
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-card .summaryWidgetContainer,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-widget-host {
+	background: transparent;
+	border: none;
+	box-shadow: none;
+	margin: 0;
+	padding: 0;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-card .summaryView,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-summaryView {
+	padding: 0 24px 18px;
+	overflow: visible;
+}
+
+/* ============================================================================
+ * KEY FIELDS card: label-above-value, vertical rhythm
+ * ========================================================================== */
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-card--key .mk-lead-detail-card__head {
+	padding: 18px 24px 6px;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-kv-wrap {
+	min-width: 0;
+	overflow: visible;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-kv-wrap .summary-table {
+	display: block;
+	width: 100%;
+	border: none;
+	margin: 0;
+	background: transparent;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-kv-wrap .summary-table tbody {
+	display: flex;
+	flex-direction: column;
+	gap: 0;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-kv-wrap .summary-table tr.summaryViewEntries {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	row-gap: 4px;
+	align-items: start;
+	padding: 14px 0;
+	border-bottom: 1px solid #f1ebde;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-kv-wrap .summary-table tr.summaryViewEntries:last-child {
+	border-bottom: none;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-kv-wrap .summary-table td {
+	display: block;
+	width: auto;
+	border: none;
+	padding: 0;
+	vertical-align: top;
+	background: transparent;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-kv-wrap .summary-table td.fieldLabel {
+	display: block !important;
+	width: 100% !important;
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: #94a3b8;
+	margin-bottom: 2px;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-kv-wrap .summary-table td.fieldLabel label {
+	margin: 0;
+	font-weight: inherit;
+	color: inherit;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-kv-wrap .summary-table td.fieldValue {
+	display: block !important;
+	width: 100% !important;
+	font-size: 15px;
+	font-weight: 600;
+	color: #2b2b2b;
+	text-align: left;
+	word-break: break-word;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-kv-wrap .summary-table td.fieldValue .value {
+	font-weight: 600;
+	color: inherit;
+	font-size: 15px;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-kv-wrap .summary-table td.fieldValue a {
+	color: #0B3FB0;
+	text-decoration: none;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-kv-wrap .summary-table td.fieldValue a:hover {
+	color: #0F62FE;
+	text-decoration: underline;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-ld-ui-panel.hide {
+	display: none !important;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-hero__tags .tag {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	margin: 0 6px 6px 0;
+	padding: 4px 10px;
+	border-radius: 999px;
+	font-size: 12px;
+	font-weight: 600;
+	/* Màu từ LeadsMkTagPalette.css [data-tag] — không ép xám base */
+	border: 1px solid transparent;
+}
+
+/* Tag colors → LeadsMkTagPalette.css */
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-hero__tags .tag a {
+	color: inherit;
+	opacity: 0.65;
+	text-decoration: none;
+	margin-left: 2px;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-hero__tags .tag .editTag,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-hero__tags .tag .deleteTag,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-hero__tags .tag .activeToggleIcon {
+	color: inherit;
+	opacity: 0.55;
+}
+
+/* ============================================================================
+ * ACTIVITIES
+ * ========================================================================== */
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-card--activities {
+	padding-bottom: 0;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-related-activities .summaryWidgetContainer {
+	margin: 0;
+	border: none;
+	box-shadow: none;
+	background: transparent;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-related-activities .widget_header {
+	padding: 18px 24px 8px;
+	border: none;
+	background: transparent;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	min-height: 46px;
+	gap: 8px;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-related-activities .widget_header::before,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-related-activities .widget_header::after,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-documents__head::before,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-documents__head::after,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-products__head::before,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-products__head::after,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-contacts__head::before,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-contacts__head::after {
+	content: none !important;
+	display: none !important;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-related-activities .widget_header h4,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-related-activities .widget_header h4.display-inline-block {
+	font-family: "Space Grotesk", Inter, sans-serif;
+	font-size: 12px;
+	font-weight: 700;
+	line-height: 1.2;
+	margin: 0;
+	color: #94a3b8;
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 0;
+	flex: 0 1 auto;
+	margin-right: auto;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-related-activities .widget_header h4::before {
+	content: "";
+	width: 4px;
+	height: 16px;
+	border-radius: 2px;
+	background: #0F62FE;
+	flex: 0 0 4px;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-related-activities .widget_contents {
+	padding: 0 24px 18px;
+	min-height: 0;
+	max-height: 360px;
+	overflow-y: auto;
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+	gap: 0;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-related-activities .widget_contents .noContent {
+	align-self: center;
+	width: 100%;
+	max-width: none;
+	border: 1px dashed #d8cfc3;
+	border-radius: 10px;
+	padding: 18px 14px;
+	margin: 4px 0 0;
+	text-align: center;
+	background: #faf9f7;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-related-activities .noContent p {
+	margin: 0 0 10px;
+	font-size: 13px;
+	font-weight: 500;
+	color: #5b5b5b;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-related-activities .noContent::before {
+	content: "";
+	display: block;
+	width: 40px;
+	height: 40px;
+	margin: 0 auto 10px;
+	border-radius: 12px;
+	background: rgba(15, 98, 254, 0.18) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23504533' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='2'/%3E%3Cpath d='M8 3v4M16 3v4M3 11h18'/%3E%3C/svg%3E") center / 20px 20px no-repeat;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-related-activities .widget_header .pull-right {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	align-items: center;
+	gap: 8px;
+	float: none !important;
+	margin-top: 0 !important;
+	margin-left: auto;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-related-activities .widget_header .pull-right .btn {
+	flex: 0 1 auto;
+	min-width: 0;
+	border-radius: 8px;
+	font-weight: 600;
+	font-size: 12px;
+	padding: 8px 14px;
+	border: 1px solid #d4c4ad;
+	background: #fff;
+	color: #504533;
+	box-shadow: none;
+	background-image: none;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-related-activities .widget_header .pull-right .btn:hover {
+	background: rgba(15, 98, 254, 0.08);
+	color: #2b2b2b;
+	border-color: #c4af8d;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-related-activities .activityEntries {
+	padding: 10px 0;
+	border-bottom: 1px solid #f1ebde;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-related-activities .activityEntries:last-child {
+	border-bottom: none;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-related-activities .activityEntries .summaryViewEntries,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-related-activities .activityEntries .summaryViewEntries a {
+	font-size: 14px;
+	font-weight: 600;
+	color: #2b2b2b;
+	text-decoration: none;
+	line-height: 1.4;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-related-activities .activityEntries .summaryViewEntries a:hover {
+	color: #0F62FE;
+	text-decoration: underline;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-related-activities .activityEntries span strong {
+	font-size: 12px;
+	font-weight: 500;
+	color: #94a3b8;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-related-activities hr {
+	border-color: #f1ebde;
+	margin: 8px 0;
+}
+
+@media (max-width: 640px) {
+	body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-related-activities .widget_header .pull-right {
+		width: 100%;
+		justify-content: center;
+		margin-top: 6px;
+	}
+
+	body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-related-activities .widget_header .pull-right .btn {
+		flex: 1 1 100%;
+	}
+}
+
+/* ============================================================================
+ * DOCUMENTS card
+ * ========================================================================== */
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-documents__head {
+	padding: 18px 24px 8px;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	min-height: 46px;
+	gap: 8px;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-documents__head .mk-lead-detail-card__title,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-products__head .mk-lead-detail-card__title,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-contacts__head .mk-lead-detail-card__title {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	float: none !important;
+	flex: 0 1 auto;
+	margin-right: auto;
+	margin-top: 0;
+	margin-bottom: 0;
+	padding: 0;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-documents__head .toggleButton,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-products__head .toggleButton,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-contacts__head .toggleButton {
+	display: none !important;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-documents__head .pull-right,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-products__head .pull-right,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-contacts__head .pull-right {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	float: none !important;
+	margin-left: auto;
+	margin-top: 0 !important;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-documents__head .dropdown {
+	display: inline-flex;
+	align-items: center;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-documents__head .pull-right .btn,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-products__head .pull-right .btn,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-contacts__head .pull-right .btn {
+	border-radius: 8px;
+	font-weight: 600;
+	font-size: 12px;
+	padding: 8px 14px;
+	border: 1px solid #d4c4ad;
+	background: #fff;
+	color: #504533;
+	box-shadow: none;
+	background-image: none;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-documents__head .pull-right .btn:hover,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-products__head .pull-right .btn:hover,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-contacts__head .pull-right .btn:hover {
+	background: rgba(15, 98, 254, 0.08);
+	color: #2b2b2b;
+	border-color: #c4af8d;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-documents__body {
+	padding: 16px;
+	min-height: 0;
+	max-height: 280px;
+	overflow-y: auto;
+	border: 1px dashed #d8cfc3;
+	border-radius: 10px;
+	margin: 4px 24px 18px;
+	background: #faf9f7;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-documents__body:not(:empty) {
+	display: block;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .widgetContainer_documents .widget_contents:empty,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .widgetContainer_products .widget_contents:empty,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .widgetContainer_contacts .widget_contents:empty {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	min-height: 64px;
+	text-align: center;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .widgetContainer_documents .widget_contents:empty::before {
+	content: "Drag files here or use New Document to upload.";
+	font-size: 13px;
+	font-weight: 500;
+	color: #94a3b8;
+	line-height: 1.5;
+	padding: 8px;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .widgetContainer_products .widget_contents,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .widgetContainer_contacts .widget_contents {
+	padding: 0 24px 18px;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .widgetContainer_products .widget_contents:empty::before {
+	content: "No products linked yet.";
+	font-size: 13px;
+	font-weight: 500;
+	color: #94a3b8;
+	padding: 8px 0;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .widgetContainer_contacts .widget_contents:empty::before {
+	content: "No related contacts yet.";
+	font-size: 13px;
+	font-weight: 500;
+	color: #94a3b8;
+	padding: 8px 0;
+}
+
+/* Dark mode: avoid bright card/button flashes */
+html[data-theme="dark"] body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-card {
+	background: rgba(15, 23, 42, 0.86) !important;
+	border-color: rgba(148, 163, 184, 0.18) !important;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.22) !important;
+}
+
+body[data-theme="dark"][data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-card,
+body.theme-dark[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-card {
+	background: rgba(15, 23, 42, 0.86) !important;
+	border-color: rgba(148, 163, 184, 0.18) !important;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.22) !important;
+}
+
+/* Icons: reduce glare, keep readable */
+html[data-theme="dark"] body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-actions__toolbar .btn i,
+body[data-theme="dark"][data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-actions__toolbar .btn i,
+body.theme-dark[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-actions__toolbar .btn i {
+	color: rgba(226, 232, 240, 0.82) !important;
+}
+
+html[data-theme="dark"] body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-card__title {
+	color: rgba(226, 232, 240, 0.68) !important;
+}
+
+html[data-theme="dark"] body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-related-activities .widget_header .pull-right .btn,
+html[data-theme="dark"] body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-documents__head .pull-right .btn,
+html[data-theme="dark"] body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-products__head .pull-right .btn,
+html[data-theme="dark"] body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-contacts__head .pull-right .btn {
+	background: rgba(15, 23, 42, 0.6) !important;
+	border-color: rgba(148, 163, 184, 0.22) !important;
+	color: rgba(226, 232, 240, 0.92) !important;
+}
+
+html[data-theme="dark"] body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-related-activities .widget_header .pull-right .btn:hover,
+html[data-theme="dark"] body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-documents__head .pull-right .btn:hover,
+html[data-theme="dark"] body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-products__head .pull-right .btn:hover,
+html[data-theme="dark"] body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-contacts__head .pull-right .btn:hover {
+	background: rgba(99, 102, 241, 0.12) !important;
+	border-color: rgba(99, 102, 241, 0.4) !important;
+	color: rgba(226, 232, 240, 0.95) !important;
+}
+
+html[data-theme="dark"] body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-documents__body {
+	background: rgba(2, 6, 23, 0.4) !important;
+	border-color: rgba(148, 163, 184, 0.22) !important;
+}
+
+html[data-theme="dark"] body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .widgetContainer_documents .widget_contents:empty::before,
+html[data-theme="dark"] body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .widgetContainer_products .widget_contents:empty::before,
+html[data-theme="dark"] body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .widgetContainer_contacts .widget_contents:empty::before {
+	color: rgba(226, 232, 240, 0.6) !important;
+}
+
+/* ============================================================================
+ * COMMENTS card
+ * ========================================================================== */
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-card--comments .widget_header {
+	padding: 18px 24px 6px;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-card--comments .widget_header h4,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-card--comments .widget_header .mk-lead-detail-card__title {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0;
+	padding: 0;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-card--comments .widget_contents {
+	padding: 0 24px 18px;
+	max-height: 360px;
+	overflow-y: auto;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-card--comments textarea,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-card--comments .commentTextArea,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-card--comments .commentTextArea textarea {
+	border-radius: 10px;
+	border: 1px solid #cbd5e1;
+	padding: 12px 14px;
+	font-size: 14px;
+	line-height: 1.5;
+	color: #0f172a;
+	width: 100%;
+	box-sizing: border-box;
+	min-height: 64px;
+	background: #ffffff;
+	box-shadow: none;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-card--comments textarea::placeholder,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-card--comments .commentTextArea textarea::placeholder {
+	color: #64748b;
+	opacity: 1;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-card--comments textarea:focus,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-card--comments .commentTextArea:focus-within {
+	border-color: #16a34a;
+	outline: none;
+	box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.18);
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-card--comments .modal-comment-widgets-container {
+	margin-top: 10px;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-card--comments .saveComment,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-card--comments .postComment,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-card--comments button[name="saveButton"] {
+	border-radius: 8px;
+	font-weight: 700;
+	font-size: 13px;
+	background: #16a34a !important;
+	background-image: none !important;
+	border: 1px solid #15803d;
+	color: #ffffff !important;
+	padding: 8px 18px;
+	min-height: 40px;
+	box-shadow: none;
+	text-shadow: none !important;
+	-webkit-font-smoothing: antialiased;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-card--comments .saveComment:hover,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-card--comments .postComment:hover,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-card--comments button[name="saveButton"]:hover {
+	background: #15803d !important;
+	border-color: #166534;
+	color: #ffffff !important;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-card--comments .commentDetails {
+	border-color: #f1ebde;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-card .toggleButton {
+	color: #a89882;
+}
+
+/* ============================================================================
+ * DETAILS TAB (full block view): cleaner card blocks
+ * ========================================================================== */
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-details-row #detailView .block {
+	margin-bottom: 16px;
+	background: #fff;
+	border: 1px solid #d4c4ad;
+	border-radius: 14px;
+	padding: 18px 22px;
+	box-shadow: none;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-details-row #detailView .block + br {
+	display: none;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-details-row #detailView .block > div:first-child h4 {
+	font-family: "Space Grotesk", Inter, sans-serif;
+	font-size: 12px;
+	font-weight: 700;
+	margin: 0 0 12px;
+	padding-bottom: 10px;
+	border-bottom: 1px solid #f1ebde;
+	color: #94a3b8;
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-details-row #detailView .block hr {
+	display: none;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-details-row #detailView .blockData {
+	padding: 0;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-details-row .detailview-table {
+	border: none;
+	margin: 0;
+	background: transparent;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-details-row .detailview-table tbody tr {
+	border: none;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-details-row .detailview-table td.fieldLabel {
+	border: none;
+	padding: 9px 14px 9px 0;
+	vertical-align: top;
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: #7a7166;
+	background: transparent;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-details-row .detailview-table td.fieldLabel .muted {
+	color: inherit;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-details-row .detailview-table td.fieldValue {
+	border: none;
+	padding: 9px 0;
+	vertical-align: top;
+	font-size: 14px;
+	font-weight: 500;
+	color: #2b2b2b;
+	background: transparent;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-details-row .detailview-table td.fieldValue a {
+	color: #0B3FB0;
+	text-decoration: none;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-details-row .detailview-table td.fieldValue a:hover {
+	color: #0F62FE;
+	text-decoration: underline;
+}
+
+/* ============================================================================
+ * DETAILS TAB — sectioned grid layout
+ * ========================================================================== */
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-details-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 20px;
+	width: 100%;
+}
+
+@media (max-width: 991px) {
+	body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-details-grid {
+		grid-template-columns: 1fr;
+	}
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-details-section {
+	background: #fff;
+	border: 1px solid #d4c4ad;
+	border-radius: 14px;
+	padding: 20px 22px 18px;
+	min-width: 0;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-details-section__title {
+	margin: 0 0 16px;
+	padding-bottom: 10px;
+	border-bottom: 1px solid #f1ebde;
+	font-family: "Space Grotesk", Inter, sans-serif;
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: #94a3b8;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-details-section__grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 14px 20px;
+	margin: 0;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-field {
+	margin: 0;
+	min-width: 0;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-field--full {
+	grid-column: 1 / -1;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-field__label {
+	margin: 0 0 4px;
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: #7a7166;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-field__value {
+	margin: 0;
+	font-size: 14px;
+	font-weight: 500;
+	color: #2b2b2b;
+	line-height: 1.45;
+	word-break: break-word;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-field__value a {
+	color: #0B3FB0;
+	text-decoration: none;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-field__value a:hover {
+	text-decoration: underline;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-field__muted {
+	color: #94a3b8;
+}
+
+/* goi-lan tag colors → LeadsMkTagPalette.css (data-tag) */
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-activity-log__menu-btn--locked,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-activity-log__menu-btn--locked:hover {
+	opacity: 0.45;
+	cursor: not-allowed !important;
+	pointer-events: none;
+	text-decoration: line-through;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-tag-chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	margin: 0 6px 6px 0;
+	padding: 4px 10px;
+	border-radius: 999px;
+	font-size: 12px;
+	font-weight: 600;
+	/* Màu từ LeadsMkTagPalette.css [data-tag] — không ép xám base */
+	border: 1px solid transparent;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-tag-chip:not([data-tag]),
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-tag-chip[data-tag=""],
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-hero__tags .tag:not([data-tag]),
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-hero__tags .tag[data-tag=""] {
+	background: #f1f5f9;
+	border-color: #e2e8f0;
+	color: #475569;
+}
+
+/* Tag chip colors → LeadsMkTagPalette.css */
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-hero__tags .mk-ld-ui-tag-remove {
+	color: inherit;
+	opacity: 0.55;
+	text-decoration: none;
+}
+
+/* Convert Lead modal — order category picker */
+.mk-lead-convert-modal {
+	max-width: 520px;
+}
+
+.mk-lead-convert-modal__intro {
+	margin: 0 0 16px;
+	color: #475569;
+	font-size: 14px;
+	line-height: 1.5;
+}
+
+.mk-lead-convert-modal__choices {
+	display: grid;
+	gap: 12px;
+}
+
+.mk-lead-convert-modal__choice {
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+	margin: 0;
+	padding: 14px 16px;
+	border: 1px solid #e8dcc8;
+	border-radius: 12px;
+	background: #fff;
+	cursor: pointer;
+	transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+}
+
+.mk-lead-convert-modal__choice.is-selected {
+	border-color: #0F62FE;
+	background: #ecfdf3;
+	box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.25);
+}
+
+.mk-lead-convert-modal__choice input[type="radio"] {
+	margin: 4px 0 0;
+	flex-shrink: 0;
+}
+
+.mk-lead-convert-modal__choice-body {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	min-width: 0;
+}
+
+.mk-lead-convert-modal__choice-title {
+	font-size: 15px;
+	font-weight: 700;
+	color: #1f2937;
+}
+
+.mk-lead-convert-modal__choice-desc {
+	font-size: 13px;
+	color: #64748b;
+	line-height: 1.4;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-btn--converted,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-btn--converted:hover,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-btn--converted:focus,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] [data-mk-demo-action="convert"][hidden] {
+	display: none !important;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-details-row .blockToggle {
+	opacity: 0.65;
+}
+
+/* Related / Updates tab containers */
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-details-row .relatedContents {
+	background: #fff;
+	border-radius: 14px;
+	border: 1px solid #d4c4ad;
+	padding: 14px 16px;
+	box-sizing: border-box;
+	box-shadow: none;
+	overflow-x: auto;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-details-row .relatedContents .listViewContentHeader,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-details-row .relatedContents .listview-table {
+	border-radius: 8px;
+}
+
+/* ============================================================================
+ * FOUC / Readiness — keep table hidden until Detail.js mounts classes.
+ * Use very narrow visibility shield to avoid blank page if JS fails.
+ * ========================================================================== */
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"].mk-lead-detail-ui-loading .mk-lead-detail-summary-grid {
+	opacity: 0;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-summary-grid {
+	opacity: 1;
+	transition: opacity 0.15s ease-out;
+}
+
+/* ============================================================================
+ * UNIFORM BUTTONS — hero actions, card headers, comments (fixed height)
+ * ========================================================================== */
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-actions .pull-right,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-actions__toolbar .pull-right {
+	float: none !important;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-actions__group .btn-group {
+	display: inline-flex;
+	align-items: center;
+	vertical-align: middle;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-btn,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-actions__group .btn.mk-lead-detail-btn,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-actions__pager .btn.mk-lead-detail-btn {
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	gap: 6px;
+	height: 40px !important;
+	min-height: 40px !important;
+	max-height: 40px !important;
+	padding: 0 14px !important;
+	box-sizing: border-box !important;
+	line-height: 1 !important;
+	vertical-align: middle !important;
+	white-space: nowrap;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-btn__ic {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	color: #40627e;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-btn--primary .mk-lead-detail-btn__ic {
+	color: #191c1e;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-svg {
+	width: 18px;
+	height: 18px;
+	flex-shrink: 0;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-btn__txt {
+	display: inline-block;
+	line-height: 1;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-btn .caret {
+	margin-left: 2px;
+	vertical-align: middle;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] #starToggle.mk-lead-detail-btn {
+	width: auto !important;
+	min-width: 0 !important;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] #starToggle[style*="width"] {
+	width: auto !important;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] #starToggle .starredStatus,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] #starToggle .unstarredStatus .fa {
+	display: none !important;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] #starToggle .unstarredStatus,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] #starToggle.markStar.active .starredStatus {
+	display: inline-flex !important;
+	align-items: center;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] #starToggle.markStar.active .mk-lead-detail-btn__ic--follow {
+	color: #0F62FE;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] #starToggle .starredStatus .unfollowMessage,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] #starToggle .starredStatus .followMessage {
+	display: none;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] #starToggle.markStar.active .starredStatus .followMessage {
+	display: inline;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] #starToggle.markStar.active .starredStatus .unfollowMessage {
+	display: none;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] #starToggle:not(.active) .unstarredStatus {
+	display: inline-flex !important;
+	align-items: center;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] #starToggle.active .unstarredStatus {
+	display: none !important;
+}
+
+/* Card header buttons (Activities, Documents, Products, Contacts) */
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-page .mk-lead-detail-btn,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-related-activities .widget_header .pull-right .btn,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-documents__head .btn,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-products__head .btn,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-contacts__head .btn {
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	height: 36px !important;
+	min-height: 36px !important;
+	max-height: 36px !important;
+	padding: 0 12px !important;
+	box-sizing: border-box !important;
+	line-height: 1 !important;
+	font-size: 12px !important;
+	font-weight: 600 !important;
+	border-radius: 8px !important;
+	vertical-align: middle !important;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-related-activities .widget_header .pull-right .btn + .btn,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-documents__head .btn + .btn {
+	margin-left: 0;
+}
+
+/* Comments: Attach + Post same row, equal height */
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-card--comments .addCommentBlock > .row:last-child {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	margin: 0;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-card--comments .addCommentBlock > .row:last-child > [class*="col-"] {
+	float: none !important;
+	width: auto !important;
+	max-width: none !important;
+	flex: 0 1 auto;
+	padding: 0 !important;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-card--comments .addCommentBlock .col-xs-6.pull-right {
+	margin-left: auto;
+	order: 2;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-card--comments .addCommentBlock .col-xs-6.paddingTop10.pull-left {
+	order: 1;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-card--comments .addCommentBlock .col-xs-6.pull-right > div {
+	text-align: right;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 8px;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-card--comments .detailViewSaveComment,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-card--comments .saveComment,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-card--comments .postComment,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-card--comments button[name="saveButton"],
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-card--comments .addCommentBlock .btn-default:not(.detailViewSaveComment),
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-card--comments a.addFile,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-card--comments .attachFiles {
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	height: 36px !important;
+	min-height: 36px !important;
+	max-height: 36px !important;
+	padding: 0 14px !important;
+	box-sizing: border-box !important;
+	line-height: 1 !important;
+	font-size: 13px !important;
+	font-weight: 600 !important;
+	border-radius: 8px !important;
+	vertical-align: middle !important;
+	margin: 0 !important;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-card--comments .addCommentBlock .btn-default:not(.detailViewSaveComment),
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-card--comments a.addFile,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-card--comments .attachFiles {
+	background: #40627e !important;
+	border: 1px solid #40627e !important;
+	color: #ffffff !important;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-card--comments .addCommentBlock .btn-default:not(.detailViewSaveComment):hover,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-card--comments a.addFile:hover,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-card--comments .attachFiles:hover {
+	background: #2c4a66 !important;
+	border-color: #2c4a66 !important;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-card--comments .detailViewSaveComment,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-card--comments .btn-success.detailViewSaveComment {
+	background: #22c55e !important;
+	border: 1px solid #16a34a !important;
+	color: #ffffff !important;
+	font-weight: 700 !important;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-card--comments .detailViewSaveComment:hover,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-card--comments .btn-success.detailViewSaveComment:hover {
+	background: #16a34a !important;
+	border-color: #15803d !important;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-ld-ui-btn--busy {
+	opacity: 0.65;
+	pointer-events: none;
+}
+
+/* ============================================================================
+ * ACTIVITY LOG — vertical timeline (call / note / meeting)
+ * ========================================================================== */
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-activity-log__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	flex-wrap: wrap;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-activity-log__head-right {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	flex-shrink: 0;
+}
+
+/* Split button: + Thêm | ▼ (giống Opp Add) */
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-card--activity-log {
+	overflow: visible;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-activity-log__head,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-activity-log__head-right {
+	overflow: visible;
+	position: relative;
+	z-index: 5;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-split-add {
+	display: inline-flex;
+	align-items: stretch;
+	position: relative;
+	border: 1px solid #c7d2fe;
+	border-radius: 8px;
+	background: #fff;
+	overflow: visible;
+	box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-split-add__main,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-split-add__toggle {
+	margin: 0;
+	padding: 0;
+	border: none;
+	background: #fff;
+	color: #0f172a;
+	line-height: 1;
+	cursor: pointer;
+	transition: background 0.15s ease;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-split-add__main {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	padding: 7px 12px;
+	font-size: 14px;
+	font-weight: 500;
+	font-family: inherit;
+	border-right: 1px solid #c7d2fe;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-split-add__plus {
+	font-size: 16px;
+	font-weight: 600;
+	line-height: 1;
+	color: #0f172a;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-split-add__label {
+	line-height: 1.2;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-split-add__toggle {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 34px;
+	min-width: 34px;
+	padding: 0;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-split-add__toggle::after {
+	display: none !important;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-split-add__caret {
+	display: block;
+	width: 0;
+	height: 0;
+	border-left: 4px solid transparent;
+	border-right: 4px solid transparent;
+	border-top: 5px solid #334155;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-split-add__main:hover,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-split-add__toggle:hover,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-split-add.open .mk-lead-split-add__toggle {
+	background: #f8fafc;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-split-add.open {
+	border-color: #a5b4fc;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-split-add > .dropdown-menu {
+	display: none;
+	position: absolute;
+	top: calc(100% + 6px);
+	right: 0;
+	left: auto;
+	float: none;
+	min-width: 200px;
+	margin: 0;
+	padding: 6px 0;
+	border: 1px solid #e2e8f0;
+	border-radius: 10px;
+	background: #fff;
+	box-shadow: 0 10px 28px rgba(15, 23, 42, 0.14);
+	z-index: 2500;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-split-add.open > .dropdown-menu {
+	display: block;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-activity-log__menu {
+	min-width: 200px;
+	padding: 6px 0;
+	border-radius: 10px;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-activity-log__menu > li {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-activity-log__menu-btn {
+	display: block;
+	width: 100%;
+	text-align: left;
+	padding: 8px 16px;
+	border: none;
+	background: transparent;
+	font-size: 13px;
+	color: #334155;
+	cursor: pointer;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-activity-log__menu-btn:hover {
+	background: #f1f5f9;
+	color: #0f172a;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-card--activity-log .mk-lead-detail-card__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-activity-log__count {
+	font-size: 12px;
+	font-weight: 600;
+	color: #94a3b8;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-activity-log__list {
+	padding: 8px 24px 20px;
+	display: flex;
+	flex-direction: column;
+	gap: 0;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-activity-log__item {
+	display: grid;
+	grid-template-columns: 36px 1fr;
+	gap: 12px;
+	padding: 14px 0;
+	border-bottom: 1px solid #f1ebde;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-activity-log__item:last-child {
+	border-bottom: none;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-activity-log__icon {
+	width: 32px;
+	height: 32px;
+	border-radius: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 10px;
+	font-weight: 800;
+	letter-spacing: 0.02em;
+	color: #fff;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-activity-log__item--call .mk-lead-activity-log__icon {
+	background: #22c55e;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-activity-log__item--note .mk-lead-activity-log__icon {
+	background: #3b82f6;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-activity-log__item--meeting .mk-lead-activity-log__icon {
+	background: #a855f7;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-activity-log__item--task .mk-lead-activity-log__icon {
+	background: #0F62FE;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-activity-log__meta {
+	font-size: 12px;
+	color: #94a3b8;
+	margin-bottom: 4px;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-activity-log__type {
+	font-weight: 700;
+	color: #64748b;
+	margin-right: 8px;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-activity-log__text {
+	font-size: 14px;
+	font-weight: 500;
+	color: #2b2b2b;
+	margin: 0;
+	line-height: 1.45;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-activity-log__empty {
+	padding: 24px;
+	text-align: center;
+	color: #94a3b8;
+	font-size: 14px;
+}
+
+/* ============================================================================
+ * PURCHASE HISTORY — product table
+ * ========================================================================== */
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-card--purchases .mk-lead-detail-card__head {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-purchase__cart-ic {
+	display: inline-flex;
+	color: #2b2b2b;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-card--purchases .mk-lead-purchase__tabs {
+	padding: 0 24px 12px;
+	border-bottom: 1px solid #f1ebde;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-purchase__body {
+	padding: 4px 24px 20px;
+	overflow-x: auto;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-card--purchases .mk-lead-commerce-panel {
+	padding: 0;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-purchase__stats {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 12px;
+	margin: 0 0 16px;
+	padding: 12px 14px;
+	border-radius: 12px;
+	background: linear-gradient(135deg, #ecfdf3 0%, #f8fafc 100%);
+	border: 1px solid #f1ebde;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-purchase__stat {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	min-width: 0;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-purchase__stat-label {
+	font-size: 12px;
+	font-weight: 600;
+	color: #94a3b8;
+	line-height: 1.35;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-purchase__stat-value {
+	font-size: 22px;
+	font-weight: 700;
+	color: #1f2937;
+	line-height: 1.2;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-purchase__table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 14px;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-purchase__table thead th {
+	text-align: left;
+	font-size: 12px;
+	font-weight: 600;
+	color: #94a3b8;
+	padding: 10px 8px;
+	border-bottom: 1px solid #f1ebde;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-purchase__table thead th:nth-child(2),
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-purchase__table tbody td:nth-child(2) {
+	text-align: center;
+	width: 56px;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-purchase__table thead th:nth-child(3),
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-purchase__table thead th:nth-child(4),
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-purchase__table tbody td:nth-child(3),
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-purchase__table tbody td:nth-child(4) {
+	text-align: right;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-purchase__table tbody td {
+	padding: 12px 8px;
+	border-bottom: 1px solid #f8f4ec;
+	color: #2b2b2b;
+	vertical-align: top;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-purchase__table tbody tr:last-child td {
+	border-bottom: none;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-purchase__table tfoot td {
+	padding: 14px 8px 4px;
+	border-top: 1px solid #f1ebde;
+	font-weight: 700;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-purchase__total-label {
+	text-align: right;
+	color: #64748b;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-purchase__total-value {
+	text-align: right;
+	color: #2b2b2b;
+	font-size: 15px;
+}
+
+html[data-theme="dark"] body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-activity-log__item,
+html[data-theme="dark"] body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-purchase__table thead th,
+html[data-theme="dark"] body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-purchase__table tbody td,
+html[data-theme="dark"] body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-purchase__table tfoot td {
+	border-color: var(--mk-border-color) !important;
+	color: var(--mk-text-primary) !important;
+}
+
+html[data-theme="dark"] body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-activity-log__text,
+html[data-theme="dark"] body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-purchase__cart-ic {
+	color: var(--mk-text-primary) !important;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-ld-ui-section-flash {
+	animation: mk-lead-section-flash 1.2s ease-out;
+}
+
+/* Updates tab timeline */
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-updates-timeline {
+	list-style: none;
+	margin: 0;
+	padding: 8px 4px 4px;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-update-item {
+	position: relative;
+	display: grid;
+	grid-template-columns: 88px 36px 1fr;
+	gap: 0 12px;
+	padding: 0 0 22px 0;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-update-item:not(:last-child)::before {
+	content: "";
+	position: absolute;
+	left: 106px;
+	top: 28px;
+	bottom: 0;
+	width: 2px;
+	background: #f1ebde;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-update-item__time {
+	font-size: 11px;
+	color: #94a3b8;
+	padding-top: 4px;
+	text-align: right;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-update-item__icon {
+	width: 28px;
+	height: 28px;
+	border-radius: 50%;
+	background: #fff7e8;
+	border: 2px solid #f0c96a;
+	margin-top: 2px;
+	position: relative;
+	z-index: 1;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-update-item--create .mk-lead-update-item__icon {
+	background: #ecfdf5;
+	border-color: #6ee7b7;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-update-item--link .mk-lead-update-item__icon,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-update-item--unlink .mk-lead-update-item__icon {
+	background: #eff6ff;
+	border-color: #93c5fd;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-update-item__body {
+	min-width: 0;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-update-item__title {
+	margin: 0 0 6px;
+	font-size: 13px;
+	font-weight: 600;
+	color: #475569;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-update-change {
+	font-size: 12px;
+	color: #64748b;
+	margin-bottom: 4px;
+	line-height: 1.45;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-update-change__field {
+	font-weight: 600;
+	color: #475569;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-update-change__from,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-update-change em {
+	color: #334155;
+	font-style: normal;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-update-relation {
+	font-size: 12px;
+	color: #64748b;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-update-relation a {
+	color: #b45309;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-comment__body {
+	font-size: 13px;
+	color: #475569;
+	line-height: 1.5;
+	margin-bottom: 4px;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-comment__meta {
+	color: #94a3b8;
+}
+
+@keyframes mk-lead-section-flash {
+	0% { box-shadow: 0 0 0 0 rgba(201, 143, 18, 0.45); }
+	100% { box-shadow: 0 0 0 8px rgba(201, 143, 18, 0); }
+}
+
+/* Commerce order list panels */
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-order-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-order-list__item {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	padding: 12px 0;
+	border-bottom: 1px solid rgba(31, 41, 55, 0.08);
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-order-list__item:last-child {
+	border-bottom: none;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-order-list__name {
+	font-size: 14px;
+	font-weight: 600;
+	color: #1f2937;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-order-list__meta {
+	font-size: 13px;
+	color: #64748b;
+}
+
+/* Commerce sub-tabs inside purchase history card */
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-commerce-tabs {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-commerce-tabs__btn {
+	border: 1px solid rgba(31, 41, 55, 0.12);
+	background: #fff;
+	color: #475569;
+	border-radius: 999px;
+	padding: 6px 14px;
+	font-size: 13px;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-commerce-tabs__btn.is-active {
+	background: linear-gradient(135deg, #ffcc33, #0F62FE);
+	border-color: #4C8DFF;
+	color: #1f2937;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-commerce-panels {
+	padding: 16px 20px 8px;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-commerce-panel__kpi {
+	margin: 0 0 12px;
+	font-size: 14px;
+	color: #64748b;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-commerce-panel__num {
+	font-size: 28px;
+	font-weight: 700;
+	color: #1f2937;
+	margin-right: 6px;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-commerce-panel__list {
+	margin: 0;
+	padding-left: 18px;
+	font-size: 13px;
+	color: #334155;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-commerce-panel__empty,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-commerce-panel__hint {
+	font-size: 13px;
+	color: #64748b;
+	margin: 0;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-backend-hint {
+	margin: 0 20px 12px;
+	padding: 10px 12px;
+	border-radius: 10px;
+	background: #f8fafc;
+	border: 1px dashed #cbd5e1;
+	font-size: 12px;
+	color: #64748b;
+	line-height: 1.45;
+}
+
+/* ==========================================================================
+ * Last Touch Call panel + modal
+ * ========================================================================== */
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-last-touch,
+body[data-module="Leads"][data-view="Detail"][data-app="MARKETING"] .mk-lead-last-touch {
+	margin: 0 0 12px;
+	padding: 12px 14px;
+	border: 1px solid #e2e8f0;
+	border-radius: 12px;
+	background: #f8fafc;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-last-touch__head,
+body[data-module="Leads"][data-view="Detail"][data-app="MARKETING"] .mk-lead-last-touch__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	margin-bottom: 6px;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-last-touch__title,
+body[data-module="Leads"][data-view="Detail"][data-app="MARKETING"] .mk-lead-last-touch__title {
+	font-size: 13px;
+	font-weight: 700;
+	color: #0f172a;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-last-touch__badge,
+body[data-module="Leads"][data-view="Detail"][data-app="MARKETING"] .mk-lead-last-touch__badge {
+	font-size: 11px;
+	font-weight: 700;
+	padding: 2px 8px;
+	border-radius: 999px;
+	background: #ecfdf5;
+	border: 1px solid #a7f3d0;
+	color: #047857;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-last-touch__badge.is-done,
+body[data-module="Leads"][data-view="Detail"][data-app="MARKETING"] .mk-lead-last-touch__badge.is-done {
+	background: #fff1f2;
+	border-color: #fecdd3;
+	color: #be123c;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-last-touch__hint,
+body[data-module="Leads"][data-view="Detail"][data-app="MARKETING"] .mk-lead-last-touch__hint {
+	margin: 0 0 8px;
+	font-size: 12px;
+	line-height: 1.45;
+	color: #64748b;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-last-touch__list,
+body[data-module="Leads"][data-view="Detail"][data-app="MARKETING"] .mk-lead-last-touch__list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-last-touch__item,
+body[data-module="Leads"][data-view="Detail"][data-app="MARKETING"] .mk-lead-last-touch__item {
+	display: flex;
+	gap: 8px;
+	align-items: flex-start;
+	padding: 8px 0;
+	border-top: 1px solid #eef2f7;
+	font-size: 13px;
+	color: #1e293b;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-last-touch__item:first-child,
+body[data-module="Leads"][data-view="Detail"][data-app="MARKETING"] .mk-lead-last-touch__item:first-child {
+	border-top: 0;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-last-touch__n,
+body[data-module="Leads"][data-view="Detail"][data-app="MARKETING"] .mk-lead-last-touch__n {
+	flex: 0 0 auto;
+	padding: 2px 8px;
+	border-radius: 999px;
+	background: #eff6ff;
+	border: 1px solid #bfdbfe;
+	color: #1d4ed8;
+	font-size: 11px;
+	font-weight: 700;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-last-touch__empty,
+body[data-module="Leads"][data-view="Detail"][data-app="MARKETING"] .mk-lead-last-touch__empty {
+	padding: 6px 0;
+	color: #94a3b8;
+	font-size: 13px;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-lt-modal,
+body[data-module="Leads"][data-view="Detail"][data-app="MARKETING"] .mk-lead-lt-modal {
+	position: fixed;
+	inset: 0;
+	z-index: 10050;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 16px;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-lt-modal[hidden],
+body[data-module="Leads"][data-view="Detail"][data-app="MARKETING"] .mk-lead-lt-modal[hidden] {
+	display: none !important;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-lt-modal__backdrop,
+body[data-module="Leads"][data-view="Detail"][data-app="MARKETING"] .mk-lead-lt-modal__backdrop {
+	position: absolute;
+	inset: 0;
+	background: rgba(15, 23, 42, 0.45);
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-lt-modal__dialog,
+body[data-module="Leads"][data-view="Detail"][data-app="MARKETING"] .mk-lead-lt-modal__dialog {
+	position: relative;
+	z-index: 1;
+	width: 100%;
+	max-width: 420px;
+	background: #fff;
+	border-radius: 14px;
+	box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+	overflow: hidden;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-lt-modal__head,
+body[data-module="Leads"][data-view="Detail"][data-app="MARKETING"] .mk-lead-lt-modal__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 14px 16px;
+	border-bottom: 1px solid #e2e8f0;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-lt-modal__head h3,
+body[data-module="Leads"][data-view="Detail"][data-app="MARKETING"] .mk-lead-lt-modal__head h3 {
+	margin: 0;
+	font-size: 16px;
+	font-weight: 700;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-lt-modal__x,
+body[data-module="Leads"][data-view="Detail"][data-app="MARKETING"] .mk-lead-lt-modal__x {
+	border: 0;
+	background: transparent;
+	font-size: 22px;
+	line-height: 1;
+	cursor: pointer;
+	color: #64748b;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-lt-modal__body,
+body[data-module="Leads"][data-view="Detail"][data-app="MARKETING"] .mk-lead-lt-modal__body {
+	padding: 14px 16px 8px;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-lt-modal__meta,
+body[data-module="Leads"][data-view="Detail"][data-app="MARKETING"] .mk-lead-lt-modal__meta {
+	margin: 0 0 12px;
+	font-size: 12px;
+	color: #64748b;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-lt-modal__label,
+body[data-module="Leads"][data-view="Detail"][data-app="MARKETING"] .mk-lead-lt-modal__label {
+	display: block;
+	margin: 0 0 4px;
+	font-size: 12px;
+	font-weight: 600;
+	color: #475569;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-lt-modal__select,
+body[data-module="Leads"][data-view="Detail"][data-app="MARKETING"] .mk-lead-lt-modal__select,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-lt-modal__note,
+body[data-module="Leads"][data-view="Detail"][data-app="MARKETING"] .mk-lead-lt-modal__note {
+	width: 100%;
+	margin-bottom: 12px;
+	border-radius: 8px;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-lt-modal__tip,
+body[data-module="Leads"][data-view="Detail"][data-app="MARKETING"] .mk-lead-lt-modal__tip {
+	margin: 0 0 8px;
+	font-size: 12px;
+	color: #0f766e;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-lt-modal__foot,
+body[data-module="Leads"][data-view="Detail"][data-app="MARKETING"] .mk-lead-lt-modal__foot {
+	display: flex;
+	justify-content: flex-end;
+	gap: 8px;
+	padding: 12px 16px 16px;
+}
+
+/* Bộ B — Sales verify */
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-verify,
+body[data-module="Leads"][data-view="Detail"][data-app="MARKETING"] .mk-lead-verify {
+	padding: 12px 16px 16px;
+}
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-verify__form-note,
+body[data-module="Leads"][data-view="Detail"][data-app="MARKETING"] .mk-lead-verify__form-note {
+	margin: 0 0 12px;
+	font-size: 12px;
+	color: #64748b;
+	line-height: 1.45;
+}
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-verify__grid,
+body[data-module="Leads"][data-view="Detail"][data-app="MARKETING"] .mk-lead-verify__grid {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 10px;
+}
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-verify__field label,
+body[data-module="Leads"][data-view="Detail"][data-app="MARKETING"] .mk-lead-verify__field label {
+	display: block;
+	margin: 0 0 4px;
+	font-size: 12px;
+	font-weight: 600;
+	color: #475569;
+}
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-verify__field select,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-verify__field textarea,
+body[data-module="Leads"][data-view="Detail"][data-app="MARKETING"] .mk-lead-verify__field select,
+body[data-module="Leads"][data-view="Detail"][data-app="MARKETING"] .mk-lead-verify__field textarea {
+	width: 100%;
+	border-radius: 8px;
+	border: 1px solid #cbd5e1;
+	padding: 7px 10px;
+	font-size: 13px;
+	background: #fff;
+}
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-verify__form-ans,
+body[data-module="Leads"][data-view="Detail"][data-app="MARKETING"] .mk-lead-verify__form-ans {
+	margin-top: 4px;
+	font-size: 11px;
+	color: #64748b;
+}
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-verify__c45,
+body[data-module="Leads"][data-view="Detail"][data-app="MARKETING"] .mk-lead-verify__c45 {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 10px;
+	padding: 12px;
+	border-radius: 12px;
+	background: #f0f9ff;
+	border: 1px solid #bae6fd;
+}
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-verify__c45-hint,
+body[data-module="Leads"][data-view="Detail"][data-app="MARKETING"] .mk-lead-verify__c45-hint {
+	grid-column: 1 / -1;
+	margin: 0;
+	font-size: 12px;
+	font-weight: 600;
+	color: #0369a1;
+}
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-verify__preview,
+body[data-module="Leads"][data-view="Detail"][data-app="MARKETING"] .mk-lead-verify__preview {
+	margin-top: 12px;
+	padding: 10px 12px;
+	border-radius: 10px;
+	background: #f8fafc;
+	border: 1px solid #e2e8f0;
+	font-size: 13px;
+	line-height: 1.5;
+}
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-verify__preview strong,
+body[data-module="Leads"][data-view="Detail"][data-app="MARKETING"] .mk-lead-verify__preview strong {
+	font-weight: 700;
+	color: #0f172a;
+}
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-verify__actions,
+body[data-module="Leads"][data-view="Detail"][data-app="MARKETING"] .mk-lead-verify__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-top: 12px;
+}
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-verify__err,
+body[data-module="Leads"][data-view="Detail"][data-app="MARKETING"] .mk-lead-verify__err {
+	margin-top: 8px;
+	color: #b91c1c;
+	font-size: 12px;
+}
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-verify__ok,
+body[data-module="Leads"][data-view="Detail"][data-app="MARKETING"] .mk-lead-verify__ok {
+	margin-top: 8px;
+	color: #15803d;
+	font-size: 12px;
+}
+@media (max-width: 640px) {
+	body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-verify__c45,
+	body[data-module="Leads"][data-view="Detail"][data-app="MARKETING"] .mk-lead-verify__c45 {
+		grid-template-columns: 1fr;
+	}
+}
+
+/* ========== Detail UI v2 refresh (shared teal language) ========== */
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] {
+	font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif !important;
+	color: #10231c;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-dash-main.mk-lead-detail-main {
+	background:
+		radial-gradient(1100px 420px at 6% -8%, rgba(15, 118, 110, 0.12), transparent 55%),
+		radial-gradient(800px 360px at 96% 0%, rgba(212, 160, 23, 0.08), transparent 50%),
+		linear-gradient(180deg, #eef5f1 0%, #f7faf8 48%, #f3f6f4 100%) !important;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-hero {
+	background: rgba(255, 255, 255, 0.9) !important;
+	border: 1px solid rgba(15, 118, 110, 0.14) !important;
+	border-radius: 18px !important;
+	box-shadow: 0 1px 2px rgba(16, 35, 28, 0.04), 0 12px 28px rgba(16, 35, 28, 0.05) !important;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-hero__icon {
+	background: linear-gradient(145deg, rgba(15, 118, 110, 0.16), rgba(15, 118, 110, 0.05)) !important;
+	color: #0f766e !important;
+	border-radius: 16px !important;
+	border: 1px solid rgba(15, 118, 110, 0.16) !important;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-hero__title {
+	font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif !important;
+	letter-spacing: -0.03em !important;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .related-tabs.row {
+	border-bottom-color: rgba(15, 118, 110, 0.14) !important;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .related-tabs .nav.nav-tabs > li.active > a,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .related-tabs .nav.nav-tabs > li > a:hover {
+	color: #0f766e !important;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-card {
+	border-color: rgba(15, 118, 110, 0.14) !important;
+	border-radius: 18px !important;
+	box-shadow: 0 1px 2px rgba(16, 35, 28, 0.04), 0 12px 28px rgba(16, 35, 28, 0.05) !important;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-card__title::before {
+	background: #0f766e !important;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-btn--primary,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .btn.btn-success {
+	background: linear-gradient(135deg, #0f766e 0%, #115e59 100%) !important;
+	border-color: transparent !important;
+	color: #fff !important;
+	box-shadow: 0 6px 16px rgba(15, 118, 110, 0.28) !important;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-btn--primary:hover,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .btn.btn-success:hover {
+	background: linear-gradient(135deg, #14b8a6 0%, #0f766e 100%) !important;
+}
+
+/* ========== Detail layout v3 — 3-column (refs 2–4), teal brand ========== */
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-stagebar {
+	margin: 0 0 14px;
+	padding: 10px 14px;
+	background: rgba(255, 255, 255, 0.92);
+	border: 1px solid rgba(15, 118, 110, 0.14);
+	border-radius: 14px;
+	box-shadow: 0 1px 2px rgba(16, 35, 28, 0.04);
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-stagebar__list {
+	display: flex;
+	align-items: stretch;
+	gap: 0;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	overflow-x: auto;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-stagebar__step {
+	flex: 1 1 0;
+	min-width: 108px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	padding: 10px 12px;
+	position: relative;
+	color: #5b7268;
+	font-size: 12px;
+	font-weight: 650;
+	border-right: 1px solid rgba(15, 118, 110, 0.1);
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-stagebar__step:last-child {
+	border-right: none;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-stagebar__dot {
+	width: 8px;
+	height: 8px;
+	border-radius: 999px;
+	background: #c5d5ce;
+	flex-shrink: 0;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-stagebar__step.is-done {
+	color: #0f766e;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-stagebar__step.is-done .mk-lead-stagebar__dot {
+	background: #14b8a6;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-stagebar__step.is-active {
+	background: rgba(15, 118, 110, 0.1);
+	color: #10231c;
+	border-radius: 10px;
+	border-right-color: transparent;
+	font-weight: 700;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-stagebar__step.is-active .mk-lead-stagebar__dot {
+	background: #0f766e;
+	box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.18);
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-hero--compact .mk-lead-detail-hero__row {
+	min-height: 0;
+	align-items: center;
+	gap: 12px 20px;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-hero--compact {
+	background: rgba(255, 255, 255, 0.94) !important;
+	border: 1px solid rgba(15, 118, 110, 0.14) !important;
+	border-radius: 18px !important;
+	padding: 16px 18px 12px !important;
+	box-shadow: 0 1px 2px rgba(16, 35, 28, 0.04), 0 12px 28px rgba(16, 35, 28, 0.05) !important;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-hero--compact .mk-lead-detail-hero__icon {
+	width: 56px;
+	height: 56px;
+	min-width: 56px;
+	border-radius: 999px;
+	background: linear-gradient(145deg, rgba(15, 118, 110, 0.18), rgba(15, 118, 110, 0.06)) !important;
+	color: #0f766e !important;
+	box-shadow: none !important;
+	border: 1px solid rgba(15, 118, 110, 0.16);
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-hero--compact .mk-lead-detail-hero__icon .mk-lead-detail-svg,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-hero--compact .mk-lead-detail-hero__icon-glyph {
+	color: #0f766e !important;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-hero--compact .mk-lead-detail-hero__title {
+	font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif !important;
+	font-size: 1.45rem !important;
+	letter-spacing: -0.03em;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-hero--compact .mk-lead-detail-hero__tags {
+	border-bottom: none;
+	padding: 10px 0 0;
+	margin-top: 8px;
+	border-top: 1px solid rgba(15, 118, 110, 0.08);
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-actions--rail .mk-lead-detail-actions__toolbar {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	gap: 10px;
+	float: none;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-actions--rail .mk-lead-detail-actions__icons {
+	display: inline-flex;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	gap: 6px;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-btn--icon {
+	min-width: 64px;
+	min-height: 52px !important;
+	padding: 6px 10px !important;
+	flex-direction: column;
+	gap: 2px;
+	border-radius: 12px !important;
+	background: #fff !important;
+	border: 1px solid rgba(15, 118, 110, 0.14) !important;
+	color: #10231c !important;
+	box-shadow: none !important;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-btn--icon .mk-lead-detail-btn__txt {
+	font-size: 10px !important;
+	font-weight: 650 !important;
+	line-height: 1.2;
+	max-width: 72px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-btn--icon .caret {
+	display: none;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-btn--cta {
+	width: 100%;
+	min-width: 200px;
+	justify-content: center;
+	border-radius: 12px !important;
+	min-height: 42px !important;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-kpi {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 12px;
+	margin: 14px 0 16px;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-kpi__card {
+	background: rgba(255, 255, 255, 0.94);
+	border: 1px solid rgba(15, 118, 110, 0.14);
+	border-radius: 14px;
+	padding: 14px 16px;
+	box-shadow: 0 1px 2px rgba(16, 35, 28, 0.04);
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	min-width: 0;
+	transition: transform 0.15s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-kpi__card:hover {
+	transform: translateY(-2px);
+	border-color: rgba(15, 118, 110, 0.28);
+	box-shadow: 0 8px 20px rgba(16, 35, 28, 0.08);
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-kpi__label {
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: #5b7268;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-kpi__value {
+	font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+	font-size: 1.15rem;
+	font-weight: 700;
+	letter-spacing: -0.02em;
+	color: #10231c;
+	line-height: 1.2;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-kpi__card--value .mk-lead-kpi__value {
+	color: #0f766e;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-summary-grid--3col {
+	display: grid !important;
+	grid-template-columns: minmax(240px, 0.9fr) minmax(360px, 1.35fr) minmax(240px, 0.9fr) !important;
+	gap: 16px !important;
+	align-items: start;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-summary-stack--center .mk-lead-detail-card--activity-log {
+	min-height: 420px;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-summary-grid--3col .mk-lead-detail-card {
+	border-color: rgba(15, 118, 110, 0.14) !important;
+	border-radius: 16px !important;
+	box-shadow: 0 1px 2px rgba(16, 35, 28, 0.04), 0 10px 24px rgba(16, 35, 28, 0.04) !important;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-summary-grid--3col .mk-lead-detail-card__title::before {
+	background: #0f766e !important;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-summary-grid--3col .mk-lead-detail-kv-wrap .fieldLabel,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-summary-grid--3col .summary-table .fieldLabel {
+	font-size: 11px !important;
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+	color: #5b7268 !important;
+	padding-bottom: 2px !important;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-summary-grid--3col .summary-table .fieldValue,
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-summary-grid--3col .summary-table .value {
+	font-size: 14px !important;
+	font-weight: 600 !important;
+	color: #10231c !important;
+	padding-top: 0 !important;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-activities__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin-top: -2px;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-related-tabs .nav.nav-tabs > li.active > a {
+	color: #0f766e !important;
+	box-shadow: inset 0 -2px 0 #0f766e !important;
+}
+
+@media (max-width: 1280px) {
+	body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-summary-grid--3col {
+		grid-template-columns: minmax(220px, 1fr) minmax(280px, 1.2fr) !important;
+	}
+
+	body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-summary-stack--right {
+		grid-column: 1 / -1;
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 16px;
+	}
+}
+
+@media (max-width: 900px) {
+	body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-kpi {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-summary-grid--3col {
+		grid-template-columns: 1fr !important;
+	}
+
+	body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-summary-stack--right {
+		grid-template-columns: 1fr;
+	}
+
+	body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-actions--rail .mk-lead-detail-actions__toolbar {
+		align-items: stretch;
+		width: 100%;
+	}
+
+	body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-btn--cta {
+		width: 100%;
+	}
+}
+
+@media (max-width: 560px) {
+	body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-kpi {
+		grid-template-columns: 1fr;
+	}
+}
+
+/* Compact field rows in 3-col left rail */
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-summary-grid--3col .mk-lead-detail-kv-wrap .summary-table tr.summaryViewEntries {
+	padding: 8px 0 !important;
+	border-bottom-color: rgba(15, 118, 110, 0.08) !important;
+	row-gap: 2px !important;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-summary-grid--3col .mk-lead-detail-summaryView {
+	padding: 4px 16px 14px !important;
+}
+
+body[data-module="Leads"][data-view="Detail"][data-app="SALES"] .mk-lead-detail-summary-grid--3col .mk-lead-detail-card__head {
+	padding: 14px 16px 6px !important;
+}

@@ -1,0 +1,5178 @@
+/* Shared Odoo-style inventory edit (Quotes + SalesOrder SALES) */
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo input,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo select,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo textarea,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo table {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+.mk-inv-hide-legacy {
+	display: none !important;
+}
+
+/* —— Address card —— */
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-address-odoo {
+	background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+	border: 1px solid #e2e8f0;
+	border-radius: 14px;
+	padding: 18px 20px 16px;
+	margin-bottom: 16px;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-address-odoo .fieldBlockHeader {
+	margin: 0 0 14px;
+	font-size: 15px;
+	font-weight: 700;
+	color: #1e293b;
+	border: none;
+	padding: 0;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-address-odoo > hr {
+	display: none;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-address-odoo .addressBlock {
+	margin: 0;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-address-odoo .addressBlock > tbody {
+	display: grid !important;
+	grid-template-columns: 1fr 1fr !important;
+	gap: 20px 28px;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-address-odoo .addressBlock > tbody > tr:not(.mk-inv-hide-legacy) {
+	display: flex !important;
+	flex-direction: column !important;
+	grid-template-columns: none !important;
+	gap: 8px;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-address-odoo .addressBlock > tbody > tr.mk-inv-hide-legacy {
+	display: none !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-address-odoo .addressBlock td.fieldValue,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-address-odoo .addressBlock td.fieldValue.fieldValueWidth80 {
+	width: 100% !important;
+	max-width: 100% !important;
+	padding: 0 !important;
+	border: none;
+	grid-column: auto !important;
+	grid-row: auto !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-address-odoo .addressBlock td.fieldLabel {
+	padding: 0 !important;
+	border: none;
+	width: auto !important;
+	display: flex !important;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 8px;
+	grid-column: auto !important;
+	grid-row: auto !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-address-odoo .addressBlock td.fieldLabel label:first-child {
+	font-size: 12px;
+	font-weight: 700;
+	color: #64748b;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	margin: 0;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-address-odoo .addressBlock textarea[name="bill_street"],
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-address-odoo .addressBlock textarea[name="ship_street"] {
+	min-height: 72px !important;
+	max-height: 120px;
+	font-size: 14px;
+	line-height: 1.5;
+	resize: vertical;
+	border-radius: 10px !important;
+	border: 1px solid #dbe3ee !important;
+	background: #fff !important;
+	padding: 12px 14px !important;
+	box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-address-odoo .addressBlock textarea:focus {
+	border-color: #0f62fe !important;
+	box-shadow: 0 0 0 3px rgba(15, 98, 254, 0.12) !important;
+	outline: none;
+}
+
+/* Horizontal address layout via JS DOM restructuring */
+.mk-inv-addr-horiz {
+	display: flex !important;
+	gap: 28px;
+	width: 100%;
+}
+
+.mk-inv-addr-horiz .mk-inv-addr-col {
+	flex: 1;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.mk-inv-addr-horiz .mk-inv-addr-col .mk-inv-addr-label-wrap {
+	font-size: 13px;
+	font-weight: 600;
+	color: #475569;
+	margin: 0 0 4px;
+}
+
+.mk-inv-addr-horiz .mk-inv-addr-col .mk-inv-addr-label-wrap .redColor {
+	color: #ef4444;
+	margin-right: 2px;
+}
+
+.mk-inv-addr-horiz .mk-inv-addr-col .mk-inv-ship-same {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 12px;
+	font-weight: 500;
+	color: #475569;
+	cursor: pointer;
+	user-select: none;
+	text-transform: none;
+	letter-spacing: normal;
+}
+
+.mk-inv-addr-horiz .mk-inv-addr-col textarea {
+	width: 100% !important;
+	min-height: 72px !important;
+	max-height: 120px;
+	font-size: 14px;
+	line-height: 1.5;
+	resize: vertical;
+	border: 1px solid #e2e8f0 !important;
+	border-radius: 10px !important;
+	background: #fff !important;
+	padding: 12px 14px !important;
+	box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.04);
+	box-sizing: border-box;
+}
+
+.mk-inv-addr-horiz .mk-inv-addr-col textarea:focus {
+	border-color: #0f62fe !important;
+	box-shadow: 0 0 0 3px rgba(15, 98, 254, 0.12) !important;
+	outline: none;
+}
+
+@media (max-width: 768px) {
+	.mk-inv-addr-horiz {
+		flex-direction: column;
+	}
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-ship-same {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 12px;
+	font-weight: 500;
+	color: #475569;
+	cursor: pointer;
+	user-select: none;
+	margin: 0;
+	text-transform: none;
+	letter-spacing: normal;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-ship-same input {
+	margin: 0;
+	accent-color: #0f62fe;
+}
+
+/* Hide empty Description Details block */
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .fieldBlockContainer[data-block="LBL_DESCRIPTION_INFORMATION"] {
+	display: none !important;
+}
+
+/* —— Payment terms (above line items) —— */
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-payment-terms {
+	flex: 1 1 280px;
+	min-width: 260px;
+	margin-bottom: 8px;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-payment-terms__label {
+	display: block;
+	font-size: 12px;
+	font-weight: 700;
+	color: #64748b;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	margin-bottom: 6px;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-payment-terms__field .select2-container,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-payment-terms__field select {
+	width: 100% !important;
+	max-width: 420px;
+	min-height: 42px;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-lineitems-odoo {
+	order: 50;
+	margin-top: 0;
+}
+
+/* —— Line items toolbar —— */
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-line-toolbar {
+	background: transparent !important;
+	border: none !important;
+	padding: 0 0 10px !important;
+	margin-bottom: 0 !important;
+	box-shadow: none !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-line-toolbar .row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	gap: 12px 24px;
+	margin: 0;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-line-toolbar .col-sm-4 {
+	width: auto;
+	flex: 0 1 auto;
+	float: none;
+	padding: 0;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-line-toolbar .pull-right {
+	float: none !important;
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	flex-wrap: wrap;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-line-toolbar label {
+	font-size: 11px;
+	font-weight: 700;
+	color: #94a3b8;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	margin: 0;
+}
+
+/* —— Line items table (luxury CRM v4) —— */
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-lines-card {
+	background: #fff;
+	border: 1px solid #e8edf3;
+	border-radius: 16px;
+	box-shadow: 0 4px 24px rgba(15, 23, 42, 0.05);
+	padding: 8px 20px 16px;
+	overflow-x: auto;
+	overflow-y: visible;
+	-webkit-overflow-scrolling: touch;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .lineitemTableContainer {
+	overflow-x: auto !important;
+	overflow-y: visible;
+	-webkit-overflow-scrolling: touch;
+	max-width: 100%;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-lines-table,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines {
+	border: none !important;
+	border-collapse: separate !important;
+	border-spacing: 0;
+	width: 100%;
+	min-width: 860px;
+	background: transparent;
+	table-layout: fixed;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines tr.mk-inv-header-row td {
+	background: #f8fafc !important;
+	border: none !important;
+	border-bottom: 1px solid #e2e8f0 !important;
+	padding: 12px 10px !important;
+	vertical-align: bottom;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines tr.mk-inv-header-row td.mk-inv-col-drag {
+	width: 52px;
+	padding-left: 6px !important;
+	font-size: 0;
+	line-height: 0;
+	color: transparent;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines > tr:first-child td {
+	background: #f8fafc !important;
+	border: none !important;
+	border-bottom: 1px solid #e2e8f0 !important;
+	padding: 12px 10px !important;
+	vertical-align: bottom;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-th-label {
+	display: inline-block;
+	font-size: 11px;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	color: #64748b;
+	line-height: 1.3;
+	white-space: nowrap;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-required {
+	color: #ef4444;
+	margin-right: 2px;
+	font-weight: 700;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines > tr:first-child td.mk-inv-col-price .mk-inv-th-label,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines > tr:first-child td.mk-inv-col-amount .mk-inv-th-label,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines > tr:first-child td.mk-inv-col-qty .mk-inv-th-label {
+	text-align: right;
+	width: 100%;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines > tr:first-child td.mk-inv-col-tax .mk-inv-th-label {
+	text-align: center;
+	width: 100%;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines tr.lineItemRow td {
+	padding: 10px !important;
+	vertical-align: top !important;
+	border: none !important;
+	border-bottom: 1px solid #f1f5f9 !important;
+	background: #fff;
+	transition: background 0.15s ease;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines tr.lineItemRow:last-child td {
+	border-bottom: none !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines tr.lineItemRow:hover td {
+	background: #f8fffb !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines tr.lineItemRow td.mk-inv-col-drag {
+	width: 56px;
+	max-width: 56px;
+	text-align: center;
+	vertical-align: middle !important;
+	padding: 10px 4px !important;
+	white-space: nowrap;
+	/* Keep table-cell layout (display:flex on <td> breaks column width / alignment) */
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-line-del--left {
+	margin-top: 0;
+	flex: 0 0 auto;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-line-del,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-del-btn {
+	position: relative;
+	z-index: 3;
+	pointer-events: auto !important;
+	cursor: pointer;
+	touch-action: manipulation;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-col-drag .mk-inv-del-btn {
+	width: 32px;
+	height: 32px;
+	margin-left: 0;
+	flex: 0 0 32px;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-col-drag img {
+	width: 12px;
+	height: auto;
+	opacity: 0.35;
+	cursor: grab;
+	vertical-align: middle;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-del-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 30px;
+	height: 30px;
+	margin-left: 4px;
+	border-radius: 8px;
+	color: #94a3b8;
+	background: transparent;
+	transition: color 0.15s ease, background 0.15s ease;
+	vertical-align: middle;
+	cursor: pointer;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-del-btn:hover {
+	color: #ef4444;
+	background: #fef2f2;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-del-btn .deleteRow,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-del-btn .mk-inv-del-icon {
+	font-size: 14px;
+	margin: 0;
+	pointer-events: none;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-col-net-hide {
+	display: none !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-col-product {
+	min-width: 220px;
+	width: auto;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-col-qty {
+	text-align: center;
+	min-width: 72px;
+	width: 84px;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-col-unit,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-col-unit-head {
+	width: 112px;
+	min-width: 100px;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-col-price,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines td.mk-inv-col-price {
+	min-width: 168px;
+	width: 180px;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-col-amount,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines td.mk-inv-col-amount {
+	min-width: 176px;
+	width: 196px;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-col-tax,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines td.mk-inv-col-tax {
+	min-width: 88px;
+	width: 96px;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-col-price {
+	text-align: right;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-col-amount {
+	text-align: right;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-col-tax,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-col-tax-head {
+	text-align: center;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-col-price .individualDiscount,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-col-price .totalAfterDiscount,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-col-price > div:not(:has(.mk-inv-money-wrap)):not(:has(.listPrice)),
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-col-price small,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-col-price br {
+	display: none !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines tr.lineItemRow > td.mk-inv-col-price > input.listPrice,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines tr.lineItemRow > td.mk-inv-col-price > .mk-inv-money-wrap {
+	display: flex !important;
+	visibility: visible !important;
+	opacity: 1 !important;
+	width: 100% !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-col-price .mk-inv-money-wrap {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	width: 100%;
+	max-width: none;
+	margin-left: 0;
+	margin-right: 0;
+	gap: 4px;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-col-price .mk-inv-money-input {
+	flex: 1 1 auto;
+	min-width: 0;
+	min-height: 42px !important;
+	height: 42px;
+	box-sizing: border-box;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-unit-select {
+	width: 100% !important;
+	max-width: none;
+	min-height: 42px !important;
+	border: 1px solid #e2e8f0 !important;
+	border-radius: 10px !important;
+	background: #fff !important;
+	font-size: 13px !important;
+	font-weight: 600;
+	padding: 8px 30px 8px 12px !important;
+	color: #334155 !important;
+	appearance: none;
+	-webkit-appearance: none;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 6 5-6' fill='none' stroke='%2364748b' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+	background-repeat: no-repeat;
+	background-position: right 10px center;
+	box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.03);
+	transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-unit-select:focus {
+	border-color: #0f62fe !important;
+	box-shadow: 0 0 0 3px rgba(15, 98, 254, 0.1) !important;
+	outline: none;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .individualDiscount,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .priceBookPopup {
+	display: none !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-lines-table .itemNameDiv .row {
+	margin: 0;
+	display: block;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-lines-table .itemNameDiv .col-lg-10 {
+	width: 100%;
+	padding: 0;
+	position: relative;
+	min-height: 44px;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-lines-table .itemNameDiv .col-lg-10 > .input-group.mk-inv-hide-legacy,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-lines-table .itemNameDiv .col-lg-2.mk-inv-hide-legacy {
+	display: none !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-lines-table select.mk-inv-product-native {
+	width: 100% !important;
+	min-height: 42px !important;
+	border: 1px solid #e2e8f0 !important;
+	border-radius: 10px !important;
+	font-size: 14px !important;
+	font-weight: 600;
+	padding: 9px 36px 9px 12px !important;
+	background-color: #fff !important;
+	color: #0f172a;
+	appearance: none;
+	-webkit-appearance: none;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 6 5-6' fill='none' stroke='%2364748b' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+	background-repeat: no-repeat;
+	background-position: right 12px center;
+	box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.03);
+	cursor: pointer;
+	transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-lines-table select.mk-inv-product-native:hover {
+	border-color: #cbd5e1 !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-lines-table select.mk-inv-product-native:focus {
+	border-color: #0f62fe !important;
+	box-shadow: 0 0 0 3px rgba(15, 98, 254, 0.12) !important;
+	outline: none !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-lines-table select.mk-inv-product-select.select2-offscreen,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-lines-table select.mk-inv-product-native.select2-offscreen {
+	display: none !important;
+	position: absolute !important;
+	left: -10000px !important;
+	width: 1px !important;
+	height: 1px !important;
+	min-height: 0 !important;
+	opacity: 0 !important;
+	pointer-events: none !important;
+	border: 0 !important;
+	padding: 0 !important;
+	margin: 0 !important;
+	background: transparent !important;
+	appearance: none !important;
+	-webkit-appearance: none !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-lines-table .itemNameDiv .select2-container {
+	display: block !important;
+	visibility: visible !important;
+	width: 100% !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .qty,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines input[name^="qty"],
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .listPrice,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines input[name^="listPrice"] {
+	width: 100% !important;
+	max-width: 100%;
+	min-height: 42px !important;
+	text-align: right;
+	font-variant-numeric: tabular-nums;
+	font-weight: 600;
+	border: 1px solid #e2e8f0 !important;
+	border-radius: 10px !important;
+	background: #fff !important;
+	padding: 8px 10px !important;
+	box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.03);
+	transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+/* Inside money wrap: only the wrap has the chrome — never double-border the input */
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-money-wrap .listPrice,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-money-wrap input[name^="listPrice"],
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-money-wrap .mk-inv-money-input,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-money-wrap .listPrice,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-money-wrap input[name^="listPrice"],
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-money-wrap .mk-inv-money-input,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines.mk-inv-odoo-lines-table .mk-inv-col-price .mk-inv-money-wrap .listPrice,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines.mk-inv-odoo-lines-table .mk-inv-col-price .mk-inv-money-wrap .mk-inv-money-input,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines tr.lineItemRow > td.mk-inv-col-price .mk-inv-money-wrap .listPrice,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines tr.lineItemRow > td.mk-inv-col-price .mk-inv-money-wrap .mk-inv-money-input {
+	border: none !important;
+	border-radius: 0 !important;
+	background: transparent !important;
+	box-shadow: none !important;
+	outline: none !important;
+	padding: 8px 0 !important;
+	min-height: 40px !important;
+	height: auto !important;
+	width: 100% !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-money-wrap .productTotal,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-col-amount .mk-inv-money-wrap .productTotal {
+	border: none !important;
+	background: transparent !important;
+	box-shadow: none !important;
+	padding: 8px 0 !important;
+	min-width: 0 !important;
+	display: block !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-col-qty .qty,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-col-qty input[name^="qty"] {
+	text-align: center;
+	pointer-events: auto !important;
+	user-select: text !important;
+	-webkit-user-select: text !important;
+	cursor: text !important;
+	position: relative;
+	z-index: 2;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-col-amount,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .productTotal {
+	text-align: right !important;
+	font-weight: 700;
+	color: #0f172a;
+	font-variant-numeric: tabular-nums;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-tax-select {
+	width: 100% !important;
+	max-width: none;
+	min-height: 42px !important;
+	border: 1px solid #d1fae5 !important;
+	border-radius: 10px !important;
+	background: #f0fdf4 !important;
+	font-weight: 700;
+	font-size: 13px;
+	color: #059669;
+	padding: 8px 28px 8px 10px !important;
+	box-shadow: none;
+	text-align: center;
+	text-align-last: center;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-col-tax > .mk-inv-hide-legacy,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-col-tax .netPrice,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-col-tax .mk-inv-money-wrap,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-col-tax .productTotal,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-col-tax .mk-inv-vnd {
+	display: none !important;
+	visibility: hidden !important;
+	height: 0 !important;
+	overflow: hidden !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-money-wrap {
+	display: inline-flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 0;
+	width: 100%;
+	max-width: none;
+	margin-left: auto;
+	background: #f8fafc;
+	border: 1px solid #e2e8f0;
+	border-radius: 10px;
+	padding: 0 10px 0 12px;
+	min-height: 42px;
+	box-sizing: border-box;
+	transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-money-wrap:focus-within {
+	border-color: #0f62fe;
+	background: #fff;
+	box-shadow: 0 0 0 3px rgba(15, 98, 254, 0.10);
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-money-wrap--total {
+	max-width: 180px;
+	background: #f1f5f9;
+	pointer-events: none;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-money-input,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-money-wrap .productTotal {
+	flex: 1 1 auto;
+	min-width: 0;
+	border: none !important;
+	background: transparent !important;
+	box-shadow: none !important;
+	text-align: right !important;
+	font-weight: 700 !important;
+	font-variant-numeric: tabular-nums;
+	padding: 8px 0 !important;
+	min-height: 40px !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-money-prefix {
+	flex: 0 0 auto;
+	font-size: 13px;
+	font-weight: 700;
+	color: #64748b;
+	white-space: nowrap;
+	margin-right: 6px;
+	line-height: 1;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-money-suffix {
+	display: none !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines > tr:first-child td.mk-inv-col-tax-head strong,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines > tr:first-child td:has(+ td.mk-inv-col-net-hide) strong {
+	color: #475569;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-add-line-btn {
+	border: none !important;
+	background: transparent !important;
+	color: #0f62fe !important;
+	font-weight: 700 !important;
+	font-size: 14px !important;
+	padding: 10px 0 4px !important;
+	box-shadow: none !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-add-line-btn:hover {
+	color: #067a38 !important;
+	background: transparent !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-lines-table input.productName {
+	width: 100% !important;
+	min-height: 40px !important;
+	border: 1px solid #e2e8f0 !important;
+	border-radius: 8px !important;
+	font-size: 14px !important;
+	font-weight: 600;
+	padding: 8px 12px !important;
+	background: #fff !important;
+	box-shadow: none !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-lines-table select.mk-inv-product-select {
+	width: 100% !important;
+	min-height: 40px !important;
+	border: 1px solid #e2e8f0 !important;
+	border-radius: 8px !important;
+	font-size: 14px !important;
+	font-weight: 600;
+	padding: 8px 12px !important;
+	background: #fff !important;
+	color: #1e293b;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-lines-table textarea.mk-inv-line-desc {
+	width: 100% !important;
+	min-height: 52px !important;
+	max-height: 80px;
+	margin-top: 8px;
+	border: 1px dashed #e2e8f0 !important;
+	border-radius: 8px !important;
+	font-size: 13px !important;
+	color: #64748b;
+	padding: 8px 10px !important;
+	resize: vertical;
+	background: #fafbfc !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-lines-table:not(.mk-inv-luxury-lines) .qty,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-lines-table:not(.mk-inv-luxury-lines) input[name^="qty"] {
+	width: 72px !important;
+	max-width: 72px;
+	text-align: right;
+	border-radius: 8px !important;
+	border: 1px solid #e2e8f0 !important;
+	min-height: 40px !important;
+	padding: 8px 10px !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-lines-table:not(.mk-inv-luxury-lines) .listPrice,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-lines-table:not(.mk-inv-luxury-lines) input[name^="listPrice"] {
+	width: 120px !important;
+	max-width: 120px;
+	text-align: right;
+	border-radius: 8px !important;
+	border: 1px solid #e2e8f0 !important;
+	min-height: 40px !important;
+	padding: 8px 10px !important;
+}
+
+/* Hide per-line discount clutter */
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-lines-table .individualDiscount,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-lines-table .discountUI,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-lines-table .individualTaxContainer,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-lines-table .taxDivContainer,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-lines-table #discountTotal,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-lines-table .discountTotal,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-lines-table .totalAfterDiscount,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-lines-table div:has(> .individualDiscount) {
+	display: none !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-lines-table .productTotal {
+	font-size: 14px;
+	font-weight: 700;
+	color: #1e293b;
+	padding-top: 10px;
+	text-align: right;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-add-line-btn {
+	display: inline-flex !important;
+	align-items: center;
+	gap: 6px;
+	margin-top: 12px;
+	padding: 0 !important;
+	border: none !important;
+	background: transparent !important;
+	color: #0f62fe !important;
+	font-weight: 600 !important;
+	font-size: 14px !important;
+	box-shadow: none !important;
+	cursor: pointer;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-add-line-btn:hover,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-add-line-btn:focus {
+	color: #06923c !important;
+	background: transparent !important;
+	text-decoration: none;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-add-line-btn__plus {
+	font-size: 18px;
+	line-height: 1;
+	font-weight: 700;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-lineitems-odoo .lineitemTableContainer {
+	border: 1px solid #e2e8f0;
+	border-radius: 12px;
+	padding: 14px 16px 10px;
+	background: #fff;
+}
+
+@media (max-width: 900px) {
+	body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-address-odoo .addressBlock > tbody {
+		grid-template-columns: 1fr;
+	}
+}
+
+/* —— v3 Odoo overrides —— */
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-tabs {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	/* Full-width continuous rule; active tab green sits above it (not overlapping) */
+	border-bottom: 1px solid #e2e8f0;
+	margin-bottom: 0;
+	/* Giữ ô tìm/thêm SP cố định — nền trắng kín để không che title */
+	position: sticky;
+	top: calc(var(--mk-dash-topbar-h, 56px) + var(--mk-so-sticky-head-h, 0px) + 8px);
+	z-index: 20;
+	background: #ffffff !important;
+	padding-top: 8px;
+	padding-bottom: 10px;
+	box-shadow: 0 1px 0 #e2e8f0;
+	backdrop-filter: none;
+	-webkit-backdrop-filter: none;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-line-header-actions,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-qt-line-actions {
+	display: inline-flex;
+	align-items: center;
+	justify-content: flex-end;
+	margin-left: auto;
+	flex-shrink: 0;
+	gap: 10px;
+	min-width: 0;
+	flex: 1 1 auto;
+	max-width: min(520px, 62vw);
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-quick-search {
+	flex: 1 1 auto;
+	min-width: 220px;
+	max-width: 100%;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+/* Bộ lọc kho cạnh ô "Tìm hàng hoá" */
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-quick-search__wh-wrap {
+	flex: 0 0 auto;
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-quick-search__wh-label {
+	font-size: 12px;
+	font-weight: 600;
+	color: #166534;
+	white-space: nowrap;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-quick-search select.mk-inv-quick-warehouse {
+	height: 44px;
+	min-width: 140px;
+	max-width: 220px;
+	border: 2px solid #0f62fe;
+	border-radius: 12px;
+	background: #f0fdf4;
+	color: #14532d;
+	font-size: 13px;
+	font-weight: 600;
+	padding: 0 10px;
+	box-shadow: 0 0 0 3px rgba(15, 98, 254, 0.12);
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-quick-search select.mk-inv-quick-warehouse:focus {
+	outline: none;
+	border-color: #86efac;
+	box-shadow: 0 0 0 3px rgba(15, 98, 254, 0.1);
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-quick-search__label {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	border: 0;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-quick-search .select2-container {
+	width: 100% !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-quick-search .select2-choice {
+	height: 44px !important;
+	line-height: 42px !important;
+	border: 2px solid #0f62fe !important;
+	border-radius: 12px !important;
+	background: #f0fdf4 !important;
+	padding-left: 14px !important;
+	box-shadow: 0 0 0 3px rgba(15, 98, 254, 0.12) !important;
+	color: #14532d !important;
+	font-size: 14px !important;
+	font-weight: 600 !important;
+	transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-quick-search .select2-container.select2-container-active .select2-choice,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-quick-search .select2-choice:hover {
+	border-color: #86efac !important;
+	box-shadow: 0 0 0 3px rgba(15, 98, 254, 0.1) !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-quick-search .select2-choice .select2-arrow {
+	/* Bỏ mũi tên lên/xuống select2 — dùng icon kính lúp gọn */
+	border: none !important;
+	background: transparent !important;
+	width: 34px !important;
+	right: 4px !important;
+	top: 0 !important;
+	bottom: 0 !important;
+	display: flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-quick-search .select2-choice .select2-arrow b {
+	display: none !important;
+	border: none !important;
+	background: none !important;
+	margin: 0 !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-quick-search .select2-choice .select2-arrow::after {
+	content: "\f002";
+	font-family: FontAwesome, "Font Awesome 5 Free", "Font Awesome 6 Free", sans-serif;
+	font-weight: 900;
+	font-size: 14px;
+	color: #94a3b8;
+	line-height: 1;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-quick-search .select2-container.select2-container-active .select2-choice .select2-arrow::after,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-quick-search .select2-choice:hover .select2-arrow::after {
+	color: #0f62fe;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-quick-search .select2-choice .select2-chosen {
+	color: #0f172a !important;
+	margin-right: 36px !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-quick-search .select2-default .select2-chosen {
+	color: #94a3b8 !important;
+	font-weight: 500 !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-add-line-btn--hidden,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo #addProductsServices.mk-inv-add-line-btn--hidden {
+	position: absolute !important;
+	width: 1px !important;
+	height: 1px !important;
+	padding: 0 !important;
+	margin: -1px !important;
+	overflow: hidden !important;
+	clip: rect(0, 0, 0, 0) !important;
+	border: 0 !important;
+	opacity: 0 !important;
+	pointer-events: none !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-line-header-actions .mk-inv-add-line-btn,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-qt-line-actions .mk-inv-add-line-btn {
+	margin: 0 !important;
+	padding: 8px 14px !important;
+	border: 1px solid #bbf7d0 !important;
+	border-radius: 999px !important;
+	background: #ecfdf3 !important;
+	color: #15803d !important;
+	font-weight: 700 !important;
+	font-size: 13px !important;
+	line-height: 1.2 !important;
+	box-shadow: none !important;
+	white-space: nowrap;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-line-header-actions .mk-inv-add-line-btn:hover,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-qt-line-actions .mk-inv-add-line-btn:hover {
+	background: #dcfce7 !important;
+	border-color: #86efac !important;
+	color: #166534 !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-add-line-btn.is-busy,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-add-line-btn:disabled {
+	opacity: 0.65;
+	cursor: wait !important;
+	pointer-events: none;
+	transform: none !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-tab {
+	border: none;
+	background: transparent;
+	padding: 12px 4px;
+	margin-right: 24px;
+	font-size: 14px;
+	font-weight: 600;
+	color: #64748b;
+	border-bottom: 2px solid transparent;
+	margin-bottom: -2px;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-tab.is-active {
+	color: #1e293b;
+	border-bottom-color: #0f62fe;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-lineitems-odoo .lineitemTableContainer {
+	border: none;
+	border-radius: 0;
+	padding: 16px 0 8px;
+	background: transparent;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-col-tools-hide {
+	display: none !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-col-drag {
+	width: 28px !important;
+	min-width: 28px;
+	padding-left: 0 !important;
+	padding-right: 4px !important;
+	text-align: center;
+	vertical-align: top;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-col-drag img {
+	width: 14px;
+	height: auto;
+	opacity: 0.45;
+	cursor: grab;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-col-unit-head,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-col-unit {
+	width: 72px;
+	text-align: left;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-unit-label {
+	font-size: 13px;
+	color: #64748b;
+	padding-top: 6px;
+	display: inline-block;
+}
+
+/* overridden by the mk-inv-tax-select rules below */
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-tax-pill {
+	display: inline-block;
+	margin-top: 6px;
+	padding: 2px 10px;
+	border-radius: 999px;
+	background: #f1f5f9;
+	color: #64748b;
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 1.4;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-tax-select {
+	width: 100% !important;
+	max-width: 130px;
+	min-height: 36px;
+	border: 1px solid #e2e8f0 !important;
+	border-radius: 8px !important;
+	background: #fff !important;
+	font-size: 13px;
+	font-weight: 600;
+	padding: 4px 8px !important;
+	color: #0f62fe;
+	cursor: pointer;
+	appearance: auto;
+	position: relative;
+	z-index: 2;
+	pointer-events: auto !important;
+	touch-action: manipulation;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-tax-select:focus {
+	border-color: #0f62fe !important;
+	box-shadow: 0 0 0 3px rgba(15, 98, 254, 0.12) !important;
+	outline: none;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-col-tax-head,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-col-tax {
+	width: 130px;
+	text-align: center;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-product-desc {
+	margin-top: 6px;
+	font-size: 12px;
+	line-height: 1.45;
+	color: #94a3b8;
+	font-style: italic;
+	white-space: pre-wrap;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-has-desc input.productName {
+	font-weight: 700;
+	color: #1e293b;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-section-row td {
+	background: #f8fafc;
+	border-bottom: 1px solid #e2e8f0 !important;
+	padding: 8px 12px !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-section-title {
+	border: none !important;
+	background: transparent !important;
+	font-weight: 700;
+	font-size: 13px;
+	color: #475569;
+	box-shadow: none !important;
+	padding: 4px 0 !important;
+	width: 100%;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-lines-table .productTotal {
+	display: inline-block;
+	padding-top: 6px;
+	min-width: 72px;
+	text-align: right;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-line-del {
+	flex: 0 0 auto;
+	margin-left: 0;
+	margin-top: 6px;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines tr.lineItemRow > td.mk-inv-col-amount {
+	display: flex;
+	align-items: flex-start;
+	justify-content: flex-end;
+	gap: 8px;
+	flex-wrap: nowrap;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines tr.lineItemRow > td.mk-inv-col-amount .productTotal,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines tr.lineItemRow > td.mk-inv-col-amount .mk-inv-money-wrap,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines tr.lineItemRow > td.mk-inv-col-amount .mk-inv-amount-wrap {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-line-del .deleteRow,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-line-del .mk-inv-del-icon {
+	color: #94a3b8;
+	cursor: pointer;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-line-del:hover .deleteRow,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-line-del:hover .mk-inv-del-icon,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-del-btn:hover .deleteRow,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-del-btn:hover .mk-inv-del-icon {
+	color: #ef4444;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-line-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 16px;
+	margin-top: 8px;
+	padding: 10px 0 4px;
+	border-top: 1px solid #e2e8f0;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-lines-table > tr:first-child td {
+	text-transform: none;
+	letter-spacing: normal;
+	font-size: 12px;
+	border-bottom: 1px solid #e2e8f0 !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-lines-table input.productName {
+	border: 1.5px solid #e2e8f0 !important;
+	border-radius: 8px !important;
+	background: #f8fafc !important;
+	font-weight: 500;
+	padding: 8px 12px !important;
+	min-height: 38px !important;
+	transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-lines-table input.productName:focus {
+	border-color: #0f62fe !important;
+	box-shadow: 0 0 0 3px rgba(15, 98, 254, 0.08) !important;
+	background: #fff !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-lines-table:not(.mk-inv-luxury-lines) .qty,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-lines-table:not(.mk-inv-luxury-lines) input[name^="qty"],
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-lines-table:not(.mk-inv-luxury-lines) .listPrice,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-lines-table:not(.mk-inv-luxury-lines) input[name^="listPrice"] {
+	border: 1.5px solid #e2e8f0 !important;
+	border-radius: 8px !important;
+	background: #f8fafc !important;
+	min-height: 38px !important;
+	padding: 8px 10px !important;
+	transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-lines-table:not(.mk-inv-luxury-lines) .qty:focus,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-lines-table:not(.mk-inv-luxury-lines) input[name^="qty"]:focus,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-lines-table:not(.mk-inv-luxury-lines) .listPrice:focus,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-lines-table:not(.mk-inv-luxury-lines) input[name^="listPrice"]:focus {
+	border-color: #0f62fe !important;
+	box-shadow: 0 0 0 3px rgba(15, 98, 254, 0.08) !important;
+	background: #fff !important;
+	outline: none !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-lines-table .mk-inv-unit-select {
+	border: 1.5px solid #e2e8f0 !important;
+	border-radius: 8px !important;
+	background: #f8fafc !important;
+	min-height: 38px !important;
+	padding: 6px 10px !important;
+	font-size: 13px !important;
+	color: #334155 !important;
+	cursor: pointer;
+	transition: border-color 0.2s;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-lines-table .mk-inv-unit-select:focus {
+	border-color: #0f62fe !important;
+	outline: none !important;
+}
+
+/* Hide legacy comment under product cell only; Ghi chú column stays visible */
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-lines-table .mk-inv-col-product .lineItemCommentBox,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-lines-table .mk-inv-line-desc {
+	display: none !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-lines-table td.mk-inv-col-note .lineItemCommentBox,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-lines-table td.mk-inv-col-note .mk-inv-note-input,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-lines-table .mk-inv-line-row--show-note td.mk-inv-col-note .lineItemCommentBox {
+	display: block !important;
+	visibility: visible !important;
+	opacity: 1 !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-lines-table .productTotal {
+	display: inline-block;
+	padding: 8px 12px;
+	min-width: 80px;
+	text-align: right;
+	font-size: 14px;
+	font-weight: 700;
+	color: #1e293b;
+	background: #f8fafc;
+	border: 1.5px solid #e2e8f0;
+	border-radius: 8px;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-line-action {
+	border: none;
+	background: none;
+	padding: 0;
+	color: #0f62fe;
+	font-weight: 600;
+	font-size: 14px;
+	cursor: pointer;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-totals-odoo {
+	background: transparent !important;
+	border: none !important;
+	padding: 0 !important;
+	box-shadow: none !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-totals-odoo #lineItemResult tr.mk-inv-totals-hide {
+	display: none !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-totals-odoo #lineItemResult tr.mk-inv-totals-row td {
+	border: none !important;
+	padding: 9px 0 !important;
+	background: transparent !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-totals-odoo #lineItemResult tr.mk-inv-totals-row--grand td {
+	font-size: 16px;
+	padding-top: 14px !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-totals-odoo #lineItemResult tr.mk-inv-totals-row--tax td {
+	border-bottom: 1px solid rgba(148, 163, 184, 0.28) !important;
+	padding-bottom: 14px !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-totals-odoo #lineItemResult tr.mk-inv-totals-row td:last-child,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-totals-odoo #lineItemResult tr.mk-inv-totals-row td:nth-child(2) {
+	text-align: right;
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-totals-odoo #lineItemResult tr.mk-inv-totals-row--grand .grandTotal,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-totals-odoo #lineItemResult tr.mk-inv-totals-row--grand #grandTotal {
+	font-weight: 800;
+	white-space: nowrap !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-qt-block--totals,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-so-block--totals {
+	background: transparent !important;
+	box-shadow: none !important;
+}
+
+/* —— "Sau CK" column —— */
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-col-afterck {
+	text-align: right;
+	vertical-align: middle;
+	min-width: 132px;
+}
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-afterck-input {
+	width: 100%;
+	text-align: right;
+	border: 1px solid #d1d5db;
+	border-radius: 6px;
+	padding: 6px 8px;
+	font-size: 13px;
+	font-variant-numeric: tabular-nums;
+	background: #fff;
+	min-height: 40px;
+}
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-afterck-input:focus {
+	border-color: #6366f1;
+	outline: none;
+	box-shadow: 0 0 0 2px rgba(99,102,241,0.15);
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-totals-odoo #lineItemResult tr.mk-inv-totals-row--discount td {
+	border-bottom: 1px solid rgba(148, 163, 184, 0.28) !important;
+	padding-bottom: 14px !important;
+}
+
+/* —— v5 line items card polish —— */
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-lineitems-odoo {
+	background: #fff;
+	border: 1px solid #e8edf3;
+	border-radius: 18px;
+	padding: 18px 20px 14px;
+	box-shadow: 0 8px 28px rgba(15, 23, 42, 0.05);
+	overflow-x: auto;
+	overflow-y: visible;
+	max-width: 100%;
+	min-width: 0;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-tabs {
+	margin: 0 0 14px;
+	padding-bottom: 0;
+	border-bottom: 1px solid #e2e8f0;
+	gap: 16px;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-tab {
+	position: relative;
+	border: 0;
+	background: transparent;
+	/* Keep green underline inside tab box so the tabs bottom-border stays continuous */
+	padding: 10px 2px 12px;
+	font-size: 15px;
+	font-weight: 600;
+	color: #94a3b8;
+	letter-spacing: -0.01em;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-tab.is-active {
+	color: #0f172a;
+	border-bottom-color: transparent;
+	font-weight: 700;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-tab.is-active::after {
+	content: "";
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	height: 3px;
+	border-radius: 999px 999px 0 0;
+	background: linear-gradient(90deg, #0f62fe, #34d399);
+	z-index: 1;
+	pointer-events: none;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-lines-card {
+	margin-top: 2px;
+	border: 1px solid #eef2f7;
+	border-radius: 14px;
+	padding: 4px 12px 8px;
+	background: #fff;
+	box-shadow: none;
+	/* Layout như cũ: list dài theo trang, sticky tabs lo phần thêm SP */
+	max-height: none;
+	overflow-x: auto;
+	overflow-y: visible;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-tabs {
+	margin: 0;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-payment-terms {
+	margin-bottom: 14px;
+	padding-bottom: 0;
+	border-bottom: 0;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-lines-table > tr:first-child td {
+	color: #64748b;
+	font-weight: 600;
+	padding-top: 10px !important;
+	padding-bottom: 10px !important;
+	background: #f8fafc;
+	border-bottom: 1px solid #eef2f7 !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-lines-table > tr:first-child td:first-child {
+	border-radius: 10px 0 0 10px;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-lines-table > tr:first-child td:last-child {
+	border-radius: 0 10px 10px 0;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-lines-table tr.lineItemRow td {
+	padding: 12px 8px !important;
+	vertical-align: top !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-unit-select {
+	width: 100%;
+	max-width: 110px;
+	border: 1px solid #e2e8f0 !important;
+	border-radius: 8px !important;
+	background: #fff !important;
+	font-size: 13px;
+	padding: 6px 8px !important;
+	min-height: 36px;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-stock-hint {
+	margin-top: 6px;
+	font-size: 11px;
+	color: #64748b;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-stock-warn {
+	color: #dc2626;
+	font-weight: 600;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-row--stock-warn input.qty {
+	border-color: #fca5a5 !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-add-line-btn {
+	margin-top: 0;
+	padding: 8px 0 !important;
+}
+
+/* Keep product / payment dropdowns unclipped — but NOT the table scroller
+   (overflow:visible on the scroller clips price columns on laptop widths). */
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-lines-card,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .lineitemTableContainer {
+	overflow-x: auto !important;
+	overflow-y: visible !important;
+	max-width: 100%;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-price-tier--modern,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-payment-terms--modern,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-credit-terms--modern,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-credit-terms__field,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-col-product,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-lines-table td.mk-inv-col-product,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .itemNameDiv,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .itemNameDiv .col-lg-10 {
+	overflow: visible !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-lines-table .individualDiscount,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-lines-table div:has(> .individualDiscount),
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-lines-table .totalAfterDiscount {
+	display: none !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-credit-terms {
+	display: none;
+	margin-bottom: 14px;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-credit-terms--visible {
+	display: block;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-credit-terms--modern {
+	background: linear-gradient(180deg, #f7fbf8 0%, #f3faf5 100%);
+	border: 1px solid #d8eee0;
+	border-left: none;
+	border-radius: 14px;
+	padding: 16px 18px 18px;
+	box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+	position: relative;
+	overflow: visible;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-credit-terms--modern .mk-inv-payment-terms__row {
+	align-items: flex-start;
+	gap: 14px;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-credit-terms--modern::before {
+	content: "";
+	position: absolute;
+	left: 0;
+	top: 0;
+	bottom: 0;
+	width: 3px;
+	background: linear-gradient(180deg, #0f62fe 0%, #34d399 100%);
+	border-radius: 14px 0 0 14px;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-payment-terms__icon--credit {
+	background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' viewBox='0 0 24 24'%3E%3Crect x='3' y='4' width='18' height='16' rx='3' stroke='%230f62fe' stroke-width='1.8'/%3E%3Cpath stroke='%230f62fe' stroke-width='1.8' stroke-linecap='round' d='M7 8h6'/%3E%3Cpath stroke='%230f62fe' stroke-width='1.8' stroke-linecap='round' d='M7 12h10'/%3E%3Cpath stroke='%230f62fe' stroke-width='1.8' stroke-linecap='round' d='M7 16h8'/%3E%3C/svg%3E") center/20px no-repeat;
+	border: 1px solid #d8eee0;
+	box-shadow: 0 1px 2px rgba(15, 98, 254, 0.08);
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-credit-terms__head {
+	display: block;
+	margin-bottom: 12px;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-credit-terms__head .mk-inv-payment-terms__label {
+	font-size: 14px;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-credit-terms__head .mk-inv-payment-terms__hint {
+	display: block;
+	margin-top: 3px;
+	line-height: 1.4;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-credit-terms__field {
+	width: 100%;
+	max-width: 480px;
+	padding-bottom: 2px;
+	position: relative;
+	z-index: 2;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-credit-terms__field .select2-container,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-credit-terms__field select {
+	width: 100% !important;
+	max-width: 100%;
+	display: block;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-credit-terms__field .select2-container .select2-choice {
+	height: auto !important;
+	min-height: 44px;
+	display: flex !important;
+	align-items: center;
+	box-sizing: border-box !important;
+	border: 1.5px solid #d8eee0 !important;
+	border-radius: 10px !important;
+	background: #fff !important;
+	padding: 10px 40px 10px 14px !important;
+	line-height: 1.4 !important;
+	font-size: 13px !important;
+	font-weight: 600 !important;
+	color: #0f172a !important;
+	box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04) !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-credit-terms__field .select2-chosen {
+	display: block;
+	padding: 0 !important;
+	margin: 0 !important;
+	line-height: 1.4 !important;
+	white-space: normal !important;
+	color: #0f172a !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-credit-terms__field .select2-container-active .select2-choice,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-credit-terms__field .select2-choice:hover {
+	border-color: #0f62fe !important;
+	box-shadow: 0 0 0 3px rgba(15, 98, 254, 0.12) !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-credit-terms__field .select2-container.select2-dropdown-open {
+	z-index: 10050;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-credit-terms__field .select2-default .select2-chosen {
+	color: #94a3b8 !important;
+	font-weight: 500 !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-credit-terms__field .select2-arrow {
+	top: 0 !important;
+	right: 0 !important;
+	width: 36px !important;
+	height: 100% !important;
+	border-left: none !important;
+	background: transparent !important;
+	display: flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-credit-terms__field .select2-arrow b {
+	border-top-color: #64748b !important;
+	margin-top: 0 !important;
+}
+
+.select2-drop.mk-inv-credit-drop {
+	border: 1px solid #d8eee0 !important;
+	border-radius: 12px !important;
+	box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12) !important;
+	overflow: hidden;
+}
+
+.select2-drop.mk-inv-credit-drop .select2-search {
+	padding: 10px !important;
+	background: #f8fafc !important;
+	border-bottom: 1px solid #e2e8f0 !important;
+}
+
+.select2-drop.mk-inv-credit-drop .select2-search input.select2-input {
+	border: 1.5px solid #d8eee0 !important;
+	border-radius: 8px !important;
+	min-height: 36px !important;
+	padding: 8px 10px !important;
+	font-size: 13px !important;
+	background: #fff !important;
+}
+
+.select2-drop.mk-inv-credit-drop .select2-results {
+	max-height: 260px;
+	padding: 6px !important;
+}
+
+.select2-drop.mk-inv-credit-drop .select2-results .select2-result-label {
+	padding: 10px 12px !important;
+	font-size: 13px !important;
+	font-weight: 500 !important;
+	color: #334155 !important;
+	border-radius: 8px !important;
+}
+
+.select2-drop.mk-inv-credit-drop .select2-results .select2-highlighted .select2-result-label {
+	background: #f0fdf4 !important;
+	color: #166534 !important;
+}
+
+/* Invoice price list — automatic or manually selected tier */
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-price-tier--modern {
+	background: linear-gradient(180deg, #f8fbff 0%, #f3f8ff 100%);
+	border: 1px solid #d9e8fb;
+	border-left: none;
+	border-radius: 14px;
+	padding: 16px 18px 18px;
+	margin-bottom: 14px;
+	box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+	position: relative;
+	overflow: visible;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-price-tier--modern::before {
+	content: "";
+	position: absolute;
+	inset: 0 auto 0 0;
+	width: 3px;
+	background: linear-gradient(180deg, #2563eb 0%, #60a5fa 100%);
+	border-radius: 14px 0 0 14px;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-price-tier__row {
+	display: flex;
+	align-items: flex-start;
+	gap: 14px;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-price-tier__icon {
+	width: 40px;
+	height: 40px;
+	border-radius: 12px;
+	background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' viewBox='0 0 24 24'%3E%3Cpath d='M4 7.5h16M7 4v7M17 13v7M4 16.5h16' stroke='%232563eb' stroke-width='1.8' stroke-linecap='round'/%3E%3Ccircle cx='7' cy='16.5' r='2' fill='white' stroke='%232563eb' stroke-width='1.8'/%3E%3Ccircle cx='17' cy='7.5' r='2' fill='white' stroke='%232563eb' stroke-width='1.8'/%3E%3C/svg%3E") center/20px no-repeat;
+	border: 1px solid #d9e8fb;
+	flex-shrink: 0;
+	box-shadow: 0 1px 2px rgba(37, 99, 235, 0.08);
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-price-tier__content {
+	flex: 1;
+	min-width: 0;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-price-tier__head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 6px 12px;
+	margin-bottom: 10px;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-price-tier__label {
+	font-size: 13px;
+	font-weight: 700;
+	color: #0f172a;
+	margin: 0;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-price-tier__hint,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-price-tier__status {
+	font-size: 12px;
+	font-weight: 500;
+	color: #64748b;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-price-tier__chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+/* Bảng giá — polished dropdown card */
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-price-tier--dropdown {
+	background: linear-gradient(135deg, #f8fbff 0%, #eef5ff 55%, #f7faff 100%);
+	border: 1px solid #d4e4fb;
+	border-left: none;
+	border-radius: 16px;
+	padding: 14px 16px 14px 18px;
+	margin-bottom: 14px;
+	box-shadow: 0 6px 20px rgba(37, 99, 235, 0.06);
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-price-tier--dropdown::before {
+	width: 4px;
+	background: linear-gradient(180deg, #2563eb 0%, #60a5fa 100%);
+	border-radius: 16px 0 0 16px;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-price-tier--dropdown .mk-inv-price-tier__row {
+	align-items: center;
+	gap: 12px;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-price-tier--dropdown .mk-inv-price-tier__icon {
+	width: 42px;
+	height: 42px;
+	border-radius: 12px;
+	background: linear-gradient(160deg, #ffffff 0%, #eff6ff 100%) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' viewBox='0 0 24 24'%3E%3Cpath d='M4 7.5h16M7 4v7M17 13v7M4 16.5h16' stroke='%232563eb' stroke-width='1.8' stroke-linecap='round'/%3E%3Ccircle cx='7' cy='16.5' r='2' fill='white' stroke='%232563eb' stroke-width='1.8'/%3E%3Ccircle cx='17' cy='7.5' r='2' fill='white' stroke='%232563eb' stroke-width='1.8'/%3E%3C/svg%3E") center/20px no-repeat;
+	border: 1px solid #dbeafe;
+	box-shadow: 0 2px 8px rgba(37, 99, 235, 0.1);
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-price-tier--dropdown .mk-inv-price-tier__chips {
+	display: none !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-price-tier--dropdown .mk-inv-price-tier__head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px 16px;
+	margin-bottom: 0;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-price-tier--dropdown .mk-inv-price-tier__titles {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0;
+	flex: 1 1 220px;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-price-tier--dropdown .mk-inv-price-tier__label {
+	font-size: 14px;
+	font-weight: 700;
+	letter-spacing: -0.01em;
+	color: #0f172a;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-price-tier--dropdown .mk-inv-price-tier__hint {
+	font-size: 12px;
+	font-weight: 500;
+	color: #64748b;
+	line-height: 1.35;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-price-tier--dropdown .mk-inv-price-tier__control {
+	flex: 0 1 280px;
+	max-width: 280px;
+	min-width: 200px;
+	margin: 0;
+	position: relative;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-price-tier--dropdown .mk-inv-price-tier__select,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-price-tier--dropdown #mkInvInvoicePriceTierSelect {
+	display: block !important;
+	width: 100% !important;
+	max-width: none;
+	height: 42px !important;
+	min-height: 42px !important;
+	padding: 0 40px 0 14px !important;
+	border: 1.5px solid #bfd3f5 !important;
+	border-radius: 12px !important;
+	background-color: #fff !important;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%232563eb' stroke-width='1.8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+	background-repeat: no-repeat !important;
+	background-position: right 14px center !important;
+	background-size: 12px !important;
+	box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.8) !important;
+	font-size: 13.5px !important;
+	font-weight: 600 !important;
+	color: #0f172a !important;
+	appearance: none !important;
+	-webkit-appearance: none !important;
+	cursor: pointer;
+	transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-price-tier--dropdown .mk-inv-price-tier__select:hover,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-price-tier--dropdown #mkInvInvoicePriceTierSelect:hover {
+	border-color: #93b4f0 !important;
+	background-color: #fbfdff !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-price-tier--dropdown .mk-inv-price-tier__select:focus,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-price-tier--dropdown #mkInvInvoicePriceTierSelect:focus {
+	outline: none !important;
+	border-color: #2563eb !important;
+	box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.16) !important;
+	background-color: #fff !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-price-tier--dropdown .mk-inv-price-tier__status {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	margin-top: 10px;
+	padding: 5px 10px;
+	border-radius: 999px;
+	background: rgba(37, 99, 235, 0.08);
+	border: 1px solid rgba(37, 99, 235, 0.14);
+	color: #1d4ed8;
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 1.2;
+	width: fit-content;
+	max-width: 100%;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-price-tier--dropdown .mk-inv-price-tier__status:empty {
+	display: none;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-price-tier--dropdown .mk-inv-price-tier__status::before {
+	content: "";
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	background: #2563eb;
+	box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+	flex-shrink: 0;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-price-tier--dropdown .mk-inv-price-tier__field--sr {
+	position: static !important;
+	width: auto !important;
+	height: auto !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	overflow: visible !important;
+	clip: auto !important;
+	white-space: normal !important;
+}
+
+@media (max-width: 720px) {
+	body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-price-tier--dropdown .mk-inv-price-tier__control {
+		flex: 1 1 100%;
+		max-width: none;
+		min-width: 0;
+	}
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-tier-chip {
+	appearance: none;
+	border: 1px solid #cbdcf4;
+	background: #fff;
+	color: #334155;
+	font-size: 13px;
+	font-weight: 600;
+	line-height: 1.2;
+	padding: 8px 14px;
+	border-radius: 999px;
+	cursor: pointer;
+	transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-tier-chip:hover {
+	border-color: #93b8f6;
+	color: #1d4ed8;
+	background: #eff6ff;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-tier-chip.is-active {
+	border-color: #2563eb;
+	background: #2563eb;
+	color: #fff;
+	box-shadow: 0 4px 12px rgba(37, 99, 235, 0.22);
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-tier-chip:focus-visible {
+	outline: none;
+	box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-price-tier__status {
+	margin-top: 9px;
+	color: #2563eb;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-price-tier__field--sr,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-price-tier__field--sr .select2-container {
+	position: absolute !important;
+	width: 1px !important;
+	height: 1px !important;
+	padding: 0 !important;
+	margin: -1px !important;
+	overflow: hidden !important;
+	clip: rect(0, 0, 0, 0) !important;
+	border: 0 !important;
+	white-space: nowrap !important;
+}
+
+/* Payment terms — modern chip selector */
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-payment-terms--card,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-payment-terms--modern {
+	background: linear-gradient(180deg, #f7fbf8 0%, #f3faf5 100%);
+	border: 1px solid #d8eee0;
+	border-left: none;
+	border-radius: 14px;
+	padding: 16px 18px 18px;
+	margin-bottom: 14px;
+	box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+	position: relative;
+	overflow: visible;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-payment-terms--modern::before {
+	content: "";
+	position: absolute;
+	left: 0;
+	top: 0;
+	bottom: 0;
+	width: 3px;
+	background: linear-gradient(180deg, #0f62fe 0%, #34d399 100%);
+	border-radius: 14px 0 0 14px;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-payment-terms__row {
+	display: flex;
+	align-items: flex-start;
+	gap: 14px;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-payment-terms__icon {
+	width: 40px;
+	height: 40px;
+	border-radius: 12px;
+	background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' viewBox='0 0 24 24'%3E%3Crect x='2' y='5' width='20' height='14' rx='3' stroke='%230f62fe' stroke-width='1.8'/%3E%3Cpath stroke='%230f62fe' stroke-width='1.8' stroke-linecap='round' d='M2 10h20'/%3E%3Cpath stroke='%230f62fe' stroke-width='1.8' stroke-linecap='round' d='M7 15h3'/%3E%3C/svg%3E") center/20px no-repeat;
+	border: 1px solid #d8eee0;
+	flex-shrink: 0;
+	box-shadow: 0 1px 2px rgba(15, 98, 254, 0.08);
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-payment-terms__content {
+	flex: 1;
+	min-width: 0;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-payment-terms__head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 6px 12px;
+	margin-bottom: 10px;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-payment-terms__label {
+	display: block;
+	font-size: 13px;
+	font-weight: 700;
+	color: #0f172a;
+	text-transform: none;
+	letter-spacing: normal;
+	margin-bottom: 0;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-payment-terms__hint {
+	font-size: 12px;
+	font-weight: 500;
+	color: #64748b;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-payment-terms__chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-pay-chip {
+	appearance: none;
+	border: 1px solid #d8eee0;
+	background: #fff;
+	color: #334155;
+	font-size: 13px;
+	font-weight: 600;
+	line-height: 1.2;
+	padding: 8px 14px;
+	border-radius: 999px;
+	cursor: pointer;
+	transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease, transform 0.12s ease;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-pay-chip:hover {
+	border-color: #86efac;
+	color: #166534;
+	background: #f0fdf4;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-pay-chip.is-active {
+	border-color: #0f62fe;
+	background: #0f62fe;
+	color: #fff;
+	box-shadow: 0 4px 12px rgba(15, 98, 254, 0.22);
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-pay-chip:focus-visible {
+	outline: none;
+	box-shadow: 0 0 0 3px rgba(15, 98, 254, 0.2);
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-payment-terms__field--sr,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-payment-terms__field--sr .select2-container {
+	position: absolute !important;
+	width: 1px !important;
+	height: 1px !important;
+	padding: 0 !important;
+	margin: -1px !important;
+	overflow: hidden !important;
+	clip: rect(0, 0, 0, 0) !important;
+	border: 0 !important;
+	white-space: nowrap !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-payment-terms__field .select2-container,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-payment-terms__field select {
+	width: 100% !important;
+	max-width: 100%;
+	min-height: 42px;
+	border-radius: 10px !important;
+	border: 1.5px solid #a7dbb8 !important;
+	background: #fff !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-payment-terms__field .select2-container:hover,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-payment-terms__field select:hover {
+	border-color: #0f62fe !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-payment-terms__field .select2-container:focus-within,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-payment-terms__field select:focus {
+	border-color: #0f62fe !important;
+	box-shadow: 0 0 0 3px rgba(15, 98, 254, 0.12) !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-col-amount .totalAfterDiscount,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-col-amount .individualDiscount,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-col-amount > div:not(:has(.productTotal)) {
+	display: none !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-lines-table > tr:first-child td strong {
+	font-weight: 600;
+	color: #64748b;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-lines-table .mk-inv-col-amount {
+	text-align: right;
+	white-space: nowrap;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-gi-status--waiting {
+	background: #fef3c7;
+	color: #92400e;
+}
+
+html.mk-inv-odoo-active body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo select.mk-inv-product-select,
+html.mk-inv-odoo-active body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo select.mk-inv-product-select option {
+	font-family: inherit;
+}
+
+/* ── Select2 v3 product dropdown — container ── */
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-lines-table .select2-container {
+	width: 100% !important;
+	min-height: 40px;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-lines-table .select2-container .select2-choice {
+	min-height: 40px !important;
+	height: 40px !important;
+	border: 2px solid #86efac !important;
+	border-radius: 10px !important;
+	background: #f0fdf4 !important;
+	background-image: none !important;
+	box-shadow: 0 0 0 2px rgba(15, 98, 254, 0.08) !important;
+	font-size: 14px;
+	font-weight: 500;
+	display: flex !important;
+	align-items: center;
+	padding: 0 36px 0 14px !important;
+	transition: border-color 0.15s ease, box-shadow 0.15s ease;
+	color: #334155;
+	overflow: hidden;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-lines-table .select2-container.select2-allowclear .select2-choice {
+	padding-left: 28px !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-lines-table .select2-container.select2-container-active .select2-choice {
+	border-color: #0f62fe !important;
+	box-shadow: 0 0 0 3px rgba(15, 98, 254, 0.10) !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-lines-table .select2-container .select2-chosen {
+	color: #0f172a !important;
+	font-weight: 600;
+	line-height: 40px !important;
+	margin: 0 !important;
+	padding-right: 8px !important;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-lines-table .select2-container .select2-search-choice-close {
+	top: 50% !important;
+	left: 8px !important;
+	margin-top: -7px !important;
+	width: 14px !important;
+	height: 14px !important;
+	opacity: 0.55;
+	background-position: center !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-lines-table .select2-container .select2-search-choice-close:hover {
+	opacity: 1;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-lines-table .select2-container .select2-arrow {
+	width: 32px !important;
+	border: none !important;
+	border-left: none !important;
+	background: transparent !important;
+	background-image: none !important;
+	display: flex !important;
+	align-items: center;
+	justify-content: center;
+	border-radius: 0 10px 10px 0 !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-lines-table .select2-container .select2-arrow b {
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%2364748b'/%3E%3C/svg%3E") !important;
+	background-repeat: no-repeat !important;
+	background-position: center !important;
+	background-size: 10px 6px !important;
+	width: 10px !important;
+	height: 6px !important;
+}
+
+/* ── Select2 v3 dropdown panel (appended to body) ── */
+.select2-drop.select2-drop-active.mk-inv-s2-drop,
+.select2-drop.mk-inv-s2-drop {
+	z-index: 2147483640 !important;
+	border: 1.5px solid #e2e8f0 !important;
+	border-radius: 12px !important;
+	box-shadow: 0 12px 36px rgba(15, 23, 42, 0.14), 0 2px 8px rgba(15, 23, 42, 0.06) !important;
+	margin-top: 4px !important;
+	overflow: hidden;
+	background: #fff !important;
+	min-width: 420px;
+}
+
+.select2-drop.mk-inv-s2-drop .select2-search,
+.select2-drop.mk-inv-s2-drop.mk-inv-s2-search .select2-search {
+	display: block !important;
+	padding: 10px 12px 8px !important;
+	background: #fff !important;
+	border-bottom: 1px solid #f1f5f9;
+}
+
+.select2-drop.mk-inv-s2-drop .select2-search input.select2-input {
+	border: 1.5px solid #e2e8f0 !important;
+	border-radius: 10px !important;
+	padding: 10px 40px 10px 12px !important;
+	font-size: 14px !important;
+	font-weight: 500 !important;
+	color: #0f172a !important;
+	background: #f8fafc url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cline x1='21' y1='21' x2='16.65' y2='16.65'/%3E%3C/svg%3E") no-repeat right 12px center !important;
+	background-size: 16px 16px !important;
+	outline: none !important;
+	transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+	width: 100% !important;
+	box-sizing: border-box !important;
+	box-shadow: none !important;
+}
+
+.select2-drop.mk-inv-s2-drop .select2-search input.select2-input:focus {
+	border-color: #0f62fe !important;
+	background-color: #fff !important;
+	box-shadow: 0 0 0 3px rgba(15, 98, 254, 0.10) !important;
+}
+
+.select2-drop.mk-inv-s2-drop .select2-results {
+	max-height: 360px !important;
+	display: block !important;
+	padding: 6px !important;
+	margin: 0 !important;
+	overflow-y: auto !important;
+}
+
+.select2-drop.mk-inv-s2-drop .select2-results .select2-result {
+	padding: 0 !important;
+	margin: 0 !important;
+	background: transparent !important;
+	outline: none !important;
+	box-shadow: none !important;
+	border: none !important;
+}
+
+.select2-drop.mk-inv-s2-drop .select2-results .select2-result-label {
+	padding: 10px 12px !important;
+	font-size: 13.5px !important;
+	color: #334155 !important;
+	border-radius: 8px !important;
+	cursor: pointer;
+	line-height: 1.35;
+	border: none !important;
+	border-left: none !important;
+	margin: 0 !important;
+	outline: none !important;
+	box-shadow: none !important;
+	background: transparent !important;
+	transition: none !important;
+}
+
+/* Kill default Select2 blue (#3875d7) highlight / flash on hover & keyboard */
+.select2-drop.mk-inv-s2-drop .select2-results .select2-highlighted,
+.select2-drop.mk-inv-s2-drop .select2-results .select2-highlighted.select2-result,
+.select2-drop.mk-inv-s2-drop .select2-results li.select2-highlighted {
+	background: transparent !important;
+	color: inherit !important;
+	outline: none !important;
+	box-shadow: none !important;
+	border: none !important;
+}
+
+.select2-drop.mk-inv-s2-drop .select2-results .select2-highlighted .select2-result-label,
+.select2-drop.mk-inv-s2-drop .select2-results .select2-result-label:hover,
+.select2-drop.mk-inv-s2-drop .select2-results .select2-result-selectable:hover > .select2-result-label {
+	background: #f0fdf4 !important;
+	color: #14532d !important;
+	font-weight: 500 !important;
+	outline: none !important;
+	box-shadow: none !important;
+	border: none !important;
+}
+
+/* KiotViet-style product search row */
+.select2-drop.mk-inv-s2-drop .mk-inv-s2-kiot {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	width: 100%;
+}
+
+.select2-drop.mk-inv-s2-drop .mk-inv-s2-kiot__thumb {
+	flex: 0 0 36px;
+	width: 36px;
+	height: 36px;
+	border-radius: 8px;
+	background: #f1f5f9;
+	border: 1px solid #e2e8f0;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	color: #94a3b8;
+	font-size: 14px;
+	margin-top: 2px;
+}
+
+.select2-drop.mk-inv-s2-drop .mk-inv-s2-kiot__main {
+	flex: 1 1 auto;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.select2-drop.mk-inv-s2-drop .mk-inv-s2-kiot__title {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	min-width: 0;
+}
+
+.select2-drop.mk-inv-s2-drop .mk-inv-s2-name {
+	font-weight: 700;
+	color: #0f172a;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.select2-drop.mk-inv-s2-drop .mk-inv-s2-type {
+	flex-shrink: 0;
+	font-size: 10px;
+	font-weight: 700;
+	border-radius: 999px;
+	padding: 1px 8px;
+	line-height: 1.4;
+	text-transform: none;
+	letter-spacing: 0;
+}
+
+.select2-drop.mk-inv-s2-drop .mk-inv-s2-type--product {
+	color: #166534;
+	background: #dcfce7;
+}
+
+.select2-drop.mk-inv-s2-drop .mk-inv-s2-type--service {
+	color: #92400e;
+	background: #fef3c7;
+}
+
+.select2-drop.mk-inv-s2-drop .select2-results .select2-highlighted .mk-inv-s2-type--product {
+	background: #bbf7d0;
+	color: #14532d;
+}
+
+.select2-drop.mk-inv-s2-drop .select2-results .select2-highlighted .mk-inv-s2-type--service {
+	background: #fde68a;
+	color: #78350f;
+}
+
+.select2-drop.mk-inv-s2-drop .mk-inv-s2-unit {
+	flex-shrink: 0;
+	font-size: 11px;
+	font-weight: 600;
+	color: #1d4ed8;
+	background: #dbeafe;
+	border-radius: 999px;
+	padding: 1px 8px;
+	line-height: 1.4;
+}
+
+.select2-drop.mk-inv-s2-drop .mk-inv-s2-sku-code {
+	font-size: 12px;
+	font-weight: 500;
+	color: #64748b;
+}
+
+.select2-drop.mk-inv-s2-drop .mk-inv-s2-sku-code--empty {
+	color: #94a3b8;
+	font-weight: 400;
+}
+
+.select2-drop.mk-inv-s2-drop .mk-inv-s2-stockline {
+	font-size: 12px;
+	color: #64748b;
+	line-height: 1.35;
+}
+
+.select2-drop.mk-inv-s2-drop .mk-inv-s2-stockline strong {
+	color: #0f172a;
+	font-weight: 700;
+}
+
+/* Badge tồn kho theo từng kho trong dropdown "Tìm hàng hoá" */
+.select2-drop.mk-inv-s2-drop .mk-inv-s2-whline {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin-top: 3px;
+}
+
+.select2-drop.mk-inv-s2-drop .mk-inv-s2-wh {
+	display: inline-flex;
+	align-items: center;
+	gap: 3px;
+	font-size: 11px;
+	line-height: 1.4;
+	color: #334155;
+	background: #f1f5f9;
+	border: 1px solid #e2e8f0;
+	border-radius: 999px;
+	padding: 1px 7px;
+	white-space: nowrap;
+}
+
+.select2-drop.mk-inv-s2-drop .mk-inv-s2-wh strong {
+	color: #0f172a;
+	font-weight: 700;
+}
+
+.select2-drop.mk-inv-s2-drop .mk-inv-s2-wh--active {
+	background: #dcfce7;
+	border-color: #22c55e;
+	color: #166534;
+}
+
+.select2-drop.mk-inv-s2-drop .mk-inv-s2-wh--active strong {
+	color: #14532d;
+}
+
+.select2-drop.mk-inv-s2-drop .select2-results .select2-highlighted .mk-inv-s2-wh {
+	background: #dcfce7;
+	border-color: #bbf7d0;
+	color: #166534;
+}
+
+.select2-drop.mk-inv-s2-drop .select2-results .select2-highlighted .mk-inv-s2-wh strong {
+	color: #14532d;
+}
+
+.select2-drop.mk-inv-s2-drop .mk-inv-s2-price {
+	flex: 0 0 auto;
+	font-size: 14px;
+	font-weight: 700;
+	color: #2563eb;
+	padding-top: 2px;
+	white-space: nowrap;
+}
+
+.select2-drop.mk-inv-s2-drop .select2-results .select2-highlighted .mk-inv-s2-name,
+.select2-drop.mk-inv-s2-drop .select2-results .select2-highlighted .mk-inv-s2-stockline strong {
+	color: #14532d;
+}
+
+.select2-drop.mk-inv-s2-drop .select2-results .select2-highlighted .mk-inv-s2-price {
+	color: #166534;
+}
+
+.select2-drop.mk-inv-s2-drop .select2-results .select2-highlighted .mk-inv-s2-unit {
+	background: #bbf7d0;
+	color: #166534;
+}
+
+.select2-drop.mk-inv-s2-drop .select2-results .select2-no-results {
+	padding: 18px 12px !important;
+	font-size: 13px !important;
+	color: #94a3b8 !important;
+	text-align: center;
+	font-style: normal;
+}
+
+/* legacy compact row (fallback) */
+.select2-drop.mk-inv-s2-drop .mk-inv-s2-result {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 10px;
+	width: 100%;
+}
+
+.select2-drop.mk-inv-s2-drop .mk-inv-s2-sku {
+	flex-shrink: 0;
+	font-size: 12px;
+	font-weight: 500;
+	color: #64748b;
+	background: #f1f5f9;
+	border-radius: 999px;
+	padding: 2px 8px;
+	line-height: 1.4;
+}
+
+.select2-drop.mk-inv-s2-drop .mk-inv-s2-sku--empty {
+	color: #94a3b8;
+	background: #f8fafc;
+	font-weight: 400;
+}
+
+.select2-drop.mk-inv-s2-drop .select2-results .select2-highlighted .mk-inv-s2-sku {
+	background: #dcfce7;
+	color: #166534;
+}
+
+/* ── Tax dropdown polish (luxury lines) ── */
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-tax-select {
+	appearance: none !important;
+	-webkit-appearance: none !important;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23059669'/%3E%3C/svg%3E") !important;
+	background-repeat: no-repeat !important;
+	background-position: right 10px center !important;
+	background-size: 10px 6px !important;
+	padding-right: 28px !important;
+	pointer-events: auto !important;
+	touch-action: manipulation;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-tax-select:focus {
+	border-color: #0f62fe !important;
+	box-shadow: 0 0 0 3px rgba(15, 98, 254, 0.12) !important;
+	outline: none;
+}
+
+/* ── Totals block — modern summary card ── */
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-totals-odoo {
+	padding: 8px 0 0 !important;
+	border-radius: 0 !important;
+	border: none !important;
+	background: transparent !important;
+	box-shadow: none !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-totals-odoo > .fieldBlockHeader {
+	display: none !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-totals-odoo #lineItemResult {
+	border: 1px solid rgba(15, 98, 254, 0.14) !important;
+	max-width: 360px;
+	width: 100%;
+	margin-left: auto;
+	padding: 18px 20px !important;
+	background: linear-gradient(160deg, #ffffff 0%, #f3fbf6 55%, #eefaf3 100%);
+	border-radius: 16px;
+	box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+	border-collapse: separate !important;
+	border-spacing: 0 !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-totals-odoo #lineItemResult tr.mk-inv-totals-hide {
+	display: none !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-totals-odoo #lineItemResult tr.mk-inv-totals-row td {
+	border: none !important;
+	padding: 9px 0 !important;
+	background: transparent !important;
+	vertical-align: middle !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-totals-odoo #lineItemResult tr.mk-inv-totals-row td:first-child {
+	text-align: left !important;
+	width: 55%;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-totals-odoo #lineItemResult tr.mk-inv-totals-row td:last-child,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-totals-odoo #lineItemResult tr.mk-inv-totals-row td:nth-child(2) {
+	text-align: right !important;
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-totals-odoo .mk-inv-totals-label {
+	font-size: 13px;
+	font-weight: 600;
+	color: #64748b;
+	letter-spacing: 0.01em;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-totals-odoo #lineItemResult tr.mk-inv-totals-row--tax td {
+	border-bottom: 1px solid rgba(148, 163, 184, 0.28) !important;
+	padding-bottom: 14px !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-totals-odoo #lineItemResult tr.mk-inv-totals-row--grand td {
+	padding-top: 14px !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-totals-odoo #lineItemResult tr.mk-inv-totals-row--grand .mk-inv-totals-label {
+	font-size: 14px;
+	font-weight: 800;
+	color: #0f172a;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-totals-odoo .mk-inv-vnd {
+	display: inline-flex;
+	align-items: baseline;
+	justify-content: flex-end;
+	gap: 5px;
+	white-space: nowrap;
+	font-variant-numeric: tabular-nums;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-totals-odoo .mk-inv-vnd__cur {
+	font-size: 12px;
+	font-weight: 700;
+	color: #94a3b8;
+	line-height: 1;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-totals-odoo .mk-inv-vnd__num {
+	font-size: 14px;
+	font-weight: 700;
+	color: #0f172a;
+	line-height: 1.2;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-totals-odoo #lineItemResult tr.mk-inv-totals-row--grand .mk-inv-vnd__cur {
+	color: #16a34a;
+	font-size: 14px;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-totals-odoo #lineItemResult tr.mk-inv-totals-row--grand .mk-inv-vnd__num,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-totals-odoo #lineItemResult tr.mk-inv-totals-row--grand #grandTotal,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-totals-odoo #lineItemResult tr.mk-inv-totals-row--grand .grandTotal {
+	color: #0f62fe !important;
+	font-weight: 800 !important;
+	font-size: 20px !important;
+	line-height: 1.15 !important;
+	white-space: nowrap !important;
+}
+
+html.mk-inv-odoo-active body[data-view="Edit"] .mk-inv-form-odoo .mk-inv-hide-legacy {
+	display: none !important;
+}
+
+html.mk-inv-odoo-active body[data-view="Edit"] .mk-inv-form-odoo .fieldBlockContainer.mk-inv-lineitems-odoo > .row:first-child,
+html.mk-inv-odoo-active body[data-view="Edit"] .mk-inv-form-odoo .fieldBlockContainer.mk-inv-lineitems-odoo .well {
+	display: none !important;
+}
+
+html.mk-inv-odoo-active body[data-view="Edit"] #lineItemTab tr.mk-inv-header-row {
+	display: table-row !important;
+	visibility: visible !important;
+}
+
+html.mk-inv-odoo-active body[data-view="Edit"] #lineItemTab tr.mk-inv-header-row td {
+	display: table-cell !important;
+	visibility: visible !important;
+	background: #f8fafc !important;
+	border: none !important;
+	border-bottom: 1px solid #e2e8f0 !important;
+	padding: 12px 10px !important;
+}
+
+html.mk-inv-odoo-active body[data-view="Edit"] #lineItemTab tr.mk-inv-header-row .mk-inv-th-label {
+	display: inline-block;
+	font-size: 11px;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	color: #64748b;
+}
+
+html.mk-inv-odoo-active body[data-view="Edit"] #lineItemTab tr.mk-inv-header-row td.mk-inv-col-drag {
+	width: 72px;
+	font-size: 0;
+	line-height: 0;
+}
+
+/* —— Luxury price column: final overrides (beats legacy odoo-lines width rules) —— */
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines.mk-inv-odoo-lines-table .mk-inv-col-price .listPrice,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines.mk-inv-odoo-lines-table .mk-inv-col-price input[name^="listPrice"],
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines.mk-inv-odoo-lines-table .mk-inv-col-price .mk-inv-money-input {
+	width: 100% !important;
+	max-width: none !important;
+	min-height: 42px !important;
+	height: 42px;
+	box-sizing: border-box;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-col-price > div.mk-inv-hide-legacy,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-col-price > br {
+	display: none !important;
+	height: 0 !important;
+	margin: 0 !important;
+	padding: 0 !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines tr.lineItemRow td.mk-inv-col-price {
+	vertical-align: top !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-col-price .mk-inv-money-wrap {
+	display: flex !important;
+	align-items: center !important;
+	justify-content: flex-end;
+	min-height: 42px;
+	height: 42px;
+	margin: 0;
+	width: 100%;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-col-price {
+	vertical-align: top;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-col-price .mk-inv-money-suffix {
+	display: none !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-col-price .mk-inv-money-prefix {
+	line-height: 1;
+	margin-right: 6px;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines tr.lineItemRow > td.mk-inv-col-price,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines tr.lineItemRow > td.mk-inv-col-amount {
+	display: table-cell !important;
+	visibility: visible !important;
+	opacity: 1 !important;
+	min-width: 160px;
+	vertical-align: top !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines tr.lineItemRow > td.mk-inv-col-amount .productTotal {
+	display: block !important;
+	visibility: visible !important;
+	min-width: 0;
+	max-width: none;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	font-variant-numeric: tabular-nums;
+	font-feature-settings: "tnum" 1;
+	letter-spacing: 0;
+	text-align: right !important;
+	line-height: 42px;
+	height: 42px;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines tr.lineItemRow > td.mk-inv-col-price .listPrice,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines tr.lineItemRow > td.mk-inv-col-price .mk-inv-money-input {
+	display: block !important;
+	visibility: visible !important;
+	flex: 1 1 auto !important;
+	min-width: 0 !important;
+	width: auto !important;
+	max-width: none !important;
+	text-align: right !important;
+	font-variant-numeric: tabular-nums;
+	font-feature-settings: "tnum" 1;
+}
+
+/* Final: kill nested chrome on price input inside money wrap (beats all luxury .listPrice borders) */
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines.mk-inv-odoo-lines-table tr.lineItemRow > td.mk-inv-col-price .mk-inv-money-wrap .listPrice,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines.mk-inv-odoo-lines-table tr.lineItemRow > td.mk-inv-col-price .mk-inv-money-wrap input[name^="listPrice"],
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines.mk-inv-odoo-lines-table tr.lineItemRow > td.mk-inv-col-price .mk-inv-money-wrap .mk-inv-money-input,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines.mk-inv-odoo-lines-table tr.lineItemRow > td.mk-inv-col-amount .mk-inv-money-wrap .productTotal {
+	border: 0 !important;
+	border-radius: 0 !important;
+	background: transparent !important;
+	background-color: transparent !important;
+	box-shadow: none !important;
+	outline: none !important;
+	-webkit-appearance: none !important;
+	appearance: none !important;
+}
+
+/* —— Anti-FOUC: hide legacy line items until MkInventoryOdooEdit finishes —— */
+html.mk-inv-odoo-active:not(.mk-inv-ui-ready) body[data-view="Edit"] #lineItemTab tr.lineItemRow,
+html.mk-inv-odoo-active:not(.mk-inv-ui-ready) body[data-view="Edit"] #lineItemTab > tbody > tr:first-child,
+html.mk-inv-odoo-active:not(.mk-inv-ui-ready) body[data-view="Edit"] .lineitemTableContainer .well {
+	visibility: hidden !important;
+	opacity: 0 !important;
+}
+
+/* Force-show core totals rows (pre-tax / VAT / grand) even if mk-inv-totals-hide remains */
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-totals-odoo #lineItemResult tr.mk-inv-totals-row--sub,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-totals-odoo #lineItemResult tr.mk-inv-totals-row--tax,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-totals-odoo #lineItemResult tr.mk-inv-totals-row--grand,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-totals-odoo #lineItemResult tr.mk-inv-totals-row--sub.mk-inv-totals-hide,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-totals-odoo #lineItemResult tr.mk-inv-totals-row--tax.mk-inv-totals-hide,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-totals-odoo #lineItemResult tr.mk-inv-totals-row--grand.mk-inv-totals-hide,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-totals-odoo #lineItemResult tr[data-mk-totals-row="pre-tax"] {
+	display: table-row !important;
+	visibility: visible !important;
+	height: auto !important;
+	opacity: 1 !important;
+}
+
+/* Compact payment + pricebook in right rail (POS-like) */
+body[data-view="Edit"][data-app="SALES"] .mk-inv-rail-commerce {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	margin: 8px 0 10px;
+	padding: 0;
+	width: 100%;
+	box-sizing: border-box;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-rail-commerce .mk-inv-payment-terms--rail,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-rail-commerce .mk-inv-price-tier--rail,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-rail-commerce .mk-inv-credit-terms--rail {
+	margin: 0 !important;
+	padding: 8px 10px !important;
+	border-radius: 10px !important;
+	box-shadow: none !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-rail-commerce .mk-inv-payment-terms--rail::before,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-rail-commerce .mk-inv-price-tier--rail::before,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-rail-commerce .mk-inv-credit-terms--rail::before {
+	width: 3px !important;
+	border-radius: 10px 0 0 10px !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-rail-commerce .mk-inv-payment-terms__icon,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-rail-commerce .mk-inv-price-tier__icon {
+	display: none !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-rail-commerce .mk-inv-payment-terms__hint,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-rail-commerce .mk-inv-price-tier__hint {
+	display: none !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-rail-commerce .mk-inv-payment-terms__row,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-rail-commerce .mk-inv-price-tier__row {
+	gap: 0 !important;
+	align-items: stretch !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-rail-commerce .mk-inv-payment-terms__head,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-rail-commerce .mk-inv-price-tier__head {
+	flex-direction: column !important;
+	align-items: stretch !important;
+	gap: 6px !important;
+	margin-bottom: 0 !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-rail-commerce .mk-inv-payment-terms__label,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-rail-commerce .mk-inv-price-tier__label {
+	font-size: 12px !important;
+	margin: 0 0 2px !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-rail-commerce .mk-inv-pay-chip {
+	padding: 4px 10px !important;
+	font-size: 12px !important;
+	min-height: 28px !important;
+	border-radius: 999px !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-rail-commerce .mk-inv-payment-terms__chips {
+	gap: 6px !important;
+	flex-wrap: wrap !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-rail-commerce .mk-inv-price-tier__control {
+	width: 100% !important;
+	max-width: 100% !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-rail-commerce .mk-inv-price-tier__select,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-rail-commerce #mkInvInvoicePriceTierSelect {
+	width: 100% !important;
+	min-height: 34px !important;
+	padding: 6px 10px !important;
+	font-size: 12px !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-rail-commerce .mk-inv-price-tier__status {
+	margin-top: 4px !important;
+	padding: 2px 8px !important;
+	font-size: 11px !important;
+}
+
+/* —— SO/Quote line table polish v2: denser, aligned, not “broken” —— */
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-lines-card {
+	border: 1px solid #e8eef4;
+	border-radius: 12px;
+	padding: 0;
+	overflow-x: auto;
+	overflow-y: visible;
+	-webkit-overflow-scrolling: touch;
+	scrollbar-width: thin;
+	scrollbar-color: #cbd5e1 #f8fafc;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-lines-card::-webkit-scrollbar {
+	height: 9px;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-lines-card::-webkit-scrollbar-thumb {
+	background: #cbd5e1;
+	border-radius: 8px;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-lines-table,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines {
+	min-width: 920px;
+	table-layout: fixed;
+	width: 100%;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines tr.mk-inv-header-row td,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-lines-table > tr:first-child td {
+	padding: 10px 10px !important;
+	background: #f8fafc !important;
+	border-bottom: 1px solid #e2e8f0 !important;
+	vertical-align: middle !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines tr.lineItemRow td,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-lines-table tr.lineItemRow td {
+	padding: 8px 10px !important;
+	vertical-align: middle !important;
+	border-bottom: 1px solid #f1f5f9 !important;
+}
+
+/* display:flex on <td> breaks table grid — use block alignment instead */
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines tr.lineItemRow td.mk-inv-col-drag {
+	display: table-cell !important;
+	width: 56px !important;
+	min-width: 56px !important;
+	max-width: 56px !important;
+	text-align: center !important;
+	padding: 8px 4px !important;
+	white-space: nowrap;
+	vertical-align: middle !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-col-drag .mk-inv-line-del,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-col-drag .mk-inv-del-btn {
+	display: inline-block;
+	vertical-align: middle;
+	margin: 0 1px;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-col-product {
+	width: 32% !important;
+	min-width: 240px;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-col-qty {
+	width: 92px !important;
+	min-width: 84px;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-col-unit,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-col-unit-head {
+	width: 88px !important;
+	min-width: 80px;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-col-tax,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-col-tax-head {
+	width: 78px !important;
+	min-width: 72px;
+	text-align: center;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-col-price {
+	width: 140px !important;
+	min-width: 120px;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-col-amount {
+	width: 140px !important;
+	min-width: 120px;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-stock-hint {
+	margin-top: 3px;
+	font-size: 10px;
+	line-height: 1.25;
+	color: #94a3b8;
+	white-space: nowrap;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-col-qty .qty,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-col-qty input[name^="qty"] {
+	width: 100% !important;
+	max-width: 72px;
+	min-height: 36px !important;
+	text-align: center;
+	border: 1px solid #e2e8f0 !important;
+	border-radius: 8px !important;
+	/* Hide native number spinners (mũi tên lên/xuống) */
+	-moz-appearance: textfield;
+	appearance: textfield;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-col-qty input::-webkit-outer-spin-button,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-col-qty input::-webkit-inner-spin-button {
+	-webkit-appearance: none;
+	margin: 0;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-col-price .mk-inv-money-wrap,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-col-amount .mk-inv-money-wrap {
+	min-height: 36px;
+	border-radius: 8px;
+	align-items: center;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-tabs {
+	border-bottom: 1px solid #e2e8f0;
+	padding: 4px 0 0;
+	margin-bottom: 12px !important;
+	background: #fff;
+	box-shadow: none;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-quick-search .select2-choice {
+	border-radius: 10px !important;
+	min-height: 40px !important;
+	line-height: 38px !important;
+	border-color: #e2e8f0 !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .lineitemTableContainer {
+	padding: 0 4px 4px;
+}
+
+/* —— v6: Chi tiết đơn hàng — modern line card + denser row chrome —— */
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-lineitems-odoo {
+	border: 1px solid #e6edf5;
+	border-radius: 20px;
+	padding: 16px 16px 12px;
+	box-shadow:
+		0 1px 0 rgba(255, 255, 255, 0.9) inset,
+		0 12px 36px rgba(15, 23, 42, 0.06);
+	background:
+		radial-gradient(120% 80% at 100% 0%, rgba(15, 98, 254, 0.04) 0%, transparent 55%),
+		#fff;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-lines-card {
+	border: 1px solid #eef2f7;
+	border-radius: 16px;
+	padding: 2px 8px 6px;
+	background: #fbfdff;
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-tab {
+	font-size: 15px;
+	letter-spacing: -0.015em;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-tab.is-active {
+	color: #0b1f14;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-tab.is-active::after {
+	height: 3px;
+	background: linear-gradient(90deg, #07963f 0%, #22c55e 55%, #4ade80 100%);
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-quick-search .select2-choice {
+	border-radius: 12px !important;
+	min-height: 42px !important;
+	line-height: 40px !important;
+	border: 1px solid #e2e8f0 !important;
+	background: #fff !important;
+	box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04) !important;
+	padding-left: 14px !important;
+	font-size: 13.5px !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-lines-table {
+	min-width: 1180px;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines tr.lineItemRow td {
+	padding: 14px 8px !important;
+	vertical-align: middle !important;
+	border-bottom: 1px solid #eef2f7 !important;
+	background: transparent;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines tr.lineItemRow:hover td {
+	background: rgba(240, 253, 244, 0.55) !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines tr.lineItemRow td.mk-inv-col-product {
+	padding-left: 6px !important;
+	padding-right: 10px !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-col-drag .mk-inv-del-btn {
+	width: 34px;
+	height: 34px;
+	border-radius: 10px;
+	color: #94a3b8;
+	transition: color 0.15s ease, background 0.15s ease, transform 0.12s ease;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-col-drag .mk-inv-del-btn:hover {
+	color: #ef4444;
+	background: #fef2f2;
+	transform: translateY(-1px);
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-col-drag img {
+	width: 11px;
+	opacity: 0.38;
+	margin-left: 2px;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-lines-table select.mk-inv-product-native,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-unit-select,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .qty,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines input[name^="qty"],
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .listPrice,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines input[name^="listPrice"] {
+	min-height: 40px !important;
+	border-radius: 11px !important;
+	border-color: #e2e8f0 !important;
+	box-shadow: 0 1px 0 rgba(15, 23, 42, 0.02);
+	font-weight: 600;
+	color: #0f172a;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-lines-table .itemNameDiv .select2-container .select2-choice {
+	min-height: 40px !important;
+	height: 40px !important;
+	line-height: 38px !important;
+	border-radius: 11px !important;
+	border: 1px solid #e2e8f0 !important;
+	background: #fff !important;
+	box-shadow: 0 1px 0 rgba(15, 23, 42, 0.02);
+	padding-left: 12px !important;
+	font-weight: 600 !important;
+	color: #0f172a !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-lines-table .itemNameDiv .select2-container-active .select2-choice,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-lines-table select.mk-inv-product-native:focus,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-unit-select:focus,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .qty:focus,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines input[name^="qty"]:focus {
+	border-color: #0f62fe !important;
+	box-shadow: 0 0 0 3px rgba(15, 98, 254, 0.12) !important;
+	outline: none !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-tax-select {
+	min-height: 40px !important;
+	border-radius: 999px !important;
+	border: 1px solid #bbf7d0 !important;
+	background: linear-gradient(180deg, #f0fdf4 0%, #dcfce7 100%) !important;
+	color: #047857 !important;
+	font-weight: 700 !important;
+	box-shadow: 0 1px 0 rgba(15, 98, 254, 0.08);
+	padding: 8px 28px 8px 12px !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-col-qty {
+	width: 82px;
+	min-width: 76px;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-col-unit,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-col-unit-head {
+	width: 94px;
+	min-width: 88px;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-stock-hint {
+	margin-top: 7px;
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	padding: 2px 8px;
+	border-radius: 999px;
+	background: #f1f5f9;
+	color: #64748b;
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 1.35;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-stock-hint strong {
+	color: #0f172a;
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-stock-hint.mk-inv-stock-warn,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-stock-warn {
+	background: #fef2f2;
+	color: #b91c1c;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-money-wrap,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-col-price .mk-inv-money-wrap,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-col-amount .mk-inv-money-wrap {
+	min-height: 40px;
+	height: 40px;
+	border-radius: 11px;
+	border: 1px solid #e2e8f0;
+	background: #fff;
+	padding: 0 10px 0 11px;
+	box-shadow: 0 1px 0 rgba(15, 23, 42, 0.02);
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-money-wrap:focus-within {
+	border-color: #0f62fe;
+	background: #fff;
+	box-shadow: 0 0 0 3px rgba(15, 98, 254, 0.11);
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-money-prefix {
+	font-size: 12px;
+	font-weight: 700;
+	color: #94a3b8;
+	margin-right: 4px;
+	letter-spacing: 0.02em;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-money-wrap--total {
+	background: #f8fafc;
+	border-color: #e2e8f0;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-totals-odoo #lineItemResult {
+	max-width: 360px;
+	padding: 16px 18px !important;
+	border-radius: 18px;
+	border: 1px solid rgba(15, 98, 254, 0.16) !important;
+	background:
+		radial-gradient(120% 90% at 100% 0%, rgba(15, 98, 254, 0.1) 0%, transparent 50%),
+		linear-gradient(165deg, #ffffff 0%, #f4fbf7 60%, #edf9f2 100%);
+	box-shadow: 0 14px 34px rgba(15, 23, 42, 0.07);
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-totals-odoo .mk-inv-totals-label {
+	font-size: 13px;
+	font-weight: 600;
+	color: #64748b;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-totals-odoo #lineItemResult tr.mk-inv-totals-row--grand .mk-inv-totals-label {
+	font-size: 15px;
+	font-weight: 800;
+	color: #0f172a;
+	letter-spacing: -0.01em;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-totals-odoo #lineItemResult tr.mk-inv-totals-row--grand .mk-inv-vnd__num,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-totals-odoo #lineItemResult tr.mk-inv-totals-row--grand #grandTotal,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-totals-odoo #lineItemResult tr.mk-inv-totals-row--grand .grandTotal {
+	font-size: 22px !important;
+	letter-spacing: -0.02em;
+}
+
+html.mk-inv-odoo-active body[data-view="Edit"] #lineItemTab tr.mk-inv-header-row td.mk-inv-col-drag {
+	width: 56px;
+}
+
+/* —— v7: world-class CRM line items (Attio / Linear density + green brand) —— */
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-lineitems-odoo {
+	--mk-line-border: #e8edf4;
+	--mk-line-surface: #ffffff;
+	--mk-line-muted: #64748b;
+	--mk-line-ink: #0f172a;
+	--mk-line-green: #0f62fe;
+	--mk-line-green-soft: rgba(15, 98, 254, 0.1);
+	--mk-line-tabs-stick-top: calc(var(--mk-dash-topbar-h, 56px) + var(--mk-so-sticky-head-h, 0px) + 4px);
+	--mk-line-tabs-h: 58px;
+	position: relative;
+	border: 1px solid var(--mk-line-border);
+	border-radius: 22px;
+	padding: 0;
+	/* sticky + overflow:hidden makes search overlay column titles */
+	overflow: visible;
+	background:
+		radial-gradient(90% 60% at 100% -10%, rgba(15, 98, 254, 0.07) 0%, transparent 55%),
+		linear-gradient(180deg, #ffffff 0%, #fbfcfe 100%);
+	box-shadow:
+		0 1px 0 rgba(255, 255, 255, 0.95) inset,
+		0 18px 48px rgba(15, 23, 42, 0.06);
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-lineitems-odoo > .mk-inv-odoo-tabs,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-tabs {
+	margin: 0 !important;
+	padding: 12px 18px !important;
+	border-bottom: 1px solid #edf1f6 !important;
+	/* Opaque bar — no transparent blur that ghosts titles underneath */
+	background: #ffffff !important;
+	position: sticky;
+	top: var(--mk-line-tabs-stick-top, calc(var(--mk-dash-topbar-h, 56px) + var(--mk-so-sticky-head-h, 0px) + 4px));
+	z-index: 20;
+	backdrop-filter: none !important;
+	-webkit-backdrop-filter: none !important;
+	box-shadow: 0 1px 0 #edf1f6;
+	align-items: center;
+	min-height: var(--mk-line-tabs-h, 58px);
+	box-sizing: border-box;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-tab {
+	padding: 12px 2px 14px;
+	font-size: 14.5px;
+	font-weight: 600;
+	color: #94a3b8;
+	letter-spacing: -0.015em;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-tab.is-active {
+	color: var(--mk-line-ink);
+	font-weight: 750;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-tab.is-active::after {
+	height: 3px;
+	border-radius: 999px 999px 0 0;
+	background: linear-gradient(90deg, #067a38, #0f62fe 40%, #34d399);
+	box-shadow: 0 0 12px rgba(15, 98, 254, 0.35);
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-quick-search .select2-choice {
+	min-height: 42px !important;
+	height: 42px !important;
+	line-height: 40px !important;
+	border-radius: 12px !important;
+	border: 1px solid #e2e8f0 !important;
+	background: #fff !important;
+	box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04) !important;
+	font-size: 13.5px !important;
+	font-weight: 500 !important;
+	transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-quick-search .select2-container-active .select2-choice,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-quick-search .select2-choice:hover {
+	border-color: #86efac !important;
+	box-shadow: 0 0 0 3px var(--mk-line-green-soft) !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-lines-card {
+	margin: 12px 14px 14px;
+	padding: 0;
+	border: 1px solid #eef2f7;
+	border-radius: 16px;
+	background: #fff;
+	box-shadow: 0 1px 0 rgba(15, 23, 42, 0.02);
+	overflow-x: auto;
+	overflow-y: visible;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .lineitemTableContainer {
+	padding: 0 !important;
+	border: none !important;
+	background: transparent !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-lines-table {
+	min-width: 900px;
+	border-collapse: separate !important;
+	border-spacing: 0;
+}
+
+/* Hide row number ghosts next to drag/delete (legacy text/inputs leakage) */
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-col-drag input,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-col-drag .rowNumber,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-col-drag input.rowNumber {
+	position: absolute !important;
+	width: 1px !important;
+	height: 1px !important;
+	padding: 0 !important;
+	margin: -1px !important;
+	overflow: hidden !important;
+	clip: rect(0, 0, 0, 0) !important;
+	border: 0 !important;
+	opacity: 0 !important;
+	pointer-events: none !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines tr.mk-inv-header-row td,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines > tr:first-child td,
+html.mk-inv-odoo-active body[data-view="Edit"] #lineItemTab tr.mk-inv-header-row td {
+	position: sticky !important;
+	top: calc(var(--mk-line-tabs-stick-top, 60px) + var(--mk-line-tabs-h, 58px));
+	z-index: 12;
+	background: #f7f9fc !important;
+	border: none !important;
+	border-bottom: 1px solid #e8edf4 !important;
+	padding: 11px 10px !important;
+	color: #64748b;
+	box-shadow: 0 1px 0 #e8edf4;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-th-label,
+html.mk-inv-odoo-active body[data-view="Edit"] #lineItemTab tr.mk-inv-header-row .mk-inv-th-label {
+	font-size: 10.5px;
+	font-weight: 750;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: #64748b;
+	visibility: visible !important;
+	opacity: 1 !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines tr.lineItemRow td {
+	padding: 14px 10px !important;
+	vertical-align: middle !important;
+	border: none !important;
+	border-bottom: 1px solid #f1f5f9 !important;
+	background: #fff;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines tr.lineItemRow:last-child td {
+	border-bottom: none !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines tr.lineItemRow:hover td {
+	background: #f7fdf9 !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines tr.lineItemRow td.mk-inv-col-drag {
+	width: 52px;
+	max-width: 52px;
+	padding: 14px 4px !important;
+	text-align: center;
+	vertical-align: middle !important;
+	position: relative;
+	white-space: nowrap;
+	font-size: 0;
+	line-height: 0;
+	color: transparent;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-col-drag .mk-inv-line-del,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-col-drag .mk-inv-del-btn,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-col-drag img,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-col-drag a {
+	font-size: 14px;
+	line-height: 1;
+	color: #94a3b8;
+	vertical-align: middle;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-col-drag .mk-inv-del-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 34px;
+	height: 34px;
+	border-radius: 10px;
+	color: #94a3b8;
+	background: transparent;
+	transition: color 0.15s ease, background 0.15s ease, transform 0.12s ease;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-col-drag .mk-inv-del-btn:hover {
+	color: #ef4444;
+	background: #fef2f2;
+	transform: translateY(-1px);
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-col-drag img {
+	width: 11px;
+	opacity: 0.4;
+	margin-left: 2px;
+	cursor: grab;
+}
+
+/* Unified control chrome */
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-lines-table select.mk-inv-product-native,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-unit-select,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .qty,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines input[name^="qty"] {
+	min-height: 42px !important;
+	border-radius: 12px !important;
+	border: 1px solid #e2e8f0 !important;
+	background: #fbfcfe !important;
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+	font-weight: 600;
+	font-size: 13.5px !important;
+	color: var(--mk-line-ink);
+	transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-lines-table .itemNameDiv .select2-container .select2-choice {
+	min-height: 42px !important;
+	height: 42px !important;
+	line-height: 40px !important;
+	border-radius: 12px !important;
+	border: 1px solid #e2e8f0 !important;
+	background: #fbfcfe !important;
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+	padding-left: 14px !important;
+	font-weight: 600 !important;
+	font-size: 13.5px !important;
+	color: var(--mk-line-ink) !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-lines-table .itemNameDiv .select2-container-active .select2-choice,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-lines-table select.mk-inv-product-native:focus,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-unit-select:focus,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .qty:focus,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines input[name^="qty"]:focus {
+	border-color: var(--mk-line-green) !important;
+	background: #fff !important;
+	box-shadow: 0 0 0 3px var(--mk-line-green-soft) !important;
+	outline: none !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-tax-select {
+	min-height: 42px !important;
+	border-radius: 999px !important;
+	border: 1px solid #bbf7d0 !important;
+	background: linear-gradient(180deg, #f0fdf4 0%, #dcfce7 100%) !important;
+	color: #047857 !important;
+	font-weight: 750 !important;
+	font-size: 13px !important;
+	box-shadow: 0 1px 0 rgba(15, 98, 254, 0.08);
+	padding: 8px 28px 8px 12px !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-money-wrap,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-col-price .mk-inv-money-wrap,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-col-amount .mk-inv-money-wrap {
+	min-height: 42px;
+	height: 42px;
+	border-radius: 12px;
+	border: 1px solid #e2e8f0;
+	background: #fbfcfe;
+	padding: 0 12px 0 12px;
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+	gap: 4px;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-money-wrap:focus-within {
+	border-color: var(--mk-line-green);
+	background: #fff;
+	box-shadow: 0 0 0 3px var(--mk-line-green-soft);
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-money-prefix {
+	font-size: 12px;
+	font-weight: 700;
+	color: #94a3b8;
+	margin-right: 2px;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-money-wrap--total {
+	background: #f1f5f9;
+	border-color: #e2e8f0;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-stock-hint {
+	margin-top: 8px;
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	padding: 3px 9px;
+	border-radius: 999px;
+	background: #f1f5f9;
+	border: 1px solid #e2e8f0;
+	color: #64748b;
+	font-size: 11px;
+	font-weight: 650;
+	line-height: 1.3;
+	letter-spacing: 0.01em;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-stock-hint strong {
+	color: #0f172a;
+	font-weight: 750;
+	font-variant-numeric: tabular-nums;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-stock-hint.mk-inv-stock-warn,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-stock-warn {
+	background: #fef2f2;
+	border-color: #fecaca;
+	color: #b91c1c;
+}
+
+/* Totals summary — receipt card */
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-totals-odoo {
+	padding: 4px 8px 8px !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-totals-odoo #lineItemResult {
+	max-width: 340px;
+	padding: 18px 20px !important;
+	border-radius: 18px;
+	border: 1px solid rgba(15, 98, 254, 0.16) !important;
+	background:
+		radial-gradient(110% 90% at 100% 0%, rgba(15, 98, 254, 0.12) 0%, transparent 52%),
+		linear-gradient(165deg, #ffffff 0%, #f3fbf6 58%, #eaf8f0 100%);
+	box-shadow:
+		0 1px 0 rgba(255, 255, 255, 0.9) inset,
+		0 16px 36px rgba(15, 23, 42, 0.07);
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-totals-odoo #lineItemResult tr.mk-inv-totals-row td {
+	padding: 10px 0 !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-totals-odoo .mk-inv-totals-label {
+	font-size: 13px;
+	font-weight: 600;
+	color: #64748b;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-totals-odoo #lineItemResult tr.mk-inv-totals-row--tax td {
+	border-bottom: 1px solid rgba(148, 163, 184, 0.28) !important;
+	padding-bottom: 14px !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-totals-odoo #lineItemResult tr.mk-inv-totals-row--grand td {
+	padding-top: 14px !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-totals-odoo #lineItemResult tr.mk-inv-totals-row--grand .mk-inv-totals-label {
+	font-size: 15px;
+	font-weight: 800;
+	color: #0f172a;
+	letter-spacing: -0.015em;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-totals-odoo #lineItemResult tr.mk-inv-totals-row--grand .mk-inv-vnd__num,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-totals-odoo #lineItemResult tr.mk-inv-totals-row--grand #grandTotal,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-totals-odoo #lineItemResult tr.mk-inv-totals-row--grand .grandTotal {
+	font-size: 24px !important;
+	letter-spacing: -0.03em;
+	color: #0f62fe !important;
+	font-weight: 800 !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-line-header-actions .mk-inv-add-line-btn,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-qt-line-actions .mk-inv-add-line-btn {
+	border-radius: 999px !important;
+	border: 1px solid #bbf7d0 !important;
+	background: linear-gradient(180deg, #ecfdf5 0%, #d1fae5 100%) !important;
+	color: #047857 !important;
+	font-weight: 750 !important;
+	box-shadow: 0 1px 0 rgba(15, 98, 254, 0.1);
+	padding: 9px 16px !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-line-header-actions .mk-inv-add-line-btn:hover,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-qt-line-actions .mk-inv-add-line-btn:hover {
+	background: #dcfce7 !important;
+	border-color: #86efac !important;
+	color: #166534 !important;
+}
+
+
+/* —— Final layout guards: search must never cover column titles —— */
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-lineitems-odoo {
+	overflow: visible !important;
+}
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-tabs,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-lineitems-odoo > .mk-inv-odoo-tabs,
+body[data-module="SalesOrder"][data-view="Edit"][data-app="SALES"] .mk-inv-odoo-tabs.mk-so-line-tabs--sticky,
+body[data-module="Quotes"][data-view="Edit"][data-app="SALES"] .mk-inv-odoo-tabs {
+	position: sticky !important;
+	top: calc(var(--mk-dash-topbar-h, 56px) + var(--mk-so-sticky-head-h, 0px) + 4px) !important;
+	z-index: 25 !important;
+	background: #ffffff !important;
+	backdrop-filter: none !important;
+	-webkit-backdrop-filter: none !important;
+	padding: 12px 16px !important;
+	margin: 0 0 10px 0 !important;
+	border-bottom: 1px solid #e8edf4 !important;
+	box-shadow: none !important;
+	min-height: 56px;
+	box-sizing: border-box;
+}
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-lines-card {
+	position: relative;
+	z-index: 1;
+	margin-top: 0 !important;
+	clear: both;
+}
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines tr.mk-inv-header-row,
+html.mk-inv-odoo-active body[data-view="Edit"] #lineItemTab tr.mk-inv-header-row {
+	display: table-row !important;
+	visibility: visible !important;
+}
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines tr.mk-inv-header-row td,
+html.mk-inv-odoo-active body[data-view="Edit"] #lineItemTab tr.mk-inv-header-row td {
+	position: relative !important;
+	top: auto !important;
+	z-index: 1;
+	visibility: visible !important;
+	opacity: 1 !important;
+	background: #f7f9fc !important;
+}
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-th-label {
+	visibility: visible !important;
+	opacity: 1 !important;
+	color: #64748b !important;
+}
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-line-header-actions,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-qt-line-actions {
+	flex: 0 1 380px;
+	max-width: min(400px, 48vw);
+	min-width: 200px;
+}
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-quick-search {
+	max-width: 100%;
+}
+
+
+/* —— Align line filters on one horizontal baseline —— */
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines tr.lineItemRow > td,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-lines-table tr.lineItemRow > td {
+	vertical-align: top !important;
+	padding-top: 12px !important;
+	padding-bottom: 12px !important;
+}
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines tr.lineItemRow > td.mk-inv-col-drag {
+	vertical-align: top !important;
+	padding-top: 16px !important;
+	line-height: 0 !important;
+	font-size: 0 !important;
+}
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines tr.lineItemRow > td.mk-inv-col-qty {
+	display: table-cell !important;
+	visibility: visible !important;
+	vertical-align: top !important;
+}
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-col-qty .qty,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-col-qty input[name^="qty"] {
+	display: block;
+	width: 100% !important;
+	min-height: 42px !important;
+	height: 42px !important;
+	margin: 0 !important;
+	box-sizing: border-box;
+}
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-stock-hint {
+	display: inline-flex !important;
+	margin-top: 6px !important;
+	position: relative;
+	z-index: 0;
+}
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-unit-select,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-tax-select,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-lines-table select.mk-inv-product-native {
+	min-height: 42px !important;
+	height: 42px !important;
+	box-sizing: border-box;
+}
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-lines-table .itemNameDiv .select2-container .select2-choice,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-lines-table .itemNameDiv .select2-container {
+	min-height: 42px !important;
+	height: 42px !important;
+}
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-lines-table .itemNameDiv .select2-container .select2-choice {
+	line-height: 40px !important;
+}
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-col-price .mk-inv-money-wrap,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-col-amount .mk-inv-money-wrap,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-money-wrap {
+	min-height: 42px !important;
+	height: 42px !important;
+	box-sizing: border-box;
+	align-items: center !important;
+}
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines tr.lineItemRow > td.mk-inv-col-tax {
+	vertical-align: top !important;
+}
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines tr.lineItemRow > td.mk-inv-col-tax .mk-inv-tax-select {
+	display: none !important;
+}
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines tr.lineItemRow > td.mk-inv-col-tax .mk-inv-discount-select {
+	display: block !important;
+	width: 100%;
+	margin: 0;
+}
+
+/* ===== BA: Đơn giá / Chiết khấu / Thành tiền / Ghi chú (VAT-included) ===== */
+.mk-inv-lineitems-odoo .mk-inv-col-discount,
+.mk-inv-lineitems-odoo .mk-inv-col-tax {
+	text-align: center !important;
+	vertical-align: top !important;
+	min-width: 132px;
+	max-width: 160px;
+}
+
+.mk-inv-lineitems-odoo .mk-inv-discount-wrap {
+	display: flex;
+	align-items: center;
+	justify-content: flex-start;
+	gap: 0;
+	width: 100%;
+	max-width: 152px;
+	min-height: 34px;
+	box-sizing: border-box;
+	position: relative;
+}
+
+/* One combobox: type % + caret for presets */
+.mk-inv-lineitems-odoo .mk-inv-discount-wrap--combo {
+	border: 1px solid #e2e8f0;
+	border-radius: 8px;
+	background: #fff;
+	overflow: hidden;
+	min-height: 34px;
+}
+.mk-inv-lineitems-odoo .mk-inv-discount-wrap--combo:focus-within {
+	border-color: #0b3fb0;
+	box-shadow: 0 0 0 2px rgba(11, 110, 79, 0.12);
+}
+.mk-inv-lineitems-odoo .mk-inv-discount-wrap--combo .mk-inv-discount-custom,
+.mk-inv-lineitems-odoo .mk-inv-discount-wrap--combo .mk-inv-discount-pct {
+	display: block !important;
+	flex: 1 1 auto;
+	width: auto !important;
+	min-width: 48px !important;
+	max-width: none !important;
+	min-height: 32px !important;
+	height: 32px !important;
+	padding: 0 4px 0 8px !important;
+	text-align: right;
+	font-size: 13px !important;
+	font-weight: 700;
+	border: 0 !important;
+	border-radius: 0 !important;
+	background: transparent !important;
+	box-shadow: none !important;
+	cursor: text;
+}
+.mk-inv-lineitems-odoo .mk-inv-discount-wrap--combo .mk-inv-discount-caret {
+	flex: 0 0 28px;
+	width: 28px;
+	height: 32px;
+	border: 0;
+	background: transparent;
+	color: #64748b;
+	cursor: pointer;
+	padding: 0;
+	line-height: 1;
+}
+.mk-inv-lineitems-odoo .mk-inv-discount-wrap--combo .mk-inv-discount-caret:hover {
+	color: #0b3fb0;
+	background: #f1f5f9;
+}
+.mk-inv-lineitems-odoo .mk-inv-discount-wrap--combo .mk-inv-discount-select {
+	position: absolute !important;
+	left: 0;
+	top: 0;
+	width: 100% !important;
+	height: 100% !important;
+	opacity: 0 !important;
+	pointer-events: none;
+	z-index: 0;
+	min-height: 0 !important;
+	height: 100% !important;
+	border: 0 !important;
+	padding: 0 !important;
+}
+.mk-inv-lineitems-odoo .mk-inv-discount-wrap--combo .mk-inv-discount-suffix {
+	display: none !important;
+}
+.mk-inv-lineitems-odoo .mk-inv-discount-modes {
+	display: inline-flex;
+	flex: 0 0 auto;
+	gap: 2px;
+	padding-right: 4px;
+}
+.mk-inv-lineitems-odoo .mk-inv-discount-mode {
+	border: 1px solid #cbd5e1;
+	background: #fff;
+	color: #475569;
+	border-radius: 6px;
+	min-width: 26px;
+	height: 22px;
+	padding: 0 6px;
+	font-size: 12px;
+	font-weight: 700;
+	line-height: 20px;
+	cursor: pointer;
+}
+.mk-inv-lineitems-odoo .mk-inv-discount-mode.is-on {
+	background: #0f766e;
+	border-color: #0f766e;
+	color: #fff;
+}
+
+/* Legacy split (if any) + generic select */
+.mk-inv-lineitems-odoo .mk-inv-discount-wrap--split .mk-inv-discount-select {
+	flex: 1 1 58%;
+	max-width: 78px;
+	min-width: 64px;
+}
+
+.mk-inv-lineitems-odoo .mk-inv-discount-wrap--split .mk-inv-discount-custom,
+.mk-inv-lineitems-odoo .mk-inv-discount-wrap--split .mk-inv-discount-pct {
+	display: block !important;
+	flex: 0 0 42px;
+	width: 42px !important;
+	min-width: 42px !important;
+	max-width: 52px;
+	min-height: 36px !important;
+	height: 36px !important;
+	padding: 0 4px !important;
+	text-align: center;
+	font-size: 13px !important;
+	font-weight: 700;
+	border-radius: 8px !important;
+	border: 1px solid #cbd5e1 !important;
+	background: #f8fafc !important;
+	cursor: text;
+}
+
+.mk-inv-lineitems-odoo .mk-inv-discount-wrap--split .mk-inv-discount-custom:focus {
+	background: #fff !important;
+	border-color: #0b3fb0 !important;
+	box-shadow: 0 0 0 2px rgba(11, 110, 79, 0.15);
+	outline: none;
+}
+
+.mk-inv-lineitems-odoo .mk-inv-discount-wrap--split .mk-inv-discount-suffix {
+	display: inline !important;
+	font-size: 12px;
+	font-weight: 700;
+	color: #64748b;
+	flex: 0 0 auto;
+}
+
+.mk-inv-lineitems-odoo .mk-inv-discount-select {
+	display: block !important;
+	width: 100% !important;
+	min-width: 0;
+	flex: 1 1 auto;
+	min-height: 42px !important;
+	height: 42px !important;
+	padding: 0 8px !important;
+	border-radius: 8px !important;
+	border: 1px solid #e2e8f0 !important;
+	box-sizing: border-box !important;
+	font-size: 13px !important;
+	font-weight: 600;
+	background: #fff !important;
+	cursor: pointer;
+}
+
+.mk-inv-lineitems-odoo.mk-inv-discount--custom .mk-inv-discount-select,
+.mk-inv-lineitems-odoo tr.mk-inv-discount--custom .mk-inv-discount-select {
+	flex: 0 0 42%;
+	max-width: 72px;
+}
+
+.mk-inv-lineitems-odoo .mk-inv-discount-custom,
+.mk-inv-lineitems-odoo .mk-inv-discount-pct {
+	flex: 1 1 auto;
+	width: 56px !important;
+	max-width: 72px;
+	min-height: 42px !important;
+	height: 42px !important;
+	text-align: right !important;
+	padding: 0 8px !important;
+	font-variant-numeric: tabular-nums;
+	border-radius: 8px !important;
+	border: 1px solid #e2e8f0 !important;
+	box-sizing: border-box !important;
+}
+
+.mk-inv-lineitems-odoo .mk-inv-discount-suffix {
+	font-size: 12px;
+	font-weight: 600;
+	color: #64748b;
+	line-height: 42px;
+	flex: 0 0 auto;
+}
+
+.mk-inv-lineitems-odoo .mk-inv-tax-select {
+	display: none !important;
+}
+
+.mk-inv-lineitems-odoo th.mk-inv-col-price,
+.mk-inv-lineitems-odoo td.mk-inv-col-price,
+.mk-inv-lineitems-odoo th.mk-inv-col-amount,
+.mk-inv-lineitems-odoo td.mk-inv-col-amount {
+	text-align: right !important;
+	vertical-align: top !important;
+}
+
+.mk-inv-lineitems-odoo td.mk-inv-col-amount {
+	display: table-cell !important;
+	justify-content: unset !important;
+}
+
+.mk-inv-lineitems-odoo td.mk-inv-col-amount .productTotal,
+.mk-inv-lineitems-odoo td.mk-inv-col-price input.listPrice {
+	text-align: right !important;
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+	min-width: 0;
+	width: 100%;
+	box-sizing: border-box;
+}
+
+.mk-inv-lineitems-odoo .mk-inv-money-wrap {
+	min-width: 0;
+	max-width: 100%;
+}
+
+.mk-inv-lineitems-odoo .mk-inv-money-input {
+	min-width: 0 !important;
+	width: 100% !important;
+	font-variant-numeric: tabular-nums;
+	font-size: 13px !important;
+	letter-spacing: -0.01em;
+}
+
+.mk-inv-totals-odoo .mk-inv-grand-manual-input {
+	width: min(100%, 180px);
+	min-width: 140px;
+	text-align: right;
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+	padding: 6px 10px;
+	border-radius: 8px;
+	border: 1px solid #cbd5e1;
+	box-sizing: border-box;
+}
+
+.mk-inv-lineitems-odoo .mk-inv-col-note {
+	min-width: 160px;
+	max-width: 220px;
+	vertical-align: top !important;
+}
+
+.mk-inv-lineitems-odoo .mk-inv-note-input,
+.mk-inv-lineitems-odoo td.mk-inv-col-note textarea.lineItemCommentBox {
+	display: block !important;
+	visibility: visible !important;
+	width: 100% !important;
+	min-height: 42px !important;
+	height: 42px !important;
+	max-height: 96px;
+	resize: vertical;
+	font-size: 13px !important;
+	line-height: 1.3 !important;
+	padding: 10px 10px !important;
+	border-radius: 8px !important;
+	border: 1px solid #e2e8f0 !important;
+	box-sizing: border-box !important;
+	background: #fff !important;
+}
+
+.mk-inv-totals-odoo .mk-inv-vat-included-hint {
+	margin-top: 4px;
+	font-size: 11px;
+	font-weight: 500;
+	color: #64748b;
+	line-height: 1.3;
+}
+
+/* Keep note textarea visible even if legacy hide rules exist */
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-lines-table tr.lineItemRow td.mk-inv-col-note textarea.lineItemCommentBox,
+.mk-inv-lineitems-odoo tr.lineItemRow td.mk-inv-col-note textarea.lineItemCommentBox {
+	display: block !important;
+	visibility: visible !important;
+}
+
+/* Row-control baseline: all primary inputs align on the same top edge */
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines tr.lineItemRow > td,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-lines-table tr.lineItemRow > td {
+	vertical-align: top !important;
+	padding-top: 12px !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-col-unit .mk-inv-unit-select,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-discount-select,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-discount-custom,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-col-qty .qty,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-col-qty input[name^="qty"] {
+	min-height: 42px !important;
+	height: 42px !important;
+	box-sizing: border-box !important;
+	margin-top: 0 !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines tr.lineItemRow > td.mk-inv-col-tax,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines tr.lineItemRow > td.mk-inv-col-discount {
+	vertical-align: middle !important;
+	padding-top: 12px !important;
+	padding-bottom: 12px !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines tr.lineItemRow > td.mk-inv-col-tax .mk-inv-tax-select {
+	display: none !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-stock-hint {
+	display: inline-flex !important;
+	margin-top: 6px !important;
+	position: relative;
+	z-index: 0;
+}
+
+/* Quote/SO line product name: scroll long labels on hover */
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-lines-table .select2-container .select2-chosen,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-lines-table input.productName,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-quick-search .select2-choice .select2-chosen {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	max-width: 100%;
+}
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-lines-table td:hover .select2-chosen,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-lines-table .select2-container:hover .select2-chosen,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-quick-search .select2-results .select2-result-label {
+	overflow: hidden;
+	text-overflow: clip;
+}
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .select2-drop .select2-result-label {
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .select2-drop .select2-result-label:hover {
+	animation: mk-inv-name-marquee 8s linear infinite;
+	text-overflow: clip;
+}
+@keyframes mk-inv-name-marquee {
+	0%, 15% { transform: translateX(0); }
+	85%, 100% { transform: translateX(min(0px, calc(-100% + 180px))); }
+}
+
+/* —— Stable Đơn giá / Thành tiền money cells (2026-08-12) —— */
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-col-price,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines td.mk-inv-col-price {
+	min-width: 148px !important;
+	width: 148px !important;
+	max-width: 180px;
+}
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-col-amount,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines td.mk-inv-col-amount {
+	min-width: 156px !important;
+	width: 156px !important;
+	max-width: 196px;
+}
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-money-wrap,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-col-price .mk-inv-money-wrap,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-col-amount .mk-inv-money-wrap {
+	display: flex !important;
+	flex-direction: row !important;
+	flex-wrap: nowrap !important;
+	align-items: center !important;
+	justify-content: flex-end !important;
+	gap: 6px !important;
+	width: 100% !important;
+	max-width: 100% !important;
+	min-width: 0 !important;
+	box-sizing: border-box !important;
+	overflow: hidden !important;
+	min-height: 42px !important;
+	height: 42px !important;
+}
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-money-prefix,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-money-prefix {
+	flex: 0 0 auto !important;
+	width: auto !important;
+	margin: 0 !important;
+	line-height: 1 !important;
+	white-space: nowrap !important;
+}
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-col-price .mk-inv-money-wrap .listPrice,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-col-price .mk-inv-money-wrap .mk-inv-money-input,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-col-price .mk-inv-money-wrap input[name^="listPrice"],
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-col-amount .mk-inv-money-wrap .productTotal {
+	flex: 1 1 auto !important;
+	min-width: 0 !important;
+	width: auto !important;
+	max-width: none !important;
+	display: block !important;
+	text-align: right !important;
+	font-variant-numeric: tabular-nums !important;
+	font-feature-settings: "tnum" 1 !important;
+	letter-spacing: 0 !important;
+	padding: 0 !important;
+	margin: 0 !important;
+	box-sizing: border-box !important;
+}
+
+/* —— v7: Chi tiết đơn hàng / báo giá — denser grid, wider product, aligned controls —— */
+html.mk-inv-odoo-active body[data-view="Edit"] #lineItemTab tr.mk-inv-header-row td {
+	padding: 9px 8px 10px !important;
+	vertical-align: bottom !important;
+}
+
+html.mk-inv-odoo-active body[data-view="Edit"] #lineItemTab tr.mk-inv-header-row td.mk-inv-col-drag {
+	width: 44px !important;
+	min-width: 44px !important;
+	max-width: 44px !important;
+	padding-left: 4px !important;
+	padding-right: 4px !important;
+}
+
+html.mk-inv-odoo-active body[data-view="Edit"] #lineItemTab tr.mk-inv-header-row td.mk-inv-col-qty,
+html.mk-inv-odoo-active body[data-view="Edit"] #lineItemTab tr.mk-inv-header-row td.mk-inv-col-unit,
+html.mk-inv-odoo-active body[data-view="Edit"] #lineItemTab tr.mk-inv-header-row td.mk-inv-col-tax,
+html.mk-inv-odoo-active body[data-view="Edit"] #lineItemTab tr.mk-inv-header-row td.mk-inv-col-discount {
+	text-align: center !important;
+}
+
+html.mk-inv-odoo-active body[data-view="Edit"] #lineItemTab tr.mk-inv-header-row td.mk-inv-col-price,
+html.mk-inv-odoo-active body[data-view="Edit"] #lineItemTab tr.mk-inv-header-row td.mk-inv-col-amount,
+html.mk-inv-odoo-active body[data-view="Edit"] #lineItemTab tr.mk-inv-header-row td.mk-inv-col-afterck {
+	text-align: right !important;
+}
+
+html.mk-inv-odoo-active body[data-view="Edit"] #lineItemTab tr.mk-inv-header-row td.mk-inv-col-product,
+html.mk-inv-odoo-active body[data-view="Edit"] #lineItemTab tr.mk-inv-header-row td.mk-inv-col-note {
+	text-align: left !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines tr.lineItemRow > td {
+	padding: 8px 6px !important;
+	vertical-align: top !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines tr.lineItemRow > td.mk-inv-col-qty,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines tr.lineItemRow > td.mk-inv-col-note {
+	vertical-align: top !important;
+	padding-top: 8px !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines tr.lineItemRow td.mk-inv-col-drag {
+	width: 44px !important;
+	min-width: 44px !important;
+	max-width: 44px !important;
+	padding: 10px 2px !important;
+	white-space: nowrap;
+	line-height: 1;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines tr.lineItemRow td.mk-inv-col-drag .mk-inv-line-del,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines tr.lineItemRow td.mk-inv-col-drag > a {
+	display: inline-block;
+	vertical-align: middle;
+	margin: 0 1px;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines tr.lineItemRow td.mk-inv-col-drag .mk-inv-del-btn {
+	width: 28px;
+	height: 28px;
+	border-radius: 8px;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines tr.lineItemRow td.mk-inv-col-drag img {
+	width: 10px;
+	height: auto;
+	opacity: 0.35;
+	margin: 0 0 0 1px;
+	vertical-align: middle;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-col-product {
+	width: 38% !important;
+	min-width: 280px !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-col-product .itemNameDiv .row {
+	margin: 0;
+	display: block;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-col-product .itemNameDiv .col-lg-10,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-col-product .itemNameDiv .col-lg-2 {
+	width: 100%;
+	float: none;
+	padding: 0;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-col-product .itemNameDiv .col-lg-2,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-col-product .itemNameDiv .lineItemPopup {
+	display: none !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-col-product .itemNameDiv .input-group {
+	width: 100%;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-lines-table .mk-inv-col-product .select2-container,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-col-product .select2-container {
+	width: 100% !important;
+	max-width: none !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-col-qty {
+	width: 76px !important;
+	min-width: 72px !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-col-qty .qty,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-col-qty input[name^="qty"] {
+	max-width: none;
+	width: 100% !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-col-tax,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-col-discount,
+.mk-inv-lineitems-odoo .mk-inv-col-discount,
+.mk-inv-lineitems-odoo .mk-inv-col-tax {
+	min-width: 132px !important;
+	max-width: 160px !important;
+	width: 148px !important;
+	vertical-align: middle !important;
+}
+
+.mk-inv-lineitems-odoo .mk-inv-col-afterck {
+	min-width: 120px !important;
+	width: 128px !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-col-afterck .mk-inv-money-wrap--afterck {
+	min-height: 42px !important;
+	height: 42px !important;
+	border-radius: 11px !important;
+	border: 1px solid #e2e8f0 !important;
+	background: #fff !important;
+	padding: 0 10px 0 11px !important;
+	box-shadow: 0 1px 0 rgba(15, 23, 42, 0.02);
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-col-afterck .mk-inv-money-wrap--afterck:focus-within {
+	border-color: #0f62fe !important;
+	box-shadow: 0 0 0 3px rgba(15, 98, 254, 0.11) !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-col-afterck .mk-inv-afterck-input {
+	width: 100% !important;
+	min-height: 40px !important;
+	height: 40px !important;
+	border: 0 !important;
+	border-radius: 0 !important;
+	background: transparent !important;
+	box-shadow: none !important;
+	padding: 0 !important;
+	text-align: right !important;
+	font-size: 13px !important;
+	font-weight: 700 !important;
+	font-variant-numeric: tabular-nums;
+	color: #0f172a;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-col-afterck .mk-inv-afterck-input:focus {
+	outline: none !important;
+	box-shadow: none !important;
+}
+
+.mk-inv-lineitems-odoo .mk-inv-col-note {
+	min-width: 120px !important;
+	max-width: 180px !important;
+}
+
+.mk-inv-lineitems-odoo .mk-inv-discount-wrap--combo {
+	border-radius: 8px !important;
+	min-height: 34px !important;
+	max-width: 100px;
+}
+
+.mk-inv-lineitems-odoo .mk-inv-discount-wrap--combo .mk-inv-discount-custom,
+.mk-inv-lineitems-odoo .mk-inv-discount-wrap--combo .mk-inv-discount-pct {
+	min-height: 32px !important;
+	height: 32px !important;
+}
+
+.mk-inv-lineitems-odoo .mk-inv-discount-wrap--combo .mk-inv-discount-caret {
+	height: 32px;
+}
+
+.mk-inv-lineitems-odoo .mk-inv-discount-wrap--combo .mk-inv-discount-suffix {
+	cursor: pointer;
+	user-select: none;
+}
+
+.mk-inv-lineitems-odoo .mk-inv-discount--amount .mk-inv-discount-suffix {
+	color: #0f766e;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-col-afterck .mk-inv-afterck-input.is-readonly,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-afterck-input[readonly] {
+	background: #f8fafc !important;
+	color: #0f172a;
+	cursor: default;
+	box-shadow: none !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines tr.lineItemRow > td.mk-inv-col-amount .productTotal,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines tr.lineItemRow > td.mk-inv-col-amount .mk-inv-money-wrap {
+	background: #f8fafc;
+	border-color: #e8edf3;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-stock-hint {
+	margin-top: 5px !important;
+	font-size: 10px !important;
+	padding: 1px 7px !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines tr.lineItemRow:hover td {
+	background: rgba(240, 253, 244, 0.45) !important;
+}
+
+/* —— v8: one baseline for every control; headers match cell alignment —— */
+html.mk-inv-odoo-active body[data-view="Edit"] #lineItemTab tr.mk-inv-header-row td,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines tr.mk-inv-header-row td {
+	vertical-align: bottom !important;
+	padding: 8px 6px 8px !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-lines-table {
+	min-width: 0 !important;
+	width: 100% !important;
+	table-layout: fixed !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines tr.lineItemRow > td,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-lines-table tr.lineItemRow > td {
+	vertical-align: top !important;
+	padding: 8px 6px !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-col-product {
+	width: auto !important;
+	min-width: 0 !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-col-qty,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-col-unit,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-col-unit-head,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-col-tax,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-col-discount,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-col-price,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-col-amount,
+.mk-inv-lineitems-odoo .mk-inv-col-afterck,
+.mk-inv-lineitems-odoo .mk-inv-col-note {
+	width: auto !important;
+	min-width: 0 !important;
+	max-width: none !important;
+}
+
+/* Chiết khấu: rộng hơn + cùng chiều cao / căn ngang với Đơn giá / Thành tiền */
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-col-discount,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-col-tax,
+.mk-inv-lineitems-odoo .mk-inv-col-discount {
+	min-width: 140px !important;
+	max-width: 168px !important;
+	width: 152px !important;
+	vertical-align: middle !important;
+}
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-discount-wrap,
+.mk-inv-lineitems-odoo .mk-inv-discount-wrap {
+	max-width: 152px !important;
+	width: 100% !important;
+	height: 42px !important;
+	min-height: 42px !important;
+	max-height: 42px !important;
+	align-items: center !important;
+	box-sizing: border-box !important;
+}
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-discount-wrap--combo,
+.mk-inv-lineitems-odoo .mk-inv-discount-wrap--combo {
+	height: 42px !important;
+	min-height: 42px !important;
+	max-height: 42px !important;
+	box-sizing: border-box !important;
+}
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-discount-wrap--combo .mk-inv-discount-custom,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-discount-wrap--combo .mk-inv-discount-pct,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-discount-wrap--combo .mk-inv-discount-caret,
+.mk-inv-lineitems-odoo .mk-inv-discount-wrap--combo .mk-inv-discount-custom,
+.mk-inv-lineitems-odoo .mk-inv-discount-wrap--combo .mk-inv-discount-pct,
+.mk-inv-lineitems-odoo .mk-inv-discount-wrap--combo .mk-inv-discount-caret {
+	min-height: 40px !important;
+	height: 40px !important;
+	max-height: 40px !important;
+	box-sizing: border-box !important;
+	line-height: 40px !important;
+}
+
+html.mk-inv-odoo-active body[data-view="Edit"] #lineItemTab tr.mk-inv-header-row td.mk-inv-col-afterck .mk-inv-th-label,
+html.mk-inv-odoo-active body[data-view="Edit"] #lineItemTab tr.mk-inv-header-row td.mk-inv-col-price .mk-inv-th-label,
+html.mk-inv-odoo-active body[data-view="Edit"] #lineItemTab tr.mk-inv-header-row td.mk-inv-col-amount .mk-inv-th-label {
+	display: block;
+	text-align: right;
+}
+
+html.mk-inv-odoo-active body[data-view="Edit"] #lineItemTab tr.mk-inv-header-row td.mk-inv-col-note .mk-inv-th-label {
+	display: block;
+	text-align: left;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines tr.lineItemRow td.mk-inv-col-drag {
+	width: auto !important;
+	min-width: 36px !important;
+	max-width: 44px !important;
+	padding: 8px 2px !important;
+}
+
+/* Totals: never editable */
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-grand-manual-input,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo #adjustment,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo input[name="adjustment"] {
+	pointer-events: none !important;
+	background: transparent !important;
+	border: 0 !important;
+	box-shadow: none !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-totals-odoo #grandTotal,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-totals-odoo .grandTotal,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-totals-odoo #preTaxTotal,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-totals-odoo #mk_discount_total_display {
+	pointer-events: none !important;
+	user-select: text;
+}
+
+/* —— v9: single baseline — all line controls share top edge (2026-08-19) —— */
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines tr.lineItemRow > td,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-lines-table tr.lineItemRow > td {
+	vertical-align: top !important;
+	padding: 8px 6px !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines tr.lineItemRow td.mk-inv-col-qty {
+	position: relative;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines tr.lineItemRow input.qty,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines tr.lineItemRow input[name^="qty"],
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines tr.lineItemRow .mk-inv-unit-select,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines tr.lineItemRow .mk-inv-discount-select,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines tr.lineItemRow .itemNameDiv .select2-container .select2-choice,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines tr.lineItemRow select.mk-inv-product-native,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines tr.lineItemRow .mk-inv-money-wrap,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines tr.lineItemRow textarea.lineItemCommentBox,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines tr.lineItemRow textarea.mk-inv-note-input {
+	height: 42px !important;
+	min-height: 42px !important;
+	max-height: 42px !important;
+	box-sizing: border-box !important;
+	margin-top: 0 !important;
+	line-height: 1.25 !important;
+	resize: none !important;
+	overflow: hidden !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines tr.lineItemRow td.mk-inv-col-drag {
+	vertical-align: top !important;
+	padding-top: 14px !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-stock-hint {
+	display: inline-flex !important;
+	align-items: center;
+	margin-top: 0 !important;
+	position: absolute !important;
+	left: 6px;
+	right: 6px;
+	top: 50px;
+	z-index: 1;
+	pointer-events: none;
+	font-size: 10px !important;
+	line-height: 1.2;
+	padding: 1px 7px !important;
+	white-space: nowrap;
+}
+
+/* —— v10: Odoo-like line table — keep money columns, scroll horizontally —— */
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-lineitems-odoo,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-lines-card,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .lineitemTableContainer {
+	width: 100% !important;
+	max-width: 100% !important;
+	min-width: 0 !important;
+	overflow-x: auto !important;
+	overflow-y: visible !important;
+	-webkit-overflow-scrolling: touch;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-lines-table,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo #lineItemTab {
+	table-layout: auto !important;
+	width: max-content !important;
+	min-width: 1120px !important;
+	max-width: none !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines tr.lineItemRow > td,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines tr.mk-inv-header-row > td {
+	vertical-align: top !important;
+	overflow: visible !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines td.mk-inv-col-product {
+	min-width: 240px !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines td.mk-inv-col-qty {
+	min-width: 92px !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines td.mk-inv-col-unit,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines td.mk-inv-col-unit-head {
+	min-width: 110px !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines td.mk-inv-col-price,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines td.mk-inv-col-amount,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines td.mk-inv-col-afterck {
+	min-width: 148px !important;
+	white-space: nowrap !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines td.mk-inv-col-discount,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines td.mk-inv-col-tax {
+	min-width: 108px !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines td.mk-inv-col-note {
+	min-width: 168px !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .mk-inv-money-wrap,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .productTotal,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines .netPrice,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines input.listPrice {
+	white-space: nowrap !important;
+	overflow: visible !important;
+}
+
+/* —— v11: equal row height, reserved stock footer, tabs no longer cover headers —— */
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-lineitems-odoo > .mk-inv-odoo-tabs,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-tabs {
+	position: relative !important;
+	top: auto !important;
+	z-index: 2;
+	margin: 0 !important;
+	padding: 10px 16px !important;
+	min-height: 52px;
+	border-bottom: 1px solid #edf1f6 !important;
+	box-shadow: none !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-tab {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	padding: 8px 2px 10px !important;
+	margin: 0 20px 0 0 !important;
+	border-bottom: 0 !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-tab.is-active::after {
+	content: "";
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: -1px;
+	height: 3px;
+	border-radius: 999px 999px 0 0;
+	background: linear-gradient(90deg, #067a38, #0f62fe 40%, #34d399);
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-lines-card {
+	margin: 0 14px 14px !important;
+	padding: 0 !important;
+	overflow-x: auto !important;
+	overflow-y: auto !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .lineitemTableContainer {
+	padding: 0 !important;
+	margin: 0 !important;
+}
+
+html.mk-inv-odoo-active body[data-view="Edit"] #lineItemTab tr.mk-inv-header-row td,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines tr.mk-inv-header-row td {
+	position: sticky;
+	top: 0;
+	z-index: 3;
+	background: #f8fafc !important;
+	padding: 8px 8px 7px !important;
+	vertical-align: bottom !important;
+	border-bottom: 1px solid #e2e8f0 !important;
+	white-space: nowrap;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines tr.lineItemRow > td,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-lines-table tr.lineItemRow > td {
+	vertical-align: top !important;
+	height: 78px !important;
+	min-height: 78px !important;
+	padding: 8px 6px 22px !important;
+	overflow: visible !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines tr.lineItemRow td.mk-inv-col-drag {
+	padding-top: 15px !important;
+	padding-bottom: 22px !important;
+	vertical-align: top !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-qty-stack {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+	justify-content: flex-start;
+	gap: 4px;
+	min-height: 42px;
+	width: 100%;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-qty-stack .qty,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-qty-stack input[name^="qty"] {
+	width: 100% !important;
+	height: 42px !important;
+	min-height: 42px !important;
+	max-height: 42px !important;
+	margin: 0 !important;
+	text-align: center;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-stock-hint {
+	position: static !important;
+	left: auto !important;
+	right: auto !important;
+	top: auto !important;
+	display: inline-flex !important;
+	align-items: center;
+	justify-content: center;
+	align-self: center;
+	width: auto;
+	max-width: 100%;
+	height: 16px;
+	margin: 0 !important;
+	padding: 0 7px !important;
+	border-radius: 999px;
+	background: #f1f5f9;
+	color: #64748b;
+	font-size: 10px !important;
+	font-weight: 600;
+	line-height: 16px !important;
+	white-space: nowrap;
+	pointer-events: none;
+	z-index: 1;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-stock-hint strong {
+	color: #0f172a;
+	font-weight: 700;
+	margin-left: 2px;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-row--stock-warn .mk-inv-stock-hint,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-stock-hint.mk-inv-stock-warn {
+	background: #fef2f2;
+	color: #b91c1c;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines tr.lineItemRow .itemNameDiv .select2-container .select2-choice,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines tr.lineItemRow select.mk-inv-product-native {
+	height: 42px !important;
+	min-height: 42px !important;
+	max-height: 42px !important;
+	line-height: 40px !important;
+	margin-top: 0 !important;
+}
+
+/* ===== Chiết khấu v6: cùng padding / mép trên với Đơn giá + Thành tiền ===== */
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines tr.lineItemRow > td.mk-inv-col-discount,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-lines-table tr.lineItemRow > td.mk-inv-col-discount {
+	text-align: left !important;
+	vertical-align: top !important;
+	padding: 8px 6px !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines tr.lineItemRow > td.mk-inv-col-price,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines tr.lineItemRow > td.mk-inv-col-amount,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-lines-table tr.lineItemRow > td.mk-inv-col-price,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-odoo-lines-table tr.lineItemRow > td.mk-inv-col-amount {
+	vertical-align: top !important;
+	padding: 8px 6px !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines tr.lineItemRow > td.mk-inv-col-discount .mk-inv-discount-wrap,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines tr.lineItemRow > td.mk-inv-col-discount .mk-inv-discount-wrap--combo {
+	display: flex !important;
+	flex-direction: row !important;
+	flex-wrap: nowrap !important;
+	align-items: center !important;
+	justify-content: flex-end !important;
+	gap: 4px !important;
+	width: 100% !important;
+	max-width: 100% !important;
+	min-width: 0 !important;
+	height: 42px !important;
+	min-height: 42px !important;
+	max-height: 42px !important;
+	margin: 0 !important;
+	padding: 0 12px !important;
+	box-sizing: border-box !important;
+	border: 1px solid #e2e8f0 !important;
+	border-radius: 12px !important;
+	background: #fbfcfe !important;
+	overflow: hidden !important;
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8) !important;
+	position: relative !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines tr.lineItemRow > td.mk-inv-col-discount .mk-inv-discount-wrap--combo:focus-within {
+	border-color: #0f62fe !important;
+	background: #fff !important;
+	box-shadow: 0 0 0 3px rgba(15, 98, 254, 0.11) !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines tr.lineItemRow > td.mk-inv-col-discount .mk-inv-discount-custom,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines tr.lineItemRow > td.mk-inv-col-discount .mk-inv-discount-pct {
+	flex: 1 1 auto !important;
+	width: auto !important;
+	min-width: 0 !important;
+	height: 38px !important;
+	min-height: 38px !important;
+	max-height: 38px !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	border: 0 !important;
+	border-radius: 0 !important;
+	background: transparent !important;
+	box-shadow: none !important;
+	line-height: 38px !important;
+	font-size: 13px !important;
+	font-weight: 700 !important;
+	text-align: right !important;
+	box-sizing: border-box !important;
+}
+
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines tr.lineItemRow > td.mk-inv-col-discount .mk-inv-discount-caret,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-luxury-lines tr.lineItemRow > td.mk-inv-col-discount .mk-inv-discount-suffix {
+	flex: 0 0 22px !important;
+	align-self: center !important;
+	width: 22px !important;
+	height: 38px !important;
+	min-height: 38px !important;
+	max-height: 38px !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	border: 0 !important;
+	line-height: 38px !important;
+	box-sizing: border-box !important;
+	background: transparent !important;
+}
+
+/* Stock ⓘ modal — Quote / SO create */
+.mk-inv-stock-info-btn {
+	display: inline-flex !important;
+	align-items: center;
+	justify-content: center;
+	width: 22px;
+	height: 22px;
+	margin-left: 6px;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: transparent;
+	color: #2563eb;
+	cursor: pointer;
+	vertical-align: middle;
+	flex: 0 0 auto;
+}
+.mk-inv-stock-info-btn:hover {
+	color: #1d4ed8;
+	background: #eff6ff;
+}
+.mk-inv-stock-info-btn.is-disabled,
+.mk-inv-stock-info-btn:disabled {
+	opacity: 0.35;
+	cursor: default;
+	pointer-events: none;
+}
+.mk-inv-stock-info-btn .fa {
+	font-size: 15px;
+	line-height: 1;
+}
+td.mk-inv-col-product {
+	position: relative;
+}
+body.mk-inv-stock-modal-open {
+	overflow: hidden;
+}
+.mk-inv-stock-modal {
+	display: none;
+	position: fixed;
+	inset: 0;
+	z-index: 12050;
+	background: rgba(15, 23, 42, 0.45);
+	align-items: center;
+	justify-content: center;
+	padding: 24px;
+}
+.mk-inv-stock-modal.is-open {
+	display: flex;
+}
+.mk-inv-stock-modal__dialog {
+	width: min(720px, 96vw);
+	max-height: 86vh;
+	overflow: auto;
+	background: #fff;
+	border-radius: 14px;
+	box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+}
+.mk-inv-stock-modal__head {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 16px 18px 12px;
+	border-bottom: 1px solid #e2e8f0;
+}
+.mk-inv-stock-modal__head h3 {
+	margin: 0;
+	font-size: 16px;
+	font-weight: 700;
+	line-height: 1.35;
+	color: #0f172a;
+}
+.mk-inv-stock-modal__close {
+	border: 0;
+	background: transparent;
+	font-size: 22px;
+	line-height: 1;
+	color: #64748b;
+	cursor: pointer;
+	padding: 0 4px;
+}
+.mk-inv-stock-modal__body {
+	padding: 14px 18px 18px;
+}
+.mk-inv-stock-modal__loading {
+	padding: 24px;
+	text-align: center;
+	color: #64748b;
+}
+.mk-inv-stock-table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 13px;
+}
+.mk-inv-stock-table thead th {
+	background: #2563eb;
+	color: #fff;
+	font-weight: 600;
+	padding: 10px 12px;
+	text-align: right;
+}
+.mk-inv-stock-table thead th:first-child {
+	text-align: left;
+	border-radius: 8px 0 0 0;
+}
+.mk-inv-stock-table thead th:last-child {
+	border-radius: 0 8px 0 0;
+}
+.mk-inv-stock-table td {
+	padding: 10px 12px;
+	border-bottom: 1px solid #e2e8f0;
+	text-align: right;
+	color: #0f172a;
+}
+.mk-inv-stock-table td:first-child {
+	text-align: left;
+}
+.mk-inv-stock-table tr.is-total td {
+	font-weight: 700;
+	background: #f8fafc;
+}
+.mk-inv-stock-empty {
+	text-align: center !important;
+	color: #94a3b8;
+}
+.mk-inv-stock-po {
+	margin-top: 14px;
+	padding-top: 12px;
+	border-top: 1px solid #e2e8f0;
+}
+.mk-inv-stock-po__label {
+	font-weight: 600;
+	margin-bottom: 6px;
+	color: #334155;
+}
+.mk-inv-stock-po ul {
+	margin: 0;
+	padding-left: 18px;
+}
+.mk-inv-stock-po a {
+	color: #2563eb;
+}
+
+/* Last-wins: make product SKU search stand out on quote/SO line editor */
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-quick-search .select2-choice {
+	height: 44px !important;
+	min-height: 44px !important;
+	line-height: 42px !important;
+	border: 2px solid #0f62fe !important;
+	border-radius: 12px !important;
+	background: #ecfdf5 !important;
+	box-shadow: 0 0 0 3px rgba(15, 98, 254, 0.16) !important;
+	color: #14532d !important;
+	font-weight: 600 !important;
+}
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-quick-search .select2-container-active .select2-choice,
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-quick-search .select2-choice:hover {
+	border-color: #067a37 !important;
+	background: #dcfce7 !important;
+	box-shadow: 0 0 0 4px rgba(15, 98, 254, 0.2) !important;
+}
+body[data-view="Edit"][data-app="SALES"] .mk-inv-form-odoo .mk-inv-quick-search .select2-default .select2-chosen {
+	color: #166534 !important;
+	font-weight: 600 !important;
+}

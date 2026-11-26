@@ -1,0 +1,1177 @@
+/**
+ * SALES app list — shared Sales Order toolbar, table card, footer pagination.
+ * Scope: body[data-view="List"][data-app="SALES"]
+ */
+
+html.mk-sales-list-guard:not(.mk-sales-list-ready) #listViewContent {
+	visibility: hidden;
+}
+
+html.mk-sales-list-guard.mk-sales-list-ready #listViewContent {
+	visibility: visible;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-so-page,
+body[data-view="List"][data-app="SALES"] .mk-so-list-sales-root,
+body[data-view="List"][data-app="SALES"] .mk-contact-page,
+body[data-view="List"][data-app="SALES"] .mk-org-page,
+body[data-view="List"][data-app="SALES"] .mk-opportunity-page,
+body[data-view="List"][data-app="SALES"] .mk-qt-page,
+body[data-view="List"][data-app="SALES"] .mk-sc-page,
+body[data-view="List"][data-app="SALES"] .mk-ps-page {
+	width: 100% !important;
+	max-width: none !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	box-sizing: border-box !important;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-so-table-card,
+body[data-view="List"][data-app="SALES"] .mk-contact-table-card,
+body[data-view="List"][data-app="SALES"] .mk-org-table-card,
+body[data-view="List"][data-app="SALES"] .mk-opportunity-table-card,
+body[data-view="List"][data-app="SALES"] .mk-qt-table-card,
+body[data-view="List"][data-app="SALES"] .mk-sc-table-card,
+body[data-view="List"][data-app="SALES"] .mk-ps-table-card {
+	background: #ffffff;
+	border: 1px solid #d4c4ad;
+	border-radius: 12px;
+	box-shadow: 0 4px 14px rgba(25, 28, 30, 0.06);
+	overflow: hidden;
+	box-sizing: border-box;
+	width: 100%;
+	max-width: none;
+	min-width: 0;
+}
+
+body[data-view="List"][data-app="SALES"] #listViewContent #listview-actions.listview-actions-container.mk-so-filter-row {
+	background: #eceef0 !important;
+	border: none !important;
+	border-bottom: 1px solid #d4c4ad !important;
+	border-radius: 0 !important;
+	min-height: 72px;
+	margin: 0 !important;
+	padding: 0 !important;
+	width: 100% !important;
+	max-width: none !important;
+	box-sizing: border-box !important;
+	display: flex;
+	flex-direction: column;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-so-filter-row__inner {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: nowrap;
+	gap: 12px 16px;
+	min-height: 72px;
+	padding: 16px;
+	box-sizing: border-box;
+	flex: 1 1 auto;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-so-filter-row__start {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 12px 18px;
+	flex: 1 1 220px;
+	min-width: 0;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-so-toolbar-toggles {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	flex-shrink: 0;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-so-toolbar-count {
+	min-width: 0;
+	flex: 1 1 auto;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-so-mass-actions {
+	display: inline-flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 6px;
+	flex: 0 1 auto;
+	margin-left: 8px;
+	padding-left: 12px;
+	border-left: 1px solid #d4c4ad;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-so-filter-row__right {
+	flex: 0 0 auto;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-left: auto;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-so-page-numbers {
+	display: inline-block;
+	font-size: 14px;
+	font-weight: 500;
+	color: #504533;
+	line-height: 1.4;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-so-page-numbers .pageNumbersText {
+	font-weight: 600;
+	color: #191c1e;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-so-page-numbers .mk-so-total-count {
+	font-weight: 600;
+	color: #191c1e;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-so-page-numbers .totalNumberOfRecords .showTotalCountIcon {
+	color: #40627e;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-so-icon-btn {
+	width: 40px;
+	height: 40px;
+	padding: 0;
+	border: 1px solid #d4c4ad;
+	border-radius: 10px;
+	background: #ffffff;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+	box-sizing: border-box;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-so-toggle-layout.is-active,
+body[data-view="List"][data-app="SALES"] .mk-so-toggle-layout[aria-pressed="true"] {
+	background: #fff8eb !important;
+	border-color: #0B3FB0 !important;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-so-mass-btn {
+	min-width: 40px;
+	height: 40px;
+	padding: 0 10px;
+	border-radius: 10px;
+	border: 1px solid #d4c4ad !important;
+	background: #fff !important;
+}
+
+/* Pagination footer: hidden inside toolbar until MkSalesListShared moves it below #table-content */
+body[data-view="List"][data-app="SALES"] #listview-actions .mk-so-filter-row__footer,
+body[data-view="List"] #listViewContent .mk-so-table-card #listview-actions .mk-so-filter-row__footer,
+body[data-view="List"] #listViewContent .mk-org-table-card #listview-actions .mk-so-filter-row__footer {
+	display: none !important;
+}
+
+body[data-view="List"][data-app="SALES"] #table-content + .mk-so-filter-row__footer,
+body[data-view="List"] #listViewContent .mk-so-table-card #table-content + .mk-so-filter-row__footer,
+body[data-view="List"] #listViewContent .mk-org-table-card #table-content + .mk-so-filter-row__footer,
+body[data-view="List"][data-app="SALES"] .mk-so-table-card > .col-sm-12 > .mk-so-filter-row__footer:last-child,
+body[data-view="List"][data-app="SALES"] .mk-so-table-card > .col-xs-12 > .mk-so-filter-row__footer:last-child {
+	display: flex !important;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	min-height: 52px;
+	padding: 10px 16px;
+	border-top: 1px solid #e2e8f0;
+	background: #f8fafc;
+	box-sizing: border-box;
+	border-radius: 0 0 11px 11px;
+	flex: 0 0 auto;
+	width: 100%;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-so-pagination {
+	display: flex;
+	justify-content: flex-end;
+	align-items: center;
+	margin-left: auto;
+	width: auto;
+	flex: 0 0 auto;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-so-pagination__btns {
+	display: inline-flex;
+	align-items: center;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-so-pagination .mk-so-pager {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 0;
+	margin: 0;
+	border: none;
+	border-radius: 0;
+	background: transparent;
+	box-shadow: none;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-so-pagination .mk-so-page-btn {
+	display: inline-flex !important;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	min-width: 0;
+	height: auto;
+	padding: 6px 12px !important;
+	border-radius: 8px !important;
+	border: 1px solid #e2e8f0 !important;
+	background: #fff !important;
+	color: #334155 !important;
+	margin: 0 !important;
+	font-weight: 600;
+	font-size: 12px;
+	line-height: 1.2;
+	box-shadow: none !important;
+	transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-so-pagination .mk-so-page-btn .fa {
+	display: none !important;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-so-pagination .mk-so-page-btn--nav {
+	min-width: 72px;
+	color: #334155 !important;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-so-pagination .mk-so-page-btn--current {
+	min-width: 0;
+	padding: 0 8px !important;
+	background: transparent !important;
+	border-color: transparent !important;
+	color: #64748b !important;
+	gap: 4px;
+	cursor: pointer;
+	pointer-events: auto;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-so-pagination .mk-so-page-current {
+	display: inline-flex;
+	align-items: baseline;
+	gap: 4px;
+	font-variant-numeric: tabular-nums;
+	font-size: 12px;
+	font-weight: 600;
+	color: #64748b;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-so-pagination .mk-so-page-current__label {
+	display: none !important;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-so-pagination .mk-so-page-current__num,
+body[data-view="List"][data-app="SALES"] .mk-so-pagination .mk-so-page-current__sep,
+body[data-view="List"][data-app="SALES"] .mk-so-pagination .mk-so-page-current__total {
+	font-size: 12px;
+	font-weight: 600;
+	opacity: 1;
+}
+
+/* Placeholder while page count is still loading (must stay empty for Vtiger pageJump) */
+body[data-view="List"][data-app="SALES"] .mk-so-pagination .mk-so-page-current__total:empty::before,
+body[data-view="List"][data-app="SALES"] .mk-so-filter-row__footer .mk-so-pagejump-total:empty::before {
+	content: '…';
+	opacity: 0.75;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-so-pagination .mk-so-page-btn__caret {
+	display: none !important;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-so-pagination .mk-so-page-btn:hover:not(:disabled),
+body[data-view="List"][data-app="SALES"] .mk-so-pagination .mk-so-page-btn:focus:not(:disabled) {
+	background: #f1f5f9 !important;
+	border-color: #cbd5e1 !important;
+	color: #0f172a !important;
+	outline: none;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-so-pagination .mk-so-page-btn--current:hover:not(:disabled),
+body[data-view="List"][data-app="SALES"] .mk-so-pagination .mk-so-page-btn--current:focus:not(:disabled) {
+	background: #f1f5f9 !important;
+	border-color: #cbd5e1 !important;
+	color: #0f172a !important;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-so-pagination .mk-so-page-btn:disabled {
+	opacity: 0.45;
+	cursor: default;
+}
+
+/* Footer count (Leads-style left: Hiển thị 1–N / total) — built by MkSalesListShared */
+body[data-view="List"][data-app="SALES"] .mk-so-filter-row__footer .mk-so-page-numbers--footer {
+	display: inline-flex;
+	align-items: center;
+	flex: 1 1 auto;
+	min-width: 0;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	font-size: 12px;
+	color: #64748b;
+	font-weight: 500;
+	margin-right: auto;
+	line-height: 1.4;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-so-filter-row__footer .mk-so-page-numbers--footer .pageNumbersText,
+body[data-view="List"][data-app="SALES"] .mk-so-filter-row__footer .mk-so-page-numbers--footer .totalNumberOfRecords,
+body[data-view="List"][data-app="SALES"] .mk-so-filter-row__footer .mk-so-page-numbers--footer .mk-so-page-numbers__prefix,
+body[data-view="List"][data-app="SALES"] .mk-so-filter-row__footer .mk-so-page-numbers--footer .mk-so-page-numbers__suffix {
+	font-size: inherit;
+	color: inherit;
+	font-weight: inherit;
+	white-space: nowrap;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-so-filter-row__footer #PageJumpDropDown.mk-so-pagejump-menu,
+body[data-view="List"][data-app="SALES"] .mk-so-filter-row__footer #PageJumpDropDown {
+	min-width: 240px;
+	padding: 12px 14px 14px;
+	border-radius: 12px;
+	border: 1px solid #e2e8f0;
+	box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14);
+}
+
+body[data-view="List"][data-app="SALES"] .mk-so-filter-row__footer #PageJumpDropDown .listview-pagenum {
+	margin-bottom: 10px;
+	font-size: 13px;
+	color: #64748b;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-so-filter-row__footer #PageJumpDropDown .listview-pagejump {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-so-filter-row__footer #PageJumpDropDown .listview-pagejump input {
+	flex: 1 1 auto;
+	min-width: 0;
+	height: 36px;
+	border: 1px solid #e2e8f0;
+	border-radius: 8px;
+	padding: 0 10px;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-so-filter-row__footer #PageJumpDropDown .listview-pagejump .btn {
+	height: 36px;
+	border-radius: 8px;
+	padding: 0 14px;
+	font-weight: 700;
+}
+
+@media (max-width: 640px) {
+	body[data-view="List"][data-app="SALES"] .mk-so-pagination .mk-so-page-btn__label {
+		display: none;
+	}
+	body[data-view="List"][data-app="SALES"] .mk-so-pagination .mk-so-page-btn--nav {
+		min-width: 40px;
+		padding: 0 10px !important;
+	}
+	body[data-view="List"][data-app="SALES"] .mk-so-pagination .mk-so-page-current__label {
+		display: none;
+	}
+}
+
+/* Footer pagination: menu opens upward / floats above overflow containers */
+body[data-view="List"][data-app="SALES"] .mk-so-filter-row__footer,
+body[data-view="List"][data-app="SALES"] .mk-so-filter-row__footer .mk-so-pagination,
+body[data-view="List"][data-app="SALES"] .mk-so-filter-row__footer .mk-so-pagination__btns,
+body[data-view="List"][data-app="SALES"] .mk-so-filter-row__footer .btn-group {
+	overflow: visible !important;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-so-filter-row__footer .btn-group.dropup {
+	position: relative;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-so-filter-row__footer #PageJumpDropDown {
+	z-index: 12050 !important;
+	min-width: 220px;
+	padding: 10px 12px 12px;
+	border-radius: 10px;
+	border: 1px solid #d4c4ad;
+	box-shadow: 0 8px 24px rgba(25, 28, 30, 0.14);
+	background: #fff;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-so-filter-row__footer .btn-group.dropup #PageJumpDropDown {
+	top: auto !important;
+	bottom: 100% !important;
+	margin-bottom: 8px;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-so-filter-row__footer .btn-group.dropup.open #PageJumpDropDown {
+	display: block !important;
+	z-index: 12050 !important;
+}
+
+/* Filter row visibility + table chrome: MkSalesListTable.css (loaded after this file) */
+
+body[data-view="List"][data-app="SALES"] .floatThead-container {
+	display: none !important;
+	visibility: hidden !important;
+	height: 0 !important;
+	overflow: hidden !important;
+	pointer-events: none !important;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-so-table-card > .col-sm-12 {
+	padding-left: 0 !important;
+	padding-right: 0 !important;
+	margin: 0 !important;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-so-page .module-action-bar {
+	display: none !important;
+}
+
+body[data-view="List"][data-app="SALES"] #listViewContent #table-content.table-container {
+	margin-top: 0 !important;
+	border: none !important;
+	border-radius: 0 !important;
+	background: #ffffff !important;
+	width: 100% !important;
+	max-width: 100% !important;
+	min-width: 0 !important;
+	box-sizing: border-box !important;
+	height: auto !important;
+	max-height: calc(100vh - 260px) !important;
+	overflow-x: auto !important;
+	overflow-y: auto !important;
+	-webkit-overflow-scrolling: touch;
+}
+
+/* ---- Table (Sales Order reference) ---- */
+body[data-view="List"][data-app="SALES"] #listViewContent #listview-table {
+	margin-bottom: 0;
+	width: 100%;
+	min-width: 1232px;
+	box-sizing: border-box;
+	border-collapse: collapse;
+	border-spacing: 0;
+	table-layout: fixed;
+	font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+body[data-view="List"][data-app="SALES"] #listViewContent #listview-table thead tr.listViewContentHeader {
+	background: #f7f9fb !important;
+}
+
+body[data-view="List"][data-app="SALES"] #listViewContent #listview-table thead tr.listViewContentHeader th {
+	box-sizing: border-box;
+	height: 48px;
+	padding: 0 10px;
+	vertical-align: middle;
+	border-bottom: 1px solid #d4c4ad;
+	font-family: 'Space Grotesk', system-ui, sans-serif;
+	font-size: 14px;
+	font-weight: 500;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: #40627e !important;
+	white-space: nowrap;
+}
+
+body[data-view="List"][data-app="SALES"] #listViewContent #listview-table thead th a.listViewContentHeaderValues {
+	color: #40627e !important;
+	font-weight: 500;
+}
+
+body[data-view="List"][data-app="SALES"] #listViewContent #listview-table tbody tr.listViewEntries td {
+	box-sizing: border-box;
+	height: 60px;
+	min-height: 56px;
+	padding: 0 12px;
+	vertical-align: middle;
+	border-bottom: 1px solid #e2e8f0;
+	font-size: 14px;
+	color: #191c1e;
+	overflow: hidden;
+}
+
+body[data-view="List"][data-app="SALES"] #listViewContent #listview-table tbody tr.listViewEntries:hover {
+	background: #ecfdf3;
+}
+
+body[data-view="List"][data-app="SALES"] #listViewContent #listview-table tbody td[data-name="subject"] a {
+	font-weight: 600;
+	color: #0057d9;
+}
+
+body[data-view="List"][data-app="SALES"] #listViewContent #listview-table tr.searchRow th {
+	height: auto !important;
+	padding: 8px 10px !important;
+	font-size: 13px;
+	font-weight: 400;
+	text-transform: none;
+	letter-spacing: normal;
+}
+
+/* Win over module *List.css (Quotes/Contacts used overflow:visible — corners looked “cut”) */
+body[data-view="List"][data-app="SALES"] .mk-so-table-card,
+body[data-view="List"][data-app="SALES"] .mk-so-table-card.mk-contact-table-card,
+body[data-view="List"][data-app="SALES"] .mk-so-table-card.mk-org-table-card,
+body[data-view="List"][data-app="SALES"] .mk-so-table-card.mk-opportunity-table-card,
+body[data-view="List"][data-app="SALES"] .mk-so-table-card.mk-qt-table-card,
+body[data-view="List"][data-app="SALES"] .mk-so-table-card.mk-sc-table-card,
+body[data-view="List"][data-app="SALES"] .mk-so-table-card.mk-ps-table-card {
+	overflow: hidden !important;
+	border-radius: 12px !important;
+	border: 1px solid #d4c4ad !important;
+	box-shadow: 0 4px 14px rgba(25, 28, 30, 0.06) !important;
+	background: #ffffff !important;
+}
+
+body[data-view="List"][data-app="SALES"] #table-content + .mk-so-filter-row__footer {
+	border-radius: 0 0 11px 11px !important;
+}
+
+/* Card inner layout: toolbar → table → footer (all SALES lists) */
+body[data-view="List"][data-app="SALES"] .mk-so-table-card > .col-sm-12,
+body[data-view="List"][data-app="SALES"] .mk-so-table-card > .col-xs-12 {
+	display: flex !important;
+	flex-direction: column !important;
+}
+
+body[data-view="List"][data-app="SALES"] #listViewContent #listview-actions.mk-so-filter-row {
+	display: flex !important;
+	flex-direction: column !important;
+	flex: 0 0 auto !important;
+}
+
+/* Do not flatten toolbar (breaks rounded card clip) */
+body[data-view="List"][data-app="SALES"] #listViewContent #listview-actions.mk-so-filter-row,
+body[data-view="List"][data-app="SALES"] #listViewContent #listview-actions.mk-opportunity-filter-row,
+body[data-view="List"][data-app="SALES"] #listViewContent #listview-actions.mk-contact-filter-row,
+body[data-view="List"][data-app="SALES"] #listViewContent #listview-actions.mk-org-filter-row,
+body[data-view="List"][data-app="SALES"] #listViewContent #listview-actions.mk-qt-filter-row,
+body[data-view="List"][data-app="SALES"] #listViewContent #listview-actions.mk-sc-filter-row,
+body[data-view="List"][data-app="SALES"] #listViewContent #listview-actions.mk-ps-filter-row {
+	display: flex !important;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-so-page #listViewContent.listViewPageDiv,
+body[data-view="List"][data-app="SALES"] .mk-so-list-sales-root #listViewContent.listViewPageDiv {
+	background: transparent !important;
+	border: none !important;
+	border-radius: 0 !important;
+	box-shadow: none !important;
+	padding-left: 0 !important;
+	padding-right: 0 !important;
+}
+
+/* Legacy module-only card classes (same shell as Sales Order) */
+body[data-view="List"][data-app="SALES"] .mk-contact-table-card,
+body[data-view="List"][data-app="SALES"] .mk-org-table-card,
+body[data-view="List"][data-app="SALES"] .mk-opportunity-table-card,
+body[data-view="List"][data-app="SALES"] .mk-qt-table-card,
+body[data-view="List"][data-app="SALES"] .mk-sc-table-card,
+body[data-view="List"][data-app="SALES"] .mk-ps-table-card {
+	overflow: hidden !important;
+	border-radius: 12px !important;
+	border: 1px solid #d4c4ad !important;
+	box-shadow: 0 4px 14px rgba(25, 28, 30, 0.06) !important;
+	background: #ffffff !important;
+}
+
+/* MANAGEMENT ProjectTask list — same mk-so shell as SALES lists */
+body[data-module="ProjectTask"][data-view="List"][data-app="MANAGEMENT"] .mk-so-page,
+body[data-module="ProjectTask"][data-view="List"][data-app="MANAGEMENT"] .mk-projecttask-list-mgmt-root {
+	width: 100% !important;
+	max-width: none !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	box-sizing: border-box !important;
+}
+
+body[data-module="ProjectTask"][data-view="List"][data-app="MANAGEMENT"] .mk-so-table-card,
+body[data-module="ProjectTask"][data-view="List"][data-app="MANAGEMENT"] .mk-projecttask-table-card {
+	overflow: hidden !important;
+	border-radius: 12px !important;
+	border: 1px solid #d4c4ad !important;
+	box-shadow: 0 4px 14px rgba(25, 28, 30, 0.06) !important;
+	background: #ffffff !important;
+}
+
+body[data-module="ProjectTask"][data-view="List"][data-app="MANAGEMENT"] .mk-so-table-card > .col-sm-12,
+body[data-module="ProjectTask"][data-view="List"][data-app="MANAGEMENT"] .mk-so-table-card > .col-xs-12,
+body[data-module="ProjectTask"][data-view="List"][data-app="MANAGEMENT"] .mk-projecttask-table-card > .col-sm-12 {
+	display: flex !important;
+	flex-direction: column !important;
+}
+
+body[data-module="ProjectTask"][data-view="List"][data-app="MANAGEMENT"] #listViewContent #listview-actions.mk-so-filter-row {
+	display: flex !important;
+	flex-direction: column !important;
+	flex: 0 0 auto !important;
+}
+
+/* Pagination lives below the table, not in the toolbar block */
+body[data-module="ProjectTask"][data-view="List"][data-app="MANAGEMENT"] #listview-actions .mk-so-filter-row__footer {
+	display: none !important;
+}
+
+body[data-module="ProjectTask"][data-view="List"][data-app="MANAGEMENT"] #table-content + .mk-so-filter-row__footer,
+body[data-module="ProjectTask"][data-view="List"][data-app="MANAGEMENT"] .mk-projecttask-table-card > .col-sm-12 > .mk-so-filter-row__footer:last-child,
+body[data-module="ProjectTask"][data-view="List"][data-app="MANAGEMENT"] .mk-projecttask-table-card > .col-xs-12 > .mk-so-filter-row__footer:last-child,
+body[data-module="ProjectTask"][data-view="List"][data-app="MANAGEMENT"] .mk-projecttask-table-card .mk-so-filter-row__footer {
+	display: flex !important;
+	align-items: center;
+	justify-content: center;
+	min-height: 64px;
+	padding: 12px 16px;
+	border-top: 1px solid #d4c4ad;
+	background: #eceef0;
+	box-sizing: border-box;
+	border-radius: 0 0 11px 11px;
+	flex: 0 0 auto;
+	order: 3;
+	width: 100%;
+}
+
+body[data-module="ProjectTask"][data-view="List"][data-app="MANAGEMENT"] .mk-projecttask-table-card > .col-sm-12 > #listview-actions,
+body[data-module="ProjectTask"][data-view="List"][data-app="MANAGEMENT"] .mk-projecttask-table-card > .col-xs-12 > #listview-actions {
+	order: 1;
+}
+
+body[data-module="ProjectTask"][data-view="List"][data-app="MANAGEMENT"] .mk-projecttask-table-card > .col-sm-12 > #table-content,
+body[data-module="ProjectTask"][data-view="List"][data-app="MANAGEMENT"] .mk-projecttask-table-card > .col-xs-12 > #table-content {
+	order: 2;
+	flex: 1 1 auto;
+	min-height: 0;
+}
+
+body[data-module="ProjectTask"][data-view="List"][data-app="MANAGEMENT"] .mk-projecttask-list-mgmt-root #listViewContent.listViewPageDiv,
+body[data-module="ProjectTask"][data-view="List"][data-app="MANAGEMENT"] .mk-so-page #listViewContent.listViewPageDiv {
+	background: transparent !important;
+	border: none !important;
+	border-radius: 0 !important;
+	box-shadow: none !important;
+	padding-left: 0 !important;
+	padding-right: 0 !important;
+}
+
+body[data-module="ProjectTask"][data-view="List"][data-app="MANAGEMENT"] .mk-so-page-numbers {
+	display: inline-block;
+	font-size: 14px;
+	font-weight: 500;
+	color: #504533;
+	line-height: 1.4;
+}
+
+body[data-module="ProjectTask"][data-view="List"][data-app="MANAGEMENT"] .mk-so-page-numbers .pageNumbersText {
+	font-weight: 600;
+	color: #191c1e;
+}
+
+body[data-module="ProjectTask"][data-view="List"][data-app="MANAGEMENT"] .mk-so-pagination {
+	display: flex;
+	justify-content: center;
+	width: 100%;
+}
+
+body[data-module="ProjectTask"][data-view="List"][data-app="MANAGEMENT"] .mk-so-pagination .mk-so-page-btn {
+	min-width: 40px;
+	height: 40px;
+	border-radius: 10px !important;
+	border: 1px solid #d4c4ad !important;
+	background: #fff !important;
+	color: #191c1e;
+	margin: 0 2px;
+	font-weight: 600;
+}
+
+body[data-module="ProjectTask"][data-view="List"][data-app="MANAGEMENT"] .mk-so-pagination .mk-so-page-btn:hover:not(:disabled),
+body[data-module="ProjectTask"][data-view="List"][data-app="MANAGEMENT"] .mk-so-pagination .mk-so-page-btn:focus:not(:disabled) {
+	background: #0F62FE !important;
+	border-color: #d4c4ad !important;
+	color: #6d4d00 !important;
+}
+
+/* MANAGEMENT Project list — same mk-so shell as SALES lists */
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-so-page,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-project-list-mgmt-root {
+	width: 100% !important;
+	max-width: none !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	box-sizing: border-box !important;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-so-table-card,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-project-table-card {
+	overflow: hidden !important;
+	border-radius: 12px !important;
+	border: 1px solid #d4c4ad !important;
+	box-shadow: 0 4px 14px rgba(25, 28, 30, 0.06) !important;
+	background: #ffffff !important;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-so-table-card > .col-sm-12,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-so-table-card > .col-xs-12,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-project-table-card > .col-sm-12 {
+	display: flex !important;
+	flex-direction: column !important;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listViewContent #listview-actions.mk-so-filter-row {
+	display: flex !important;
+	flex-direction: column !important;
+	flex: 0 0 auto !important;
+}
+
+/* Pagination lives below the table, not in the toolbar block */
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-actions .mk-so-filter-row__footer {
+	display: none !important;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #table-content + .mk-so-filter-row__footer,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-project-table-card > .col-sm-12 > .mk-so-filter-row__footer:last-child,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-project-table-card > .col-xs-12 > .mk-so-filter-row__footer:last-child,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-project-table-card .mk-so-filter-row__footer {
+	display: flex !important;
+	align-items: center;
+	justify-content: center;
+	min-height: 64px;
+	padding: 12px 16px;
+	border-top: 1px solid #d4c4ad;
+	background: #eceef0;
+	box-sizing: border-box;
+	border-radius: 0 0 11px 11px;
+	flex: 0 0 auto;
+	order: 3;
+	width: 100%;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-project-table-card > .col-sm-12 > #listview-actions,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-project-table-card > .col-xs-12 > #listview-actions {
+	order: 1;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-project-table-card > .col-sm-12 > #table-content,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-project-table-card > .col-xs-12 > #table-content {
+	order: 2;
+	flex: 1 1 auto;
+	min-height: 0;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-project-list-mgmt-root #listViewContent.listViewPageDiv,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-so-page #listViewContent.listViewPageDiv {
+	background: transparent !important;
+	border: none !important;
+	border-radius: 0 !important;
+	box-shadow: none !important;
+	padding-left: 0 !important;
+	padding-right: 0 !important;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-so-page-numbers {
+	display: inline-block;
+	font-size: 14px;
+	font-weight: 500;
+	color: #504533;
+	line-height: 1.4;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-so-page-numbers .pageNumbersText {
+	font-weight: 600;
+	color: #191c1e;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-so-page-numbers .mk-so-page-numbers__prefix,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-so-page-numbers .mk-so-page-numbers__suffix {
+	color: #504533;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-so-page-numbers .totalNumberOfRecords,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-so-page-numbers .mk-so-total-count {
+	font-weight: 600;
+	color: #191c1e;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-so-pagination {
+	display: flex;
+	justify-content: center;
+	width: 100%;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-so-pagination .mk-so-page-btn {
+	min-width: 40px;
+	height: 40px;
+	border-radius: 10px !important;
+	border: 1px solid #d4c4ad !important;
+	background: #fff !important;
+	color: #191c1e;
+	margin: 0 2px;
+	font-weight: 600;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-so-pagination .mk-so-page-btn:hover:not(:disabled),
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-so-pagination .mk-so-page-btn:focus:not(:disabled) {
+	background: #0F62FE !important;
+	border-color: #d4c4ad !important;
+	color: #6d4d00 !important;
+}
+
+/* MANAGEMENT lists — Jump To dropup + footer overflow (Project, ProjectTask, Documents) */
+body[data-view="List"][data-app="MANAGEMENT"] .mk-so-filter-row__footer,
+body[data-view="List"][data-app="MANAGEMENT"] .mk-so-filter-row__footer .mk-so-pagination,
+body[data-view="List"][data-app="MANAGEMENT"] .mk-so-filter-row__footer .mk-so-pagination__btns,
+body[data-view="List"][data-app="MANAGEMENT"] .mk-so-filter-row__footer .btn-group {
+	overflow: visible !important;
+}
+
+body[data-view="List"][data-app="MANAGEMENT"] .mk-so-filter-row__footer .btn-group.dropup {
+	position: relative;
+}
+
+body[data-view="List"][data-app="MANAGEMENT"] .mk-so-filter-row__footer #PageJumpDropDown {
+	z-index: 12050 !important;
+	min-width: 220px;
+	padding: 10px 12px 12px;
+	border-radius: 10px;
+	border: 1px solid #d4c4ad;
+	box-shadow: 0 8px 24px rgba(25, 28, 30, 0.14);
+	background: #fff;
+	list-style: none;
+}
+
+body[data-view="List"][data-app="MANAGEMENT"] .mk-so-filter-row__footer #PageJumpDropDown > li {
+	list-style: none;
+	padding: 0;
+	margin: 0;
+}
+
+body[data-view="List"][data-app="MANAGEMENT"] .mk-so-filter-row__footer #PageJumpDropDown .listview-pagenum {
+	text-align: center;
+	white-space: nowrap;
+	padding: 0 0 8px;
+	margin: 0 0 8px;
+	font-size: 13px;
+	color: #504533;
+	border-bottom: 1px solid #eceef0;
+}
+
+body[data-view="List"][data-app="MANAGEMENT"] .mk-so-filter-row__footer #PageJumpDropDown .listview-pagejump {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	padding: 0;
+}
+
+body[data-view="List"][data-app="MANAGEMENT"] .mk-so-filter-row__footer #PageJumpDropDown .listview-pagejump input.listViewPagingInput,
+body[data-view="List"][data-app="MANAGEMENT"] .mk-so-filter-row__footer #PageJumpDropDown .listview-pagejump input {
+	width: 72px;
+	height: 36px;
+	padding: 0 8px;
+	border: 1px solid #d4c4ad;
+	border-radius: 8px;
+	background: #fff;
+	color: #191c1e;
+	text-align: center;
+	box-sizing: border-box;
+}
+
+body[data-view="List"][data-app="MANAGEMENT"] .mk-so-filter-row__footer #PageJumpDropDown .listview-pagejump button.listViewPagingInputSubmit,
+body[data-view="List"][data-app="MANAGEMENT"] .mk-so-filter-row__footer #PageJumpDropDown .listview-pagejump #pageToJumpSubmit {
+	min-width: 48px;
+	height: 36px;
+	padding: 0 12px;
+	border-radius: 8px;
+	border: 1px solid #0F62FE;
+	background: #0F62FE;
+	color: #6d4d00;
+	font-weight: 600;
+	box-shadow: none;
+}
+
+body[data-view="List"][data-app="MANAGEMENT"] .mk-so-filter-row__footer .btn-group.dropup #PageJumpDropDown {
+	top: auto !important;
+	bottom: 100% !important;
+	margin-bottom: 8px;
+	left: 50% !important;
+	transform: translateX(-50%);
+}
+
+body[data-view="List"][data-app="MANAGEMENT"] .mk-so-filter-row__footer .btn-group.dropup.open #PageJumpDropDown {
+	display: block !important;
+	z-index: 12050 !important;
+}
+
+body[data-view="List"][data-app="MANAGEMENT"] .mk-so-filter-row__footer #PageJumpDropDown .listview-pagejump input,
+body[data-view="List"][data-app="MANAGEMENT"] .mk-so-filter-row__footer #PageJumpDropDown .listview-pagejump button {
+	pointer-events: auto;
+}
+
+/* ========== Documents List (MANAGEMENT) — table card + toolbar footer ========== */
+body[data-module="Documents"][data-view="List"][data-app="MANAGEMENT"] .mk-doc-table-card > .col-sm-12,
+body[data-module="Documents"][data-view="List"][data-app="MANAGEMENT"] .mk-doc-table-card > .col-xs-12 {
+	display: flex !important;
+	flex-direction: column !important;
+}
+
+body[data-module="Documents"][data-view="List"][data-app="MANAGEMENT"] #listViewContent #listview-actions.mk-so-filter-row {
+	display: flex !important;
+	flex-direction: column !important;
+	flex: 0 0 auto !important;
+}
+
+body[data-module="Documents"][data-view="List"][data-app="MANAGEMENT"] #listview-actions .mk-so-filter-row__footer {
+	display: none !important;
+}
+
+body[data-module="Documents"][data-view="List"][data-app="MANAGEMENT"] #table-content + .mk-so-filter-row__footer,
+body[data-module="Documents"][data-view="List"][data-app="MANAGEMENT"] .mk-doc-table-card .mk-so-filter-row__footer {
+	display: flex !important;
+	align-items: center;
+	justify-content: center;
+	min-height: 56px;
+	padding: 12px 16px;
+	border-top: 1px solid #d4c4ad;
+	background: #eceef0;
+	box-sizing: border-box;
+	flex: 0 0 auto;
+	order: 3;
+	width: 100%;
+}
+
+body[data-module="Documents"][data-view="List"][data-app="MANAGEMENT"] .mk-doc-table-card > .col-sm-12 > #listview-actions,
+body[data-module="Documents"][data-view="List"][data-app="MANAGEMENT"] .mk-doc-table-card > .col-xs-12 > #listview-actions {
+	order: 1;
+}
+
+body[data-module="Documents"][data-view="List"][data-app="MANAGEMENT"] .mk-doc-table-card > .col-sm-12 > #table-content,
+body[data-module="Documents"][data-view="List"][data-app="MANAGEMENT"] .mk-doc-table-card > .col-xs-12 > #table-content {
+	order: 2;
+	flex: 1 1 auto;
+	min-height: 0;
+}
+
+/* ---- List / grid toggle: shared card layout (SALES + MANAGEMENT Project lists) ---- */
+body[data-view="List"].mk-so-is-view-grid #listViewContent #table-content {
+	max-height: none !important;
+	overflow-x: hidden !important;
+}
+
+body[data-view="List"].mk-so-is-view-grid #listViewContent #listview-table {
+	display: block !important;
+	min-width: 0 !important;
+	width: 100% !important;
+}
+
+body[data-view="List"].mk-so-is-view-grid #listViewContent #listview-table thead,
+body[data-view="List"].mk-so-is-view-grid #listViewContent #listview-table tr.searchRow {
+	display: none !important;
+}
+
+body[data-view="List"].mk-so-is-view-grid #listViewContent #listview-table tbody {
+	display: grid !important;
+	grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+	gap: 14px;
+	padding: 14px;
+	box-sizing: border-box;
+}
+
+body[data-view="List"].mk-so-is-view-grid #listViewContent #listview-table tbody tr.listViewEntries {
+	display: flex !important;
+	flex-direction: column;
+	height: auto !important;
+	border: 1px solid #d4c4ad;
+	border-radius: 12px;
+	background: #fff;
+	box-shadow: 0 2px 8px rgba(25, 28, 30, 0.06);
+	overflow: hidden;
+}
+
+body[data-view="List"].mk-so-is-view-grid #listViewContent #listview-table tbody tr.listViewEntries:hover {
+	background: #ecfdf3;
+}
+
+body[data-view="List"].mk-so-is-view-grid #listViewContent #listview-table tbody tr.listViewEntries td {
+	display: block !important;
+	height: auto !important;
+	min-height: 0 !important;
+	padding: 8px 14px !important;
+	border-bottom: none !important;
+	white-space: normal !important;
+}
+
+body[data-view="List"].mk-so-is-view-grid #listViewContent #listview-table tbody td.listViewRecordActions {
+	order: -1;
+	padding: 10px 12px !important;
+	border-bottom: 1px solid #eceef0 !important;
+	background: #f7f9fb;
+}
+
+body[data-view="List"].mk-so-is-view-grid #listViewContent #listview-table tbody td.listViewEntryValue::before {
+	content: attr(data-name);
+	display: block;
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.03em;
+	text-transform: capitalize;
+	color: #40627e;
+	margin-bottom: 4px;
+}
+
+body[data-view="List"].mk-so-is-view-grid #listViewContent #listview-table tbody td.listViewEntryValue a {
+	word-break: break-word;
+}
+
+/* ---- Inline filter-row search / clear (control column under checkbox rail) ---- */
+body[data-view="List"] #listview-table tr.searchRow th.inline-search-btn .table-actions {
+	display: flex !important;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	min-height: 40px;
+	margin: 0;
+}
+
+body[data-view="List"] #listview-table tr.searchRow th.inline-search-btn [data-trigger="listSearch"],
+body[data-view="List"] #listview-table tr.searchRow th.inline-search-btn [data-trigger="clearListSearch"] {
+	display: inline-flex !important;
+	align-items: center;
+	justify-content: center;
+	width: 40px;
+	height: 40px;
+	min-width: 40px;
+	min-height: 40px;
+	padding: 0 !important;
+	border-radius: 10px !important;
+	font-size: 0 !important;
+	line-height: 1 !important;
+	box-shadow: none !important;
+}
+
+body[data-view="List"] #listview-table tr.searchRow th.inline-search-btn [data-trigger="listSearch"] {
+	background: #2e7d32 !important;
+	border: 1px solid #2e7d32 !important;
+	color: #fff !important;
+}
+
+body[data-view="List"] #listview-table tr.searchRow th.inline-search-btn [data-trigger="listSearch"]:hover,
+body[data-view="List"] #listview-table tr.searchRow th.inline-search-btn [data-trigger="listSearch"]:focus {
+	background: #256628 !important;
+	border-color: #256628 !important;
+	color: #fff !important;
+}
+
+body[data-view="List"] #listview-table tr.searchRow th.inline-search-btn [data-trigger="clearListSearch"] {
+	background: #fff !important;
+	border: 1px solid #d4c4ad !important;
+	color: #5c4a3a !important;
+}
+
+body[data-view="List"] #listview-table tr.searchRow th.inline-search-btn [data-trigger="clearListSearch"]:hover,
+body[data-view="List"] #listview-table tr.searchRow th.inline-search-btn [data-trigger="clearListSearch"]:focus {
+	background: #fff8f0 !important;
+	border-color: #c4a882 !important;
+	color: #3d3028 !important;
+}
+
+body[data-view="List"] #listview-table tr.searchRow th.inline-search-btn [data-trigger="listSearch"] i,
+body[data-view="List"] #listview-table tr.searchRow th.inline-search-btn [data-trigger="clearListSearch"] i {
+	font-size: 14px !important;
+	line-height: 1 !important;
+	margin: 0 !important;
+}
+
+/* Import overlay — above mk shell; undo stuck failsafe hides (backdrop only, no panel) */
+body[data-view="List"][data-app="SALES"] #overlayPageContent.fade:not(.in) {
+	pointer-events: none !important;
+}
+
+body[data-view="List"][data-app="SALES"] #overlayPageContent.fade.in {
+	display: block !important;
+	visibility: visible !important;
+	opacity: 1 !important;
+	pointer-events: auto !important;
+	z-index: 110010 !important;
+	position: fixed !important;
+	top: var(--mk-dash-topbar-h, 64px) !important;
+	left: var(--mk-dash-sidebar-w, 256px) !important;
+	right: 0 !important;
+	bottom: 0 !important;
+	width: auto !important;
+	max-width: none !important;
+	margin-left: 0 !important;
+	overflow: auto !important;
+	background: #fff !important;
+}
+
+body[data-view="List"][data-app="SALES"].modal-open .modal-backdrop.in,
+body[data-view="List"][data-app="SALES"] .modal-backdrop.in,
+body[data-view="List"][data-app="MARKETING"].modal-open:not(.mk-import-page) .modal-backdrop.in,
+body[data-view="List"][data-app="SUPPORT"].modal-open:not(.mk-import-page) .modal-backdrop.in,
+body[data-module="Accounts"][data-view="List"].modal-open:not(.mk-import-page) .modal-backdrop.in,
+body.mk-list-confirm-open .modal-backdrop.in {
+	z-index: 110000 !important;
+	background: rgba(8, 14, 28, 0.55) !important;
+	opacity: 1 !important;
+	backdrop-filter: blur(8px) saturate(1.1);
+	-webkit-backdrop-filter: blur(8px) saturate(1.1);
+}
+
+/* Confirm / bootbox must sit above backdrop so Yes/No stays clickable */
+body[data-view="List"][data-app="SALES"] .bootbox.modal,
+body[data-view="List"][data-app="SALES"] .myModal,
+body[data-view="List"][data-app="SALES"] .mk-so-wh-modal,
+body[data-view="List"][data-app="SALES"] #mkSoConfirmWarehouseModal,
+body[data-view="List"][data-app="MARKETING"] .bootbox.modal,
+body[data-view="List"][data-app="MARKETING"] .myModal,
+body[data-view="List"][data-app="SUPPORT"] .bootbox.modal,
+body[data-view="List"][data-app="SUPPORT"] .myModal,
+body[data-module="Accounts"][data-view="List"] .bootbox.modal,
+body[data-module="Accounts"][data-view="List"] .myModal {
+	z-index: 110020 !important;
+}
+
+body[data-view="List"][data-app="SALES"] .mk-so-wh-modal .modal-dialog,
+body[data-view="List"][data-app="SALES"] #mkSoConfirmWarehouseModal .modal-dialog {
+	pointer-events: auto !important;
+	z-index: 110021 !important;
+}
+
+/* Inline fullscreen backdrop must not cover confirm warehouse modal */
+body[data-module="SalesOrder"][data-view="List"][data-app="SALES"].modal-open .mk-so-inline-detail-backdrop.is-open,
+body[data-module="SalesOrder"][data-view="List"][data-app="SALES"].mk-so-confirm-modal-open .mk-so-inline-detail-backdrop.is-open {
+	z-index: 109990 !important;
+	pointer-events: none !important;
+}
+
+body[data-view="List"][data-app="SALES"] .bootbox.modal .modal-dialog,
+body[data-module="Accounts"][data-view="List"] .bootbox.modal .modal-dialog {
+	pointer-events: auto !important;
+}
+
+/* Stuck empty import overlay must not block list actions */
+body[data-view="List"][data-app="SALES"] #overlayPageContent.fade.in:not(.mk-import-overlay-open) .data:empty {
+	display: none !important;
+}
+body[data-view="List"][data-app="SALES"] #overlayPageContent.fade.in:not(.mk-import-overlay-open):has(.data:empty) {
+	display: none !important;
+	pointer-events: none !important;
+	visibility: hidden !important;
+}
+
+body[data-view="List"][data-app="SALES"] #overlayPageContent.fade.in .data {
+	min-height: 320px;
+	overflow-y: auto;
+}
+
+body[data-view="List"] #listview-table tr.searchRow th.inline-search-btn [data-trigger="listSearch"] .s2-btn-text {
+	display: none !important;
+}

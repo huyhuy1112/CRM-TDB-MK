@@ -1,0 +1,110 @@
+/* Notes follow-up cell + popup (includes minimal .mk-care-* fallback) */
+.mk-notes-fu-modal.mk-care-modal,
+.mk-care-modal.mk-notes-fu-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 200000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(15, 23, 42, 0.46);
+}
+
+.mk-notes-fu-dialog.mk-care-dialog {
+  width: min(520px, 100%);
+  padding: 18px 18px 16px;
+  border-radius: 22px;
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+.mk-notes-fu-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  width: 100%;
+  max-width: 240px;
+  margin: 0;
+  padding: 4px 6px;
+  border: 1px dashed transparent;
+  border-radius: 10px;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+}
+
+.mk-notes-fu-cell:hover {
+  border-color: #93c5fd;
+  background: #f8fafc;
+}
+
+.mk-notes-fu__text {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 13px;
+  line-height: 1.35;
+  color: #334155;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.mk-notes-fu__text--empty {
+  color: #94a3b8;
+  font-style: italic;
+}
+
+.mk-notes-fu__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #0f766e;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+}
+
+.mk-notes-fu__badge.is-soon {
+  color: #b45309;
+  background: #fffbeb;
+  border-color: #fcd34d;
+}
+
+.mk-notes-fu__badge.is-overdue {
+  color: #b91c1c;
+  background: #fef2f2;
+  border-color: #fecaca;
+}
+
+.mk-notes-fu-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.mk-notes-fu-dialog .mk-care-msg.is-ok {
+  color: #047857;
+}
+
+.mk-notes-fu-dialog .mk-care-msg.is-err {
+  color: #b91c1c;
+}
+
+.mk-care-msg.is-ok {
+  color: #047857;
+}
+
+.mk-care-msg.is-err {
+  color: #b91c1c;
+}

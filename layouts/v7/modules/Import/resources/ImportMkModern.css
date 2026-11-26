@@ -1,0 +1,1368 @@
+/**
+ * Import wizard — modern CRM (aligned with Leads / Contacts list)
+ */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+	--mk-imp-navy: #0f172a;
+	--mk-imp-navy-mid: #1e293b;
+	--mk-imp-navy-soft: #334155;
+	--mk-imp-gold: #2563eb;
+	--mk-imp-gold-light: #dbeafe;
+	--mk-imp-gold-deep: #1d4ed8;
+	--mk-imp-ink: #0f172a;
+	--mk-imp-ink-soft: #334155;
+	--mk-imp-muted: #64748b;
+	--mk-imp-line: rgba(148, 163, 184, 0.35);
+	--mk-imp-glass: rgba(255, 255, 255, 0.92);
+	--mk-imp-glass-strong: rgba(255, 255, 255, 0.98);
+	--mk-imp-shadow: 0 20px 48px rgba(15, 23, 42, 0.12);
+	--mk-imp-radius: 16px;
+	--mk-imp-modal-w: min(96vw, 920px);
+	--mk-imp-modal-max-h: calc(100vh - var(--mk-dash-topbar-h, 64px) - 32px);
+	--mk-imp-font-base: 14px;
+	--mk-imp-font-sm: 13px;
+	--mk-imp-font-lg: 15px;
+}
+
+/* ---- Ambient background (photo + navy glass) ---- */
+body.mk-import-page[data-view="List"].modal-open .modal-backdrop.in {
+	background: rgba(8, 14, 28, 0.62) !important;
+	backdrop-filter: blur(14px) saturate(1.15);
+	-webkit-backdrop-filter: blur(14px) saturate(1.15);
+}
+
+body[data-view="Import"] #page,
+body[data-view="List"] #overlayPageContent.fade.in:has(.data .mk-import-modern),
+body[data-view="List"][data-app="SALES"] #overlayPageContent.fade.in:has(.data .mk-import-modern),
+body[data-view="List"] #overlayPageContent.fade.in.mk-import-overlay-open:has(.data .mk-import-modern),
+body[data-view="List"][data-app="SALES"] #overlayPageContent.fade.in.mk-import-overlay-open:has(.data .mk-import-modern) {
+	background:
+		linear-gradient(135deg, rgba(12, 20, 38, 0.82) 0%, rgba(21, 34, 56, 0.68) 42%, rgba(30, 51, 82, 0.74) 100%),
+		url('import-header-bg.jpg') center center / cover no-repeat fixed !important;
+}
+
+body[data-view="Import"] .contents,
+body[data-view="Import"] .mainContainer {
+	background: transparent !important;
+}
+
+body[data-view="Import"] .mk-import-modern.fc-overlay-modal,
+body[data-view="Import"] .mk-import-modern.modal-content {
+	max-width: var(--mk-imp-modal-w);
+	width: 100%;
+	min-height: 0;
+	max-height: var(--mk-imp-modal-max-h);
+	height: auto;
+	margin: 16px auto 24px;
+	border-radius: calc(var(--mk-imp-radius) + 6px);
+	overflow: hidden;
+	box-shadow:
+		0 32px 80px rgba(0, 0, 0, 0.35),
+		0 0 0 1px rgba(255, 255, 255, 0.12),
+		inset 0 1px 0 rgba(255, 255, 255, 0.55);
+	background: rgba(255, 255, 255, 0.97);
+	backdrop-filter: blur(24px) saturate(1.2);
+	-webkit-backdrop-filter: blur(24px) saturate(1.2);
+	display: flex;
+	flex-direction: column;
+}
+
+body[data-view="Import"] .module-action-content,
+body[data-view="Import"] .moduleTitle {
+	display: none;
+}
+
+/* ---- Overlay shell ---- */
+body[data-view="List"] #overlayPageContent.fade:not(.in) {
+	pointer-events: none !important;
+}
+
+body[data-view="List"] #overlayPageContent.fade.in {
+	display: block !important;
+	visibility: visible !important;
+	opacity: 1 !important;
+	pointer-events: auto !important;
+	z-index: 110010 !important;
+	position: fixed !important;
+	top: var(--mk-dash-topbar-h, 64px) !important;
+	left: var(--mk-dash-sidebar-w, 256px) !important;
+	right: 0 !important;
+	bottom: 0 !important;
+	width: auto !important;
+	max-width: none !important;
+	margin-left: 0 !important;
+	overflow: auto !important;
+	padding: 20px 24px 32px;
+}
+
+body.mk-import-page[data-view="List"].modal-open .modal-backdrop.in {
+	z-index: 110000 !important;
+}
+
+body[data-view="List"] #overlayPageContent.fade.in .data {
+	min-height: 320px;
+	overflow: visible !important;
+}
+
+body[data-view="List"] #overlayPageContent.fade.in:has(.mk-import-modern),
+body[data-view="List"] #overlayPageContent.fade.in.mk-import-overlay-open,
+body[data-view="List"][data-app="SALES"] #overlayPageContent.fade.in.mk-import-overlay-open {
+	overflow: hidden !important;
+	display: flex !important;
+	flex-direction: column !important;
+	align-items: center !important;
+	justify-content: flex-start !important;
+	float: none !important;
+	margin-left: 0 !important;
+	padding: 16px 24px 20px !important;
+	overflow-x: hidden !important;
+	overflow-y: auto !important;
+	box-sizing: border-box !important;
+}
+
+body[data-view="List"] #overlayPageContent.fade.in.mk-import-overlay-open > .modal-dialog,
+body[data-view="List"] #overlayPageContent.fade.in:has(.mk-import-modern) > .modal-dialog {
+	display: none !important;
+	width: 0 !important;
+	height: 0 !important;
+	overflow: hidden !important;
+	padding: 0 !important;
+	margin: 0 !important;
+}
+
+body[data-view="List"] #overlayPageContent.fade.in.mk-import-overlay-open > .data,
+body[data-view="List"] #overlayPageContent.fade.in:has(.mk-import-modern) > .data {
+	width: 100% !important;
+	max-width: 100% !important;
+	float: none !important;
+	display: flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	min-height: 0 !important;
+	flex: 1 1 auto !important;
+	padding: 0 !important;
+	margin: 0 !important;
+	overflow: visible !important;
+	box-sizing: border-box !important;
+}
+
+body[data-view="List"] #overlayPageContent.fade.in .mk-import-modern.fc-overlay-modal {
+	max-width: var(--mk-imp-modal-w);
+	width: 100%;
+	min-height: 0;
+	max-height: var(--mk-imp-modal-max-h);
+	height: auto;
+	margin: 0 auto !important;
+	position: relative !important;
+	top: auto !important;
+	bottom: auto !important;
+	left: auto !important;
+	right: auto !important;
+	float: none !important;
+	border-radius: calc(var(--mk-imp-radius) + 6px);
+	overflow: hidden;
+	box-shadow:
+		0 32px 80px rgba(0, 0, 0, 0.35),
+		0 0 0 1px rgba(255, 255, 255, 0.12),
+		inset 0 1px 0 rgba(255, 255, 255, 0.55);
+	background: rgba(255, 255, 255, 0.97);
+	backdrop-filter: blur(24px) saturate(1.2);
+	-webkit-backdrop-filter: blur(24px) saturate(1.2);
+	display: flex;
+	flex-direction: column;
+}
+
+/* ---- Root modal ---- */
+.mk-import-modern.fc-overlay-modal,
+.mk-import-modern .modal-content {
+	font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+	font-size: var(--mk-imp-font-base);
+	color: var(--mk-imp-ink);
+	background: transparent;
+	border: none;
+	border-radius: 0;
+	box-shadow: none;
+	display: flex;
+	flex-direction: column;
+	min-height: 0;
+	flex: 1 1 auto;
+	max-height: var(--mk-imp-modal-max-h);
+}
+
+.mk-import-modern .importview-content {
+	flex: 1 1 auto;
+	min-height: 0;
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+}
+
+.mk-import-modern .importview-content form {
+	flex: 1 1 auto;
+	min-height: 0;
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+}
+
+/* ---- Header (photo + glass overlay) ---- */
+.mk-import-modern .overlayHeader {
+	background:
+		linear-gradient(135deg, rgba(21, 34, 56, 0.88) 0%, rgba(30, 51, 82, 0.78) 45%, rgba(42, 69, 104, 0.72) 100%),
+		url('import-header-bg.jpg') center center / cover no-repeat;
+	border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+	padding: 0;
+	position: relative;
+	overflow: hidden;
+	flex-shrink: 0;
+}
+
+.mk-import-modern .overlayHeader::before {
+	content: '';
+	position: absolute;
+	inset: 0;
+	background:
+		radial-gradient(circle at 85% 20%, rgba(212, 175, 55, 0.22) 0%, transparent 45%),
+		radial-gradient(circle at 10% 100%, rgba(255, 255, 255, 0.08) 0%, transparent 40%);
+	pointer-events: none;
+}
+
+.mk-import-modern .overlayHeader .modal-header {
+	padding: 20px 24px 18px;
+	border: none;
+	margin: 0;
+	position: relative;
+	z-index: 1;
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	width: 100%;
+	box-sizing: border-box;
+}
+
+.mk-import-modern .overlayHeader .modal-header > .clearfix {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	width: 100%;
+	flex: 1 1 auto;
+	min-width: 0;
+	float: none !important;
+}
+
+.mk-import-modern .overlayHeader .modal-header > .clearfix::before,
+.mk-import-modern .overlayHeader .modal-header > .clearfix::after {
+	display: none !important;
+	content: none !important;
+}
+
+.mk-import-modern .overlayHeader .modal-header .pull-left,
+.mk-import-modern .overlayHeader .modal-header h4.pull-left {
+	float: none !important;
+	flex: 1 1 auto;
+	min-width: 0;
+	order: 1;
+	margin: 0 !important;
+	padding: 0 !important;
+}
+
+.mk-import-modern .overlayHeader .modal-header .pull-right {
+	float: none !important;
+	flex: 0 0 auto;
+	order: 2;
+	margin: 0 0 0 16px !important;
+	padding: 0 !important;
+	position: static !important;
+	top: auto !important;
+	right: auto !important;
+}
+
+.mk-import-modern .overlayHeader .modal-header::before {
+	content: '\f093';
+	font-family: FontAwesome;
+	font-size: 18px;
+	color: var(--mk-imp-gold-light);
+	width: 42px;
+	height: 42px;
+	border-radius: 12px;
+	background: rgba(255, 255, 255, 0.1);
+	border: 1px solid rgba(212, 175, 55, 0.35);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+}
+
+.mk-import-modern .overlayHeader .modal-header h4,
+.mk-import-modern .overlayHeader .modal-title {
+	font-family: 'Cormorant Garamond', 'Space Grotesk', Georgia, serif;
+	font-size: 28px;
+	font-weight: 600;
+	color: #fff !important;
+	letter-spacing: 0.01em;
+	margin: 0;
+	text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+	line-height: 1.2;
+}
+
+.mk-import-modern .overlayHeader .close,
+.mk-import-modern .overlayHeader [data-dismiss="modal"] {
+	color: #fff !important;
+	opacity: 1 !important;
+	text-shadow: none;
+	font-size: 18px;
+	font-weight: 400;
+	z-index: 2;
+	float: none !important;
+	position: static !important;
+	top: auto !important;
+	right: auto !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	width: 42px;
+	height: 42px;
+	min-width: 42px;
+	min-height: 42px;
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	border-radius: 12px;
+	background: rgba(255, 255, 255, 0.1);
+	border: 1px solid rgba(255, 255, 255, 0.22);
+	line-height: 1 !important;
+	box-sizing: border-box;
+}
+
+.mk-import-modern .overlayHeader .close .fa {
+	line-height: 1;
+	vertical-align: middle;
+}
+
+.mk-import-modern .overlayHeader .close:hover {
+	color: var(--mk-imp-gold-light) !important;
+}
+
+/* ---- Body (single scroll zone) ---- */
+.mk-import-modern .importview-content .modal-body,
+.mk-import-modern > .modal-body,
+.mk-import-modern #importContainer {
+	padding: 24px 32px 28px;
+	background:
+		linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, rgba(248, 250, 252, 0.85) 100%);
+	flex: 1 1 auto;
+	min-height: 0;
+	max-height: none !important;
+	overflow-x: hidden;
+	overflow-y: auto;
+	-webkit-overflow-scrolling: touch;
+}
+
+/* ---- Step breadcrumb (reset vtiger triangle crumbs) ---- */
+.mk-import-modern #navigation_links.breadcrumb,
+.mk-import-modern .breadcrumb {
+	background: transparent !important;
+	border: none !important;
+	margin: 0 0 22px;
+	padding: 0 !important;
+	height: auto !important;
+}
+
+.mk-import-modern #navigation_links .crumbs {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	list-style: none;
+	margin: 0 !important;
+	padding: 0 !important;
+	height: auto !important;
+	width: 100% !important;
+	position: static !important;
+}
+
+.mk-import-modern #navigation_links .crumbs li.step,
+.mk-import-modern #navigation_links .crumbs li {
+	flex: 1 1 0;
+	min-width: 140px;
+	height: auto !important;
+	width: auto !important;
+	border: none !important;
+	border-top: none !important;
+	border-bottom: none !important;
+	border-left: none !important;
+	background: var(--mk-imp-glass) !important;
+	border-radius: 14px !important;
+	padding: 0;
+	margin: 0;
+	box-shadow: 0 4px 16px rgba(21, 34, 56, 0.06);
+	backdrop-filter: blur(8px);
+	position: relative;
+	cursor: default;
+	display: block;
+}
+
+.mk-import-modern #navigation_links .crumbs li.step::after,
+.mk-import-modern #navigation_links .crumbs li::after {
+	display: none !important;
+	content: none !important;
+	border: none !important;
+}
+
+.mk-import-modern #navigation_links .crumbs li.step a,
+.mk-import-modern #navigation_links .crumbs li a {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 12px 14px;
+	text-decoration: none !important;
+	color: var(--mk-imp-ink-soft) !important;
+	font-size: var(--mk-imp-font-sm);
+	font-weight: 600;
+	margin-top: 0 !important;
+}
+
+.mk-import-modern #navigation_links .crumbs li.step .stepText,
+.mk-import-modern #navigation_links .crumbs li .stepText {
+	color: var(--mk-imp-ink-soft) !important;
+	width: auto;
+	display: inline;
+	overflow: visible;
+	text-overflow: unset;
+	white-space: normal;
+	vertical-align: middle;
+}
+
+.mk-import-modern #navigation_links .crumbs li.step .stepNum,
+.mk-import-modern #navigation_links .crumbs li .stepNum {
+	width: 28px;
+	height: 28px;
+	border-radius: 999px;
+	background: rgba(21, 34, 56, 0.08);
+	color: var(--mk-imp-ink) !important;
+	font-size: 12px;
+	font-weight: 700;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	padding: 0;
+	margin: 0 !important;
+	overflow: visible;
+	vertical-align: middle;
+}
+
+.mk-import-modern #navigation_links .crumbs li.step.active,
+.mk-import-modern #navigation_links .crumbs li.active {
+	border: 1px solid rgba(212, 175, 55, 0.55) !important;
+	background: linear-gradient(135deg, var(--mk-imp-navy) 0%, var(--mk-imp-navy-soft) 100%) !important;
+	box-shadow: 0 8px 24px rgba(21, 34, 56, 0.28);
+}
+
+.mk-import-modern #navigation_links .crumbs li.step.active a,
+.mk-import-modern #navigation_links .crumbs li.active a,
+.mk-import-modern #navigation_links .crumbs li.step.active .stepText,
+.mk-import-modern #navigation_links .crumbs li.active .stepText,
+.mk-import-modern #navigation_links .crumbs li.step.active .stepNum,
+.mk-import-modern #navigation_links .crumbs li.active .stepNum {
+	color: #fff !important;
+}
+
+.mk-import-modern #navigation_links .crumbs li.step.completed,
+.mk-import-modern #navigation_links .crumbs li.completed {
+	border: 1px solid rgba(212, 175, 55, 0.45) !important;
+	background: linear-gradient(135deg, #fffbf0 0%, #fff 100%) !important;
+}
+
+.mk-import-modern #navigation_links .crumbs li.step.completed a,
+.mk-import-modern #navigation_links .crumbs li.completed a,
+.mk-import-modern #navigation_links .crumbs li.step.completed .stepText,
+.mk-import-modern #navigation_links .crumbs li.completed .stepText {
+	color: var(--mk-imp-gold-deep) !important;
+}
+
+.mk-import-modern #navigation_links .crumbs li.step.completed .stepNum,
+.mk-import-modern #navigation_links .crumbs li.completed .stepNum {
+	background: var(--mk-imp-gold-light);
+	color: var(--mk-imp-gold-deep) !important;
+}
+
+/* ---- Main panel ---- */
+.mk-import-modern .importBlockContainer,
+.mk-import-modern .mk-import-panel {
+	background: var(--mk-imp-glass-strong);
+	border: 1px solid rgba(255, 255, 255, 0.95);
+	border-radius: var(--mk-imp-radius);
+	padding: 28px 32px 24px;
+	margin-bottom: 0;
+	box-shadow: 0 12px 40px rgba(21, 34, 56, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+	backdrop-filter: blur(12px);
+}
+
+.mk-import-modern .mk-import-panel__head {
+	margin-bottom: 18px;
+	padding-bottom: 14px;
+	border-bottom: 1px solid var(--mk-imp-line);
+}
+
+.mk-import-modern .mk-import-panel__title {
+	font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+	font-size: 20px;
+	font-weight: 700;
+	color: var(--mk-imp-ink) !important;
+	margin: 0 0 6px;
+	letter-spacing: -0.02em;
+}
+
+.mk-import-modern .mk-import-panel__sub {
+	font-size: var(--mk-imp-font-base);
+	font-weight: 500;
+	color: var(--mk-imp-muted) !important;
+	margin: 0;
+	line-height: 1.55;
+}
+
+/* ---- Form rows: liquid cards ---- */
+.mk-import-modern #uploadFileContainer > table,
+.mk-import-modern #importStep2Conatiner > table,
+.mk-import-modern .importBlockContainer > table.table-borderless {
+	width: 100%;
+	border: none;
+	margin: 0;
+}
+
+.mk-import-modern #uploadFileContainer > table > tbody,
+.mk-import-modern #importStep2Conatiner > table > tbody {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.mk-import-modern #uploadFileContainer tr,
+.mk-import-modern #importStep2Conatiner > table > tbody > tr:not(.mk-import-dup-row) {
+	display: grid;
+	grid-template-columns: minmax(180px, 240px) 1fr;
+	gap: 16px 28px;
+	align-items: center;
+	border: 1px solid rgba(255, 255, 255, 0.85);
+	background: linear-gradient(135deg, rgba(255, 255, 255, 0.88) 0%, rgba(248, 250, 252, 0.75) 100%);
+	border-radius: 14px;
+	padding: 16px 18px;
+	margin: 0;
+	box-shadow: 0 4px 18px rgba(21, 34, 56, 0.05);
+	position: relative;
+	overflow: hidden;
+}
+
+.mk-import-modern #uploadFileContainer tr::before,
+.mk-import-modern #importStep2Conatiner > table > tbody > tr:not(.mk-import-dup-row)::before {
+	content: '';
+	position: absolute;
+	left: 0;
+	top: 0;
+	bottom: 0;
+	width: 4px;
+	background: linear-gradient(180deg, var(--mk-imp-gold) 0%, var(--mk-imp-gold-deep) 100%);
+	border-radius: 14px 0 0 14px;
+	opacity: 0.85;
+}
+
+.mk-import-modern #uploadFileContainer tr td:first-child,
+.mk-import-modern #importStep2Conatiner > table > tbody > tr > td:first-child {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	font-family: 'Space Grotesk', Inter, sans-serif;
+	font-size: var(--mk-imp-font-base);
+	font-weight: 600;
+	line-height: 1.35;
+	color: var(--mk-imp-ink) !important;
+	padding: 0;
+	vertical-align: middle;
+	letter-spacing: 0.01em;
+	text-transform: none;
+	min-height: 44px;
+}
+
+.mk-import-modern .mk-import-row-icon {
+	width: 36px;
+	height: 36px;
+	border-radius: 10px;
+	background: linear-gradient(135deg, rgba(21, 34, 56, 0.08) 0%, rgba(212, 175, 55, 0.12) 100%);
+	border: 1px solid var(--mk-imp-line);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	color: var(--mk-imp-gold-deep);
+	font-size: 14px;
+	line-height: 1;
+}
+
+.mk-import-modern .mk-import-row-icon .fa {
+	line-height: 1;
+	vertical-align: middle;
+}
+
+.mk-import-modern #uploadFileContainer tr td:last-child,
+.mk-import-modern #importStep2Conatiner > table > tbody > tr > td:last-child {
+	padding: 0;
+	color: var(--mk-imp-ink-soft) !important;
+}
+
+/* ---- Upload dropzone ---- */
+.mk-import-modern #file_type_container td:last-child {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.mk-import-modern .fileUploadBtn {
+	display: inline-flex !important;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+	width: 100%;
+	max-width: 340px;
+	min-height: 48px;
+	background: linear-gradient(135deg, var(--mk-imp-navy) 0%, var(--mk-imp-navy-soft) 100%) !important;
+	border: 1px solid rgba(212, 175, 55, 0.35) !important;
+	border-radius: 14px !important;
+	padding: 12px 20px !important;
+	font-family: 'Space Grotesk', Inter, sans-serif !important;
+	font-size: 14px !important;
+	font-weight: 700 !important;
+	color: #fff !important;
+	box-shadow: 0 8px 22px rgba(21, 34, 56, 0.25);
+	transition: transform 0.15s ease, box-shadow 0.15s ease;
+	cursor: pointer;
+}
+
+.mk-import-modern .fileUploadBtn:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 12px 28px rgba(21, 34, 56, 0.32);
+}
+
+.mk-import-modern .fileUploadBtn .fa {
+	color: var(--mk-imp-gold-light);
+	font-size: 16px;
+}
+
+.mk-import-modern #importFileDetails {
+	margin-top: 0;
+	font-size: var(--mk-imp-font-sm);
+	font-weight: 600;
+	color: var(--mk-imp-ink-soft) !important;
+	background: rgba(255, 255, 255, 0.9);
+	border: 1.5px dashed rgba(212, 175, 55, 0.45);
+	border-radius: 12px;
+	padding: 12px 14px;
+	min-height: 44px;
+	display: flex;
+	align-items: center;
+}
+
+.mk-import-modern #importFileDetails:empty::before {
+	content: 'Chưa chọn file — CSV hoặc Excel (.xlsx, .xls)';
+	color: var(--mk-imp-muted);
+	font-weight: 500;
+}
+
+/* ---- Sample link ---- */
+.mk-import-modern .mk-import-sample-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	padding: 11px 18px;
+	border-radius: 12px;
+	border: 1.5px solid rgba(212, 175, 55, 0.55);
+	background: linear-gradient(135deg, #fff 0%, #fffbf0 100%);
+	color: var(--mk-imp-gold-deep) !important;
+	font-size: 14px;
+	font-weight: 700;
+	text-decoration: none !important;
+	box-shadow: 0 4px 14px rgba(154, 123, 26, 0.1);
+	transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.mk-import-modern .mk-import-sample-link .fa {
+	color: var(--mk-imp-gold);
+}
+
+.mk-import-modern .mk-import-sample-link:hover {
+	transform: translateY(-1px);
+	box-shadow: 0 8px 20px rgba(154, 123, 26, 0.18);
+	color: var(--mk-imp-ink) !important;
+}
+
+.mk-import-modern .mk-import-hint {
+	margin-top: 10px;
+	font-size: 13px;
+	font-weight: 500;
+	color: var(--mk-imp-muted) !important;
+	line-height: 1.55;
+	padding: 10px 12px;
+	background: rgba(212, 175, 55, 0.08);
+	border-radius: 10px;
+	border-left: 3px solid var(--mk-imp-gold);
+}
+
+/* ---- Inputs ---- */
+.mk-import-modern .select2-container .select2-choice,
+.mk-import-modern select.select2,
+.mk-import-modern .form-control,
+.mk-import-modern input[type="text"].form-control {
+	border: 1.5px solid rgba(21, 34, 56, 0.12) !important;
+	border-radius: 12px !important;
+	min-height: 44px;
+	font-size: 14px !important;
+	font-weight: 600 !important;
+	color: var(--mk-imp-ink) !important;
+	background: #fff !important;
+	box-shadow: 0 2px 8px rgba(21, 34, 56, 0.04);
+}
+
+.mk-import-modern input[type="checkbox"] {
+	width: 20px;
+	height: 20px;
+	accent-color: var(--mk-imp-navy);
+	cursor: pointer;
+}
+
+.mk-import-modern label.radio-group {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 14px;
+	font-weight: 600;
+	color: var(--mk-imp-ink-soft) !important;
+	margin: 0 18px 8px 0;
+	padding: 8px 14px;
+	border-radius: 999px;
+	border: 1.5px solid rgba(21, 34, 56, 0.1);
+	background: rgba(255, 255, 255, 0.85);
+	cursor: pointer;
+	transition: border-color 0.12s ease, background 0.12s ease;
+}
+
+.mk-import-modern label.radio-group:has(input:checked) {
+	border-color: rgba(212, 175, 55, 0.65);
+	background: rgba(212, 175, 55, 0.12);
+	color: var(--mk-imp-ink) !important;
+}
+
+.mk-import-modern label.radio-group input[type="radio"] {
+	accent-color: var(--mk-imp-gold-deep);
+	margin: 0;
+}
+
+/* ---- Mapping table ---- */
+.mk-import-modern .mk-import-map-wrap {
+	overflow-x: auto;
+	border: 1px solid rgba(21, 34, 56, 0.08);
+	border-radius: 14px;
+	background: #fff;
+	margin-top: 12px;
+	box-shadow: 0 4px 18px rgba(21, 34, 56, 0.05);
+}
+
+.mk-import-modern .mk-import-map-table,
+.mk-import-modern table.table-bordered {
+	width: 100%;
+	margin: 0;
+	border: none !important;
+	border-collapse: separate;
+	border-spacing: 0;
+}
+
+.mk-import-modern .mk-import-map-table thead th,
+.mk-import-modern table.table-bordered thead th {
+	background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+	color: var(--mk-imp-ink-soft) !important;
+	font-size: 11px;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.07em;
+	padding: 13px 14px;
+	border: none !important;
+	border-bottom: 1px solid rgba(21, 34, 56, 0.08) !important;
+	position: sticky;
+	top: 0;
+	z-index: 2;
+}
+
+.mk-import-modern .mk-import-map-table tbody td,
+.mk-import-modern table.table-bordered tbody td {
+	padding: 12px 14px;
+	border: none !important;
+	border-bottom: 1px solid rgba(21, 34, 56, 0.05) !important;
+	vertical-align: middle;
+	font-size: 13px;
+	color: var(--mk-imp-ink-soft) !important;
+}
+
+.mk-import-modern .mk-import-map-table span[name="header_name"] {
+	font-weight: 700;
+	color: var(--mk-imp-ink) !important;
+}
+
+/* ---- Footer (override vtiger fixed 60px bar) ---- */
+.mk-import-modern .modal-overlay-footer,
+.mk-import-modern .mk-import-footer,
+body[data-view="List"] .mk-import-modern .modal-overlay-footer,
+body[data-view="List"][data-app="SALES"] .mk-import-modern .modal-overlay-footer,
+.overlayPageContent .mk-import-modern .modal-overlay-footer {
+	position: relative !important;
+	bottom: auto !important;
+	left: auto !important;
+	right: auto !important;
+	width: 100% !important;
+	height: auto !important;
+	min-height: 0 !important;
+	max-height: none !important;
+	border-left: none !important;
+	margin: 0 !important;
+	margin-top: auto !important;
+	margin-left: 0 !important;
+	text-align: center !important;
+	background:
+		linear-gradient(180deg, rgba(248, 250, 252, 0.98) 0%, rgba(241, 245, 249, 1) 100%) !important;
+	border-top: 1px solid rgba(212, 175, 55, 0.28) !important;
+	padding: 22px 32px 34px !important;
+	flex-shrink: 0 !important;
+	z-index: 6 !important;
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+	box-sizing: border-box !important;
+	border-radius: 0 0 calc(var(--mk-imp-radius) + 6px) calc(var(--mk-imp-radius) + 6px);
+	overflow: visible !important;
+}
+
+.mk-import-modern .modal-overlay-footer.border1px {
+	border: none !important;
+	border-top: 1px solid rgba(212, 175, 55, 0.28) !important;
+}
+
+.mk-import-modern .modal-overlay-footer .row,
+.mk-import-modern .modal-overlay-footer .textAlignCenter {
+	display: flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	flex-wrap: wrap;
+	gap: 0;
+	margin: 0 !important;
+	padding: 0 !important;
+	float: none !important;
+	width: 100% !important;
+}
+
+.mk-import-modern .mk-import-footer-actions {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex-wrap: wrap;
+	gap: 14px;
+	padding-bottom: 2px;
+}
+
+.mk-import-modern .modal-overlay-footer .btn,
+.mk-import-modern .modal-overlay-footer .btn-lg {
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	min-height: 50px !important;
+	height: 50px !important;
+	line-height: 1 !important;
+	padding: 0 30px !important;
+	margin: 0 !important;
+	border-radius: 999px !important;
+	font-family: 'Space Grotesk', Inter, sans-serif !important;
+	font-size: var(--mk-imp-font-lg) !important;
+	font-weight: 700 !important;
+	letter-spacing: 0.02em;
+	vertical-align: middle !important;
+	box-sizing: border-box !important;
+	text-shadow: none !important;
+}
+
+.mk-import-modern .modal-overlay-footer .mk-import-btn-primary,
+.mk-import-modern .modal-overlay-footer .btn-success {
+	background: linear-gradient(135deg, var(--mk-imp-navy) 0%, var(--mk-imp-navy-soft) 100%) !important;
+	border: 1px solid rgba(212, 175, 55, 0.45) !important;
+	min-width: 132px;
+	color: #fff !important;
+	box-shadow: 0 6px 16px rgba(21, 34, 56, 0.22);
+	transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.mk-import-modern .modal-overlay-footer .mk-import-btn-primary:hover,
+.mk-import-modern .modal-overlay-footer .btn-success:hover {
+	transform: translateY(-1px);
+	box-shadow: 0 14px 28px rgba(21, 34, 56, 0.38);
+}
+
+.mk-import-modern .modal-overlay-footer .mk-import-btn-secondary,
+.mk-import-modern .modal-overlay-footer .btn-default {
+	border: 1.5px solid rgba(21, 34, 56, 0.16) !important;
+	background: #fff !important;
+	color: var(--mk-imp-ink) !important;
+	box-shadow: 0 4px 12px rgba(21, 34, 56, 0.06);
+}
+
+.mk-import-modern .modal-overlay-footer .mk-import-btn-outline,
+.mk-import-modern .modal-overlay-footer #skipDuplicateMerge,
+.mk-import-modern .modal-overlay-footer .btn-primary.btn-lg {
+	background: linear-gradient(135deg, #fffbf0 0%, #fff 100%) !important;
+	border: 1.5px solid rgba(212, 175, 55, 0.55) !important;
+	color: var(--mk-imp-gold-deep) !important;
+	box-shadow: 0 4px 14px rgba(154, 123, 26, 0.1);
+}
+
+.mk-import-modern .modal-overlay-footer .cancelLink,
+.mk-import-modern .modal-overlay-footer .mk-import-cancel-btn {
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	gap: 8px;
+	min-height: 50px !important;
+	height: 50px !important;
+	line-height: 1 !important;
+	font-family: 'Space Grotesk', Inter, sans-serif !important;
+	font-size: var(--mk-imp-font-lg) !important;
+	font-weight: 700 !important;
+	color: var(--mk-imp-navy) !important;
+	text-decoration: none !important;
+	padding: 0 24px !important;
+	border-radius: 999px !important;
+	border: 1.5px solid rgba(21, 34, 56, 0.16) !important;
+	background: #fff !important;
+	box-shadow: 0 4px 14px rgba(21, 34, 56, 0.08);
+	transition: color 0.12s ease, border-color 0.12s ease, background 0.12s ease, transform 0.12s ease;
+	vertical-align: middle !important;
+	box-sizing: border-box !important;
+}
+
+.mk-import-modern .modal-overlay-footer .cancelLink::before,
+.mk-import-modern .modal-overlay-footer .mk-import-cancel-btn::before {
+	content: none !important;
+	display: none !important;
+}
+
+.mk-import-modern .modal-overlay-footer .cancelLink .fa,
+.mk-import-modern .modal-overlay-footer .mk-import-cancel-btn .fa {
+	font-size: 13px;
+	line-height: 1;
+	color: var(--mk-imp-gold-deep);
+	flex-shrink: 0;
+}
+
+.mk-import-modern .modal-overlay-footer .cancelLink span,
+.mk-import-modern .modal-overlay-footer .mk-import-cancel-btn span {
+	display: inline-block;
+	line-height: 1;
+}
+
+.mk-import-modern .modal-overlay-footer .cancelLink:hover,
+.mk-import-modern .modal-overlay-footer .mk-import-cancel-btn:hover {
+	color: var(--mk-imp-navy) !important;
+	border-color: rgba(212, 175, 55, 0.65) !important;
+	background: rgba(212, 175, 55, 0.1) !important;
+	text-decoration: none !important;
+	transform: translateY(-1px);
+}
+
+/* ---- Alerts ---- */
+.mk-import-modern .alert-success {
+	background: #ecfdf5;
+	border: 1px solid #6ee7b7;
+	color: #065f46 !important;
+	border-radius: 12px;
+	font-weight: 600;
+}
+
+/* ---- Step 2 duplicate ---- */
+.mk-import-modern .mk-import-dup-table { width: 100%; margin: 0; border: none; }
+.mk-import-modern .mk-import-dup-row > td { padding: 0; border: none; background: transparent; }
+.mk-import-modern .mk-import-label {
+	display: block;
+	font-family: 'Space Grotesk', Inter, sans-serif;
+	font-size: 14px;
+	font-weight: 700;
+	color: var(--mk-imp-ink) !important;
+	margin: 0 0 8px;
+}
+.mk-import-modern .mk-import-field-hint {
+	margin: 8px 0 0;
+	font-size: 13px;
+	font-weight: 500;
+	color: var(--mk-imp-muted) !important;
+	line-height: 1.55;
+	padding: 10px 12px;
+	background: rgba(212, 175, 55, 0.08);
+	border-radius: 10px;
+	border-left: 3px solid var(--mk-imp-gold);
+}
+.mk-import-modern .mk-import-dual-list {
+	display: grid;
+	grid-template-columns: 1fr auto 1fr;
+	gap: 20px;
+	align-items: stretch;
+	margin-top: 12px;
+}
+.mk-import-modern .mk-import-dual-list__select {
+	width: 100%;
+	height: auto;
+	min-height: 280px;
+	max-height: none;
+	border: 1.5px solid rgba(21, 34, 56, 0.1) !important;
+	border-radius: 14px !important;
+	padding: 10px;
+	font-size: 14px;
+	font-weight: 500;
+	line-height: 1.45;
+	color: var(--mk-imp-ink) !important;
+	background: rgba(255, 255, 255, 0.9);
+	overflow-y: visible;
+}
+.mk-import-modern .mk-import-dual-list__title {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 12px;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	color: var(--mk-imp-muted) !important;
+	margin-bottom: 10px;
+}
+.mk-import-modern .mk-import-dual-list__title .fa { color: var(--mk-imp-gold); }
+.mk-import-modern .mk-import-dual-list__actions {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 12px;
+	padding-top: 36px;
+}
+.mk-import-modern .mk-import-dual-list__btn {
+	width: 46px;
+	height: 46px;
+	border-radius: 14px;
+	border: 1.5px solid rgba(212, 175, 55, 0.4);
+	background: linear-gradient(135deg, #fff 0%, #fffbf0 100%);
+	color: var(--mk-imp-gold-deep);
+	box-shadow: 0 4px 14px rgba(21, 34, 56, 0.08);
+}
+.mk-import-modern #importStep2Conatiner > table > tbody { display: block; }
+.mk-import-modern #importStep2Conatiner #duplicates_merge_configuration > tbody > tr {
+	display: block;
+	padding: 0;
+	margin: 0 0 20px;
+	background: transparent;
+}
+
+/* ---- Landing / result ---- */
+.mk-import-modern .importServiceSelectionContainer .menu-item.app-item {
+	background: var(--mk-imp-glass-strong) !important;
+	border: 1px solid rgba(255, 255, 255, 0.9);
+	border-radius: 16px;
+	padding: 28px 20px;
+	box-shadow: 0 8px 24px rgba(21, 34, 56, 0.08);
+}
+.mk-import-modern .summaryWidgetContainer {
+	background: var(--mk-imp-glass-strong);
+	border: 1px solid rgba(255, 255, 255, 0.9);
+	border-radius: var(--mk-imp-radius);
+	padding: 24px 26px;
+	box-shadow: var(--mk-imp-shadow);
+}
+
+@media (max-width: 768px) {
+	body[data-view="List"] #overlayPageContent.fade.in { left: 0 !important; top: 0 !important; padding: 12px; }
+	.mk-import-modern #uploadFileContainer tr,
+	.mk-import-modern #navigation_links .crumbs li.step { grid-template-columns: 1fr; min-width: 100%; }
+	.mk-import-modern .mk-import-dual-list { grid-template-columns: 1fr; }
+	.mk-import-modern .mk-import-dual-list__actions { flex-direction: row; justify-content: center; padding-top: 0; }
+}
+
+/* ---- Override vtiger sales skin (higher specificity) ---- */
+body[data-view="List"][data-app="SALES"] #overlayPageContent.fade.in .mk-import-modern.fc-overlay-modal,
+body[data-view="List"] #overlayPageContent.fade.in .mk-import-modern.fc-overlay-modal,
+body[data-view="Import"] .mk-import-modern.fc-overlay-modal {
+	top: auto !important;
+	bottom: auto !important;
+	left: auto !important;
+	right: auto !important;
+	float: none !important;
+	position: relative !important;
+	margin-left: auto !important;
+	margin-right: auto !important;
+	max-width: var(--mk-imp-modal-w) !important;
+	width: 100% !important;
+	min-height: 0 !important;
+	max-height: var(--mk-imp-modal-max-h) !important;
+	height: auto !important;
+	border: none !important;
+	box-shadow:
+		0 32px 80px rgba(0, 0, 0, 0.35),
+		0 0 0 1px rgba(255, 255, 255, 0.12),
+		inset 0 1px 0 rgba(255, 255, 255, 0.55) !important;
+	background: rgba(255, 255, 255, 0.97) !important;
+	backdrop-filter: blur(24px) saturate(1.2);
+	-webkit-backdrop-filter: blur(24px) saturate(1.2);
+	display: flex !important;
+	flex-direction: column !important;
+}
+
+body[data-view="List"] #overlayPageContent.overlay-container-60.mk-import-overlay-open,
+body[data-view="List"] #overlayPageContent.overlay-container-60:has(.mk-import-modern) {
+	margin-left: 0 !important;
+}
+
+body[data-view="List"][data-app="SALES"] #overlayPageContent.fade.in.mk-import-overlay-open,
+body[data-view="List"] #overlayPageContent.fade.in.mk-import-overlay-open {
+	overflow: hidden !important;
+	display: flex !important;
+	flex-direction: column !important;
+	align-items: center !important;
+	justify-content: flex-start !important;
+	float: none !important;
+	margin-left: 0 !important;
+	padding: 16px 24px 20px !important;
+	overflow-x: hidden !important;
+	overflow-y: auto !important;
+	background:
+		linear-gradient(135deg, rgba(12, 20, 38, 0.82) 0%, rgba(21, 34, 56, 0.68) 42%, rgba(30, 51, 82, 0.74) 100%),
+		url('import-header-bg.jpg') center center / cover no-repeat fixed !important;
+}
+
+body[data-view="List"] .mk-import-modern .overlayHeader,
+body[data-view="List"][data-app="SALES"] .mk-import-modern .overlayHeader {
+	background:
+		linear-gradient(135deg, rgba(21, 34, 56, 0.88) 0%, rgba(30, 51, 82, 0.78) 45%, rgba(42, 69, 104, 0.72) 100%),
+		url('import-header-bg.jpg') center center / cover no-repeat !important;
+}
+
+body[data-view="List"] .mk-import-modern .overlayHeader .modal-header,
+body[data-view="List"][data-app="SALES"] .mk-import-modern .overlayHeader .modal-header {
+	background: transparent !important;
+	color: #fff !important;
+	border-bottom: none !important;
+}
+
+/* Kill global vtiger white-on-inactive crumb text inside import */
+.mk-import-modern .active .stepText,
+.mk-import-modern .active .stepNum {
+	color: inherit;
+}
+
+.mk-import-modern #navigation_links .crumbs li:not(.active) .stepText,
+.mk-import-modern #navigation_links .crumbs li:not(.active) .stepNum,
+.mk-import-modern #navigation_links .crumbs li:not(.active) a {
+	color: var(--mk-imp-ink-soft) !important;
+}
+
+.mk-import-modern #navigation_links .crumbs li.completed .stepText,
+.mk-import-modern #navigation_links .crumbs li.completed .stepNum,
+.mk-import-modern #navigation_links .crumbs li.completed a {
+	color: var(--mk-imp-gold-deep) !important;
+}
+body[data-view="List"] .mk-import-modern .importBlockContainer,
+body[data-view="List"][data-app="SALES"] .mk-import-modern .importBlockContainer {
+	color: var(--mk-imp-ink) !important;
+	background: var(--mk-imp-glass-strong) !important;
+	border: 1px solid rgba(255, 255, 255, 0.95) !important;
+	border-color: rgba(255, 255, 255, 0.95) !important;
+	padding: 28px 32px 24px !important;
+}
+
+body[data-view="List"] .mk-import-modern .importBlockContainer td,
+body[data-view="List"][data-app="SALES"] .mk-import-modern .importBlockContainer td,
+body[data-view="List"] .mk-import-modern #uploadFileContainer tr td,
+body[data-view="List"][data-app="SALES"] .mk-import-modern #uploadFileContainer tr td {
+	color: var(--mk-imp-ink) !important;
+}
+
+body[data-view="List"] .mk-import-modern .modal-overlay-footer a.cancelLink,
+body[data-view="List"][data-app="SALES"] .mk-import-modern .modal-overlay-footer a.cancelLink,
+body[data-view="List"] .mk-import-modern .modal-overlay-footer a:hover,
+body[data-view="List"][data-app="SALES"] .mk-import-modern .modal-overlay-footer a.cancelLink:hover {
+	color: var(--mk-imp-navy) !important;
+}
+
+body[data-view="List"] .mk-import-modern .mk-import-hint,
+body[data-view="List"][data-app="SALES"] .mk-import-modern .mk-import-hint {
+	color: var(--mk-imp-muted) !important;
+}
+
+.mk-import-modern.mk-import-liquid .importBlockContainer {
+	position: relative;
+	overflow: hidden;
+}
+
+.mk-import-modern.mk-import-liquid .importBlockContainer::after {
+	content: '';
+	position: absolute;
+	top: -40%;
+	right: -15%;
+	width: 280px;
+	height: 280px;
+	border-radius: 50%;
+	background: radial-gradient(circle, rgba(212, 175, 55, 0.14) 0%, transparent 70%);
+	pointer-events: none;
+}
+
+/* ---- Modern dropzone + option cards (2026 redesign) ---- */
+.mk-import-modern .mk-import-fields {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.mk-import-modern .mk-import-dropzone {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+	padding: 28px 20px 22px;
+	border: 1.5px dashed #94a3b8;
+	border-radius: 16px;
+	background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+	text-align: center;
+	transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.mk-import-modern .mk-import-dropzone.is-dragover {
+	border-color: #2563eb;
+	background: #eff6ff;
+	box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+}
+
+.mk-import-modern .mk-import-dropzone__icon {
+	width: 56px;
+	height: 56px;
+	border-radius: 14px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: #fff;
+	color: #2563eb;
+	border: 1px solid #bfdbfe;
+	box-shadow: 0 4px 12px rgba(37, 99, 235, 0.08);
+}
+
+.mk-import-modern .mk-import-dropzone__copy {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	color: #334155;
+}
+
+.mk-import-modern .mk-import-dropzone__copy strong {
+	font-size: 15px;
+	font-weight: 700;
+	color: #0f172a;
+}
+
+.mk-import-modern .mk-import-dropzone__copy span {
+	font-size: 13px;
+	color: #64748b;
+}
+
+.mk-import-modern .mk-import-dropzone__btn {
+	position: relative;
+	overflow: hidden;
+	margin: 4px 0 0;
+	border-radius: 10px !important;
+	border: none !important;
+	background: #2563eb !important;
+	color: #fff !important;
+	font-weight: 600 !important;
+	padding: 10px 16px !important;
+	box-shadow: 0 8px 20px rgba(37, 99, 235, 0.22);
+}
+
+.mk-import-modern .mk-import-dropzone__btn input[type="file"] {
+	position: absolute;
+	inset: 0;
+	opacity: 0;
+	cursor: pointer;
+	width: 100%;
+	height: 100%;
+}
+
+.mk-import-modern .mk-import-dropzone__file {
+	min-height: 20px;
+	font-size: 13px;
+	font-weight: 600;
+	color: #475569;
+	padding: 0 !important;
+}
+
+.mk-import-modern .mk-import-dropzone__file.has-file {
+	color: #166534;
+}
+
+.mk-import-modern .mk-import-dropzone__hint {
+	margin: 0;
+	font-size: 12px;
+	color: #94a3b8;
+}
+
+.mk-import-modern .mk-import-option-card {
+	display: grid;
+	grid-template-columns: minmax(140px, 200px) 1fr;
+	gap: 12px 20px;
+	align-items: center;
+	padding: 14px 16px;
+	border: 1px solid #e2e8f0;
+	border-radius: 12px;
+	background: #fff;
+}
+
+.mk-import-modern .mk-import-option-card__label {
+	font-size: 13px;
+	font-weight: 600;
+	color: #334155;
+}
+
+.mk-import-modern .mk-import-check,
+.mk-import-modern .mk-import-radio {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0;
+	font-size: 13px;
+	font-weight: 500;
+	color: #334155;
+	cursor: pointer;
+}
+
+.mk-import-modern .mk-import-radio-row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px 18px;
+}
+
+.mk-import-modern .mk-import-select,
+.mk-import-modern select.mk-import-select {
+	min-width: 180px;
+	max-width: 100%;
+}
+
+.mk-import-modern #navigation_links .crumbs li.step.active,
+.mk-import-modern #navigation_links .crumbs li.active {
+	background: #2563eb !important;
+	box-shadow: 0 8px 20px rgba(37, 99, 235, 0.28) !important;
+}
+
+.mk-import-modern #navigation_links .crumbs li.step:not(.active):not(.completed),
+.mk-import-modern #navigation_links .crumbs li:not(.active):not(.completed) {
+	background: #f8fafc !important;
+	border: 1px solid #e2e8f0 !important;
+}
+
+@media (max-width: 720px) {
+	.mk-import-modern .mk-import-option-card {
+		grid-template-columns: 1fr;
+	}
+}

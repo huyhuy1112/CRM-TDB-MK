@@ -1,0 +1,982 @@
+/**
+ * Warehouse Storage list (Inventory app).
+ * Scope: body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"]
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Roboto+Mono:wght@400;500&family=Space+Grotesk:wght@500&display=swap');
+
+/* ---- Shell: hide legacy vtiger chrome ---- */
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] #page,
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] #page.container-fluid {
+	padding-top: 0 !important;
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] #page > .container-fluid.app-nav {
+	display: none !important;
+	height: 0 !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	overflow: hidden !important;
+	visibility: hidden !important;
+}
+
+/* Main shell: 24px pad from DashBoard.css (same as Sale Orders) */
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-dash-main.mk-wh-list-main {
+	padding: 24px !important;
+	box-sizing: border-box;
+	min-width: 0;
+	max-width: 100%;
+	background: #f7f9fb;
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-gi-page {
+	width: 100%;
+	max-width: 100%;
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .main-container.mk-wh-list-page #modnavigator,
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .main-container.mk-wh-list-page #sidebar-essentials,
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-wh-hide-legacy {
+	display: none !important;
+	visibility: hidden !important;
+	width: 0 !important;
+	height: 0 !important;
+	overflow: hidden !important;
+	position: absolute !important;
+	left: -9999px !important;
+	pointer-events: none !important;
+}
+
+/* Reset legacy vtiger content-area indent (custom.css 296px / 72px) — same as Sale Orders */
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .main-container.mk-wh-list-page {
+	position: relative !important;
+	width: 100% !important;
+	max-width: none !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	box-sizing: border-box !important;
+	min-height: 0 !important;
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .main-container.mk-wh-list-page .content-area,
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .main-container.mk-wh-list-page .listViewPageDiv.content-area,
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .main-container.mk-wh-list-page #listViewContent.listViewPageDiv,
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .main-container.mk-wh-list-page #listViewContent.listViewPageDiv.content-area,
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .main-container.mk-wh-list-page #sidebar-essentials.sidebar-essentials.hide + .listViewPageDiv.content-area,
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .main-container.mk-wh-list-page #sidebar-essentials.sidebar-essentials.hide + .content-area {
+	padding-left: 0 !important;
+	padding-right: 0 !important;
+	margin-left: 0 !important;
+	margin-right: 0 !important;
+	width: 100% !important;
+	max-width: none !important;
+	min-width: 0 !important;
+	left: auto !important;
+	position: relative !important;
+	z-index: auto !important;
+	box-sizing: border-box !important;
+}
+
+/* ---- Header (light chrome) ---- */
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-wh-page-head .mk-gi-header {
+	padding: 0;
+}
+
+/* Prototype KPI strip + QC pane (UI-only, matches Inbound) */
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-inv-kpis {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 12px;
+	padding: 0 24px 18px;
+	margin: 0;
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-inv-kpi {
+	background: #ffffff;
+	border: 1px solid #e2e8f0;
+	border-radius: 14px;
+	box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+	padding: 12px 14px;
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-inv-kpi__label {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 12px;
+	font-weight: 700;
+	color: #64748b;
+	margin-bottom: 8px;
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-inv-kpi__ic {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	color: #64748b;
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-inv-kpi__value {
+	font-size: 22px;
+	font-weight: 900;
+	letter-spacing: -0.02em;
+	color: #0f172a;
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-inv-kpi--danger .mk-inv-kpi__value {
+	color: #dc2626;
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-inv-tab-ic {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	margin-right: 8px;
+	color: currentColor;
+	opacity: 0.9;
+	transform: translateY(1px);
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-inv-qc-pane {
+	padding: 0 24px 24px;
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-inv-qc-card {
+	background: #ffffff;
+	border: 1px solid #e2e8f0;
+	border-radius: 14px;
+	box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+	padding: 14px 16px 12px;
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-inv-qc-card__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin-bottom: 10px;
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-inv-qc-card__title {
+	margin: 0;
+	font-size: 14px;
+	font-weight: 900;
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-inv-qc-card__btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 8px 12px;
+	border-radius: 10px;
+	font-weight: 800;
+	font-size: 12px;
+	background: #111827;
+	color: #fff;
+	text-decoration: none;
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-inv-qc-card__btn:hover {
+	background: #0b1220;
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-inv-qc-table-wrap {
+	overflow: auto;
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-inv-qc-table {
+	width: 100%;
+	border-collapse: collapse;
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-inv-qc-table th,
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-inv-qc-table td {
+	padding: 12px 10px;
+	border-top: 1px solid #eef2f7;
+	font-size: 13px;
+	white-space: nowrap;
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-inv-qc-table thead th {
+	border-top: none;
+	color: #64748b;
+	font-size: 11px;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-inv-qc-pill {
+	display: inline-flex;
+	align-items: center;
+	padding: 4px 10px;
+	border-radius: 999px;
+	background: #f1f5f9;
+	border: 1px solid #e2e8f0;
+	font-weight: 800;
+	font-size: 12px;
+	color: #334155;
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-inv-qc-td-right {
+	text-align: right;
+}
+
+@media (max-width: 991px) {
+	body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-inv-kpis {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-gi-breadcrumb__list {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin: 0 0 14px;
+	padding: 0;
+	list-style: none;
+	font-size: 13px;
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-gi-breadcrumb__item a {
+	color: #64748b;
+	text-decoration: none;
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-gi-breadcrumb__item a:hover {
+	color: #b45309;
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-gi-breadcrumb__item--current span {
+	color: #0f172a;
+	font-weight: 500;
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-gi-breadcrumb__sep {
+	color: #94a3b8;
+}
+
+/* ---- KPI section (below flow tabs, above filters) ---- */
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-wh-kpi-section {
+	padding: 22px 24px 24px;
+	background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+	border-bottom: 1px solid #e2e8f0;
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-wh-kpi-section .mk-gi-alert {
+	margin: 14px 0 0;
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-wh-kpi-strip {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 16px;
+	padding: 0;
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-wh-kpi-card {
+	display: block;
+	text-decoration: none;
+	color: inherit;
+	background: #ffffff;
+	border: 1px solid #e2e8f0;
+	border-radius: 12px;
+	padding: 14px 16px 12px;
+	box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+	transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] a.mk-wh-kpi-card:hover {
+	border-color: #cbd5e1;
+	box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-wh-kpi-card--warn {
+	border-color: #fecaca;
+	background: #fffbfb;
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-wh-kpi-card__head {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-bottom: 8px;
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-wh-kpi-card__icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	color: #64748b;
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-wh-kpi-card--warn .mk-wh-kpi-card__icon {
+	color: #dc2626;
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-wh-kpi-card__label {
+	font-size: 13px;
+	font-weight: 500;
+	color: #64748b;
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-wh-kpi-card--warn .mk-wh-kpi-card__label {
+	color: #dc2626;
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-wh-kpi-card__value {
+	margin: 0;
+	font-family: 'Space Grotesk', 'Inter', sans-serif;
+	font-size: 1.75rem;
+	font-weight: 600;
+	line-height: 1.2;
+	color: #0f172a;
+	letter-spacing: -0.02em;
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-wh-kpi-card__value--warn {
+	color: #dc2626;
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-wh-kpi-card__hint {
+	margin: 6px 0 0;
+	font-size: 11px;
+	color: #94a3b8;
+	line-height: 1.35;
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-wh-kpi-section .mk-gi-alert--warn {
+	background: #fff7ed;
+	border: 1px solid #fed7aa;
+	color: #9a3412;
+	padding: 10px 14px;
+	border-radius: 10px;
+	margin: 14px 0 0;
+	font-size: 13px;
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-gi-alert--warn a {
+	color: #c2410c;
+	font-weight: 600;
+}
+
+@media (max-width: 1100px) {
+	body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-wh-kpi-strip {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 560px) {
+	body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-wh-kpi-strip {
+		grid-template-columns: 1fr;
+	}
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-gi-action-header {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 16px;
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-gi-action-header__brand {
+	display: flex;
+	align-items: flex-start;
+	gap: 14px;
+	min-width: 0;
+	flex: 1 1 280px;
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-gi-action-header__icon {
+	flex: 0 0 auto;
+	width: 56px;
+	height: 56px;
+	border-radius: 12px;
+	background: #0F62FE;
+	color: #6d4d00;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	box-shadow: 0 4px 12px rgba(15, 98, 254, 0.35);
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-gi-action-header__title {
+	margin: 0;
+	font-family: 'Space Grotesk', Inter, sans-serif;
+	font-size: 32px;
+	font-weight: 500;
+	line-height: 1.15;
+	color: #0f172a;
+	letter-spacing: -0.02em;
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-gi-action-header__subtitle {
+	margin: 8px 0 0;
+	font-size: 14px;
+	font-weight: 400;
+	line-height: 1.45;
+	color: #64748b;
+	max-width: 52ch;
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-gi-action-header__actions {
+	flex: 0 0 auto;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+/* ---- Buttons ---- */
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-gi-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	min-height: 40px;
+	padding: 0 18px;
+	border-radius: 10px;
+	font-size: 13px;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	text-decoration: none;
+	border: none;
+	cursor: pointer;
+	box-sizing: border-box;
+	transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-gi-btn--primary {
+	background: #0F62FE;
+	color: #191c1e;
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-gi-btn--primary:hover {
+	background: #0B3FB0;
+	color: #191c1e;
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-gi-btn--filter {
+	background: #0F62FE;
+	color: #191c1e;
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-gi-btn--filter:hover {
+	background: #0B3FB0;
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-gi-btn--ghost {
+	background: #ffffff;
+	border: 1px solid #d4c4ad;
+	color: #40627e;
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-gi-btn--ghost:hover {
+	background: #f8fafc;
+	border-color: #94a3b8;
+	color: #1e293b;
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-gi-btn__ic {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+}
+
+/* ---- Filter panel (below KPI) ---- */
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-wh-filter-panel .mk-gi-alert {
+	margin: 12px 20px 0;
+	padding: 10px 14px;
+	border-radius: 8px;
+	font-size: 14px;
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-gi-alert--success {
+	background: #ecfdf5;
+	color: #166534;
+	border: 1px solid #86efac;
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-gi-alert--danger {
+	background: #fef2f2;
+	color: #991b1b;
+	border: 1px solid #fecaca;
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-gi-filter-bar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 14px;
+	margin: 16px 20px 20px;
+	padding: 16px;
+	border-radius: 12px;
+	background: #f8fafc;
+	border: 1px solid #e2e8f0;
+	box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-gi-filter-bar__fields {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	flex: 1 1 400px;
+	min-width: 0;
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-gi-field {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	min-width: 160px;
+	flex: 1 1 160px;
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-gi-field__label {
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+	color: #64748b;
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-gi-input {
+	min-height: 40px;
+	padding: 8px 12px;
+	border-radius: 8px;
+	border: 1px solid #d4c4ad;
+	background: #ffffff;
+	font-size: 14px;
+	color: #191c1e;
+	box-sizing: border-box;
+	width: 100%;
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-gi-filter-bar__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	flex: 0 0 auto;
+}
+
+/* ---- Table panel ---- */
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-gi-table-panel {
+	background: #ffffff;
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-gi-table-toolbar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	min-height: 56px;
+	padding: 12px 16px;
+	background: #eceef0;
+	border-bottom: 1px solid #d4c4ad;
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-gi-table-toolbar__count {
+	margin: 0;
+	font-size: 14px;
+	font-weight: 500;
+	color: #504533;
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-gi-table-toolbar__count strong {
+	color: #191c1e;
+	font-weight: 600;
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-gi-table-wrap {
+	overflow-x: auto;
+	-webkit-overflow-scrolling: touch;
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-gi-table {
+	width: 100%;
+	border-collapse: collapse;
+	table-layout: fixed;
+	font-size: 14px;
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-gi-table thead th {
+	background: #f2f4f6;
+	color: #40627e;
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	text-align: center;
+	vertical-align: middle;
+	padding: 14px 12px;
+	border-bottom: 1px solid #d4c4ad;
+	white-space: nowrap;
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-gi-table tbody td {
+	padding: 16px 12px;
+	text-align: center;
+	vertical-align: middle;
+	border-bottom: 1px solid #eceef0;
+	color: #191c1e;
+	line-height: 1.4;
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-gi-table tbody tr:hover {
+	background: #fafbfc;
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-gi-table__subject {
+	text-align: left;
+	font-weight: 500;
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-gi-table__subject a {
+	color: #191c1e;
+	text-decoration: none;
+	font-weight: 500;
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-gi-table__subject a:hover {
+	color: #40627e;
+	text-decoration: underline;
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-gi-table__num {
+	text-align: center;
+	font-variant-numeric: tabular-nums;
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-gi-table__qty {
+	font-weight: 600;
+	font-family: 'Roboto Mono', ui-monospace, monospace;
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-gi-chip {
+	display: inline-block;
+	padding: 4px 10px;
+	border-radius: 999px;
+	background: #fff4d6;
+	border: 1px solid #0F62FE;
+	color: #6d4d00;
+	font-size: 12px;
+	font-weight: 600;
+	font-family: 'Roboto Mono', ui-monospace, monospace;
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-gi-muted {
+	color: #8b98a8;
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-gi-table__empty {
+	padding: 32px 16px !important;
+	text-align: center;
+	color: #6b7a8c;
+	font-size: 15px;
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-gi-row-actions {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-gi-icon-btn {
+	width: 36px;
+	height: 36px;
+	border-radius: 10px;
+	border: 1px solid #c5d9eb;
+	background: #eef6fc;
+	color: #40627e;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	text-decoration: none;
+	transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-gi-icon-btn:hover {
+	background: #dceefb;
+	border-color: #9ec5e8;
+	color: #25486f;
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-gi-icon-btn--danger {
+	background: #fef2f2;
+	border-color: #f5c2c2;
+	color: #b42318;
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-gi-icon-btn--danger:hover {
+	background: #fee2e2;
+	border-color: #e8a8a8;
+}
+
+/* Dual header CTAs */
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-gi-action-header__actions--dual {
+	flex-wrap: wrap;
+	justify-content: flex-end;
+}
+
+/* Filter helpers */
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-gi-field--narrow {
+	min-width: 110px;
+	flex: 0 1 120px;
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-gi-select {
+	appearance: auto;
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-wh-check {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	min-height: 40px;
+	padding: 8px 12px;
+	border-radius: 8px;
+	border: 1px solid #d4c4ad;
+	background: #ffffff;
+	color: #191c1e;
+	font-size: 14px;
+	box-sizing: border-box;
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-wh-check input {
+	margin: 0;
+	accent-color: #0F62FE;
+}
+
+/* Table: product + serial */
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-gi-table__product {
+	text-align: left;
+	font-weight: 500;
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-gi-table__product a {
+	color: #191c1e;
+	text-decoration: none;
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-gi-table__product a:hover {
+	color: #40627e;
+	text-decoration: underline;
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-gi-table__serial {
+	max-width: 180px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-wh-updated {
+	font-size: 13px;
+	color: #504533;
+	white-space: nowrap;
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-wh-shrink-dot {
+	display: inline-block;
+	width: 8px;
+	height: 8px;
+	margin-left: 6px;
+	border-radius: 50%;
+	background: #0F62FE;
+	vertical-align: middle;
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-wh-exp-dot {
+	display: inline-block;
+	width: 8px;
+	height: 8px;
+	margin-left: 6px;
+	border-radius: 50%;
+	background: #0F62FE;
+	vertical-align: middle;
+	box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.18);
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-wh-exp-dot--danger {
+	background: #dc2626;
+	box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.18);
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-wh-exp-cell {
+	vertical-align: middle;
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-wh-expired-date {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	padding: 4px 10px;
+	border-radius: 999px;
+	font-size: 12px;
+	font-weight: 600;
+	color: #334155;
+	background: #f8fafc;
+	border: 1px solid #e2e8f0;
+	text-decoration: none;
+	white-space: nowrap;
+	line-height: 1.2;
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-wh-expired-date--warn {
+	/* Expiring soon date: red (stronger than Low) */
+	color: #9f1239 !important;
+	background: #ffe4e6 !important;
+	border-color: #fb7185 !important;
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-wh-expired-date--danger {
+	color: #991b1b;
+	background: #fef2f2;
+	border-color: #fecaca;
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-gi-chip--type {
+	background: #eef6fc;
+	border-color: #c5d9eb;
+	color: #40627e;
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-wh-badge {
+	display: inline-block;
+	padding: 4px 10px;
+	border-radius: 999px;
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	white-space: nowrap;
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-wh-badge--legacy {
+	background: #fff4d6;
+	border: 1px solid #0F62FE;
+	color: #6d4d00;
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-wh-badge--catalog {
+	background: #e8f8ef;
+	border: 1px solid #7dd3a0;
+	color: #1d6b42;
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-wh-badge--low {
+	margin-left: 6px;
+	/* Low stock: soft light red */
+	background: #fff1f2 !important;
+	border: 1px solid #fecdd3 !important;
+	color: #be123c !important;
+	font-size: 10px;
+	padding: 2px 8px;
+	vertical-align: middle;
+}
+
+/* Expired date cell: date on top, status below */
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-wh-exp-cell__group {
+	display: inline-flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 4px;
+	white-space: nowrap;
+}
+
+/* Keep pills perfectly aligned (same height/padding) */
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-wh-expired-date {
+	font-size: 11px;
+	padding: 3px 9px;
+	min-height: 20px;
+	line-height: 1.15;
+	min-width: 98px;
+	text-align: center;
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-wh-exp-cell__group .mk-wh-badge--dangerous,
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-wh-exp-cell__group .mk-wh-badge--expired {
+	margin-left: 0;
+	flex-shrink: 0;
+	font-size: 10px;
+	padding: 3px 9px;
+	min-height: 20px;
+	line-height: 1.15;
+	vertical-align: middle;
+	min-width: 98px;
+	text-align: center;
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-wh-badge--dangerous {
+	/* Expiring soon: stronger red than Low */
+	background: #ffe4e6 !important;
+	border: 1px solid #f43f5e !important;
+	color: #9f1239 !important;
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-wh-badge--expired {
+	/* Expired: strongest red */
+	background: #fee2e2 !important;
+	border: 1px solid #ef4444 !important;
+	color: #991b1b !important;
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-wh-row--low {
+	/* Low stock row highlight (subtle warm) */
+	background: #fff7ed;
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-wh-row--expiring {
+	/* Expiring/expired row highlight (light red like reference) */
+	background: #ffe4e6;
+}
+
+/* Column widths (12 cols) */
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-wh-table {
+	table-layout: fixed;
+	min-width: 1200px;
+}
+
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-wh-table th:nth-child(1),
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-wh-table td:nth-child(1) { width: 8%; }
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-wh-table th:nth-child(2),
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-wh-table td:nth-child(2) { width: 12%; }
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-wh-table th:nth-child(3),
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-wh-table td:nth-child(3) { width: 10%; }
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-wh-table th:nth-child(4),
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-wh-table td:nth-child(4) { width: 8%; }
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-wh-table th:nth-child(5),
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-wh-table td:nth-child(5) { width: 8%; }
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-wh-table th:nth-child(6),
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-wh-table td:nth-child(6) { width: 6%; }
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-wh-table th:nth-child(7),
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-wh-table td:nth-child(7) { width: 11%; min-width: 148px; }
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-wh-table th:nth-child(8),
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-wh-table td:nth-child(8) { width: 7%; }
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-wh-table th:nth-child(9),
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-wh-table td:nth-child(9) { width: 8%; }
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-wh-table th:nth-child(10),
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-wh-table td:nth-child(10) { width: 9%; }
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-wh-table th:nth-child(11),
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-wh-table td:nth-child(11) { width: 10%; }
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-wh-table th:nth-child(12),
+body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-wh-table td:nth-child(12) { width: 6%; }
+
+@media (max-width: 991px) {
+	body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-gi-action-header__title {
+		font-size: 26px;
+	}
+
+	body[data-module="Warehouse"][data-view="List"][data-app="INVENTORY"] .mk-wh-table {
+		table-layout: auto;
+		min-width: 1200px;
+	}
+}

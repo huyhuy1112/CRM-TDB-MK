@@ -1,0 +1,1812 @@
+/* Plans Detail UI polish (module-scoped).
+ * MARKETING app: split shell + Figma layout (body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"])
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+/* ========== MARKETING Detail — app shell (Sales Order detail gutters) ========== */
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] #page,
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] #page.container-fluid {
+	padding-top: 0 !important;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .main-container.main-container-Plans,
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .main-container.mk-plan-detail-page {
+	min-height: 0 !important;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .mk-dash-main {
+	padding: 0 !important;
+	overflow-x: hidden;
+	box-sizing: border-box;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .mk-dash-main.mk-plan-detail-main {
+	width: 100%;
+	max-width: none;
+	min-width: 0;
+	background: #f7f9fb;
+	box-sizing: border-box;
+}
+
+/* Gutters on .main-container (48px L / 32px R) — clears fixed sidebar + topbar */
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .main-container.mk-plan-detail-page {
+	width: 100%;
+	max-width: 1232px;
+	margin-left: auto !important;
+	margin-right: auto !important;
+	padding-top: 24px !important;
+	padding-bottom: 32px !important;
+	padding-left: 48px !important;
+	padding-right: 32px !important;
+	box-sizing: border-box;
+	position: relative !important;
+}
+
+@media (max-width: 1199px) {
+	body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .main-container.mk-plan-detail-page {
+		padding-left: 32px !important;
+		padding-right: 24px !important;
+	}
+}
+
+@media (max-width: 991px) {
+	body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .main-container.mk-plan-detail-page {
+		padding: 16px !important;
+	}
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .main-container,
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .content-area {
+	width: 100% !important;
+	max-width: none !important;
+	margin-left: 0 !important;
+	padding-left: 0 !important;
+	min-width: 0 !important;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .main-container.mk-plan-detail-page #modnavigator,
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .main-container.mk-plan-detail-page #sidebar-essentials,
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .mk-plan-detail-hide-legacy,
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .essentials-toggle {
+	display: none !important;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .main-container.mk-plan-detail-page .content-area,
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .mk-plan-detail-inner.detailViewContainer {
+	padding-left: 0 !important;
+	padding-right: 0 !important;
+	margin-left: 0 !important;
+	margin-right: 0 !important;
+	width: 100% !important;
+	max-width: none !important;
+	min-width: 0 !important;
+	left: auto !important;
+	position: relative !important;
+	float: none !important;
+	box-sizing: border-box !important;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .mk-plan-detail-inner.detailViewContainer {
+	margin: 0;
+	padding: 0;
+	min-height: 0 !important;
+	overflow: visible;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .mk-plan-detailview-content {
+	padding: 0;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .mk-plan-detail-details-row {
+	width: 100% !important;
+	max-width: none !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	box-sizing: border-box !important;
+}
+
+/* Breadcrumb */
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .mk-plan-detail-breadcrumb {
+	margin: 0 0 10px;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .mk-plan-detail-breadcrumb__list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px 8px;
+	font-size: 13px;
+	font-weight: 500;
+	color: #6b6358;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .mk-plan-detail-breadcrumb__item a {
+	color: #504533;
+	text-decoration: none;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .mk-plan-detail-breadcrumb__item a:hover {
+	color: #0F62FE;
+	text-decoration: underline;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .mk-plan-detail-breadcrumb__sep {
+	color: #d4c4ad;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .mk-plan-detail-breadcrumb__item--current .mk-plan-detail-breadcrumb__text {
+	color: #8a7d6e;
+	max-width: 420px;
+}
+
+/* Hero — Sales Order detail pattern (card strip + 127px row) */
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .mk-plan-detail-hero-strip.detailview-header-block {
+	background: #fff !important;
+	border: 1px solid #e9ddc4 !important;
+	border-radius: 12px !important;
+	box-shadow: none !important;
+	padding: 24px !important;
+	margin: 0 0 12px !important;
+	display: flex !important;
+	flex-direction: column !important;
+	align-items: stretch !important;
+	gap: 8px !important;
+	box-sizing: border-box !important;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .mk-plan-detail-hero-strip .detailview-header.mk-plan-detail-hero-head {
+	background: transparent !important;
+	border: none !important;
+	box-shadow: none !important;
+	padding: 0 !important;
+	margin: 0 !important;
+	display: flex !important;
+	flex-direction: column !important;
+	gap: 8px !important;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .mk-plan-detail-hero__row {
+	display: flex !important;
+	flex-wrap: nowrap !important;
+	align-items: center !important;
+	justify-content: space-between !important;
+	gap: 24px !important;
+	margin: 0 !important;
+	min-height: 127px !important;
+	width: 100% !important;
+	box-sizing: border-box !important;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .mk-plan-detail-hero__row::before,
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .mk-plan-detail-hero__row::after {
+	display: none !important;
+	content: none !important;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .mk-plan-detail-hero__left {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .mk-plan-detail-hero__identity {
+	display: flex !important;
+	align-items: center !important;
+	gap: 16px !important;
+	min-width: 0;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .mk-plan-detail-hero__icon.recordImage {
+	width: 64px !important;
+	height: 64px !important;
+	min-width: 64px !important;
+	flex: 0 0 64px !important;
+	border-radius: 12px !important;
+	display: flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	padding: 0 !important;
+	position: static !important;
+	float: none !important;
+	background: linear-gradient(145deg, #dcfce7 0%, #bbf7d0 40%, #0F62FE 100%) !important;
+	border: 1px solid #4C8DFF;
+	color: #071A3D;
+	box-shadow: none;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .mk-plan-detail-hero__icon .name,
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .mk-plan-detail-hero__icon strong,
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .mk-plan-detail-hero__icon i.fa {
+	display: none !important;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .mk-plan-detail-hero__title {
+	font-family: 'Space Grotesk', Inter, sans-serif;
+	font-size: 1.5rem;
+	font-weight: 700;
+	margin: 0;
+	color: #191c1e;
+	line-height: 1.2;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .mk-plan-detail-hero__meta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 12px;
+	margin-top: 6px;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .mk-plan-detail-hero__type-pill {
+	display: inline-flex;
+	padding: 3px 10px;
+	border-radius: 999px;
+	font-size: 12px;
+	font-weight: 600;
+	background: #dcfce7;
+	color: #071A3D;
+	border: 1px solid #bbf7d0;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .mk-plan-detail-hero__created {
+	font-size: 13px;
+	color: #6b6358;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .mk-plan-detail-hero__tags,
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .mk-plan-detail-hero__tags--inset {
+	margin: 0 !important;
+	padding: 8px 0 0 !important;
+	border-top: 1px solid #f0e6d6;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .mk-plan-detail-actions.mk-plan-detail-hero__actions {
+	flex: 0 0 auto;
+	align-self: center;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .mk-plan-detail-actions__toolbar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 8px;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .mk-plan-detail-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 8px 14px;
+	border-radius: 8px;
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	border: 1px solid #d4c4ad;
+	background: #fff;
+	color: #504533;
+	box-shadow: none;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .mk-plan-detail-btn:hover {
+	border-color: #0F62FE;
+	color: #0B3FB0;
+	background: #ecfdf3;
+}
+
+/* Tabs — chỉ gạch cam dưới tab active (không gạch đen/full-width) */
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .mk-plan-detail-related-tabs.related-tabs.row {
+	margin: 0 0 16px;
+	padding: 0;
+	border: none !important;
+	border-bottom: none !important;
+	box-shadow: none !important;
+	background: transparent;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .mk-plan-detail-related-tabs .navbar {
+	min-height: 0;
+	margin-bottom: 0;
+	background: transparent;
+	border: none !important;
+	box-shadow: none !important;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .mk-plan-detail-related-tabs .navbar-collapse {
+	padding: 0;
+	border: none !important;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .mk-plan-detail-related-tabs .nav.nav-tabs {
+	border: none !important;
+	border-bottom: none !important;
+	display: flex;
+	align-items: flex-end;
+	flex-wrap: nowrap;
+	box-shadow: none !important;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .mk-plan-detail-related-tabs .nav.nav-tabs > li {
+	border: none !important;
+	margin-bottom: 0 !important;
+	float: none;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .mk-plan-detail-related-tabs .nav.nav-tabs > li > a {
+	border: none !important;
+	border-bottom: none !important;
+	box-shadow: none !important;
+	padding: 12px 16px 10px;
+	font-weight: 600;
+	font-size: 14px;
+	color: #6b6358;
+	background: transparent !important;
+	position: relative;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .mk-plan-detail-related-tabs .nav.nav-tabs > li.active > a,
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .mk-plan-detail-related-tabs .nav.nav-tabs > li.active > a:hover,
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .mk-plan-detail-related-tabs .nav.nav-tabs > li.active > a:focus {
+	color: #0F62FE !important;
+	background: transparent !important;
+	border: none !important;
+	border-bottom: none !important;
+	box-shadow: none !important;
+	outline: none !important;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .mk-plan-detail-related-tabs .nav.nav-tabs > li:not(.active) > a:hover {
+	color: #504533;
+	background: transparent !important;
+	border-bottom: none !important;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .mk-plan-detail-related-tabs .nav.nav-tabs > li.active > a::after {
+	content: "";
+	position: absolute;
+	left: 12px;
+	right: 12px;
+	bottom: 0;
+	height: 3px;
+	border-radius: 3px 3px 0 0;
+	background: #0F62FE;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .mk-plan-detail-tabs-spacer {
+	flex: 1 1 auto;
+	list-style: none;
+}
+
+/* KPI progress row */
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] #CampaignPhaseDashboard.campaign-detail-modern {
+	background: transparent;
+	padding: 0;
+	border-radius: 0;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .mk-plan-kpi-grid {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 16px;
+	margin-bottom: 16px;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .mk-plan-kpi-card {
+	background: #fff;
+	border: 1px solid #e9ddc4;
+	border-radius: 12px;
+	padding: 16px 18px;
+	box-shadow: 0 2px 8px rgba(25, 28, 30, 0.04);
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .mk-plan-kpi-card__head {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	margin-bottom: 8px;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .mk-plan-kpi-card__eyebrow {
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .mk-plan-kpi-card__eyebrow--blue { color: #2563eb; }
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .mk-plan-kpi-card__eyebrow--green { color: #059669; }
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .mk-plan-kpi-card__label {
+	font-size: 13px;
+	font-weight: 600;
+	color: #504533;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .mk-plan-kpi-card__pct {
+	font-family: 'Space Grotesk', Inter, sans-serif;
+	font-size: 2rem;
+	font-weight: 700;
+	line-height: 1;
+	margin: 4px 0 10px;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .mk-plan-kpi-card__pct--blue { color: #2563eb; }
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .mk-plan-kpi-card__pct--green { color: #059669; }
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .mk-plan-kpi-card__bar.cpd-progress {
+	height: 10px;
+	border-radius: 999px;
+	background: #eef2f7;
+	overflow: hidden;
+	margin-bottom: 12px;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .mk-plan-kpi-card--time .js-time-progress {
+	background: linear-gradient(90deg, #3b82f6, #60a5fa);
+	height: 100%;
+	border-radius: 999px;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .mk-plan-kpi-card--result .js-result-progress {
+	background: linear-gradient(90deg, #10b981, #34d399);
+	height: 100%;
+	border-radius: 999px;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .mk-plan-kpi-meta {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 10px;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .mk-plan-kpi-meta__box {
+	border-radius: 8px;
+	padding: 10px 12px;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .mk-plan-kpi-meta--time .mk-plan-kpi-meta__box {
+	background: #eff6ff;
+	border: 1px solid #dbeafe;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .mk-plan-kpi-meta--result .mk-plan-kpi-meta__box {
+	background: #ecfdf5;
+	border: 1px solid #d1fae5;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .mk-plan-kpi-meta__label {
+	display: block;
+	font-size: 10px;
+	font-weight: 700;
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+	color: #6b7280;
+	margin-bottom: 4px;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .mk-plan-kpi-meta__value {
+	font-size: 14px;
+	font-weight: 700;
+	color: #191c1e;
+}
+
+/* Detail blocks — không viền cam; kiểu card xám nhạt (hình 4) */
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .mk-plan-detail-details-row #detailView .block,
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .mk-campaign-detail-blocks .block,
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] #CampaignPhaseDashboard.campaign-detail-modern .mk-campaign-detail-blocks .block {
+	margin-bottom: 16px;
+	border: 1px solid #e8e8e8 !important;
+	border-radius: 10px !important;
+	background: #fff !important;
+	overflow: visible;
+	box-shadow: none !important;
+	padding: 16px 20px !important;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .mk-plan-detail-details-row #detailView .block + br {
+	display: none;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .mk-campaign-detail-blocks .block > div:first-child h4,
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .mk-plan-detail-details-row #detailView .block > div:first-child h4 {
+	margin: 0 0 12px;
+	padding: 0 0 10px;
+	font-size: 15px;
+	font-weight: 700;
+	color: #191c1e;
+	background: transparent !important;
+	border-bottom: 1px solid #eeeeee !important;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .mk-campaign-detail-blocks .block h4::before,
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] #CampaignPhaseDashboard.campaign-detail-modern .mk-campaign-detail-blocks .block h4::before {
+	content: "" !important;
+	width: 0 !important;
+	height: 0 !important;
+	border-top: 5px solid transparent !important;
+	border-bottom: 5px solid transparent !important;
+	border-left: 8px solid #0F62FE !important;
+	border-radius: 0 !important;
+	background: transparent !important;
+	box-shadow: none !important;
+	flex-shrink: 0;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .mk-campaign-detail-blocks .block h4 img {
+	display: none;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .mk-campaign-detail-blocks .block hr,
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .mk-plan-detail-details-row #detailView .block hr {
+	display: none;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .mk-campaign-detail-blocks .blockData,
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .mk-plan-detail-details-row #detailView .blockData {
+	padding: 0 !important;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .mk-campaign-detail-blocks .detailview-table,
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .mk-plan-detail-details-row .detailview-table {
+	border: none;
+	margin: 0;
+	background: transparent;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .mk-campaign-detail-blocks .fieldLabel .muted {
+	color: #6b6358;
+	font-weight: 500;
+	font-size: 13px;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .mk-campaign-detail-blocks .fieldValue .value,
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .mk-campaign-detail-blocks .fieldValue .displayValue {
+	color: #191c1e;
+	font-weight: 600;
+	font-size: 14px;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .mk-campaign-detail-blocks .fieldValue a {
+	color: #2563eb;
+	font-weight: 600;
+}
+
+/* Phases panel */
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .mk-plan-phases-panel {
+	margin-top: 16px;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .mk-plan-phases-panel__title {
+	font-size: 15px;
+	font-weight: 700;
+	margin: 0 0 12px;
+	color: #191c1e;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .mk-plan-phases-panel__title::before {
+	content: "";
+	width: 0;
+	height: 0;
+	border-top: 5px solid transparent;
+	border-bottom: 5px solid transparent;
+	border-left: 8px solid #0F62FE;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .cpd-phase-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+	gap: 12px;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .cpd-card {
+	background: #fff;
+	border: 1px solid #e9ddc4;
+	border-radius: 12px;
+	padding: 14px;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .cpd-card__title {
+	margin: 0 0 6px;
+	font-size: 14px;
+	font-weight: 700;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .cpd-card__pct,
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .cpd-card .js-phase-progress-pct {
+	font-size: 1.25rem;
+	font-weight: 700;
+	color: #2563eb;
+	margin-bottom: 8px;
+}
+
+/* Phase progress bars — vàng cam theo % */
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .cpd-card .cpd-progress {
+	height: 10px;
+	border-radius: 999px;
+	background: #f1f5f9;
+	overflow: hidden;
+	margin-bottom: 12px;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .cpd-card .cpd-progress .bar,
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] #CampaignPhaseDashboard.campaign-detail-modern .cpd-card .js-phase-progress,
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] #CampaignPhaseDashboard.campaign-detail-modern .cpd-card[data-phase] .js-phase-progress {
+	background: linear-gradient(90deg, #0F62FE 0%, #0F62FE 55%, #0F62FE 100%) !important;
+	height: 100%;
+	min-height: 10px;
+	border-radius: 999px;
+	box-shadow: none;
+	color: transparent;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .mk-campaign-description-files {
+	background: #f8fafc;
+	border: 1px solid #e2e8f0;
+	border-radius: 12px;
+	padding: 16px 18px;
+	margin-top: 16px;
+}
+
+/* Campaign Result Files: blue accent only (no orange block chevron) */
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .mk-campaign-description-files h4,
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] #CampaignPhaseDashboard.campaign-detail-modern .mk-campaign-description-files h4 {
+	font-size: 15px;
+	font-weight: 700;
+	margin: 0 0 8px;
+	padding-left: 12px;
+	border-left: 3px solid #3b82f6;
+	color: #0f172a;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .mk-campaign-detail-blocks .block .mk-campaign-description-files h4::before,
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] #CampaignPhaseDashboard.campaign-detail-modern .mk-campaign-detail-blocks .block .mk-campaign-description-files h4::before,
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .mk-campaign-description-files h4::before,
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] #CampaignPhaseDashboard.campaign-detail-modern .mk-campaign-description-files h4::before {
+	display: none !important;
+	content: none !important;
+	border: none !important;
+	width: 0 !important;
+	height: 0 !important;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .campaign-under-description-files {
+	background: transparent !important;
+	padding: 12px 0 0 !important;
+	border: none !important;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .mk-files-empty {
+	border: 2px dashed #d4c4ad;
+	border-radius: 12px;
+	padding: 28px 16px;
+	text-align: center;
+	color: #6b6358;
+	background: #f0fdf4;
+}
+
+@media (max-width: 900px) {
+	body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .mk-plan-kpi-grid {
+		grid-template-columns: 1fr;
+	}
+	body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .mk-plan-detail-hero__row {
+		flex-wrap: wrap;
+	}
+}
+
+/* Legacy / all-apps content wrapper */
+#CampaignPhaseDashboard.campaign-detail-modern {
+	/* Soft dashboard background without affecting other pages */
+	background: linear-gradient(180deg, rgba(99, 102, 241, 0.06), rgba(56, 189, 248, 0.03) 42%, rgba(255,255,255,0) 100%);
+	border-radius: 20px;
+	/* Horizontal padding comes from centered detailview-content / content-area; avoid double gutter */
+	padding: 12px 0 24px 0;
+}
+
+#CampaignPhaseDashboard.campaign-detail-modern .cpd-grid {
+	margin-bottom: 12px;
+}
+
+#CampaignPhaseDashboard.campaign-detail-modern .mk-panel,
+#CampaignPhaseDashboard.campaign-detail-modern .mk-campaign-description-files,
+#CampaignPhaseDashboard.campaign-detail-modern .mk-campaign-detail-blocks .block {
+	border-radius: 18px !important;
+	box-shadow: 0 16px 50px rgba(15, 23, 42, 0.06) !important;
+}
+
+#CampaignPhaseDashboard.campaign-detail-modern .mk-section-title {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+}
+
+/* Section header: subtle accent + better hierarchy */
+#CampaignPhaseDashboard.campaign-detail-modern .mk-section-title::before {
+	content: "";
+	width: 10px;
+	height: 10px;
+	border-radius: 999px;
+	background: rgba(99, 102, 241, 0.55);
+	box-shadow: 0 8px 22px rgba(99, 102, 241, 0.18);
+}
+
+/* Block-like section header (align left, like normal detail blocks) */
+#CampaignPhaseDashboard.campaign-detail-modern .mk-section-title--block {
+	justify-content: flex-start;
+	font-size: 16px;
+	font-weight: 900;
+	padding: 14px 16px;
+	margin: 0 0 12px 0;
+	border-radius: 18px;
+	background: linear-gradient(90deg, rgba(99, 102, 241, 0.08), rgba(59, 130, 246, 0.05));
+	border: 1px solid rgba(226, 232, 240, 0.9);
+	color: #0f172a;
+}
+
+#CampaignPhaseDashboard.campaign-detail-modern .mk-section-title--block::before {
+	width: 4px;
+	height: 18px;
+	border-radius: 999px;
+	background: linear-gradient(180deg, rgba(99, 102, 241, 0.75), rgba(56, 189, 248, 0.55));
+}
+
+/* KPI cards (Time/Result/Phases section container) */
+#CampaignPhaseDashboard.campaign-detail-modern .mk-panel {
+	background: linear-gradient(180deg, rgba(255,255,255,0.96), rgba(248,250,252,0.86)) !important;
+	border: 1px solid rgba(226,232,240,0.9) !important;
+}
+
+#CampaignPhaseDashboard.campaign-detail-modern .mk-cp-glow {
+	height: 4px;
+	filter: blur(0.2px);
+}
+
+#CampaignPhaseDashboard.campaign-detail-modern .mk-cp-glow--time {
+	background: linear-gradient(90deg, rgba(56,189,248,0.85), rgba(59,130,246,0.65));
+}
+
+#CampaignPhaseDashboard.campaign-detail-modern .mk-cp-glow--result {
+	background: linear-gradient(90deg, rgba(16,185,129,0.80), rgba(34,197,94,0.65));
+}
+
+#CampaignPhaseDashboard.campaign-detail-modern .mk-cp-glow--phase {
+	background: linear-gradient(90deg, rgba(99,102,241,0.65), rgba(168,85,247,0.50));
+}
+
+#CampaignPhaseDashboard.campaign-detail-modern .cpd-progress {
+	height: 18px;
+	border-radius: 999px;
+	overflow: hidden;
+	background: linear-gradient(90deg, rgba(241,245,249,1), rgba(248,250,252,1));
+	box-shadow: inset 0 1px 0 rgba(255,255,255,0.75);
+}
+
+#CampaignPhaseDashboard.campaign-detail-modern .cpd-progress .bar {
+	border-radius: 999px;
+	box-shadow: 0 10px 24px rgba(15,23,42,0.08);
+}
+
+#CampaignPhaseDashboard.campaign-detail-modern .js-time-progress {
+	background: linear-gradient(90deg, rgba(59,130,246,0.90), rgba(56,189,248,0.78));
+	color: rgba(255,255,255,0.95);
+}
+
+#CampaignPhaseDashboard.campaign-detail-modern .js-result-progress {
+	background: linear-gradient(90deg, rgba(16,185,129,0.90), rgba(34,197,94,0.78));
+	color: rgba(255,255,255,0.95);
+}
+
+/* Standard detail blocks: header accent + cleaner rows */
+#CampaignPhaseDashboard.campaign-detail-modern .mk-campaign-detail-blocks .block h4 {
+	position: relative;
+}
+
+#CampaignPhaseDashboard.campaign-detail-modern .mk-campaign-detail-blocks .block h4::before {
+	content: "";
+	width: 4px;
+	height: 18px;
+	border-radius: 999px;
+	background: linear-gradient(180deg, rgba(99,102,241,0.75), rgba(56,189,248,0.55));
+	box-shadow: 0 10px 20px rgba(99,102,241,0.14);
+}
+
+#CampaignPhaseDashboard.campaign-detail-modern .mk-campaign-detail-blocks .fieldLabel .muted {
+	color: #64748b;
+	font-weight: 700;
+	font-size: 13px;
+}
+
+#CampaignPhaseDashboard.campaign-detail-modern .mk-campaign-detail-blocks .fieldValue .value,
+#CampaignPhaseDashboard.campaign-detail-modern .mk-campaign-detail-blocks .fieldValue .displayValue {
+	color: #0f172a;
+	font-weight: 800;
+	font-size: 15px;
+}
+
+#CampaignPhaseDashboard.campaign-detail-modern .mk-campaign-detail-blocks table.detailview-table.no-border tr + tr td {
+	border-top: 1px solid rgba(226,232,240,0.55);
+}
+
+/* Campaign Result Files card */
+#CampaignPhaseDashboard.campaign-detail-modern .mk-campaign-description-files {
+	/* Lighter / integrated look (avoid nested heavy card feeling) */
+	padding: 10px 0 0 0;
+	background: transparent;
+	border: 0;
+	box-shadow: none !important;
+	margin-top: 10px;
+}
+
+#CampaignPhaseDashboard.campaign-detail-modern .mk-campaign-description-files h4 {
+	font-size: 16px;
+	font-weight: 700;
+	color: #0f172a;
+	margin: 0 0 6px 0;
+	padding-left: 12px;
+	border-left: 3px solid #3b82f6;
+}
+
+#CampaignPhaseDashboard.campaign-detail-modern .mk-campaign-detail-blocks .block .mk-campaign-description-files h4::before,
+#CampaignPhaseDashboard.campaign-detail-modern .mk-campaign-description-files h4::before {
+	display: none !important;
+	content: none !important;
+	border: none !important;
+}
+
+#CampaignPhaseDashboard.campaign-detail-modern .mk-campaign-description-files .mk-files-help {
+	margin: 6px 0 12px 0;
+	color: #64748b;
+	font-size: 13px;
+}
+
+#CampaignPhaseDashboard.campaign-detail-modern .mk-file-list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	display: grid;
+	gap: 8px;
+}
+
+#CampaignPhaseDashboard.campaign-detail-modern .mk-file-row {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 10px 10px;
+	border: 1px solid rgba(226, 232, 240, 0.8);
+	border-radius: 16px;
+	background: rgba(255,255,255,0.86);
+	box-shadow: 0 10px 26px rgba(15,23,42,0.04);
+}
+
+#CampaignPhaseDashboard.campaign-detail-modern .mk-file-icon {
+	width: 28px;
+	height: 28px;
+	border-radius: 12px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	background: linear-gradient(180deg, rgba(59,130,246,0.18), rgba(99,102,241,0.12));
+	color: rgba(30, 64, 175, 0.85);
+	flex: 0 0 auto;
+}
+
+#CampaignPhaseDashboard.campaign-detail-modern .mk-file-icon i {
+	font-size: 14px;
+	line-height: 1;
+}
+
+#CampaignPhaseDashboard.campaign-detail-modern .mk-file-name {
+	min-width: 0;
+	flex: 1 1 auto;
+	font-weight: 900;
+	color: #0f172a;
+	font-size: 15px;
+}
+
+#CampaignPhaseDashboard.campaign-detail-modern .mk-file-name .mk-file-name-text {
+	display: inline-block;
+	max-width: 100%;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	vertical-align: middle;
+}
+
+#CampaignPhaseDashboard.campaign-detail-modern .mk-file-actions {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	flex: 0 0 auto;
+}
+
+#CampaignPhaseDashboard.campaign-detail-modern .btn.mk-btn {
+	border-radius: 999px;
+	padding: 4px 10px;
+	font-weight: 800;
+	font-size: 13px;
+	border-color: rgba(203, 213, 225, 0.95);
+	background: #ffffff;
+	color: rgba(15, 23, 42, 0.9);
+	box-shadow: 0 10px 22px rgba(15,23,42,0.06);
+	transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+#CampaignPhaseDashboard.campaign-detail-modern .btn.mk-btn:hover,
+#CampaignPhaseDashboard.campaign-detail-modern .btn.mk-btn:focus {
+	border-color: rgba(148, 163, 184, 0.95);
+	background: rgba(248, 250, 252, 1);
+	transform: translateY(-1px);
+	box-shadow: 0 14px 30px rgba(15,23,42,0.10);
+}
+
+#CampaignPhaseDashboard.campaign-detail-modern .btn.mk-btn--primary {
+	background: rgba(59, 130, 246, 0.12);
+	border-color: rgba(59, 130, 246, 0.25);
+}
+
+#CampaignPhaseDashboard.campaign-detail-modern .btn.mk-btn--primary:hover,
+#CampaignPhaseDashboard.campaign-detail-modern .btn.mk-btn--primary:focus {
+	background: rgba(59, 130, 246, 0.18);
+	border-color: rgba(59, 130, 246, 0.32);
+}
+
+#CampaignPhaseDashboard.campaign-detail-modern .mk-btn--download {
+	background: rgba(16,185,129,0.14);
+	border-color: rgba(16,185,129,0.28);
+}
+
+#CampaignPhaseDashboard.campaign-detail-modern .mk-btn--download:hover,
+#CampaignPhaseDashboard.campaign-detail-modern .mk-btn--download:focus {
+	background: rgba(16,185,129,0.20);
+	border-color: rgba(16,185,129,0.34);
+}
+
+#CampaignPhaseDashboard.campaign-detail-modern .mk-files-empty {
+	margin: 8px 0 0 0;
+	padding: 14px 12px;
+	border-radius: 14px;
+	background: rgba(255, 255, 255, 0.65);
+	border: 1px dashed rgba(203, 213, 225, 0.9);
+	color: #64748b;
+	font-size: 13px;
+}
+
+/* Phase cards typography */
+#CampaignPhaseDashboard.campaign-detail-modern .cpd-card h5 {
+	font-size: 15px;
+	font-weight: 900;
+	color: #0f172a;
+	margin: 0 0 10px 0;
+	letter-spacing: 0.01em;
+}
+
+#CampaignPhaseDashboard.campaign-detail-modern .cpd-card .cp-meta-label {
+	font-size: 12px;
+	font-weight: 800;
+	color: #64748b;
+	text-transform: uppercase;
+	letter-spacing: 0.02em;
+}
+
+#CampaignPhaseDashboard.campaign-detail-modern .mk-files-empty .mk-files-empty-title {
+	font-weight: 900;
+	color: rgba(15, 23, 42, 0.72);
+	margin-bottom: 4px;
+}
+
+/* Phase cards spacing tweaks */
+#CampaignPhaseDashboard.campaign-detail-modern .cpd-phase-grid {
+	gap: 12px;
+	grid-template-columns: repeat(3, minmax(220px, 1fr));
+}
+
+#CampaignPhaseDashboard.campaign-detail-modern .cpd-card {
+	padding: 14px 14px;
+	position: relative;
+	overflow: hidden;
+	background: linear-gradient(180deg, rgba(255,255,255,0.96), rgba(248,250,252,0.88));
+	min-height: 190px;
+}
+
+#CampaignPhaseDashboard.campaign-detail-modern .cpd-card::before {
+	content: "";
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 100%;
+	height: 4px;
+	background: rgba(148, 163, 184, 0.6);
+}
+
+#CampaignPhaseDashboard.campaign-detail-modern .cpd-card .cpd-progress {
+	margin-bottom: 12px !important;
+}
+
+/* Phase accents (1..5) */
+#CampaignPhaseDashboard.campaign-detail-modern .cpd-card[data-phase="1"]::before {
+	background: linear-gradient(90deg, rgba(59,130,246,0.92), rgba(56,189,248,0.78));
+}
+#CampaignPhaseDashboard.campaign-detail-modern .cpd-card[data-phase="2"]::before {
+	background: linear-gradient(90deg, rgba(168,85,247,0.92), rgba(99,102,241,0.78));
+}
+#CampaignPhaseDashboard.campaign-detail-modern .cpd-card[data-phase="3"]::before {
+	background: linear-gradient(90deg, rgba(16,185,129,0.92), rgba(34,197,94,0.78));
+}
+#CampaignPhaseDashboard.campaign-detail-modern .cpd-card[data-phase="4"]::before {
+	background: linear-gradient(90deg, rgba(249,115,22,0.92), rgba(245,158,11,0.78));
+}
+#CampaignPhaseDashboard.campaign-detail-modern .cpd-card[data-phase="5"]::before {
+	background: linear-gradient(90deg, rgba(244,63,94,0.90), rgba(236,72,153,0.78));
+}
+
+/* Phase KPI chips */
+#CampaignPhaseDashboard.campaign-detail-modern .cpd-card .cp-meta-value {
+	display: inline-flex;
+	align-items: center;
+	padding: 4px 10px;
+	border-radius: 999px;
+	background: rgba(226,232,240,0.55);
+	border: 1px solid rgba(226,232,240,0.70);
+	min-width: 110px;
+	justify-content: center;
+	font-size: 15px;
+	font-weight: 700;
+	color: #0f172a;
+}
+
+#CampaignPhaseDashboard.campaign-detail-modern .cpd-card .cpd-meta {
+	margin-top: 2px;
+}
+
+#CampaignPhaseDashboard.campaign-detail-modern .cpd-card .cp-meta-item {
+	flex: 1 1 0;
+}
+
+#CampaignPhaseDashboard.campaign-detail-modern .cpd-card .cpd-comment {
+	margin-top: auto;
+	padding-top: 10px;
+	font-size: 13px;
+	color: #64748b;
+}
+
+/* Overall spacing balance */
+#CampaignPhaseDashboard.campaign-detail-modern .mk-campaign-detail-blocks .block {
+	margin-bottom: 20px;
+}
+
+#CampaignPhaseDashboard.campaign-detail-modern .mk-panel--phases {
+	margin-top: 20px;
+}
+
+@media (max-width: 1100px) {
+	#CampaignPhaseDashboard.campaign-detail-modern .cpd-phase-grid {
+		grid-template-columns: repeat(2, minmax(220px, 1fr));
+	}
+}
+
+@media (max-width: 700px) {
+	#CampaignPhaseDashboard.campaign-detail-modern .cpd-phase-grid {
+		grid-template-columns: 1fr;
+	}
+}
+
+#CampaignPhaseDashboard.campaign-detail-modern .cpd-card[data-phase="1"] .js-phase-progress {
+	background: linear-gradient(90deg, rgba(59,130,246,0.92), rgba(56,189,248,0.78));
+	color: rgba(255,255,255,0.95);
+}
+#CampaignPhaseDashboard.campaign-detail-modern .cpd-card[data-phase="2"] .js-phase-progress {
+	background: linear-gradient(90deg, rgba(168,85,247,0.92), rgba(99,102,241,0.78));
+	color: rgba(255,255,255,0.95);
+}
+#CampaignPhaseDashboard.campaign-detail-modern .cpd-card[data-phase="3"] .js-phase-progress {
+	background: linear-gradient(90deg, rgba(16,185,129,0.92), rgba(34,197,94,0.78));
+	color: rgba(255,255,255,0.95);
+}
+#CampaignPhaseDashboard.campaign-detail-modern .cpd-card[data-phase="4"] .js-phase-progress {
+	background: linear-gradient(90deg, rgba(249,115,22,0.92), rgba(245,158,11,0.78));
+	color: rgba(255,255,255,0.95);
+}
+#CampaignPhaseDashboard.campaign-detail-modern .cpd-card[data-phase="5"] .js-phase-progress {
+	background: linear-gradient(90deg, rgba(244,63,94,0.90), rgba(236,72,153,0.78));
+	color: rgba(255,255,255,0.95);
+}
+
+@media (max-width: 1100px) {
+	#CampaignPhaseDashboard.campaign-detail-modern .mk-file-row {
+		flex-wrap: wrap;
+	}
+	#CampaignPhaseDashboard.campaign-detail-modern .mk-file-actions {
+		width: 100%;
+		justify-content: flex-end;
+	}
+}
+
+/* =============================================================================
+ * Campaign Detail – horizontal alignment (non-MARKETING legacy layout only)
+ * ============================================================================= */
+
+body[data-module="Plans"]:not([data-app="MARKETING"]) .main-container .detailViewContainer.viewContent > .content-area {
+	padding-left: 72px !important;
+	padding-right: 24px !important;
+	max-width: 1440px;
+	margin-left: auto !important;
+	margin-right: auto !important;
+	float: none !important;
+	width: 100%;
+	box-sizing: border-box;
+}
+
+body[data-module="Plans"]:not([data-app="MARKETING"]) .main-container .detailViewContainer.viewContent .detailview-content.container-fluid {
+	max-width: 1440px;
+	margin-left: auto !important;
+	margin-right: auto !important;
+	padding-left: 24px !important;
+	padding-right: 24px !important;
+	float: none !important;
+	width: 100%;
+	box-sizing: border-box;
+}
+
+body[data-module="Plans"]:not([data-app="MARKETING"]) .main-container .detailViewContainer.viewContent .detailview-content.container-fluid > .details.row {
+	margin-left: 0 !important;
+	margin-right: 0 !important;
+}
+
+body[data-module="Plans"]:not([data-app="MARKETING"]) #CampaignPhaseDashboard.campaign-detail-modern.cpd-wrap.mk-page {
+	padding: 12px 0 24px 0 !important;
+}
+
+@media (max-width: 991px) {
+	body[data-module="Plans"]:not([data-app="MARKETING"]) .main-container .detailViewContainer.viewContent > .content-area {
+		padding-left: 16px !important;
+		padding-right: 16px !important;
+	}
+
+	body[data-module="Plans"]:not([data-app="MARKETING"]) .main-container .detailViewContainer.viewContent .detailview-content.container-fluid {
+		padding-left: 16px !important;
+		padding-right: 16px !important;
+	}
+}
+
+/* =============================================================================
+ * Campaign Detail header: orange module tile + white megaphone (FA, reliable).
+ * ============================================================================= */
+
+body[data-module="Plans"] .mk-campaign-record-header .recordImage.bg_Campaigns {
+	background: linear-gradient(145deg, #ea580c 0%, #f97316 50%, #ea580c 100%) !important;
+	display: flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+}
+
+body[data-module="Plans"] .mk-campaign-record-header .recordImage .name {
+	display: flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	width: 100%;
+	height: 100%;
+	margin: 0 !important;
+	padding: 0 !important;
+}
+
+body[data-module="Plans"] .mk-campaign-record-header .recordImage .mk-campaign-header-icon-wrap {
+	display: flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	margin: 0 !important;
+	padding: 0 !important;
+}
+
+body[data-module="Plans"] .mk-campaign-record-header .recordImage .mk-campaign-header-icon-wrap strong {
+	display: flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	font-weight: 700 !important;
+	margin: 0 !important;
+	padding: 0 !important;
+}
+
+body[data-module="Plans"] .mk-campaign-record-header .recordImage .mk-campaign-header-icon {
+	font-size: 30px !important;
+	line-height: 1 !important;
+	color: #ffffff !important;
+	text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+	display: block !important;
+}
+
+/* =============================================================================
+ * Campaigns: left module strip — icons visible (!important wins global span:none),
+ * aligned grid, muted default / orange active.
+ * ============================================================================= */
+
+body[data-module="Plans"] #modnavigator .modules-menu ul li a,
+body[data-module="Plans"] .module-nav .modules-menu ul li a {
+	display: flex !important;
+	flex-direction: column;
+	align-items: center !important;
+	justify-content: center !important;
+	min-height: 44px;
+	padding: 8px 6px !important;
+	box-sizing: border-box;
+}
+
+body[data-module="Plans"] #modnavigator .modules-menu ul li a .mk-icon.menubar-module-icon,
+body[data-module="Plans"] .module-nav .modules-menu ul li a .mk-icon.menubar-module-icon {
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	width: 100%;
+	min-height: 22px;
+	flex: 0 0 auto;
+}
+
+body[data-module="Plans"] #modnavigator .modules-menu ul li:not(.active) a .mk-icon.menubar-module-icon i.fa,
+body[data-module="Plans"] .module-nav .modules-menu ul li:not(.active) a .mk-icon.menubar-module-icon i.fa {
+	font-size: 18px !important;
+	line-height: 1 !important;
+	color: rgba(226, 232, 240, 0.72) !important;
+	filter: none;
+}
+
+body[data-module="Plans"] #modnavigator .modules-menu ul li.active a .mk-icon.menubar-module-icon i.fa,
+body[data-module="Plans"] .module-nav .modules-menu ul li.active a .mk-icon.menubar-module-icon i.fa {
+	font-size: 19px !important;
+	line-height: 1 !important;
+	color: #fb923c !important;
+	filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.35));
+}
+
+body[data-module="Plans"] #modnavigator .modules-menu ul li:not(.active) a .mk-icon.menubar-module-icon [class^="vicon-"],
+body[data-module="Plans"] #modnavigator .modules-menu ul li:not(.active) a .mk-icon.menubar-module-icon [class*=" vicon-"],
+body[data-module="Plans"] .module-nav .modules-menu ul li:not(.active) a .mk-icon.menubar-module-icon [class^="vicon-"],
+body[data-module="Plans"] .module-nav .modules-menu ul li:not(.active) a .mk-icon.menubar-module-icon [class*=" vicon-"] {
+	font-size: 18px !important;
+	line-height: 1 !important;
+	color: rgba(226, 232, 240, 0.72) !important;
+}
+
+body[data-module="Plans"] #modnavigator .modules-menu ul li.active a .mk-icon.menubar-module-icon [class^="vicon-"],
+body[data-module="Plans"] #modnavigator .modules-menu ul li.active a .mk-icon.menubar-module-icon [class*=" vicon-"],
+body[data-module="Plans"] .module-nav .modules-menu ul li.active a .mk-icon.menubar-module-icon [class^="vicon-"],
+body[data-module="Plans"] .module-nav .modules-menu ul li.active a .mk-icon.menubar-module-icon [class*=" vicon-"] {
+	font-size: 19px !important;
+	color: #fb923c !important;
+}
+
+body[data-module="Plans"] #modnavigator .modules-menu ul li:hover,
+body[data-module="Plans"] .module-nav .modules-menu ul li:hover {
+	background: rgba(255, 255, 255, 0.06) !important;
+}
+
+body[data-module="Plans"] #modnavigator .modules-menu ul li.active,
+body[data-module="Plans"] .module-nav .modules-menu ul li.active {
+	background: linear-gradient(180deg, rgba(251, 146, 60, 0.22), rgba(251, 146, 60, 0.08)) !important;
+}
+
+body[data-module="Plans"] #modnavigator .modules-menu ul li.active a,
+body[data-module="Plans"] .module-nav .modules-menu ul li.active a {
+	color: #fff !important;
+}
+
+/* Top app indicator (Marketing / Campaigns context) */
+body[data-module="Plans"] .app-nav .app-indicator-icon.fa {
+	font-size: 19px;
+	line-height: 1;
+	color: #ea580c;
+}
+
+/* ========== Plans Summary content (pm-*) — Figma ========== */
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .pm-wrap {
+	padding: 0;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .mk-plan-detail-actions__pill {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	padding: 6px 10px;
+	border-radius: 999px;
+	background: #f1f5f9;
+	border: 1px solid #e2e8f0;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .mk-plan-detail-icon-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 36px;
+	height: 36px;
+	padding: 0;
+	border: none;
+	background: transparent;
+	border-radius: 8px;
+	color: #475569;
+	cursor: pointer;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .mk-plan-detail-icon-btn:hover {
+	background: #fff;
+	color: #0f172a;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .mk-plan-detail-actions__pager {
+	display: inline-flex;
+	gap: 6px;
+	margin-left: 12px;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .pm-kpi-row {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 14px;
+	margin-bottom: 16px;
+}
+
+@media (max-width: 991px) {
+	body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .pm-kpi-row {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .pm-kpi {
+	background: #fff;
+	border: 1px solid #e2e8f0;
+	border-radius: 12px;
+	padding: 16px 18px;
+	box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 8px 24px rgba(15, 23, 42, 0.06);
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .pm-kpi--accent {
+	border-left: 4px solid #0F62FE;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .pm-kpi__label {
+	font-size: 11px;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	color: #64748b;
+	margin-bottom: 8px;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .pm-kpi__value {
+	font-size: 32px;
+	font-weight: 800;
+	color: #0f172a;
+	line-height: 1.1;
+	letter-spacing: -0.02em;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .pm-summary-banner {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 16px;
+	align-items: center;
+	background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+	border-radius: 14px;
+	padding: 18px 22px;
+	margin-bottom: 20px;
+	color: #e2e8f0;
+}
+
+@media (max-width: 991px) {
+	body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .pm-summary-banner {
+		grid-template-columns: 1fr 1fr;
+	}
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .pm-summary-banner__label {
+	display: block;
+	font-size: 10px;
+	font-weight: 800;
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+	color: #94a3b8;
+	margin-bottom: 6px;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .pm-summary-banner__value {
+	font-size: 15px;
+	font-weight: 700;
+	color: #f8fafc;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .pm-summary-banner__mix {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .pm-mix-bar {
+	height: 8px;
+	border-radius: 999px;
+	background: rgba(148, 163, 184, 0.35);
+	overflow: hidden;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .pm-mix-bar__fill {
+	height: 100%;
+	border-radius: 999px;
+	background: linear-gradient(90deg, #0F62FE, #0F62FE);
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .pm-panel {
+	background: #fff;
+	border: 1px solid #e2e8f0;
+	border-radius: 12px;
+	box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 8px 24px rgba(15, 23, 42, 0.06);
+	overflow: hidden;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .pm-panel__head {
+	display: flex;
+	align-items: flex-end;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 12px;
+	padding: 0 16px;
+	border-bottom: 1px solid #e2e8f0;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .pm-tabs {
+	border-bottom: none;
+	margin: 0;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .pm-tabs > li > a {
+	border: none;
+	border-radius: 0;
+	padding: 14px 4px;
+	margin-right: 20px;
+	font-weight: 700;
+	color: #64748b;
+	background: transparent;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .pm-tabs > li.active > a {
+	color: #0f172a;
+	box-shadow: inset 0 -3px 0 #0F62FE;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .pm-btn-add {
+	display: inline-flex;
+	align-items: center;
+	padding: 8px 16px;
+	margin: 10px 0;
+	border: none;
+	border-radius: 10px;
+	background: linear-gradient(180deg, #0F62FE 0%, #0F62FE 100%);
+	color: #1c1917;
+	font-size: 13px;
+	font-weight: 800;
+	cursor: pointer;
+	box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .pm-table-wrap {
+	border: none;
+	border-radius: 0;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .pm-table thead th {
+	background: #f8fafc !important;
+	font-size: 11px;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	color: #64748b;
+	font-weight: 800;
+	border-bottom: 2px solid #e2e8f0 !important;
+	padding: 12px !important;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .pm-table tbody td {
+	padding: 12px !important;
+	font-size: 13px;
+	vertical-align: middle !important;
+	border-bottom: 1px solid #e2e8f0;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .pm-num {
+	text-align: right;
+	font-variant-numeric: tabular-nums;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .pm-row--pos td {
+	background: rgba(34, 197, 94, 0.05);
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .pm-row--neg td {
+	background: rgba(239, 68, 68, 0.05);
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .pm-status-pill {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 12px;
+	font-weight: 600;
+	color: #334155;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .pm-status-pill__dot {
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: #94a3b8;
+	flex-shrink: 0;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .pm-status-pill--active .pm-status-pill__dot,
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .pm-status-pill--in-progress .pm-status-pill__dot {
+	background: #22c55e;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .pm-status-pill--planning .pm-status-pill__dot {
+	background: #94a3b8;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .pm-status-pill--completed .pm-status-pill__dot,
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .pm-status-pill--complete .pm-status-pill__dot {
+	background: #0F62FE;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .pm-link {
+	color: #0f172a;
+	font-weight: 700;
+	cursor: pointer;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .pm-empty,
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .mk-empty {
+	padding: 24px;
+	text-align: center;
+	color: #64748b;
+}
+
+/* Plan Schedule timeline */
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .pm-schedule-pane {
+	padding: 16px 20px 24px;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .pm-schedule-intro {
+	margin: 0 0 16px;
+	font-size: 13px;
+	color: #64748b;
+	line-height: 1.5;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .pm-timeline {
+	display: flex;
+	flex-direction: column;
+	gap: 24px;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .pm-tg__header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 10px;
+	margin-bottom: 12px;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .pm-tg__date-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	padding: 8px 14px;
+	border-radius: 10px;
+	background: #f8fafc;
+	border: 1px solid #e2e8f0;
+	font-size: 14px;
+	font-weight: 800;
+	color: #0f172a;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .pm-tg__date-badge .fa {
+	color: #0F62FE;
+	font-size: 13px;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .pm-tg__count {
+	font-size: 12px;
+	font-weight: 700;
+	color: #64748b;
+	padding: 6px 12px;
+	border-radius: 999px;
+	background: #f1f5f9;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .pm-tg__list {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .pm-tl-card {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto auto;
+	align-items: center;
+	gap: 16px 20px;
+	padding: 16px 18px;
+	border: 1px solid #e2e8f0;
+	border-radius: 12px;
+	background: #fff;
+	cursor: pointer;
+	transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .pm-tl-card:hover,
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .pm-tl-card:focus {
+	border-color: #0F62FE;
+	box-shadow: 0 4px 16px rgba(245, 158, 11, 0.12);
+	outline: none;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .pm-tl-card:focus-visible {
+	box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.35);
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .pm-tl-card__main {
+	min-width: 0;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .pm-tl-card__title {
+	margin: 0 0 8px;
+	font-size: 15px;
+	font-weight: 800;
+	color: #0f172a;
+	line-height: 1.3;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .pm-tl-card__meta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px 16px;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .pm-tl-card__dates {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 12px;
+	font-weight: 600;
+	color: #64748b;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .pm-tl-card__dates .fa {
+	color: #94a3b8;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .pm-tl-card__desc {
+	margin: 10px 0 0;
+	font-size: 13px;
+	color: #64748b;
+	line-height: 1.45;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .pm-tl-card__metrics {
+	display: flex;
+	align-items: flex-start;
+	gap: 20px;
+	flex-shrink: 0;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .pm-tl-metric {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	min-width: 72px;
+	text-align: right;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .pm-tl-metric__label {
+	font-size: 10px;
+	font-weight: 800;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	color: #94a3b8;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .pm-tl-metric__value {
+	font-size: 14px;
+	font-weight: 800;
+	color: #0f172a;
+	font-variant-numeric: tabular-nums;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .pm-tl-metric--pos .pm-tl-metric__value {
+	color: #16a34a;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .pm-tl-metric--neg .pm-tl-metric__value {
+	color: #dc2626;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .pm-tl-card__chev {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 32px;
+	height: 32px;
+	border-radius: 8px;
+	background: #f8fafc;
+	color: #94a3b8;
+	flex-shrink: 0;
+	transition: background 0.15s ease, color 0.15s ease;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .pm-tl-card:hover .pm-tl-card__chev {
+	background: #dcfce7;
+	color: #b45309;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .pm-schedule-empty {
+	padding: 48px 24px;
+	text-align: center;
+	border: 1px dashed #cbd5e1;
+	border-radius: 12px;
+	background: #f8fafc;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .pm-schedule-empty__title {
+	font-size: 16px;
+	font-weight: 800;
+	color: #0f172a;
+	margin-bottom: 8px;
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .pm-schedule-empty__text {
+	margin: 0;
+	font-size: 13px;
+	color: #64748b;
+	line-height: 1.5;
+}
+
+@media (max-width: 991px) {
+	body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .pm-tl-card {
+		grid-template-columns: 1fr;
+		gap: 14px;
+	}
+
+	body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .pm-tl-card__metrics {
+		justify-content: flex-start;
+		flex-wrap: wrap;
+	}
+
+	body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .pm-tl-metric {
+		text-align: left;
+		min-width: 0;
+	}
+
+	body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .pm-tl-card__chev {
+		display: none;
+	}
+}
+
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .mk-plan-detail-fields-wrap .block {
+	background: #fff;
+	border: 1px solid #e2e8f0;
+	border-radius: 12px;
+	margin-bottom: 16px;
+	padding: 16px;
+}
+
+/* Legacy content-area indent reset on detail */
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .main-container.mk-plan-detail-page .content-area,
+body[data-module="Plans"][data-view="Detail"][data-app="MARKETING"] .main-container.mk-plan-detail-page #sidebar-essentials.sidebar-essentials.hide + .content-area {
+	padding-left: 0 !important;
+	margin-left: 0 !important;
+}
+

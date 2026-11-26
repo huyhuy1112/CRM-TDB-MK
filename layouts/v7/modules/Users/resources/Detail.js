@@ -1,0 +1,383 @@
+/*+***********************************************************************************
+ * The contents of this file are subject to the vtiger CRM Public License Version 1.1
+ * ("License"); You may not use this file except in compliance with the License
+ * The Original Code is: vtiger CRM Open Source
+ * The Initial Developer of the Original Code is vtiger.
+ * Portions created by vtiger are Copyright (C) vtiger.
+ * All Rights Reserved.
+ *************************************************************************************/
+
+Vtiger_Detail_Js("Users_Detail_Js",{
+	/**
+	 * Users is a Settings module. Some UI contexts may set app.getModuleName() to "Settings",
+	 * which breaks Users ajax actions (EntityName becomes empty). Force correct routing params.
+	 */
+	getUsersAjaxBaseData: function () {
+		return {
+			module: 'Users',
+			parent: 'Settings'
+		};
+	},
+	
+	triggerChangePassword : function (url, module){
+		app.request.get({'url' :url}).then(
+			function(err, data) {
+				if(err === null) {
+					app.helper.showModal(data);
+					var form = jQuery('#changePassword');
+					
+					form.on('submit',function(e){
+						e.preventDefault();
+					});
+					
+					var params = {
+						submitHandler: function(form) {
+							form = jQuery(form);
+							var new_password  = form.find('[name="new_password"]');
+							var confirm_password = form.find('[name="confirm_password"]');
+							var old_password  = form.find('[name="old_password"]');
+							var userid = form.find('[name="userid"]').val();
+
+                                                        if(vtUtils.isPasswordStrong(new_password.val())) {
+                                                            if(new_password.val() === confirm_password.val()){
+                                                                    var params = {
+                                                                            'data' : {
+												'module': 'Users',
+												'parent': 'Settings',
+                                                                                    'action' : "SaveAjax",
+                                                                                    'mode' : 'savePassword',
+                                                                                    'old_password' : old_password.val(),
+                                                                                    'new_password' : new_password.val(),
+                                                                                    'userid' : userid
+                                                                            }
+                                                                    };
+
+                                                                    app.request.post(params).then(
+                                                                            function(err, data) {
+                                                                                    if(err == null){
+                                                                                            app.helper.hideModal();
+                                                                                            var successMessage = app.vtranslate(data.message);
+                                                                                            app.helper.showSuccessNotification({"message":successMessage});
+                                                                                    }else{
+                                                                                            app.helper.showErrorNotification({"message":err});	
+                                                                                            return false;
+                                                                                    }
+                                                                            }
+                                                                    );
+                                                            } else {
+                                                                    var errorMessage = app.vtranslate('JS_PASSWORD_MISMATCH_ERROR');
+                                                                    app.helper.showErrorNotification({"message":errorMessage});
+                                                                    return false;
+                                                            }
+                                                        }else{
+                                                            var errorMessage = app.vtranslate('JS_PASSWORD_NOT_STRONG');
+                                                            app.helper.showErrorNotification({"message":errorMessage});
+                                                            return false;
+                                                        }
+						}
+					};
+					form.vtValidate(params);
+				}else {
+					app.helper.showErrorNotification({'message': err.message});
+				}
+			}
+		);
+	},
+
+	triggerChangeAccessKey: function (url) {
+		var title = app.vtranslate('JS_NEW_ACCESS_KEY_REQUESTED');
+		var message = app.vtranslate('JS_CHANGE_ACCESS_KEY_CONFIRMATION');
+		app.helper.showConfirmationBox({'title': title,'message': message}).then(function (data) {
+			app.helper.showProgress(app.vtranslate('JS_PLEASE_WAIT'));
+			app.request.post({'url': url}).then(function (err, data) {
+				app.helper.hideProgress();
+				if (err === null) {
+					app.helper.showSuccessNotification({'message': data.message});
+					var accessKeyEle = jQuery('#Users_detailView_fieldValue_accesskey');
+					if (accessKeyEle.length) {
+						accessKeyEle.find('.value').html(data.accessKey);
+					}
+				} else {
+					app.helper.showErrorNotification({'message': err.message});
+				}
+			});
+		});
+	},
+
+	/*
+	 * function to trigger delete record action
+	 * @params: delete record url.
+	 */
+	triggerDeleteUser : function(deleteUserUrl) {
+		var message = app.vtranslate('LBL_DELETE_USER_CONFIRMATION');
+		app.helper.showConfirmationBox({'message' : message}).then(function(data) {
+				app.request.post({'url':deleteUserUrl}).then(
+				function(err, data){
+					if(err === null){
+						app.helper.showModal(data);
+						var form = jQuery("#deleteUser");
+						form.on('submit', function(e){
+							e.preventDefault();
+							Users_Detail_Js.deleteUser(form);
+						});
+					}else {
+						app.helper.showErrorNotification({'message': err.message});
+					}
+				});
+			}
+		);
+	},
+	
+	deleteUser: function (form){
+		var userid = form.find('[name="userid"]').val();
+		var transferUserId = form.find('[name="tranfer_owner_id"]').val();
+		app.helper.showProgress();
+		
+		var params = {
+			'data' : {
+				'module': 'Users',
+				'parent': 'Settings',
+				'action' : "DeleteAjax",
+				'transfer_user_id' : transferUserId,
+				'userid' : userid,
+				'mode' : 'deleteUserFromDetailView',
+				'permanent' : jQuery('[name="deleteUserPermanent"]:checked', form).val()
+			}
+		};
+		
+		app.request.post(params).then(
+			function(err, data) {
+				if(err === null){
+					app.helper.hideProgress();
+					app.helper.showSuccessNotification({'message': data.message});
+					app.helper.hideModal();
+					var url = data.listViewUrl;
+					window.location.href=url;
+				}else {
+					app.helper.showErrorNotification({'message': err.message});
+				}
+			}
+		);
+	},
+	
+	triggerChangeUsername: function (url) {
+		app.helper.showProgress(app.vtranslate('JS_PLEASE_WAIT'));
+
+		app.request.post({'url' : url}).then(function (err, data) {
+			app.helper.hideProgress();
+			if(err === null) {
+				var callback = function (data) {
+					var form = data.find('#changeUsername');
+					
+					var params = {
+						submitHandler : function(form) {
+							var form = jQuery(form);
+							var new_password = form.find('[name="new_password"]');
+							var confirm_password = form.find('[name="confirm_password"]');
+                                                        if(!vtUtils.isPasswordStrong(new_password.val())) {
+								var errorMessage = app.vtranslate('JS_PASSWORD_NOT_STRONG');
+								app.helper.showErrorNotification({"message":errorMessage});
+								return false;
+							}
+							if (new_password.val() !== confirm_password.val()) {
+								
+								var params = {
+									position: {
+										my: 'bottom left',
+										at: 'top left',
+										container : form
+									},
+								};
+								vtUtils.showValidationMessage(new_password, app.vtranslate('JS_REENTER_PASSWORDS'), params);
+								vtUtils.showValidationMessage(confirm_password, app.vtranslate('JS_REENTER_PASSWORDS'), params);
+								return false;
+							}else {
+								vtUtils.hideValidationMessage(new_password);
+								vtUtils.hideValidationMessage(confirm_password);
+							}
+							
+							Users_Detail_Js.changeUserName(form);
+						}
+					};
+					
+					form.vtValidate(params);
+				};
+				var params = {
+					cb : callback
+				};
+				app.helper.showModal(data, params);
+			}
+		});
+	},
+	
+	changeUserName: function (form) {
+		var newUsername = form.find('[name="new_username"]');
+		var new_password = form.find('[name="new_password"]');
+		var confirm_password = form.find('[name="confirm_password"]');
+		var userid = form.find('[name="userid"]');
+
+		app.helper.showProgress(app.vtranslate('JS_PLEASE_WAIT'));
+		
+		var params = {
+			module: 'Users',
+			parent: 'Settings',
+			action: 'SaveAjax',
+			mode: 'changeUsername',
+			newUsername: newUsername.val(),
+			newPassword: new_password.val(),
+			confirmPassword: confirm_password.val(),
+			userid: userid.val()
+		};
+		vtUtils.hideValidationMessage(newUsername);
+		
+		app.request.post({'data' : params}).then(function (err, data) {
+			app.helper.hideProgress();
+			
+			if(err === null) {
+				app.helper.showSuccessNotification({'message' : app.vtranslate(data)});
+				app.helper.hideModal();
+				location.reload();
+			}else {
+				var params = {
+					position: {
+						my: 'bottom left',
+						at: 'top left',
+						container : form
+					},
+				};
+				vtUtils.showValidationMessage(newUsername, app.vtranslate(err.message), params);
+				return false;
+			}
+		});
+	},
+	
+},{
+	registerAjaxPreSaveEvent: function () {
+		var self = this;
+		app.event.on(Vtiger_Detail_Js.PreAjaxSaveEvent, function (e, params) {
+			self.validateDigitSeparators(e, params);
+		});
+	},
+	validateDigitSeparators: function (e, params) {
+		var fieldNamesToValidate = ['currency_decimal_separator', 'currency_grouping_separator'];
+		var fieldInfo = params.triggeredFieldInfo;
+
+		if (jQuery.inArray(fieldInfo.field, fieldNamesToValidate) === -1) {
+			return true;
+		}
+		var sourceField = fieldInfo.field;
+		var targetField = '';
+		if (sourceField === 'currency_decimal_separator') {
+			targetField = 'currency_grouping_separator';
+		} else if (sourceField === 'currency_grouping_separator') {
+			targetField = 'currency_decimal_separator';
+		}
+
+		var form = params.form;
+		var sourceFieldValue = fieldInfo.value;
+		var targetFieldValue = form.find('input[data-name="' + targetField + '"]').data('value');
+		//for decoding space(&nbsp) and single quote as they are coming as encoded values
+		sourceFieldValue = jQuery('<div/>').html(sourceFieldValue).text();
+		targetFieldValue = jQuery('<div/>').html(targetFieldValue).text();
+		if (targetFieldValue.length > 0 && (sourceFieldValue === targetFieldValue)) {
+			app.helper.showErrorNotification({message: app.vtranslate('JS_DECIMAL_SEPARATOR_AND_GROUPING_SEPARATOR_CANT_BE_SAME')});
+			e.preventDefault();
+		}
+	},
+	/**
+	 * Users pref/detail uses .mk-users-field__value (not table td) — wire inline edit.
+	 */
+	getInlineWrapper: function (element) {
+		var wrapperElement = jQuery(element).closest('.mk-users-field__value');
+		if (wrapperElement.length) {
+			return wrapperElement;
+		}
+		return this._super(element);
+	},
+
+	registerAjaxEditEvent: function () {
+		this._super();
+		var thisInstance = this;
+		var detailContentsHolder = this.getContentHolder();
+		detailContentsHolder.on('click.mkUsersFieldEdit', '.mk-users-field__value .editAction', function (e) {
+			e.preventDefault();
+			e.stopPropagation();
+			var editedLength =
+				jQuery('.mk-users-field__value .ajaxEdited').length +
+				jQuery('table.detailview-table td.fieldValue .ajaxEdited').length;
+			if (editedLength !== 0) {
+				return;
+			}
+			var selection = window.getSelection().toString();
+			if (selection.length !== 0) {
+				return;
+			}
+			var fieldValueEl = jQuery(e.currentTarget).closest('.mk-users-field__value');
+			if (fieldValueEl.length) {
+				thisInstance.ajaxEditHandling(fieldValueEl);
+			}
+		});
+	},
+
+	ajaxEditHandling: function (fieldValueEl) {
+		this._super(fieldValueEl);
+		if (fieldValueEl.hasClass('mk-users-field__value')) {
+			fieldValueEl.addClass('mk-users-field__value--editing');
+			app.helper.hideProgress();
+		}
+	},
+
+	registerMkUsersFieldEditEndEvents: function () {
+		var holder = this.getContentHolder();
+		var clearEditingState = function (wrap) {
+			if (wrap && wrap.length) {
+				wrap.removeClass('mk-users-field__value--editing');
+				wrap.find('.value').css('display', '');
+			}
+		};
+		var endEdit = function (e) {
+			clearEditingState(jQuery(e.currentTarget).closest('.mk-users-field__value'));
+		};
+		holder.on('click.mkUsersEditEnd', '.mk-users-field__value .inlineAjaxCancel', endEdit);
+		holder.on('click.mkUsersEditEndSave', '.mk-users-field__value .inlineAjaxSave', function (e) {
+			var wrap = jQuery(e.currentTarget).closest('.mk-users-field__value');
+			var previousValue = jQuery.trim(wrap.find('.fieldBasicData').data('displayvalue'));
+			var fieldName = wrap.find('.fieldBasicData').data('name');
+			var fieldElement = wrap.find('[name="' + fieldName + '"]');
+			var newValue = fieldElement.val();
+			if (fieldElement.is('input:checkbox')) {
+				newValue = fieldElement.is(':checked') ? '1' : '0';
+			}
+			if (previousValue == newValue) {
+				endEdit(e);
+			}
+		});
+		app.event.on(Vtiger_Detail_Js.PostAjaxSaveEvent + '.mkUsersField', function () {
+			holder.find('.mk-users-field__value--editing').each(function () {
+				clearEditingState(jQuery(this));
+			});
+		});
+	},
+
+	saveFieldValues: function (fieldDetailList) {
+		var promise = this._super(fieldDetailList);
+		if (fieldDetailList && fieldDetailList.field === 'language') {
+			promise.then(function (err) {
+				if (err === null) {
+					window.location.reload();
+				}
+			});
+		}
+		return promise;
+	},
+
+	registerEvents: function () {
+		this._super();
+		this.registerAjaxPreSaveEvent();
+		this.registerMkUsersFieldEditEndEvents();
+		app.helper.hideProgress();
+	}
+});
+
+// Actually, Users Module is in Settings. Controller in application.js will check for Settings_Users_Detail_Js 
+Users_Detail_Js("Settings_Users_Detail_Js");

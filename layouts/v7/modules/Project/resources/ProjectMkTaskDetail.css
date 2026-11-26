@@ -1,0 +1,820 @@
+/**
+ * Project Task detail popup — Project Detail Kanban + ProjectTask List overlay.
+ * Scope: .mk-project-task-detail-scope on board root or #projecttask-list-task-overlay.
+ */
+.mk-project-task-detail-scope.projecttask-list-task-overlay {
+	position: fixed;
+	inset: 0;
+	z-index: 9999;
+	overflow: auto;
+	background: rgba(15, 23, 42, 0.42);
+	backdrop-filter: blur(6px);
+	-webkit-backdrop-filter: blur(6px);
+}
+
+.mk-project-task-detail-scope .projecttask-list-task-board {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 100%;
+	padding: 32px 24px;
+	max-width: none !important;
+	margin: 0 !important;
+	background: transparent !important;
+	border-radius: 0 !important;
+	box-shadow: none !important;
+}
+
+.mk-project-task-detail-scope.projecttask-list-task-overlay > .projecttask-list-task-board > .mk-project-task-detail-modal,
+.mk-project-task-detail-scope.projecttask-list-task-overlay > .projecttask-list-task-board > .task-detail-modal {
+	position: static;
+	display: block !important;
+	inset: auto;
+	padding: 0;
+	background: transparent;
+	backdrop-filter: none;
+}
+
+/* Kanban: full-screen modal backdrop (not used on List overlay — see rules above) */
+.mk-project-task-detail-scope:not(.projecttask-list-task-overlay) > .mk-project-task-detail-modal.task-detail-modal,
+.mk-project-task-detail-scope:not(.projecttask-list-task-overlay) > .task-detail-modal.mk-project-task-detail-modal {
+	position: fixed;
+	inset: 0;
+	z-index: 1050;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 32px 24px;
+	background: rgba(15, 23, 42, 0.42);
+	backdrop-filter: blur(6px);
+	-webkit-backdrop-filter: blur(6px);
+}
+
+.mk-project-task-detail-scope .mk-project-task-detail-modal.task-detail-modal.hidden {
+	display: none !important;
+}
+
+.mk-project-task-detail-scope .mk-project-task-detail.task-detail-dialog {
+	width: min(94vw, 1320px);
+	max-width: 1320px;
+	height: min(92vh, 900px);
+	max-height: calc(100vh - 40px);
+	border-radius: 16px;
+	border: 1px solid #e2e8f0;
+	box-shadow:
+		0 24px 64px rgba(15, 23, 42, 0.16),
+		0 0 0 1px rgba(15, 23, 42, 0.04);
+	background: #ffffff;
+	font-family: Inter, system-ui, -apple-system, sans-serif;
+}
+
+/* Header */
+.mk-project-task-detail-scope .mk-project-task-detail__header.task-detail-header {
+	flex-shrink: 0;
+	padding: 14px 22px;
+	border-bottom: 1px solid #e8edf2;
+	background: #ffffff;
+}
+
+.mk-project-task-detail-scope .mk-project-task-detail__header-left {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.mk-project-task-detail-scope .mk-project-task-detail__status.status-pill {
+	border-radius: 999px;
+	padding: 5px 12px;
+	font-size: 12px;
+	font-weight: 700;
+	line-height: 1.2;
+	background: #fff9e6;
+	color: #8a5a00;
+	border: 1px solid #bbf7d0;
+}
+
+.mk-project-task-detail-scope .mk-project-task-detail__status--open,
+.mk-project-task-detail-scope .mk-project-task-detail__status--backlog {
+	background: #f1f5f9;
+	color: #475569;
+	border-color: #e2e8f0;
+}
+
+.mk-project-task-detail-scope .mk-project-task-detail__status--in-progress {
+	background: #ecfdf3;
+	color: #b45309;
+	border-color: #bbf7d0;
+}
+
+.mk-project-task-detail-scope .mk-project-task-detail__status--completed {
+	background: #fff4d6;
+	color: #0B3FB0;
+	border-color: #0F62FE;
+}
+
+.mk-project-task-detail-scope .mk-project-task-detail__id.detail-id {
+	font-size: 14px;
+	font-weight: 600;
+	color: #64748b;
+}
+
+.mk-project-task-detail-scope .mk-project-task-detail__header-right {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.mk-project-task-detail-scope .mk-project-task-detail__nav-tab.tab-btn {
+	border: none;
+	background: transparent;
+	padding: 8px 16px;
+	font-size: 13px;
+	font-weight: 600;
+	border-radius: 999px;
+	color: #64748b;
+	transition: background 0.15s ease, color 0.15s ease;
+}
+
+.mk-project-task-detail-scope .mk-project-task-detail__nav-tab.tab-btn:hover {
+	background: #f1f5f9;
+	color: #334155;
+}
+
+.mk-project-task-detail-scope .mk-project-task-detail__nav-tab.tab-btn.active {
+	background: #0F62FE !important;
+	color: #2a241c !important;
+}
+
+.mk-project-task-detail-scope .mk-project-task-detail__close.panel-close {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 36px;
+	height: 36px;
+	margin-left: 4px;
+	padding: 0;
+	border: none;
+	background: transparent;
+	border-radius: 8px;
+	font-size: 22px;
+	line-height: 1;
+	color: #64748b;
+	cursor: pointer;
+}
+
+.mk-project-task-detail-scope .mk-project-task-detail__close:hover {
+	background: #f1f5f9;
+	color: #0f172a;
+}
+
+/* Hide duplicate sidebar tabs — header tabs control panels */
+.mk-project-task-detail-scope .mk-project-task-detail__sidebar-tabs.ann-detail-tabs {
+	display: none !important;
+}
+
+/* Body layout */
+.mk-project-task-detail-scope .mk-project-task-detail__body.task-detail-content {
+	display: flex;
+	flex: 1;
+	min-height: 0;
+	overflow: hidden;
+	padding-bottom: 72px;
+}
+
+.mk-project-task-detail-scope .mk-project-task-detail__main.task-detail-left {
+	flex: 1;
+	min-width: 0;
+	padding: 26px 32px 28px;
+	overflow-y: auto;
+	overflow-x: hidden;
+	background: #ffffff;
+}
+
+.mk-project-task-detail-scope .mk-project-task-detail__sidebar.task-detail-right {
+	width: 360px;
+	min-width: 300px;
+	max-width: 40%;
+	border-left: 1px solid #e8edf2;
+	padding: 20px 18px 18px;
+	background: #fafbfc !important;
+	display: flex;
+	flex-direction: column;
+	min-height: 0;
+	overflow: hidden;
+}
+
+.mk-project-task-detail-scope .mk-project-task-detail__panel.task-detail-panel {
+	display: flex !important;
+	flex-direction: column;
+	flex: 1;
+	min-height: 0;
+	overflow: hidden;
+	position: static !important;
+	width: 100% !important;
+	background: transparent !important;
+	border: none !important;
+	box-shadow: none !important;
+}
+
+.mk-project-task-detail-scope .mk-project-task-detail__panel.hide {
+	display: none !important;
+}
+
+.mk-project-task-detail-scope .mk-project-task-detail__panel--comments {
+	gap: 0;
+}
+
+.mk-project-task-detail-scope .mk-project-task-detail__panel--comments .ann-comments-list,
+.mk-project-task-detail-scope .mk-project-task-detail__panel--comments .task-comments-list {
+	flex: 1 1 auto;
+	min-height: 80px;
+	overflow-y: auto;
+	margin: 0 0 8px;
+	padding: 0;
+}
+
+/* Main column typography */
+.mk-project-task-detail-scope .mk-project-task-detail__main .detail-breadcrumb {
+	font-size: 13px;
+	color: #94a3b8;
+	margin-bottom: 8px;
+}
+
+.mk-project-task-detail-scope .mk-project-task-detail__main .detail-title {
+	font-size: 26px;
+	font-weight: 700;
+	color: #0f172a;
+	margin-bottom: 18px;
+	letter-spacing: -0.02em;
+	line-height: 1.25;
+}
+
+.mk-project-task-detail-scope .mk-project-task-detail__main .section-label {
+	font-size: 14px;
+	font-weight: 600;
+	color: #334155;
+	margin-bottom: 8px;
+}
+
+.mk-project-task-detail-scope .mk-project-task-detail__main .detail-description {
+	border: 1px solid #e2e8f0;
+	border-radius: 10px;
+	padding: 14px 16px;
+	font-size: 14px;
+	min-height: 120px;
+	background: #ffffff;
+	box-shadow: none;
+	transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.mk-project-task-detail-scope .mk-project-task-detail__main .detail-description:focus {
+	border-color: #0F62FE;
+	outline: none;
+	box-shadow: 0 0 0 3px rgba(15, 98, 254, 0.12);
+}
+
+.mk-project-task-detail-scope .mk-project-task-detail__main .detail-table {
+	border: 1px solid #e8edf2;
+	border-radius: 12px;
+	overflow: hidden;
+	margin-bottom: 18px;
+	background: #ffffff;
+}
+
+.mk-project-task-detail-scope .mk-project-task-detail__main .detail-table .detail-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 12px 16px;
+	border-bottom: 1px solid #f1f5f9;
+	font-size: 13px;
+}
+
+.mk-project-task-detail-scope .mk-project-task-detail__main .detail-table .detail-row:nth-child(even) {
+	background: #fafbfc;
+}
+
+.mk-project-task-detail-scope .mk-project-task-detail__main .detail-table .detail-row:last-child {
+	border-bottom: none;
+}
+
+.mk-project-task-detail-scope .mk-project-task-detail__main .detail-table .detail-row .label {
+	color: #64748b;
+	font-weight: 500;
+	flex-shrink: 0;
+}
+
+.mk-project-task-detail-scope .mk-project-task-detail__main .detail-table input,
+.mk-project-task-detail-scope .mk-project-task-detail__main .detail-table select {
+	border: 1px solid #e2e8f0;
+	border-radius: 8px;
+	padding: 7px 10px;
+	font-size: 13px;
+	min-height: 36px;
+	background: #ffffff;
+}
+
+.mk-project-task-detail-scope .mk-project-task-detail__main .detail-table input:focus,
+.mk-project-task-detail-scope .mk-project-task-detail__main .detail-table select:focus {
+	border-color: #0F62FE;
+	outline: none;
+	box-shadow: 0 0 0 2px rgba(15, 98, 254, 0.1);
+}
+
+.mk-project-task-detail-scope .mk-project-task-detail__main .detail-link {
+	color: #b45309;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.mk-project-task-detail-scope .mk-project-task-detail__main .detail-link:hover {
+	text-decoration: underline;
+}
+
+.mk-project-task-detail-scope .mk-project-task-detail__main .detail-back-link {
+	color: #40627e;
+	font-weight: 600;
+}
+
+.mk-project-task-detail-scope .mk-project-task-detail__main .detail-table .detail-row .value {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+
+.mk-project-task-detail-scope .mk-project-task-detail__main .detail-table .mk-projecttask-progress {
+	flex: 1 1 160px;
+	max-width: 100%;
+	height: 22px;
+	border-radius: 999px;
+	background: #e2e8f0;
+	position: relative;
+	overflow: hidden;
+}
+
+.mk-project-task-detail-scope .mk-project-task-detail__main .detail-table .mk-projecttask-progress__fill {
+	position: absolute;
+	left: 0;
+	top: 0;
+	bottom: 0;
+	border-radius: 999px;
+	background: linear-gradient(90deg, #0F62FE 0%, #0F62FE 100%);
+}
+
+.mk-project-task-detail-scope .mk-project-task-detail__main .detail-table .mk-projecttask-progress--done .mk-projecttask-progress__fill {
+	background: linear-gradient(90deg, #22c55e 0%, #16a34a 100%);
+}
+
+.mk-project-task-detail-scope .mk-project-task-detail__main .detail-table .mk-projecttask-progress__label {
+	position: relative;
+	z-index: 1;
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	height: 100%;
+	padding: 0 10px;
+	font-size: 11px;
+	font-weight: 700;
+	color: #0f172a;
+}
+
+/* Subtasks — scoped mk-pt-subtasks (not .taskListPanel) */
+.mk-project-task-detail-scope .mk-project-task-detail .mk-pt-subtasks {
+	margin-top: 4px;
+	padding: 16px;
+	background: #ffffff;
+	border: 1px solid #e8edf2;
+	border-radius: 12px;
+}
+
+.mk-project-task-detail-scope .mk-project-task-detail .mk-pt-subtasks__title {
+	margin: 0 0 12px;
+	font-size: 14px;
+	font-weight: 700;
+	color: #0f172a;
+}
+
+.mk-project-task-detail-scope .mk-project-task-detail .mk-pt-subtasks__toolbar {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin-bottom: 12px;
+}
+
+.mk-project-task-detail-scope .mk-project-task-detail .mk-pt-subtasks__input {
+	flex: 1;
+	min-height: 40px;
+	border: 1px solid #e2e8f0 !important;
+	border-radius: 10px !important;
+	padding: 10px 14px !important;
+	font-size: 14px;
+	box-shadow: none !important;
+}
+
+.mk-project-task-detail-scope .mk-project-task-detail .mk-pt-subtasks__input:focus {
+	border-color: #0F62FE !important;
+	box-shadow: 0 0 0 3px rgba(15, 98, 254, 0.1) !important;
+}
+
+.mk-project-task-detail-scope .mk-project-task-detail .mk-pt-subtasks__save {
+	flex-shrink: 0;
+	min-height: 40px;
+	padding: 8px 18px;
+	border-radius: 10px !important;
+	font-weight: 600;
+	background: #0F62FE !important;
+	border: 1px solid #0B3FB0 !important;
+	color: #2a241c !important;
+	box-shadow: none !important;
+}
+
+.mk-project-task-detail-scope .mk-project-task-detail .mk-pt-subtasks__save:hover {
+	background: #f0a514 !important;
+	border-color: #d4a012 !important;
+}
+
+.mk-project-task-detail-scope .mk-project-task-detail .mk-pt-subtasks__list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.mk-project-task-detail-scope .mk-project-task-detail .mk-pt-subtasks__row {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 10px 12px;
+	margin-bottom: 6px;
+	border-radius: 10px;
+	border: 1px solid transparent;
+	background: #f8fafc;
+	cursor: pointer;
+	transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.mk-project-task-detail-scope .mk-project-task-detail .mk-pt-subtasks__row:hover {
+	background: #f1f5f9;
+	border-color: #e2e8f0;
+}
+
+.mk-project-task-detail-scope .mk-project-task-detail .mk-pt-subtasks__row .task-title {
+	flex: 1;
+	min-width: 0;
+	font-size: 14px;
+	font-weight: 500;
+	color: #0f172a;
+}
+
+.mk-project-task-detail-scope .mk-project-task-detail .mk-pt-subtasks__row .task-title.task-done {
+	text-decoration: line-through;
+	color: #94a3b8;
+}
+
+.mk-project-task-detail-scope .mk-project-task-detail .mk-pt-subtasks__row .task-duration {
+	font-size: 11px;
+	font-weight: 600;
+	color: #64748b;
+	background: #e2e8f0;
+	padding: 3px 8px;
+	border-radius: 6px;
+}
+
+.mk-project-task-detail-scope .mk-project-task-detail .mk-pt-subtasks__row .task-assignee {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 28px;
+	height: 28px;
+	font-size: 11px;
+	font-weight: 700;
+	background: #45627d !important;
+	color: #ffffff;
+	border-radius: 8px;
+}
+
+.mk-project-task-detail-scope .mk-project-task-detail .mk-pt-subtasks .subtask-status-trigger:hover {
+	background: #e2e8f0 !important;
+}
+
+.mk-project-task-detail-scope .mk-project-task-detail .mk-pt-subtasks .subtask-status-option:hover {
+	background: #f1f5f9 !important;
+}
+
+.mk-project-task-detail-scope .mk-project-task-detail .mk-pt-subtasks .subtask-status-option.subtask-status-option-selected {
+	background: #fff9e6 !important;
+	color: #8a5a00 !important;
+}
+
+.mk-project-task-detail-scope .mk-project-task-detail .mk-pt-subtasks .subtask-status-option.subtask-status-option-selected::after {
+	color: #b45309 !important;
+}
+
+.mk-project-task-detail-scope .mk-project-task-detail .mk-pt-subtasks__empty {
+	margin-top: 8px;
+	padding: 18px 14px;
+	text-align: center;
+	font-size: 13px;
+	color: #94a3b8;
+	background: #f8fafc;
+	border: 1px dashed #cbd5e1;
+	border-radius: 10px;
+}
+
+/* Comments sidebar */
+.mk-project-task-detail-scope .mk-project-task-detail__composer.ann-add-comment {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	flex-shrink: 0;
+	margin-top: auto;
+	padding-top: 8px;
+}
+
+.mk-project-task-detail-scope .mk-project-task-detail__composer-toolbar {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.mk-project-task-detail-scope .mk-project-task-detail__composer-input.task-comment-input {
+	width: 100%;
+	min-height: 80px;
+	border: 1px solid #e2e8f0;
+	border-radius: 10px;
+	padding: 12px 14px;
+	font-size: 14px;
+	resize: vertical;
+	box-shadow: none;
+}
+
+.mk-project-task-detail-scope .mk-project-task-detail__composer-input:focus {
+	border-color: #0F62FE;
+	outline: none;
+	box-shadow: 0 0 0 3px rgba(15, 98, 254, 0.1);
+}
+
+.mk-project-task-detail-scope .mk-project-task-detail__composer-add.task-comment-add {
+	width: 100%;
+	min-height: 40px;
+	margin: 0;
+	padding: 10px 18px;
+	border-radius: 10px !important;
+	font-weight: 700;
+	font-size: 14px;
+	background: #0F62FE !important;
+	border: 1px solid #0B3FB0 !important;
+	color: #2a241c !important;
+	box-shadow: none !important;
+}
+
+.mk-project-task-detail-scope .mk-project-task-detail__composer-add:hover {
+	background: #f0a514 !important;
+}
+
+.mk-project-task-detail-scope .mk-project-task-detail .task-comment-emoji-btn,
+.mk-project-task-detail-scope .mk-project-task-detail .task-comment-emoji-picker {
+	display: none !important;
+}
+
+.mk-project-task-detail-scope .mk-project-task-detail__main .detail-table .detail-row .detail-link {
+	display: none !important;
+}
+
+.mk-project-task-detail-scope .mk-project-task-detail__main .detail-table .detail-row:has(.detail-link) {
+	display: none !important;
+}
+
+.mk-project-task-detail-scope .mk-project-task-detail .task-comment-upload-btn {
+	border: 1px solid #e2e8f0;
+	border-radius: 8px;
+	background: #ffffff;
+	color: #475569;
+	font-weight: 500;
+}
+
+.mk-project-task-detail-scope .mk-project-task-detail .task-comments-badge {
+	background: #0F62FE !important;
+	color: #ffffff;
+	font-size: 11px;
+	font-weight: 700;
+}
+
+.mk-project-task-detail-scope .mk-project-task-detail .ann-comment-item {
+	padding: 12px 0;
+	border-bottom: 1px solid #e8edf2;
+}
+
+.mk-project-task-detail-scope .mk-project-task-detail .ann-comment-file-link {
+	color: #40627e;
+}
+
+/* Footer */
+.mk-project-task-detail-scope .mk-project-task-detail__footer.task-detail-footer {
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	z-index: 12;
+	flex-shrink: 0;
+	padding: 14px 22px;
+	border-top: 1px solid #e8edf2;
+	background: #ffffff;
+	display: flex;
+	justify-content: flex-end;
+	gap: 12px;
+	box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.05);
+}
+
+.mk-project-task-detail-scope .mk-project-task-detail__btn-save.detail-save {
+	min-height: 40px;
+	padding: 8px 22px;
+	border-radius: 10px !important;
+	font-size: 14px;
+	font-weight: 700;
+	background: #0F62FE !important;
+	border: 1px solid #0B3FB0 !important;
+	color: #2a241c !important;
+	box-shadow: none !important;
+	transform: none !important;
+}
+
+.mk-project-task-detail-scope .mk-project-task-detail__btn-save:hover {
+	background: #f0a514 !important;
+	border-color: #d4a012 !important;
+}
+
+.mk-project-task-detail-scope .mk-project-task-detail__btn-cancel.detail-cancel {
+	min-height: 40px;
+	padding: 8px 22px;
+	border-radius: 10px !important;
+	font-size: 14px;
+	font-weight: 600;
+	border: 1px solid #e2e8f0 !important;
+	background: #ffffff !important;
+	color: #334155 !important;
+}
+
+.mk-project-task-detail-scope .mk-project-task-detail__btn-cancel:hover {
+	background: #f8fafc !important;
+	border-color: #cbd5e1 !important;
+}
+
+/* Override custom.css purple/green on same popup selectors */
+.mk-project-task-detail-scope .project-task-board .tab-btn.active,
+.mk-project-task-detail-scope .project-task-board .task-detail-footer .detail-save,
+.mk-project-task-detail-scope .project-task-board .board-subtasks-block .board-subtask-save-btn,
+.mk-project-task-detail-scope .project-task-board .task-comment-add,
+.mk-project-task-detail-scope .project-task-board .btn-primary.detail-save,
+.mk-project-task-detail-scope .project-task-board .btn-primary.task-comment-add {
+	background: #0F62FE !important;
+	background-image: none !important;
+	border-color: #0B3FB0 !important;
+	color: #2a241c !important;
+	box-shadow: none !important;
+	transform: none !important;
+}
+
+.mk-project-task-detail-scope .project-task-board .tab-btn.active {
+	color: #2a241c !important;
+}
+
+.mk-project-task-detail-scope .project-task-board .task-comments-badge {
+	background: #0F62FE !important;
+	color: #2a241c !important;
+}
+
+@media (max-width: 991px) {
+	.mk-project-task-detail-scope .mk-project-task-detail-modal.task-detail-modal {
+		padding: 12px;
+		align-items: flex-end;
+	}
+
+	.mk-project-task-detail-scope .mk-project-task-detail.task-detail-dialog {
+		height: 94vh;
+		max-height: none;
+		border-radius: 16px 16px 0 0;
+	}
+
+	.mk-project-task-detail-scope .mk-project-task-detail__body.task-detail-content {
+		flex-direction: column;
+	}
+
+	.mk-project-task-detail-scope .mk-project-task-detail__sidebar.task-detail-right {
+		width: 100%;
+		max-width: none;
+		min-height: 280px;
+		border-left: none;
+		border-top: 1px solid #e8edf2;
+	}
+}
+
+/* ========== Dark mode — task detail modal (List + Kanban) ========== */
+html[data-theme="dark"] .mk-project-task-detail-scope {
+	background: rgba(8, 12, 20, 0.72) !important;
+}
+
+html[data-theme="dark"] .mk-project-task-detail-scope .mk-project-task-detail.task-detail-dialog {
+	background: var(--mk-card-bg, #1c2330) !important;
+	border-color: var(--mk-border-color, #2d3748) !important;
+	color: var(--mk-text-primary, #e8edf2) !important;
+}
+
+html[data-theme="dark"] .mk-project-task-detail-scope .mk-project-task-detail__header.task-detail-header,
+html[data-theme="dark"] .mk-project-task-detail-scope .mk-project-task-detail__footer.task-detail-footer {
+	background: var(--mk-card-bg, #1c2330) !important;
+	border-color: var(--mk-border-color, #2d3748) !important;
+}
+
+html[data-theme="dark"] .mk-project-task-detail-scope .mk-project-task-detail__main.task-detail-left {
+	background: var(--mk-card-bg, #1c2330) !important;
+	color: var(--mk-text-primary, #e8edf2) !important;
+}
+
+html[data-theme="dark"] .mk-project-task-detail-scope .mk-project-task-detail__sidebar.task-detail-right {
+	background: var(--mk-bg-elevated, #151b26) !important;
+	border-color: var(--mk-border-color, #2d3748) !important;
+}
+
+html[data-theme="dark"] .mk-project-task-detail-scope .mk-project-task-detail__main .detail-title,
+html[data-theme="dark"] .mk-project-task-detail-scope .mk-project-task-detail__main .section-label,
+html[data-theme="dark"] .mk-project-task-detail-scope .mk-project-task-detail .mk-pt-subtasks__title,
+html[data-theme="dark"] .mk-project-task-detail-scope .mk-project-task-detail__main .detail-table .detail-row .label {
+	color: var(--mk-text-secondary, #94a3b8) !important;
+}
+
+html[data-theme="dark"] .mk-project-task-detail-scope .mk-project-task-detail__main .detail-description,
+html[data-theme="dark"] .mk-project-task-detail-scope .mk-project-task-detail__main .detail-table,
+html[data-theme="dark"] .mk-project-task-detail-scope .mk-project-task-detail .mk-pt-subtasks {
+	background: var(--mk-bg-elevated, #151b26) !important;
+	border-color: var(--mk-border-color, #2d3748) !important;
+	color: var(--mk-text-primary, #e8edf2) !important;
+}
+
+html[data-theme="dark"] .mk-project-task-detail-scope .mk-project-task-detail__main .detail-table .detail-row:nth-child(even) {
+	background: rgba(255, 255, 255, 0.03) !important;
+}
+
+html[data-theme="dark"] .mk-project-task-detail-scope .mk-project-task-detail__main .detail-table input,
+html[data-theme="dark"] .mk-project-task-detail-scope .mk-project-task-detail__main .detail-table select,
+html[data-theme="dark"] .mk-project-task-detail-scope .mk-project-task-detail .mk-pt-subtasks__input {
+	background: var(--mk-input-bg, #0f1419) !important;
+	border-color: var(--mk-input-border, #334155) !important;
+	color: var(--mk-input-text, #e8edf2) !important;
+}
+
+html[data-theme="dark"] .mk-project-task-detail-scope .mk-project-task-detail .mk-pt-subtasks__row {
+	background: rgba(255, 255, 255, 0.04) !important;
+	border-color: transparent !important;
+}
+
+html[data-theme="dark"] .mk-project-task-detail-scope .mk-project-task-detail .mk-pt-subtasks__row:hover {
+	background: rgba(255, 255, 255, 0.07) !important;
+	border-color: var(--mk-border-color, #2d3748) !important;
+}
+
+html[data-theme="dark"] .mk-project-task-detail-scope .mk-project-task-detail .mk-pt-subtasks__row .task-title {
+	color: var(--mk-text-primary, #e8edf2) !important;
+}
+
+html[data-theme="dark"] .mk-project-task-detail-scope .mk-project-task-detail .mk-pt-subtasks__empty {
+	background: rgba(255, 255, 255, 0.03) !important;
+	border-color: var(--mk-border-color, #334155) !important;
+	color: var(--mk-text-muted, #64748b) !important;
+}
+
+html[data-theme="dark"] .mk-project-task-detail-scope .mk-project-task-detail__btn-cancel.detail-cancel {
+	background: var(--mk-btn-secondary-bg, #1c2330) !important;
+	border-color: var(--mk-border-color, #334155) !important;
+	color: var(--mk-text-primary, #e8edf2) !important;
+}
+
+html[data-theme="dark"] .mk-project-task-detail-scope .mk-project-task-detail__id.detail-id,
+html[data-theme="dark"] .mk-project-task-detail-scope .mk-project-task-detail__close.panel-close {
+	color: var(--mk-text-muted, #94a3b8) !important;
+}
+
+html[data-theme="dark"] .mk-project-task-detail-scope .mk-project-task-detail__close:hover {
+	background: rgba(255, 255, 255, 0.06) !important;
+	color: var(--mk-text-primary, #e8edf2) !important;
+}
+
+html[data-theme="dark"] .mk-project-task-detail-scope .mk-project-task-detail__nav-tab.tab-btn {
+	color: var(--mk-text-muted, #94a3b8) !important;
+}
+
+html[data-theme="dark"] .mk-project-task-detail-scope .mk-project-task-detail__nav-tab.tab-btn:hover {
+	background: rgba(255, 255, 255, 0.06) !important;
+	color: var(--mk-text-primary, #e8edf2) !important;
+}
+
+html[data-theme="dark"] .mk-project-task-detail-scope .mk-project-task-detail__main .detail-table .detail-row {
+	border-bottom-color: var(--mk-border-subtle, rgba(255, 255, 255, 0.06)) !important;
+}
+
+html[data-theme="dark"] .mk-project-task-detail-scope .mk-project-task-detail-scope .ann-comment-file-link,
+html[data-theme="dark"] .mk-project-task-detail-scope .mk-project-task-detail .ann-comment-file-link {
+	color: var(--mk-text-link, #93c5fd) !important;
+}

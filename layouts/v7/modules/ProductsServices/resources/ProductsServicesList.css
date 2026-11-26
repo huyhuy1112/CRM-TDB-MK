@@ -1,0 +1,2140 @@
+/**
+ * ProductsServices list (Sales app only).
+ * Scope: body[data-module="ProductsServices"][data-view="List"][data-app="SALES"]
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap');
+
+/* Anti-FOUC: hide list until JS applies column layout (inline guard in ListViewPreProcess.tpl) */
+html.mk-ps-list-sales:not(.mk-ps-list-ready) #listViewContent {
+	visibility: hidden;
+}
+
+html.mk-ps-list-sales.mk-ps-list-ready #listViewContent {
+	visibility: visible;
+}
+
+html.mk-ps-list-v2 #selectAllMsgDiv,
+html.mk-ps-list-v2 #deSelectAllMsgDiv,
+html.mk-ps-list-sales #selectAllMsgDiv,
+html.mk-ps-list-sales #deSelectAllMsgDiv,
+body[data-module="ProductsServices"][data-view="List"] #selectAllMsgDiv,
+body[data-module="ProductsServices"][data-view="List"] #deSelectAllMsgDiv {
+	display: none !important;
+}
+
+/* ---- Main shell: Figma 24px padding under topbar ---- */
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] .mk-dash-main.mk-ps-list-main , body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] .mk-dash-main.mk-ps-list-main {
+	box-sizing: border-box;
+}
+
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"].mk-ps-ui-loading #listViewContent #table-content , body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"].mk-ps-ui-loading #listViewContent #table-content {
+	visibility: hidden;
+}
+
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"].mk-ps-ui-ready #listViewContent #table-content , body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"].mk-ps-ui-ready #listViewContent #table-content {
+	visibility: visible;
+}
+
+/* ---- Legacy LISTS column + module strip: remove from layout ---- */
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] .main-container.mk-ps-list-page #modnavigator.module-nav, body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] .main-container.mk-ps-list-page #modnavigator.module-nav,
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] .main-container.mk-ps-list-page #modnavigator.module-nav.mk-ps-list-hide-legacy , body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] .main-container.mk-ps-list-page #modnavigator.module-nav.mk-ps-list-hide-legacy {
+	display: none !important;
+	visibility: hidden !important;
+	width: 0 !important;
+	min-width: 0 !important;
+	max-width: 0 !important;
+	height: 0 !important;
+	min-height: 0 !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	border: none !important;
+	overflow: hidden !important;
+	position: absolute !important;
+	left: -9999px !important;
+	top: 0 !important;
+	pointer-events: none !important;
+}
+
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] .main-container.mk-ps-list-page #sidebar-essentials.sidebar-essentials, body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] .main-container.mk-ps-list-page #sidebar-essentials.sidebar-essentials,
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] .main-container.mk-ps-list-page #sidebar-essentials.sidebar-essentials .sidebar-menu, body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] .main-container.mk-ps-list-page #sidebar-essentials.sidebar-essentials .sidebar-menu,
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] .main-container.mk-ps-list-page #sidebar-essentials .lists-menu-container , body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] .main-container.mk-ps-list-page #sidebar-essentials .lists-menu-container {
+	display: none !important;
+	visibility: hidden !important;
+	width: 0 !important;
+	min-width: 0 !important;
+	max-width: 0 !important;
+	height: 0 !important;
+	min-height: 0 !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	border: none !important;
+	overflow: hidden !important;
+	position: absolute !important;
+	left: -9999px !important;
+	top: 0 !important;
+	pointer-events: none !important;
+}
+
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] .essentials-toggle , body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] .essentials-toggle {
+	display: none !important;
+	visibility: hidden !important;
+	width: 0 !important;
+	height: 0 !important;
+	overflow: hidden !important;
+	pointer-events: none !important;
+}
+
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] .mk-ps-list-hide-legacy, body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] .mk-ps-list-hide-legacy,
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] .mk-ps-hide-legacy , body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] .mk-ps-hide-legacy {
+	display: none !important;
+}
+
+/* ---- Main column: full width ---- */
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] .main-container.mk-ps-list-page , body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] .main-container.mk-ps-list-page {
+	position: relative !important;
+	width: 100% !important;
+	max-width: none !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	box-sizing: border-box !important;
+	min-height: 0 !important;
+}
+
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] .main-container.mk-ps-list-page .listViewPageDiv.content-area, body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] .main-container.mk-ps-list-page .listViewPageDiv.content-area,
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] .main-container.mk-ps-list-page #listViewContent.listViewPageDiv, body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] .main-container.mk-ps-list-page #listViewContent.listViewPageDiv,
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] .main-container.mk-ps-list-page #listViewContent.listViewPageDiv.content-area , body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] .main-container.mk-ps-list-page #listViewContent.listViewPageDiv.content-area {
+	padding-left: 0 !important;
+	padding-right: 0 !important;
+	margin-left: 0 !important;
+	margin-right: 0 !important;
+	width: 100% !important;
+	max-width: none !important;
+	min-width: 0 !important;
+	left: auto !important;
+	position: relative !important;
+	z-index: auto !important;
+	box-sizing: border-box !important;
+}
+
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] .mk-ps-page, body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] .mk-ps-page,
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] .mk-ps-list-sales-root , body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] .mk-ps-list-sales-root {
+	width: 100% !important;
+	max-width: none !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	box-sizing: border-box !important;
+	position: relative !important;
+}
+
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] .mk-ps-page > .col-sm-12, body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] .mk-ps-page > .col-sm-12,
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] .mk-ps-list-sales-root > .col-sm-12 , body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] .mk-ps-list-sales-root > .col-sm-12 {
+	padding-left: 0 !important;
+	padding-right: 0 !important;
+	float: none !important;
+	width: 100% !important;
+	max-width: none !important;
+}
+
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] .mk-ps-page .contentsDiv, body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] .mk-ps-page .contentsDiv,
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] .mk-ps-page .contents, body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] .mk-ps-page .contents,
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] .mk-ps-page .listViewEntriesDiv, body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] .mk-ps-page .listViewEntriesDiv,
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] .mk-ps-list-sales-root .contentsDiv, body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] .mk-ps-list-sales-root .contentsDiv,
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] .mk-ps-list-sales-root .contents, body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] .mk-ps-list-sales-root .contents,
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] .mk-ps-list-sales-root .listViewEntriesDiv , body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] .mk-ps-list-sales-root .listViewEntriesDiv {
+	width: 100% !important;
+	max-width: none !important;
+	margin: 0 !important;
+	padding-left: 0 !important;
+	padding-right: 0 !important;
+	position: relative !important;
+	left: auto !important;
+}
+
+/* ---- Action header (Figma) ---- */
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] .mk-ps-action-header , body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] .mk-ps-action-header {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 16px 24px;
+	margin: 0 0 20px;
+}
+
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] .mk-ps-action-header__title , body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] .mk-ps-action-header__title {
+	margin: 0;
+	font-size: 28px;
+	font-weight: 600;
+	line-height: 1.2;
+	color: #191c1e;
+	letter-spacing: -0.02em;
+}
+
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] .mk-ps-action-header__subtitle , body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] .mk-ps-action-header__subtitle {
+	margin: 8px 0 0;
+	font-size: 16px;
+	font-weight: 400;
+	line-height: 1.45;
+	color: #504533;
+}
+
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] .mk-ps-action-header__actions , body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] .mk-ps-action-header__actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 10px;
+}
+
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] .mk-ps-btn , body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] .mk-ps-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	min-height: 40px;
+	padding: 0 18px;
+	font-size: 14px;
+	font-weight: 600;
+	border-radius: 10px;
+	cursor: pointer;
+	border: 1px solid transparent;
+	box-sizing: border-box;
+	transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] .mk-ps-btn--primary , body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] .mk-ps-btn--primary {
+	background: #0F62FE;
+	border-color: #0B3FB0;
+	color: #191c1e;
+}
+
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] .mk-ps-btn--primary:hover , body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] .mk-ps-btn--primary:hover {
+	background: #ffc85c;
+	border-color: #0F62FE;
+}
+
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] .mk-ps-btn--outline , body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] .mk-ps-btn--outline {
+	background: #ffffff;
+	border-color: #d4c4ad;
+	color: #191c1e;
+}
+
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] .mk-ps-btn--outline:hover , body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] .mk-ps-btn--outline:hover {
+	background: #f0fdf4;
+	border-color: #c4b49a;
+}
+
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] .mk-ps-btn--icononly , body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] .mk-ps-btn--icononly {
+	min-width: 40px;
+	padding: 0 12px;
+}
+
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] .mk-ps-btn__ic , body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] .mk-ps-btn__ic {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	color: #40627e;
+}
+
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] .mk-ps-btn--primary .mk-ps-btn__ic , body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] .mk-ps-btn--primary .mk-ps-btn__ic {
+	color: #191c1e;
+}
+
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] .mk-ps-btn .mk-dash-topbar-svg , body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] .mk-ps-btn .mk-dash-topbar-svg {
+	width: 20px;
+	height: 20px;
+}
+
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] .mk-ps-settings-wrap , body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] .mk-ps-settings-wrap {
+	position: relative;
+}
+
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] .mk-ps-settings-menu , body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] .mk-ps-settings-menu {
+	min-width: 220px;
+	border-radius: 10px;
+	border: 1px solid #d4c4ad;
+	box-shadow: 0 8px 24px rgba(25, 28, 30, 0.08);
+}
+
+/* ---- Table card: single shell (no double card). No overflow:hidden — it clipped scrollbars / PS rails. ---- */
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] .mk-ps-table-card , body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] .mk-ps-table-card {
+	background: #ffffff;
+	border: 1px solid #d4c4ad;
+	border-radius: 12px;
+	box-shadow: 0 4px 14px rgba(25, 28, 30, 0.06);
+	overflow: hidden;
+	box-sizing: border-box;
+	width: 100%;
+	max-width: none;
+	min-width: 0;
+}
+
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] .mk-ps-table-card > .col-sm-12 , body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] .mk-ps-table-card > .col-sm-12 {
+	padding-left: 0 !important;
+	padding-right: 0 !important;
+	margin: 0 !important;
+}
+
+/* ---- List: hide Quote Name column when Status is shown (JS adds .mk-ps-list-col-hidden) ---- */
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listview-table th.mk-ps-list-col-hidden, body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listview-table th.mk-ps-list-col-hidden,
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listview-table td.mk-ps-list-col-hidden , body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listview-table td.mk-ps-list-col-hidden {
+	display: none !important;
+}
+
+/* Type cell: Product / Service pills */
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listview-table td.mk-ps-type-cell .value .mk-ps-type-pill, body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listview-table td.mk-ps-type-cell .value .mk-ps-type-pill,
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listview-table td[data-name="item_type"] .value .mk-ps-type-pill , body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listview-table td[data-name="item_type"] .value .mk-ps-type-pill {
+	display: inline-flex;
+	align-items: center;
+	box-sizing: border-box;
+	min-height: 26px;
+	padding: 3px 12px;
+	border-radius: 999px;
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 1.2;
+	border: 1px solid rgba(15, 23, 42, 0.08);
+	white-space: nowrap;
+	max-width: 100%;
+}
+
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listview-table td.mk-ps-type-cell .value .mk-ps-type-pill--product, body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listview-table td.mk-ps-type-cell .value .mk-ps-type-pill--product,
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listview-table td[data-name="item_type"] .value .mk-ps-type-pill--product , body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listview-table td[data-name="item_type"] .value .mk-ps-type-pill--product {
+	background: #ecfdf3;
+	color: #0b3fb0;
+	border-color: #bbf7d0;
+}
+
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listview-table td.mk-ps-type-cell .value .mk-ps-type-pill--service, body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listview-table td.mk-ps-type-cell .value .mk-ps-type-pill--service,
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listview-table td[data-name="item_type"] .value .mk-ps-type-pill--service , body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listview-table td[data-name="item_type"] .value .mk-ps-type-pill--service {
+	background: #f1f5f9;
+	color: #475569;
+	border-color: #e2e8f0;
+}
+
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listview-table td[data-name="productsservicesname"] a, body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listview-table td[data-name="productsservicesname"] a,
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listview-table td[data-name="productsservicesname"] .value a , body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listview-table td[data-name="productsservicesname"] .value a {
+	font-weight: 600;
+	color: #0f172a;
+	text-decoration: none;
+}
+
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listview-table td[data-name="productsservicesname"] a:hover , body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listview-table td[data-name="productsservicesname"] a:hover {
+	color: #0f62fe;
+	text-decoration: underline;
+}
+
+/* Price — Leads-like Inter + tabular-nums (no mono) */
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listview-table td[data-name="price"] .value, body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listview-table td[data-name="price"] .value,
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listview-table td.mk-ps-price-cell .value, body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listview-table td.mk-ps-price-cell .value,
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listview-table td[data-name="wholesale_price"] .value, body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listview-table td[data-name="wholesale_price"] .value,
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listview-table td.mk-col-ps-wholesale .value , body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listview-table td.mk-col-ps-wholesale .value {
+	font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif !important;
+	font-weight: 500 !important;
+	font-size: 13px !important;
+	font-variant-numeric: tabular-nums;
+	font-feature-settings: "tnum";
+	color: #0f172a !important;
+	letter-spacing: -0.01em;
+}
+
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listview-table thead th.mk-col-ps-price, body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listview-table thead th.mk-col-ps-price,
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listview-table thead th.mk-col-ps-wholesale, body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listview-table thead th.mk-col-ps-wholesale,
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listview-table thead th:has(a[data-columnname="price"]), body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listview-table thead th:has(a[data-columnname="price"]),
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listview-table thead th:has(a[data-columnname="wholesale_price"]), body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listview-table thead th:has(a[data-columnname="wholesale_price"]),
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listview-table tbody td.mk-col-ps-price, body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listview-table tbody td.mk-col-ps-price,
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listview-table tbody td.mk-col-ps-wholesale, body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listview-table tbody td.mk-col-ps-wholesale,
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listview-table tbody td[data-name="price"], body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listview-table tbody td[data-name="price"],
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listview-table tbody td[data-name="wholesale_price"] , body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listview-table tbody td[data-name="wholesale_price"] {
+	text-align: left !important;
+}
+
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listview-table thead th.mk-col-ps-price a.listViewContentHeaderValues, body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listview-table thead th.mk-col-ps-price a.listViewContentHeaderValues,
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listview-table thead th.mk-col-ps-wholesale a.listViewContentHeaderValues, body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listview-table thead th.mk-col-ps-wholesale a.listViewContentHeaderValues,
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listview-table thead th:has(a[data-columnname="price"]) a.listViewContentHeaderValues, body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listview-table thead th:has(a[data-columnname="price"]) a.listViewContentHeaderValues,
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listview-table thead th:has(a[data-columnname="wholesale_price"]) a.listViewContentHeaderValues , body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listview-table thead th:has(a[data-columnname="wholesale_price"]) a.listViewContentHeaderValues {
+	display: inline-block !important;
+	text-align: left !important;
+	width: auto !important;
+}
+
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listview-table tbody tr.listViewEntries td.mk-col-ps-price .value, body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listview-table tbody tr.listViewEntries td.mk-col-ps-price .value,
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listview-table tbody tr.listViewEntries td.mk-col-ps-wholesale .value, body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listview-table tbody tr.listViewEntries td.mk-col-ps-wholesale .value,
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listview-table tbody tr.listViewEntries td[data-name="price"] .value, body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listview-table tbody tr.listViewEntries td[data-name="price"] .value,
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listview-table tbody tr.listViewEntries td[data-name="wholesale_price"] .value, body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listview-table tbody tr.listViewEntries td[data-name="wholesale_price"] .value,
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listview-table tbody tr.listViewEntries td.mk-col-ps-price .fieldValue, body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listview-table tbody tr.listViewEntries td.mk-col-ps-price .fieldValue,
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listview-table tbody tr.listViewEntries td.mk-col-ps-wholesale .fieldValue , body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listview-table tbody tr.listViewEntries td.mk-col-ps-wholesale .fieldValue {
+	text-align: left !important;
+}
+
+/* ---- Filter row ---- */
+body[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-actions.listview-actions-container.mk-ps-filter-row,
+body[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-actions.listview-actions-container.mk-so-filter-row {
+	background: #fff !important;
+	border: none !important;
+	border-bottom: 1px solid #e2e8f0 !important;
+	border-radius: 0 !important;
+	min-height: 52px;
+	margin: 0 !important;
+	padding: 0 !important;
+	width: 100% !important;
+	max-width: none !important;
+	box-sizing: border-box !important;
+	position: relative !important;
+	left: auto !important;
+	display: flex;
+	flex-direction: column;
+}
+
+body[data-module="ProductsServices"][data-view="List"] .mk-ps-filter-row__inner,
+body[data-module="ProductsServices"][data-view="List"] .mk-so-filter-row__inner {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 8px 12px;
+	min-height: 52px;
+	padding: 8px 14px;
+	box-sizing: border-box;
+	flex: 1 1 auto;
+}
+
+/* Start: global search + count */
+body[data-module="ProductsServices"][data-view="List"] .mk-ps-filter-row__start,
+body[data-module="ProductsServices"][data-view="List"] .mk-so-filter-row__start {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 12px 18px;
+	flex: 1 1 280px;
+	min-width: 0;
+}
+
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] .mk-ps-toolbar-toggles , body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] .mk-ps-toolbar-toggles {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	flex-shrink: 0;
+}
+
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] .mk-ps-toolbar-count , body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] .mk-ps-toolbar-count {
+	min-width: 0;
+	flex: 1 1 auto;
+}
+
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] .mk-ps-mass-actions , body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] .mk-ps-mass-actions {
+	display: inline-flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 6px;
+	flex: 0 1 auto;
+	margin-left: 8px;
+	padding-left: 12px;
+	border-left: 1px solid #d4c4ad;
+}
+
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] .mk-ps-filter-row__right , body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] .mk-ps-filter-row__right {
+	flex: 0 0 auto;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-left: auto;
+}
+
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] .mk-ps-ajax-empty-hint--toolbar , body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] .mk-ps-ajax-empty-hint--toolbar {
+	padding: 6px 14px 0;
+	font-size: 13px;
+	width: 100%;
+	box-sizing: border-box;
+}
+
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] .mk-ps-page-numbers , body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] .mk-ps-page-numbers {
+	display: inline-block;
+	font-size: 14px;
+	font-weight: 500;
+	color: #504533;
+	line-height: 1.4;
+}
+
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] .mk-ps-page-numbers .pageNumbersText , body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] .mk-ps-page-numbers .pageNumbersText {
+	font-weight: 600;
+	color: #191c1e;
+}
+
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] .mk-ps-page-numbers .totalNumberOfRecords , body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] .mk-ps-page-numbers .totalNumberOfRecords {
+	font-weight: 500;
+	color: #40627e;
+}
+
+body[data-module="ProductsServices"][data-view="List"] .mk-ps-icon-btn,
+body[data-module="ProductsServices"][data-view="List"] .mk-so-icon-btn {
+	width: 42px;
+	height: 42px;
+	padding: 0;
+	border: 1px solid #e2e8f0;
+	border-radius: 12px;
+	background: #ffffff;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+	box-sizing: border-box;
+	transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+body[data-module="ProductsServices"][data-view="List"] .mk-ps-icon-btn:hover:not(:disabled),
+body[data-module="ProductsServices"][data-view="List"] .mk-so-icon-btn:hover:not(:disabled) {
+	background: #f8fafc;
+	border-color: #cbd5e1;
+	box-shadow: 0 4px 10px rgba(15, 23, 42, 0.06);
+	transform: translateY(-1px);
+}
+
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] .mk-ps-icon-btn:disabled , body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] .mk-ps-icon-btn:disabled {
+	opacity: 0.55;
+	cursor: default;
+}
+
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] .mk-ps-icon-btn__ic , body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] .mk-ps-icon-btn__ic {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	color: #40627e;
+}
+
+body[data-module="ProductsServices"][data-view="List"] .mk-ps-mass-btn,
+body[data-module="ProductsServices"][data-view="List"] .mk-so-mass-btn {
+	min-width: 42px;
+	height: 42px;
+	padding: 0 10px;
+	border-radius: 12px;
+	border: 1px solid #e2e8f0 !important;
+	background: #fff !important;
+	opacity: 1;
+	box-shadow: none;
+	font-weight: 500;
+	transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+body[data-module="ProductsServices"][data-view="List"] .mk-ps-mass-btn:hover:not(:disabled),
+body[data-module="ProductsServices"][data-view="List"] .mk-so-mass-btn:hover:not(:disabled) {
+	background: #f8fafc !important;
+	transform: translateY(-1px);
+	box-shadow: 0 4px 10px rgba(15, 23, 42, 0.06);
+}
+
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] .mk-ps-mass-more , body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] .mk-ps-mass-more {
+	height: 40px;
+	border-radius: 10px !important;
+	border: 1px solid #d4c4ad !important;
+}
+
+/* ---- Pagination footer (below table) ---- */
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listViewContent .mk-ps-filter-row__footer,
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listViewContent .mk-so-filter-row__footer,
+body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listViewContent .mk-ps-filter-row__footer,
+body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listViewContent .mk-so-filter-row__footer {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 64px;
+	padding: 12px 16px;
+	border-top: 1px solid #e2e8f0;
+	background: #f8fafc;
+	box-sizing: border-box;
+	pointer-events: auto;
+	border-radius: 0 0 12px 12px;
+}
+
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] .mk-ps-pagination,
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] .mk-so-pagination,
+body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] .mk-ps-pagination,
+body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] .mk-so-pagination {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	width: 100%;
+}
+
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] .mk-so-pagination .mk-so-pager,
+body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] .mk-so-pagination .mk-so-pager,
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] .mk-ps-pagination .btn-group,
+body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] .mk-ps-pagination .btn-group {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 0;
+	margin: 0;
+	border: none;
+	border-radius: 0;
+	background: transparent;
+	box-shadow: none;
+}
+
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] .mk-so-pagination .mk-so-page-btn,
+body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] .mk-so-pagination .mk-so-page-btn,
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] .mk-ps-pagination .mk-ps-page-btn,
+body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] .mk-ps-pagination .mk-ps-page-btn {
+	display: inline-flex !important;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	min-width: 0;
+	height: auto;
+	padding: 6px 12px !important;
+	border-radius: 8px !important;
+	border: 1px solid #e2e8f0 !important;
+	background: #fff !important;
+	color: #334155 !important;
+	margin: 0 !important;
+	font-weight: 600;
+	font-size: 12px;
+	line-height: 1.2;
+	box-shadow: none !important;
+	transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] .mk-so-pagination .mk-so-page-btn .fa,
+body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] .mk-so-pagination .mk-so-page-btn .fa {
+	display: none !important;
+}
+
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] .mk-so-pagination .mk-so-page-btn--nav,
+body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] .mk-so-pagination .mk-so-page-btn--nav {
+	min-width: 72px;
+	color: #334155 !important;
+}
+
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] .mk-so-pagination .mk-so-page-btn--current,
+body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] .mk-so-pagination .mk-so-page-btn--current,
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] .mk-ps-pagination #PageJump,
+body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] .mk-ps-pagination #PageJump {
+	min-width: 0;
+	padding: 0 8px !important;
+	background: transparent !important;
+	border-color: transparent !important;
+	color: #64748b !important;
+	box-shadow: none !important;
+	pointer-events: none;
+	cursor: default;
+}
+
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] .mk-so-pagination .mk-so-page-current__label,
+body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] .mk-so-pagination .mk-so-page-current__label {
+	display: none !important;
+}
+
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] .mk-so-pagination .mk-so-page-btn--current:hover:not(:disabled),
+body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] .mk-so-pagination .mk-so-page-btn--current:hover:not(:disabled) {
+	background: transparent !important;
+	border-color: transparent !important;
+	color: #64748b !important;
+}
+
+/* ---- Table block: ONE native horizontal scroll on #table-content (see AccountsList.js removes perfectScrollbar) ---- */
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listViewContent #table-content.table-container , body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listViewContent #table-content.table-container {
+	margin-top: 0 !important;
+	border: none !important;
+	border-radius: 0 !important;
+	background: #ffffff !important;
+	width: 100% !important;
+	max-width: 100% !important;
+	min-width: 0 !important;
+	position: relative !important;
+	left: auto !important;
+	box-sizing: border-box !important;
+	height: auto !important;
+	max-height: calc(100vh - 260px) !important;
+	overflow-x: auto !important;
+	overflow-y: auto !important;
+	-webkit-overflow-scrolling: touch;
+	pointer-events: auto !important;
+}
+
+/* ---- Native table layout: full-width table inside scrollport; no max-content (breaks floatThead / cols) ---- */
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listViewContent #listview-table.mk-ps-table, body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listViewContent #listview-table.mk-ps-table,
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listViewContent #listview-table , body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listViewContent #listview-table {
+	margin-bottom: 0;
+	width: 100%;
+	max-width: 100%;
+	min-width: 860px;
+	box-sizing: border-box;
+	border-collapse: collapse;
+	border-spacing: 0;
+	table-layout: fixed;
+	font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+/* Control column: legacy hide — skipped on list v2 (checkbox must stay aligned) */
+body[data-module="ProductsServices"][data-view="List"]:not(.mk-ps-list-v2)[data-app="SALES"] #listViewContent #listview-table th.mk-col-control,
+body[data-module="ProductsServices"][data-view="List"]:not(.mk-ps-list-v2)[data-app="INVENTORY"] #listViewContent #listview-table th.mk-col-control,
+body[data-module="ProductsServices"][data-view="List"]:not(.mk-ps-list-v2)[data-app="SALES"] #listViewContent #listview-table td.mk-col-control,
+body[data-module="ProductsServices"][data-view="List"]:not(.mk-ps-list-v2)[data-app="INVENTORY"] #listViewContent #listview-table td.mk-col-control,
+body[data-module="ProductsServices"][data-view="List"]:not(.mk-ps-list-v2)[data-app="SALES"] #listViewContent #listview-table thead tr.searchRow th.mk-col-control,
+body[data-module="ProductsServices"][data-view="List"]:not(.mk-ps-list-v2)[data-app="INVENTORY"] #listViewContent #listview-table thead tr.searchRow th.mk-col-control,
+body[data-module="ProductsServices"][data-view="List"]:not(.mk-ps-list-v2)[data-app="SALES"] #listViewContent #listview-table td.listViewRecordActions,
+body[data-module="ProductsServices"][data-view="List"]:not(.mk-ps-list-v2)[data-app="INVENTORY"] #listViewContent #listview-table td.listViewRecordActions,
+body[data-module="ProductsServices"][data-view="List"]:not(.mk-ps-list-v2)[data-app="SALES"] #listViewContent #listview-table thead tr.listViewContentHeader > th:first-child:has(.listViewEntriesMainCheckBox),
+body[data-module="ProductsServices"][data-view="List"]:not(.mk-ps-list-v2)[data-app="INVENTORY"] #listViewContent #listview-table thead tr.listViewContentHeader > th:first-child:has(.listViewEntriesMainCheckBox),
+body[data-module="ProductsServices"][data-view="List"]:not(.mk-ps-list-v2)[data-app="SALES"] #listViewContent #listview-table thead tr.listViewContentHeader > th:first-child:has(.table-actions),
+body[data-module="ProductsServices"][data-view="List"]:not(.mk-ps-list-v2)[data-app="INVENTORY"] #listViewContent #listview-table thead tr.listViewContentHeader > th:first-child:has(.table-actions),
+body[data-module="ProductsServices"][data-view="List"]:not(.mk-ps-list-v2)[data-app="SALES"] #listViewContent #listview-table thead tr.searchRow > th.inline-search-btn,
+body[data-module="ProductsServices"][data-view="List"]:not(.mk-ps-list-v2)[data-app="INVENTORY"] #listViewContent #listview-table thead tr.searchRow > th.inline-search-btn {
+	display: none !important;
+	width: 0 !important;
+	min-width: 0 !important;
+	max-width: 0 !important;
+	padding: 0 !important;
+	border: none !important;
+	overflow: hidden !important;
+}
+
+body[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table thead tr.listViewContentHeader {
+	display: table-row;
+	width: 100%;
+}
+
+body[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table thead tr.listViewContentHeader th:last-child,
+body[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table tbody tr.listViewEntries td:last-child {
+	border-right: none !important;
+}
+
+/* Name column must stay visible (Tên hàng hoá) — legacy only; v2 uses fixed col % */
+body[data-module="ProductsServices"][data-view="List"]:not(.mk-ps-list-v2) #listViewContent #listview-table th.mk-col-ps-name,
+body[data-module="ProductsServices"][data-view="List"]:not(.mk-ps-list-v2) #listViewContent #listview-table td.mk-col-ps-name,
+body[data-module="ProductsServices"][data-view="List"]:not(.mk-ps-list-v2) #listViewContent #listview-table thead tr.searchRow th.mk-col-ps-name,
+body[data-module="ProductsServices"][data-view="List"]:not(.mk-ps-list-v2) #listViewContent #listview-table th:has(a[data-columnname="productsservicesname"]),
+body[data-module="ProductsServices"][data-view="List"]:not(.mk-ps-list-v2) #listViewContent #listview-table td[data-name="productsservicesname"],
+body[data-module="ProductsServices"][data-view="List"]:not(.mk-ps-list-v2)[data-app="SALES"] #listViewContent #listview-table th.mk-col-ps-name,
+body[data-module="ProductsServices"][data-view="List"]:not(.mk-ps-list-v2)[data-app="INVENTORY"] #listViewContent #listview-table th.mk-col-ps-name,
+body[data-module="ProductsServices"][data-view="List"]:not(.mk-ps-list-v2)[data-app="SALES"] #listViewContent #listview-table td.mk-col-ps-name,
+body[data-module="ProductsServices"][data-view="List"]:not(.mk-ps-list-v2)[data-app="INVENTORY"] #listViewContent #listview-table td.mk-col-ps-name,
+body[data-module="ProductsServices"][data-view="List"]:not(.mk-ps-list-v2)[data-app="SALES"] #listViewContent #listview-table thead tr.searchRow th.mk-col-ps-name,
+body[data-module="ProductsServices"][data-view="List"]:not(.mk-ps-list-v2)[data-app="INVENTORY"] #listViewContent #listview-table thead tr.searchRow th.mk-col-ps-name,
+body[data-module="ProductsServices"][data-view="List"]:not(.mk-ps-list-v2)[data-app="SALES"] #listViewContent #listview-table th:has(a[data-columnname="productsservicesname"]),
+body[data-module="ProductsServices"][data-view="List"]:not(.mk-ps-list-v2)[data-app="INVENTORY"] #listViewContent #listview-table th:has(a[data-columnname="productsservicesname"]),
+body[data-module="ProductsServices"][data-view="List"]:not(.mk-ps-list-v2)[data-app="SALES"] #listViewContent #listview-table td[data-name="productsservicesname"],
+body[data-module="ProductsServices"][data-view="List"]:not(.mk-ps-list-v2)[data-app="INVENTORY"] #listViewContent #listview-table td[data-name="productsservicesname"] {
+	display: table-cell !important;
+	width: auto !important;
+	min-width: 200px !important;
+	max-width: none !important;
+	box-sizing: border-box;
+	overflow: hidden;
+	visibility: visible !important;
+	opacity: 1 !important;
+}
+
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listViewContent #listview-table th.mk-col-ps-type, body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listViewContent #listview-table th.mk-col-ps-type,
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listViewContent #listview-table td.mk-col-ps-type, body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listViewContent #listview-table td.mk-col-ps-type,
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listViewContent #listview-table thead tr.searchRow th.mk-col-ps-type, body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listViewContent #listview-table thead tr.searchRow th.mk-col-ps-type,
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listViewContent #listview-table th:has(a[data-columnname="item_type"]), body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listViewContent #listview-table th:has(a[data-columnname="item_type"]),
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listViewContent #listview-table td[data-name="item_type"], body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listViewContent #listview-table td[data-name="item_type"],
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listViewContent #listview-table td.mk-ps-type-cell , body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listViewContent #listview-table td.mk-ps-type-cell {
+	width: 110px;
+	min-width: 110px;
+	max-width: 140px;
+	box-sizing: border-box;
+	overflow: hidden;
+}
+
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listViewContent #listview-table th.mk-col-ps-price, body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listViewContent #listview-table th.mk-col-ps-price,
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listViewContent #listview-table td.mk-col-ps-price, body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listViewContent #listview-table td.mk-col-ps-price,
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listViewContent #listview-table thead tr.searchRow th.mk-col-ps-price, body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listViewContent #listview-table thead tr.searchRow th.mk-col-ps-price,
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listViewContent #listview-table th:has(a[data-columnname="price"]), body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listViewContent #listview-table th:has(a[data-columnname="price"]),
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listViewContent #listview-table td[data-name="price"], body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listViewContent #listview-table td[data-name="price"],
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listViewContent #listview-table td.mk-ps-price-cell , body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listViewContent #listview-table td.mk-ps-price-cell {
+	width: 130px;
+	min-width: 120px;
+	max-width: 160px;
+	box-sizing: border-box;
+	overflow: hidden;
+}
+
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listViewContent #listview-table th.mk-col-ps-wholesale, body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listViewContent #listview-table th.mk-col-ps-wholesale,
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listViewContent #listview-table td.mk-col-ps-wholesale, body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listViewContent #listview-table td.mk-col-ps-wholesale,
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listViewContent #listview-table thead tr.searchRow th.mk-col-ps-wholesale, body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listViewContent #listview-table thead tr.searchRow th.mk-col-ps-wholesale,
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listViewContent #listview-table th:has(a[data-columnname="wholesale_price"]), body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listViewContent #listview-table th:has(a[data-columnname="wholesale_price"]),
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listViewContent #listview-table td[data-name="wholesale_price"] , body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listViewContent #listview-table td[data-name="wholesale_price"] {
+	width: 140px;
+	min-width: 130px;
+	max-width: 170px;
+	box-sizing: border-box;
+	overflow: hidden;
+}
+
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listViewContent #listview-table th.mk-col-ps-warranty, body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listViewContent #listview-table th.mk-col-ps-warranty,
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listViewContent #listview-table td.mk-col-ps-warranty, body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listViewContent #listview-table td.mk-col-ps-warranty,
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listViewContent #listview-table thead tr.searchRow th.mk-col-ps-warranty, body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listViewContent #listview-table thead tr.searchRow th.mk-col-ps-warranty,
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listViewContent #listview-table th:has(a[data-columnname="warranty"]), body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listViewContent #listview-table th:has(a[data-columnname="warranty"]),
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listViewContent #listview-table td[data-name="warranty"] , body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listViewContent #listview-table td[data-name="warranty"] {
+	width: 120px;
+	min-width: 100px;
+	max-width: 140px;
+	box-sizing: border-box;
+	overflow: hidden;
+}
+
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listViewContent #listview-table thead tr.listViewContentHeader , body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listViewContent #listview-table thead tr.listViewContentHeader {
+	background: #f7f9fb !important;
+}
+
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listViewContent #listview-table thead tr.listViewContentHeader th , body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listViewContent #listview-table thead tr.listViewContentHeader th {
+	box-sizing: border-box;
+	height: 44px;
+	min-height: 44px;
+	padding: 12px 14px !important;
+	vertical-align: middle;
+	border-bottom: 1px solid #d4c4ad;
+	font-family: 'Space Grotesk', system-ui, sans-serif;
+	font-size: 14px;
+	font-weight: 500;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: #40627e !important;
+	white-space: nowrap;
+	text-align: left;
+}
+
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listViewContent #listview-table thead th a.listViewContentHeaderValues , body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listViewContent #listview-table thead th a.listViewContentHeaderValues {
+	color: #40627e !important;
+	font-weight: 500;
+	font-family: 'Space Grotesk', system-ui, sans-serif;
+	display: inline-block;
+	text-align: left;
+	width: auto;
+	max-width: 100%;
+}
+
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listViewContent #listview-table tbody tr.listViewEntries td , body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listViewContent #listview-table tbody tr.listViewEntries td {
+	box-sizing: border-box;
+	height: 44px;
+	min-height: 44px;
+	padding: 10px 12px !important;
+	vertical-align: middle !important;
+	border-bottom: 1px solid #f1f5f9;
+	font-size: 13px;
+	font-weight: 400;
+	line-height: 1.35;
+	color: #0f172a;
+	text-align: left !important;
+	white-space: nowrap;
+	font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listViewContent #listview-table td[data-name="productsservicesname"] .value, body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listViewContent #listview-table td[data-name="productsservicesname"] .value,
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listViewContent #listview-table td[data-name="wholesale_price"] .value, body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listViewContent #listview-table td[data-name="wholesale_price"] .value,
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listViewContent #listview-table td[data-name="warranty"] .value , body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listViewContent #listview-table td[data-name="warranty"] .value {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listViewContent #listview-table tbody tr.listViewEntries:hover , body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listViewContent #listview-table tbody tr.listViewEntries:hover {
+	background: #f0fdf4;
+}
+
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listViewContent #listview-table tr.searchRow th , body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listViewContent #listview-table tr.searchRow th {
+	height: auto !important;
+	min-height: 0 !important;
+	padding: 8px 10px !important;
+	font-size: 13px;
+	font-weight: 400;
+	text-transform: none;
+	letter-spacing: normal;
+	white-space: normal;
+}
+
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listViewContent #listview-table tbody td.listViewEntryValue[data-field-type="phone"], body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listViewContent #listview-table tbody td.listViewEntryValue[data-field-type="phone"],
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listViewContent #listview-table tbody td.listViewEntryValue[data-field-type="double"] , body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listViewContent #listview-table tbody td.listViewEntryValue[data-field-type="double"] {
+	font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif !important;
+	font-size: 13px !important;
+	font-variant-numeric: tabular-nums;
+	font-weight: 500;
+	color: #0f172a;
+}
+
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listViewContent .mk-ps-sort-hint , body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listViewContent .mk-ps-sort-hint {
+	opacity: 0.45;
+	cursor: default;
+}
+
+/* Subject — bold */
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listViewContent #listview-table tbody td[data-name="subject"] .value, body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listViewContent #listview-table tbody td[data-name="subject"] .value,
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listViewContent #listview-table tbody td[data-name="subject"] a , body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listViewContent #listview-table tbody td[data-name="subject"] a {
+	font-weight: 700;
+	color: #191c1e;
+}
+
+/* Related To — pill/tag (JS adds .mk-ps-related-pill) */
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listViewContent #listview-table .mk-ps-related-pill , body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listViewContent #listview-table .mk-ps-related-pill {
+	display: inline-flex;
+	align-items: center;
+	max-width: 100%;
+	padding: 4px 12px;
+	border-radius: 999px;
+	background: #dceeff;
+	color: #41627f;
+	font-weight: 600;
+	font-size: 13px;
+	line-height: 1.3;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	box-sizing: border-box;
+}
+
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listViewContent #listview-table .mk-ps-related-pill a , body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listViewContent #listview-table .mk-ps-related-pill a {
+	color: #41627f !important;
+	text-decoration: none !important;
+}
+
+/* Start / Due date */
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listViewContent #listview-table tbody td[data-name="startdate"] .value, body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listViewContent #listview-table tbody td[data-name="startdate"] .value,
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listViewContent #listview-table tbody td[data-name="duedate"] .value, body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listViewContent #listview-table tbody td[data-name="duedate"] .value,
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listViewContent #listview-table tbody td[data-field-type="date"] .value , body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listViewContent #listview-table tbody td[data-field-type="date"] .value {
+	font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+	font-size: 13px;
+	font-weight: 500;
+	font-variant-numeric: tabular-nums;
+	color: #0f172a;
+}
+
+/* Progress bar */
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listViewContent #listview-table .mk-ps-progress , body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listViewContent #listview-table .mk-ps-progress {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	width: 100%;
+	max-width: 140px;
+	min-width: 100px;
+	vertical-align: middle;
+}
+
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listViewContent #listview-table .mk-ps-progress__track , body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listViewContent #listview-table .mk-ps-progress__track {
+	flex: 1 1 auto;
+	height: 8px;
+	min-width: 72px;
+	background: #e2e6ea;
+	border-radius: 999px;
+	overflow: hidden;
+}
+
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listViewContent #listview-table .mk-ps-progress__fill , body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listViewContent #listview-table .mk-ps-progress__fill {
+	display: block;
+	height: 100%;
+	border-radius: 999px;
+	transition: width 0.15s ease;
+}
+
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listViewContent #listview-table .mk-ps-progress--25 .mk-ps-progress__fill , body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listViewContent #listview-table .mk-ps-progress--25 .mk-ps-progress__fill {
+	background: #1e3a5f;
+}
+
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listViewContent #listview-table .mk-ps-progress--60 .mk-ps-progress__fill , body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listViewContent #listview-table .mk-ps-progress--60 .mk-ps-progress__fill {
+	background: #5ba4d9;
+}
+
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listViewContent #listview-table .mk-ps-progress--100 .mk-ps-progress__fill , body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listViewContent #listview-table .mk-ps-progress--100 .mk-ps-progress__fill {
+	background: #0F62FE;
+}
+
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listViewContent #listview-table .mk-ps-progress__label , body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listViewContent #listview-table .mk-ps-progress__label {
+	flex: 0 0 auto;
+	font-family: Inter, system-ui, sans-serif;
+	font-size: 12px;
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+	color: #64748b;
+	min-width: 2.5em;
+	text-align: right;
+}
+
+/* Created by — avatar chip layout */
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listViewContent #listview-table td[data-name="assigned_user_id"] .value, body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listViewContent #listview-table td[data-name="assigned_user_id"] .value,
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listViewContent #listview-table td[data-name="created_user_id"] .value, body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listViewContent #listview-table td[data-name="created_user_id"] .value,
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listViewContent #listview-table td[data-name="smcreatorid"] .value.mk-ps-has-creator , body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listViewContent #listview-table td[data-name="smcreatorid"] .value.mk-ps-has-creator {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	flex-wrap: nowrap;
+	max-width: 100%;
+}
+
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listViewContent #listview-table .mk-ps-avatar , body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listViewContent #listview-table .mk-ps-avatar {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex: 0 0 28px;
+	width: 28px;
+	height: 28px;
+	border-radius: 999px;
+	background: linear-gradient(135deg, #fde7b3 0%, #f7c863 100%);
+	color: #6d4d00;
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.02em;
+	line-height: 1;
+	text-transform: uppercase;
+}
+
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listViewContent #listview-table .mk-ps-avatar__label , body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listViewContent #listview-table .mk-ps-avatar__label {
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	font-weight: 500;
+	font-size: 14px;
+	color: #191c1e;
+}
+
+/* Hide duplicate column picker in header (filter row icon opens same control) */
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listViewContent #listColumnFilterContainer .listColumnFilter , body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listViewContent #listColumnFilterContainer .listColumnFilter {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+/* Global search: hide legacy per-column filter row */
+body[data-module="ProductsServices"][data-view="List"] #listViewContent.mk-ps-global-search-enabled #listview-table thead tr.searchRow,
+body[data-module="ProductsServices"][data-view="List"] #listViewContent.mk-ps-global-search-enabled tr.searchRow.listViewSearchContainer,
+body[data-module="ProductsServices"][data-view="List"] #listViewContent.mk-ps-global-search-enabled #listview-table tr.searchRow {
+	display: none !important;
+}
+
+/* Column filters only when toolbar search toggled open */
+body[data-module="ProductsServices"][data-view="List"] #listViewContent.mk-ps-search-open tr.searchRow.listViewSearchContainer {
+	display: table-row !important;
+	background: linear-gradient(180deg, #fafbff 0%, #f1f5f9 100%);
+}
+
+body[data-module="ProductsServices"][data-view="List"] #listViewContent:not(.mk-ps-search-open):not(.mk-ps-global-search-enabled) tr.searchRow.listViewSearchContainer {
+	display: none !important;
+}
+
+/* Global quick search bar — Leads-like */
+body[data-module="ProductsServices"][data-view="List"] #listview-actions .mk-ps-search {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	height: 42px;
+	min-height: 42px;
+	padding: 0 12px;
+	border: 1px solid rgba(148, 163, 184, 0.35);
+	border-radius: 10px;
+	background: #ffffff;
+	box-sizing: border-box;
+	box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+	transition: border-color 0.2s ease, box-shadow 0.2s ease;
+	flex: 0 1 360px;
+	max-width: 360px;
+	min-width: 220px;
+	position: relative;
+}
+
+body[data-module="ProductsServices"][data-view="List"] #listview-actions .mk-ps-search:focus-within {
+	border-color: rgba(15, 98, 254, 0.55);
+	box-shadow: 0 0 0 3px rgba(15, 98, 254, 0.14);
+}
+
+body[data-module="ProductsServices"][data-view="List"] #listview-actions .mk-ps-search__ic {
+	color: #64748b;
+	font-size: 14px;
+	flex: 0 0 auto;
+}
+
+body[data-module="ProductsServices"][data-view="List"] #listview-actions .mk-ps-search__input,
+body[data-module="ProductsServices"][data-view="List"] #listview-actions input#mk-ps-search {
+	width: 100%;
+	border: none !important;
+	outline: none !important;
+	box-shadow: none !important;
+	padding: 0 !important;
+	height: 100% !important;
+	min-height: 40px !important;
+	font-size: 14px !important;
+	font-family: inherit !important;
+	color: #0f172a !important;
+	background: transparent !important;
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+body[data-module="ProductsServices"][data-view="List"] #listview-actions .mk-ps-search__input::placeholder {
+	color: #94a3b8;
+}
+
+body[data-module="ProductsServices"][data-view="List"] #listview-actions .mk-ps-search__clear {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 22px;
+	height: 22px;
+	border: 0;
+	border-radius: 6px;
+	background: transparent;
+	color: #94a3b8;
+	cursor: pointer;
+	flex: 0 0 auto;
+	padding: 0;
+}
+
+body[data-module="ProductsServices"][data-view="List"] #listview-actions .mk-ps-search__clear:hover {
+	color: #0f172a;
+	background: #f1f5f9;
+}
+
+body[data-module="ProductsServices"][data-view="List"] #listview-actions .mk-ps-search__clear[hidden] {
+	display: none !important;
+}
+
+/* Hide stock Vtiger paging — client pagination owns this */
+body[data-module="ProductsServices"][data-view="List"] .mk-ps-vtiger-paging-hidden {
+	display: none !important;
+}
+
+/* Leads-like client pagination */
+body[data-module="ProductsServices"][data-view="List"] .mk-ps-client-pagination {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 10px 16px;
+	border-top: 1px solid #e2e8f0;
+	background: #f8fafc;
+	font-size: 12px;
+	color: #64748b;
+	border-radius: 0 0 12px 12px;
+}
+
+body[data-module="ProductsServices"][data-view="List"] .mk-ps-client-pagination__info {
+	font-variant-numeric: tabular-nums;
+}
+
+body[data-module="ProductsServices"][data-view="List"] .mk-ps-client-pagination__btns {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+
+body[data-module="ProductsServices"][data-view="List"] .mk-ps-page-btn {
+	border: 1px solid #e2e8f0;
+	background: #fff;
+	border-radius: 8px;
+	padding: 6px 12px;
+	font-size: 12px;
+	font-weight: 600;
+	cursor: pointer;
+	color: #0f172a;
+}
+
+body[data-module="ProductsServices"][data-view="List"] .mk-ps-page-btn:disabled {
+	opacity: 0.45;
+	cursor: default;
+}
+
+body[data-module="ProductsServices"][data-view="List"] .mk-ps-page-num {
+	padding: 0 8px;
+	font-variant-numeric: tabular-nums;
+	font-weight: 600;
+	color: #334155;
+}
+
+body[data-module="ProductsServices"][data-view="List"] .mk-ps-empty-cell {
+	text-align: center;
+	padding: 28px 16px !important;
+	color: #64748b;
+	font-size: 14px;
+}
+
+/* hide shared sales search on ProductsServices — List.js owns #mk-ps-search */
+body[data-module="ProductsServices"][data-view="List"] #mk-so-global-search,
+body[data-module="ProductsServices"][data-view="List"] .mk-so-global-search,
+body[data-module="ProductsServices"][data-view="List"] .mk-ps-global-search {
+	display: none !important;
+}
+
+/* Pagination lives below table only (relocated by List.js) */
+body[data-module="ProductsServices"][data-view="List"] #listview-actions .mk-so-filter-row__footer,
+body[data-module="ProductsServices"][data-view="List"] #listview-actions .mk-ps-filter-row__footer {
+	display: none !important;
+}
+
+body[data-module="ProductsServices"][data-view="List"] #table-content + .mk-so-filter-row__footer,
+body[data-module="ProductsServices"][data-view="List"] #table-content + .mk-ps-filter-row__footer {
+	display: none !important; /* client pagination replaces this */
+}
+
+/* Hide layout toggles + noisy mass-action chrome (Leads keeps search only) */
+body[data-module="ProductsServices"][data-view="List"] .mk-so-toolbar-toggles,
+body[data-module="ProductsServices"][data-view="List"] .mk-ps-toolbar-toggles,
+body[data-module="ProductsServices"][data-view="List"] .mk-so-sort-hint,
+body[data-module="ProductsServices"][data-view="List"] .mk-ps-mass-actions,
+body[data-module="ProductsServices"][data-view="List"] .mk-so-mass-actions,
+body[data-module="ProductsServices"][data-view="List"] .mk-ps-filter-row__right .mk-so-icon-btn,
+body[data-module="ProductsServices"][data-view="List"] .mk-ps-filter-row__right .mk-ps-icon-btn,
+body[data-module="ProductsServices"][data-view="List"] .mk-so-filter-row__right .mk-so-icon-btn {
+	display: none !important;
+}
+
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listViewContent tr.searchRow th , body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listViewContent tr.searchRow th {
+	border-bottom: 1px solid #d4c4ad;
+}
+
+/* Stock bottom-fixed-scroll duplicates horizontal scroll (custom.css top:-19px); hide — native bar on #table-content only */
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listViewContent #scroller_wrapper.bottom-fixed-scroll, body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listViewContent #scroller_wrapper.bottom-fixed-scroll,
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listViewContent .bottom-fixed-scroll , body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listViewContent .bottom-fixed-scroll {
+	display: none !important;
+	height: 0 !important;
+	min-height: 0 !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	border: none !important;
+	overflow: hidden !important;
+	pointer-events: none !important;
+	position: absolute !important;
+	left: -9999px !important;
+	width: 0 !important;
+	top: 0 !important;
+}
+
+/* ---- Page header: breadcrumb + dotted subtitle ---- */
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] .mk-ps-header , body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] .mk-ps-header {
+	margin: 0 0 20px;
+}
+
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] .mk-ps-breadcrumb__list , body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] .mk-ps-breadcrumb__list {
+	list-style: none;
+	margin: 0 0 10px;
+	padding: 0;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px 8px;
+	font-size: 13px;
+	font-weight: 500;
+	color: #6b6358;
+}
+
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] .mk-ps-breadcrumb__item a , body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] .mk-ps-breadcrumb__item a {
+	color: #504533;
+	text-decoration: none;
+}
+
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] .mk-ps-breadcrumb__item a:hover , body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] .mk-ps-breadcrumb__item a:hover {
+	color: #0F62FE;
+	text-decoration: underline;
+}
+
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] .mk-ps-breadcrumb__sep , body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] .mk-ps-breadcrumb__sep {
+	color: #d4c4ad;
+}
+
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] .mk-ps-action-header__title , body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] .mk-ps-action-header__title {
+	font-family: 'Space Grotesk', Inter, sans-serif;
+	font-size: 28px;
+	font-weight: 700;
+	line-height: 1.15;
+	letter-spacing: -0.03em;
+	color: #0f172a;
+	margin: 0;
+}
+
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] .mk-ps-action-header__subtitle , body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] .mk-ps-action-header__subtitle {
+	margin: 6px 0 0;
+	padding-bottom: 2px;
+	font-size: 13px;
+	font-weight: 500;
+	color: #64748b;
+	line-height: 1.45;
+	border-bottom: 2px dotted #e2e8f0;
+	display: inline-block;
+}
+
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] .mk-ps-page .module-action-bar, body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] .mk-ps-page .module-action-bar,
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] .mk-ps-list-sales-root .module-action-bar , body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] .mk-ps-list-sales-root .module-action-bar {
+	display: none !important;
+}
+
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listViewContent #listview-table .table-actions , body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listViewContent #listview-table .table-actions {
+	width: auto;
+	min-width: 0;
+	max-width: 100%;
+	margin-left: 0;
+}
+
+/* Search row inputs */
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listViewContent #listview-table tr.searchRow input.listSearchContributor, body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listViewContent #listview-table tr.searchRow input.listSearchContributor,
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listViewContent #listview-table tr.searchRow input[type="text"] , body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listViewContent #listview-table tr.searchRow input[type="text"] {
+	width: 100%;
+	min-height: 36px;
+	padding: 6px 10px;
+	border: 1px solid #d4c4ad;
+	border-radius: 8px;
+	font-size: 13px;
+	box-sizing: border-box;
+	background: #fff;
+}
+
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] .mk-dash-main.mk-ps-list-main , body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] .mk-dash-main.mk-ps-list-main {
+	background: #f7f9fb;
+}
+
+/* Current page is solid slate (no green underline) */
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] .mk-ps-pagination #PageJump,
+body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] .mk-ps-pagination #PageJump,
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] .mk-so-pagination #PageJump,
+body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] .mk-so-pagination #PageJump {
+	box-shadow: none !important;
+}
+
+/* Neutralize MkSalesListTable shared rules — keep header/data in the same column lane */
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listViewContent #listview-table > tbody > tr > td .value, body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listViewContent #listview-table > tbody > tr > td .value,
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listViewContent #listview-table > tbody > tr > td .fieldValue , body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listViewContent #listview-table > tbody > tr > td .fieldValue {
+	padding: 0 !important;
+	text-align: left !important;
+	display: block;
+	width: 100%;
+	box-sizing: border-box;
+}
+
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listViewContent #listview-table tbody tr.listViewEntries td.mk-col-ps-type .value, body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listViewContent #listview-table tbody tr.listViewEntries td.mk-col-ps-type .value,
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listViewContent #listview-table tbody tr.listViewEntries td[data-name="item_type"] .value , body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listViewContent #listview-table tbody tr.listViewEntries td[data-name="item_type"] .value {
+	text-align: left !important;
+}
+
+body[data-module="ProductsServices"][data-view="List"][data-app="SALES"] #listViewContent #listview-table tr.searchRow th , body[data-module="ProductsServices"][data-view="List"][data-app="INVENTORY"] #listViewContent #listview-table tr.searchRow th {
+	padding: 10px 14px !important;
+	vertical-align: middle !important;
+}
+
+/* Leads-like: checkbox only in first column; row click opens inline detail */
+body[data-module="ProductsServices"][data-view="List"]:is([data-app="SALES"], [data-app="INVENTORY"]) #listViewContent #listview-table .table-actions .fa.action,
+body[data-module="ProductsServices"][data-view="List"]:is([data-app="SALES"], [data-app="INVENTORY"]) #listViewContent #listview-table .table-actions .fa.icon,
+body[data-module="ProductsServices"][data-view="List"]:is([data-app="SALES"], [data-app="INVENTORY"]) #listViewContent #listview-table .table-actions .fa.fa-eye,
+body[data-module="ProductsServices"][data-view="List"]:is([data-app="SALES"], [data-app="INVENTORY"]) #listViewContent #listview-table .table-actions .fa.fa-star,
+body[data-module="ProductsServices"][data-view="List"]:is([data-app="SALES"], [data-app="INVENTORY"]) #listViewContent #listview-table .table-actions .fa.fa-info-circle,
+body[data-module="ProductsServices"][data-view="List"]:is([data-app="SALES"], [data-app="INVENTORY"]) #listViewContent #listview-table .table-actions .fa.fa-ellipsis-v,
+body[data-module="ProductsServices"][data-view="List"]:is([data-app="SALES"], [data-app="INVENTORY"]) #listViewContent #listview-table .table-actions a[href*="Detail"],
+body[data-module="ProductsServices"][data-view="List"]:is([data-app="SALES"], [data-app="INVENTORY"]) #listViewContent #listview-table .table-actions .markStar,
+body[data-module="ProductsServices"][data-view="List"]:is([data-app="SALES"], [data-app="INVENTORY"]) #listViewContent #listview-table .table-actions .quickView {
+	display: none !important;
+}
+
+body[data-module="ProductsServices"][data-view="List"]:is([data-app="SALES"], [data-app="INVENTORY"]) #listViewContent #listview-table .table-actions {
+	display: inline-flex !important;
+	align-items: center;
+	justify-content: center;
+	gap: 0;
+	width: 100%;
+}
+
+body[data-module="ProductsServices"][data-view="List"]:is([data-app="SALES"], [data-app="INVENTORY"]) #listViewContent #listview-table tbody tr.listViewEntries {
+	cursor: pointer;
+}
+
+body[data-module="ProductsServices"][data-view="List"]:is([data-app="SALES"], [data-app="INVENTORY"]) #listViewContent #listview-table tbody tr.listViewEntries.mk-so-row-expanded > td {
+	background: #f0fdf4 !important;
+	border-bottom-color: transparent !important;
+}
+
+body[data-module="ProductsServices"][data-view="List"]:is([data-app="SALES"], [data-app="INVENTORY"]) #listViewContent #listview-table tr.mk-so-inline-detail-row > td {
+	padding: 0 !important;
+	background: #f8fafc;
+	border-bottom: 1px solid #e2e8f0;
+}
+
+body[data-module="ProductsServices"][data-view="List"]:is([data-app="SALES"], [data-app="INVENTORY"]) #listViewContent #listview-table tr.mk-so-inline-detail-row .mk-so-inline-detail {
+	margin: 8px 12px 14px;
+}
+
+/* Hide empty tags strip on goods inline panel */
+body[data-module="ProductsServices"][data-view="List"]:is([data-app="SALES"], [data-app="INVENTORY"]) .mk-so-inline-detail__tags {
+	display: none;
+}
+
+/* Cần QC toggle + clean money inputs on product inline panel */
+body[data-module="ProductsServices"][data-view="List"]:is([data-app="SALES"], [data-app="INVENTORY"]) .mk-so-inline-detail__bool {
+	display: flex !important;
+	align-items: center;
+	gap: 10px;
+	margin: 0;
+	padding: 8px 12px;
+	border: 1px solid #d9ebe0;
+	border-radius: 12px;
+	background: linear-gradient(180deg, #f8fcf9, #f3faf6);
+	cursor: pointer;
+	user-select: none;
+	min-height: 42px;
+	box-sizing: border-box;
+}
+body[data-module="ProductsServices"][data-view="List"]:is([data-app="SALES"], [data-app="INVENTORY"]) .mk-so-inline-detail__bool.is-on {
+	border-color: #0f62fe;
+	background: linear-gradient(180deg, #ecfdf3, #e8f8ee);
+	box-shadow: 0 0 0 3px rgba(15, 98, 254, 0.1);
+}
+body[data-module="ProductsServices"][data-view="List"]:is([data-app="SALES"], [data-app="INVENTORY"]) .mk-so-inline-detail__bool-input {
+	position: absolute !important;
+	opacity: 0 !important;
+	width: 1px !important;
+	height: 1px !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	border: 0 !important;
+	clip: rect(0, 0, 0, 0) !important;
+	-webkit-appearance: none !important;
+	appearance: none !important;
+}
+body[data-module="ProductsServices"][data-view="List"]:is([data-app="SALES"], [data-app="INVENTORY"]) .mk-so-inline-detail__bool-input::before,
+body[data-module="ProductsServices"][data-view="List"]:is([data-app="SALES"], [data-app="INVENTORY"]) .mk-so-inline-detail__bool-input::after {
+	content: none !important;
+	display: none !important;
+}
+body[data-module="ProductsServices"][data-view="List"]:is([data-app="SALES"], [data-app="INVENTORY"]) .mk-so-inline-detail__bool-track {
+	position: relative;
+	flex: 0 0 42px;
+	width: 42px;
+	height: 24px;
+	border-radius: 999px;
+	background: #cbd5e1;
+	transition: background 0.15s ease;
+}
+body[data-module="ProductsServices"][data-view="List"]:is([data-app="SALES"], [data-app="INVENTORY"]) .mk-so-inline-detail__bool.is-on .mk-so-inline-detail__bool-track {
+	background: #0f62fe;
+}
+body[data-module="ProductsServices"][data-view="List"]:is([data-app="SALES"], [data-app="INVENTORY"]) .mk-so-inline-detail__bool-knob {
+	position: absolute;
+	top: 3px;
+	left: 3px;
+	width: 18px;
+	height: 18px;
+	border-radius: 50%;
+	background: #fff;
+	box-shadow: 0 1px 3px rgba(15, 23, 42, 0.2);
+	transition: transform 0.15s ease;
+}
+body[data-module="ProductsServices"][data-view="List"]:is([data-app="SALES"], [data-app="INVENTORY"]) .mk-so-inline-detail__bool.is-on .mk-so-inline-detail__bool-knob {
+	transform: translateX(18px);
+}
+body[data-module="ProductsServices"][data-view="List"]:is([data-app="SALES"], [data-app="INVENTORY"]) .mk-so-inline-detail__bool-text {
+	font-size: 12px;
+	font-weight: 600;
+	color: #334155;
+	line-height: 1.3;
+}
+body[data-module="ProductsServices"][data-view="List"]:is([data-app="SALES"], [data-app="INVENTORY"]) .mk-so-inline-detail__input--money {
+	font-variant-numeric: tabular-nums;
+	font-weight: 600;
+}
+body[data-module="ProductsServices"][data-view="List"]:is([data-app="SALES"], [data-app="INVENTORY"]) .mk-so-inline-detail__field[data-field-name="needs_qc"] .mk-so-inline-detail__field-label {
+	margin-bottom: 4px;
+}
+
+/* v2: checkboxes visible (circular tick styled in ProductsServicesListTable.css) */
+body.mk-ps-list-v2[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table > thead,
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table > thead {
+	display: table-header-group !important;
+	visibility: visible !important;
+	opacity: 1 !important;
+}
+
+body.mk-ps-list-v2[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table thead tr.listViewContentHeader,
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table thead tr.listViewContentHeader {
+	display: table-row !important;
+	visibility: visible !important;
+	opacity: 1 !important;
+}
+
+body.mk-ps-list-v2[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table thead tr.listViewContentHeader th,
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table thead tr.listViewContentHeader th {
+	display: table-cell !important;
+	visibility: visible !important;
+	opacity: 1 !important;
+}
+
+/* v2 checkboxes: custom circular .mk-ps-check — native input stays invisible */
+body.mk-ps-list-v2[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table .table-actions > .input,
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table .table-actions > .input {
+	display: inline-flex !important;
+	visibility: visible !important;
+	opacity: 1 !important;
+	align-items: center;
+	justify-content: center;
+}
+
+body.mk-ps-list-v2[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table input.listViewEntriesCheckBox,
+body.mk-ps-list-v2[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table input.listViewEntriesMainCheckBox,
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table input.listViewEntriesCheckBox,
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table input.listViewEntriesMainCheckBox {
+	position: absolute !important;
+	opacity: 0 !important;
+	width: 18px !important;
+	height: 18px !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	cursor: pointer;
+	z-index: 2;
+	-webkit-appearance: none !important;
+	appearance: none !important;
+}
+
+/* Long product name: marquee on hover */
+body[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table td[data-name="productsservicesname"] .value,
+body[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table td.mk-col-ps-name .value {
+	overflow: hidden !important;
+	max-width: 100%;
+}
+body[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table .mk-marquee {
+	display: inline-block;
+	max-width: 100%;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	vertical-align: bottom;
+}
+body[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table td:hover .mk-marquee,
+body[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table .mk-marquee:hover {
+	text-overflow: clip;
+	animation: mk-ps-marquee 7s linear infinite;
+	padding-right: 1.5em;
+}
+@keyframes mk-ps-marquee {
+	0% { transform: translateX(0); }
+	20% { transform: translateX(0); }
+	80% { transform: translateX(calc(-100% + 12ch)); }
+	100% { transform: translateX(calc(-100% + 12ch)); }
+}
+@media (prefers-reduced-motion: reduce) {
+	body[data-module="ProductsServices"][data-view="List"] #listViewContent #listview-table td:hover .mk-marquee {
+		animation: none;
+		text-overflow: ellipsis;
+	}
+}
+
+
+/* hide shared sales search on ProductsServices — List.js owns #mk-ps-search */
+body[data-module="ProductsServices"] #mk-so-global-search,
+body[data-module="ProductsServices"] .mk-so-global-search,
+body[data-module="ProductsServices"] .mk-so-filter-row__search {
+	display: none !important;
+}
+
+/* ==========================================================================
+ * BA / KiotViet-style content layout (filters left + table)
+ * Theme: NK green — do not change sidebar/topbar
+ * ========================================================================== */
+
+body[data-module="ProductsServices"][data-view="List"].mk-ps-ba-list .mk-ps-ba-layout,
+html.mk-ps-ba-list body[data-module="ProductsServices"][data-view="List"] .mk-ps-ba-layout {
+	display: flex;
+	align-items: stretch;
+	gap: 16px;
+	width: 100%;
+	box-sizing: border-box;
+	min-height: 0;
+	transition: gap 0.28s ease;
+}
+
+body[data-module="ProductsServices"][data-view="List"].mk-ps-ba-list .mk-ps-filters {
+	flex: 0 0 248px;
+	width: 248px;
+	max-width: 248px;
+	background: #fff;
+	border: 1px solid #d7e5db;
+	border-radius: 12px;
+	box-shadow: 0 1px 2px rgba(20, 35, 26, 0.04);
+	padding: 12px 12px 16px;
+	box-sizing: border-box;
+	align-self: flex-start;
+	position: sticky;
+	top: 12px;
+	max-height: calc(100vh - 140px);
+	overflow: hidden;
+	opacity: 1;
+	min-width: 0;
+	transform: translateX(0);
+}
+
+body[data-module="ProductsServices"][data-view="List"].mk-ps-ba-list .mk-ps-filters__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: 10px;
+	padding: 0 2px 8px;
+	border-bottom: 1px solid #e7f0ea;
+}
+
+body[data-module="ProductsServices"][data-view="List"].mk-ps-ba-list .mk-ps-filters__title {
+	font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+	font-size: 13px;
+	font-weight: 700;
+	color: #1f4d32;
+	letter-spacing: 0.02em;
+	text-transform: uppercase;
+}
+
+body[data-module="ProductsServices"][data-view="List"].mk-ps-ba-list .mk-ps-filters__reset {
+	border: 0;
+	background: transparent;
+	color: #2f7a4a;
+	font-size: 12px;
+	font-weight: 600;
+	cursor: pointer;
+	padding: 0;
+}
+
+body[data-module="ProductsServices"][data-view="List"].mk-ps-ba-list .mk-ps-filters__reset[hidden] {
+	display: none !important;
+}
+
+body[data-module="ProductsServices"][data-view="List"].mk-ps-ba-list .mk-ps-filter-section {
+	margin-bottom: 14px;
+}
+
+body[data-module="ProductsServices"][data-view="List"].mk-ps-ba-list .mk-ps-filter-section__title {
+	margin: 0 0 8px;
+	font-size: 13px;
+	font-weight: 700;
+	color: #24352a;
+}
+
+body[data-module="ProductsServices"][data-view="List"].mk-ps-ba-list .mk-ps-filter-section__list {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+body[data-module="ProductsServices"][data-view="List"].mk-ps-ba-list .mk-ps-filter-section__list--scroll {
+	max-height: 180px;
+	overflow: auto;
+	padding-right: 4px;
+}
+
+body[data-module="ProductsServices"][data-view="List"].mk-ps-ba-list .mk-ps-filter-opt {
+	display: flex;
+	align-items: flex-start;
+	gap: 8px;
+	margin: 0;
+	padding: 5px 6px;
+	border-radius: 6px;
+	font-size: 13px;
+	font-weight: 500;
+	color: #2a3b31;
+	cursor: pointer;
+	line-height: 1.35;
+}
+
+body[data-module="ProductsServices"][data-view="List"].mk-ps-ba-list .mk-ps-filter-opt:hover {
+	background: #f3faf5;
+}
+
+body[data-module="ProductsServices"][data-view="List"].mk-ps-ba-list .mk-ps-filter-opt input {
+	margin-top: 2px;
+	accent-color: #2f7a4a;
+}
+
+body[data-module="ProductsServices"][data-view="List"].mk-ps-ba-list .mk-ps-filter-empty {
+	font-size: 12px;
+	color: #7a8c81;
+	padding: 4px 6px;
+}
+
+body[data-module="ProductsServices"][data-view="List"].mk-ps-ba-list .mk-ps-filter-range {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	margin-top: 8px;
+	padding: 0 6px;
+}
+
+body[data-module="ProductsServices"][data-view="List"].mk-ps-ba-list .mk-ps-filter-range[hidden] {
+	display: none !important;
+}
+
+body[data-module="ProductsServices"][data-view="List"].mk-ps-ba-list .mk-ps-filter-range label {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	font-size: 12px;
+	color: #516357;
+	font-weight: 600;
+}
+
+body[data-module="ProductsServices"][data-view="List"].mk-ps-ba-list .mk-ps-filter-range input[type="date"] {
+	border: 1px solid #c9ddd0;
+	border-radius: 6px;
+	padding: 5px 8px;
+	font-size: 12px;
+	color: #24352a;
+}
+
+body[data-module="ProductsServices"][data-view="List"].mk-ps-ba-list .mk-ps-ba-main {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+body[data-module="ProductsServices"][data-view="List"].mk-ps-ba-list .mk-ps-totals {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 16px;
+	padding: 10px 14px;
+	border-bottom: 1px solid #e7f0ea;
+	background: linear-gradient(180deg, #f7faf8 0%, #f2f7f3 100%);
+	font-size: 13px;
+	color: #3a5244;
+}
+
+body[data-module="ProductsServices"][data-view="List"].mk-ps-ba-list .mk-ps-totals strong {
+	color: #1f4d32;
+	font-weight: 700;
+}
+
+body[data-module="ProductsServices"][data-view="List"].mk-ps-ba-list .mk-ps-name-cell {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	min-width: 0;
+}
+
+body[data-module="ProductsServices"][data-view="List"].mk-ps-ba-list .mk-ps-thumb {
+	width: 36px;
+	height: 36px;
+	border-radius: 6px;
+	object-fit: contain;
+	background: #f4f7f5;
+	border: 1px solid #e0ebe3;
+	flex: 0 0 36px;
+}
+
+body[data-module="ProductsServices"][data-view="List"].mk-ps-ba-list .mk-ps-thumb--empty {
+	display: inline-block;
+	background:
+		linear-gradient(135deg, #eef5f0 25%, transparent 25%) -6px 0 / 12px 12px,
+		linear-gradient(225deg, #eef5f0 25%, transparent 25%) -6px 0 / 12px 12px,
+		linear-gradient(45deg, #eef5f0 25%, transparent 25%) 0 0 / 12px 12px,
+		linear-gradient(315deg, #eef5f0 25%, #f7faf8 25%) 0 0 / 12px 12px;
+}
+
+body[data-module="ProductsServices"][data-view="List"].mk-ps-ba-list .mk-ps-name-text {
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	font-weight: 600;
+	color: #14231a;
+}
+
+body[data-module="ProductsServices"][data-view="List"].mk-ps-ba-list .mk-ps-name-copy {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	gap: 2px;
+}
+
+body[data-module="ProductsServices"][data-view="List"].mk-ps-ba-list .mk-ps-qty-note {
+	font-size: 11px;
+	font-weight: 500;
+	line-height: 1.35;
+	color: #3d6b4f;
+	white-space: normal;
+}
+
+body[data-module="ProductsServices"][data-view="List"].mk-ps-ba-list .mk-ps-star {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 28px;
+	height: 28px;
+	padding: 0;
+	margin: 0;
+	border: 0;
+	background: transparent;
+	color: #c5d4ca;
+	font-size: 16px;
+	line-height: 1;
+	cursor: pointer;
+	border-radius: 6px;
+	transition: color 0.15s ease, background 0.15s ease, transform 0.12s ease;
+	font-family: inherit;
+}
+
+body[data-module="ProductsServices"][data-view="List"].mk-ps-ba-list .mk-ps-star::before,
+body[data-module="ProductsServices"][data-view="List"].mk-ps-ba-list .mk-ps-star::after {
+	content: none !important;
+	display: none !important;
+}
+
+body[data-module="ProductsServices"][data-view="List"].mk-ps-ba-list .mk-ps-star.fa,
+body[data-module="ProductsServices"][data-view="List"].mk-ps-ba-list .mk-ps-star.fa-star,
+body[data-module="ProductsServices"][data-view="List"].mk-ps-ba-list .mk-ps-star.fa-star-o {
+	font-family: inherit !important;
+}
+
+body[data-module="ProductsServices"][data-view="List"].mk-ps-ba-list .mk-ps-star:hover {
+	color: #e6a700;
+	background: #fff8e6;
+}
+
+body[data-module="ProductsServices"][data-view="List"].mk-ps-ba-list .mk-ps-star.active {
+	color: #e6a700;
+}
+
+body[data-module="ProductsServices"][data-view="List"].mk-ps-ba-list .mk-ps-star.processing {
+	opacity: 0.55;
+	pointer-events: none;
+}
+
+body[data-module="ProductsServices"][data-view="List"].mk-ps-ba-list .mk-ps-num {
+	font-variant-numeric: tabular-nums;
+	font-weight: 600;
+	color: #24352a;
+}
+
+body[data-module="ProductsServices"][data-view="List"].mk-ps-ba-list .mk-ps-num--ok {
+	color: #1f6b3a;
+}
+
+body[data-module="ProductsServices"][data-view="List"].mk-ps-ba-list .mk-ps-num--out {
+	color: #b42318;
+}
+
+body[data-module="ProductsServices"][data-view="List"].mk-ps-ba-list .mk-ps-num--order {
+	color: #b54708;
+}
+
+body[data-module="ProductsServices"][data-view="List"].mk-ps-ba-list .mk-ps-muted {
+	color: #9aab9f;
+}
+
+body[data-module="ProductsServices"][data-view="List"].mk-ps-ba-list #listview-table.mk-ps-ba-table {
+	min-width: 1664px !important;
+	width: max(100%, 1664px) !important;
+	max-width: none !important;
+}
+
+body[data-module="ProductsServices"][data-view="List"].mk-ps-ba-list #listview-table .mk-col-ps-price,
+body[data-module="ProductsServices"][data-view="List"].mk-ps-ba-list #listview-table .mk-col-ps-tuibao,
+body[data-module="ProductsServices"][data-view="List"].mk-ps-ba-list #listview-table .mk-col-ps-miutea,
+body[data-module="ProductsServices"][data-view="List"].mk-ps-ba-list #listview-table .mk-col-ps-stock,
+body[data-module="ProductsServices"][data-view="List"].mk-ps-ba-list #listview-table .mk-col-ps-order {
+	text-align: right !important;
+}
+
+body[data-module="ProductsServices"][data-view="List"].mk-ps-ba-list #listview-table .mk-col-ps-unit {
+	text-align: left !important;
+	white-space: nowrap;
+}
+
+body[data-module="ProductsServices"][data-view="List"].mk-ps-ba-list #listview-table .mk-col-ps-star {
+	text-align: center !important;
+	width: 44px !important;
+	min-width: 44px !important;
+	max-width: 44px !important;
+	padding: 0 !important;
+	overflow: hidden !important;
+	text-overflow: clip !important;
+	white-space: nowrap !important;
+}
+
+body[data-module="ProductsServices"][data-view="List"].mk-ps-ba-list #listview-table th.mk-col-ps-star,
+body[data-module="ProductsServices"][data-view="List"].mk-ps-ba-list #listview-table td.mk-col-ps-star {
+	vertical-align: middle !important;
+}
+
+body[data-module="ProductsServices"][data-view="List"].mk-ps-ba-list #listview-table th.mk-col-ps-star {
+	font-size: 14px;
+	line-height: 1;
+	color: #1f4d32;
+	padding: 0 !important;
+}
+
+body[data-module="ProductsServices"][data-view="List"].mk-ps-ba-list #listview-table td.mk-col-ps-star {
+	cursor: default;
+}
+
+body[data-module="ProductsServices"][data-view="List"].mk-ps-ba-list #listview-table td.mk-col-ps-star .mk-ps-star {
+	display: inline-flex;
+	margin: 0 auto;
+}
+
+@media (max-width: 1100px) {
+	body[data-module="ProductsServices"][data-view="List"].mk-ps-ba-list .mk-ps-ba-layout {
+		flex-direction: column;
+	}
+	body[data-module="ProductsServices"][data-view="List"].mk-ps-ba-list .mk-ps-filters {
+		position: relative;
+		top: 0;
+		width: 100%;
+		max-width: none;
+		flex: 1 1 auto;
+		max-height: 70vh;
+		transform: none;
+		transition:
+			max-height 0.28s ease,
+			opacity 0.2s ease,
+			padding 0.28s ease,
+			margin 0.28s ease,
+			border-width 0.28s ease;
+	}
+	body[data-module="ProductsServices"][data-view="List"].mk-ps-ba-list .mk-ps-ba-layout.mk-ps-filters-collapsed .mk-ps-filters {
+		max-height: 0 !important;
+		flex: 0 0 auto !important;
+		width: 100% !important;
+		max-width: none !important;
+		padding: 0 !important;
+		transform: none;
+		opacity: 0;
+		visibility: hidden;
+		transition:
+			max-height 0.28s ease,
+			opacity 0.18s ease,
+			padding 0.28s ease,
+			margin 0.28s ease,
+			border-width 0.28s ease,
+			visibility 0s linear 0.28s;
+	}
+}
+
+/* ---- Filter panel toggle (next to search) ---- */
+body[data-module="ProductsServices"][data-view="List"].mk-ps-ba-list .mk-ps-toolbar-tools {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	flex: 1 1 auto;
+	min-width: 0;
+	flex-wrap: wrap;
+}
+
+body[data-module="ProductsServices"][data-view="List"].mk-ps-ba-list .mk-ps-filters-toggle {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	height: 42px;
+	padding: 0 14px;
+	border: 1px solid #c9ddd0;
+	border-radius: 10px;
+	background: #fff;
+	color: #1f4d32;
+	font-size: 13px;
+	font-weight: 600;
+	font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+	cursor: pointer;
+	box-shadow: 0 1px 2px rgba(20, 35, 26, 0.04);
+	flex: 0 0 auto;
+	transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+body[data-module="ProductsServices"][data-view="List"].mk-ps-ba-list .mk-ps-filters-toggle:hover {
+	border-color: #2f7a4a;
+	background: #f3faf5;
+}
+
+body[data-module="ProductsServices"][data-view="List"].mk-ps-ba-list .mk-ps-filters-toggle.is-active {
+	border-color: #2f7a4a;
+	background: #e8f5ec;
+	color: #14532d;
+}
+
+body[data-module="ProductsServices"][data-view="List"].mk-ps-ba-list .mk-ps-filters-toggle__ic {
+	font-size: 13px;
+	opacity: 0.9;
+}
+
+body[data-module="ProductsServices"][data-view="List"].mk-ps-ba-list .mk-ps-filters-toggle__count {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 20px;
+	height: 20px;
+	padding: 0 6px;
+	border-radius: 999px;
+	background: #2f7a4a;
+	color: #fff;
+	font-size: 11px;
+	font-weight: 700;
+	line-height: 1;
+}
+
+body[data-module="ProductsServices"][data-view="List"].mk-ps-ba-list .mk-ps-filters-toggle__count[hidden] {
+	display: none !important;
+}
+
+body[data-module="ProductsServices"][data-view="List"].mk-ps-ba-list .mk-ps-ba-layout {
+	gap: 16px;
+	transition: gap 0.28s ease;
+}
+
+/* Keep panel in flex flow — animate width (never display:none / [hidden] jump). */
+body[data-module="ProductsServices"][data-view="List"].mk-ps-ba-list .mk-ps-filters,
+body[data-module="ProductsServices"][data-view="List"].mk-ps-ba-list .mk-ps-filters[hidden] {
+	display: block !important;
+	flex: 0 0 248px;
+	width: 248px;
+	max-width: 248px;
+	min-width: 0;
+	opacity: 1;
+	overflow: hidden;
+	transform: translateX(0);
+	visibility: visible;
+	transition:
+		width 0.28s ease,
+		max-width 0.28s ease,
+		flex-basis 0.28s ease,
+		opacity 0.2s ease,
+		padding 0.28s ease,
+		margin 0.28s ease,
+		border-width 0.28s ease,
+		transform 0.28s ease;
+}
+
+/* Prevent inner reflow while the panel width animates. */
+body[data-module="ProductsServices"][data-view="List"].mk-ps-ba-list .mk-ps-filters__head,
+body[data-module="ProductsServices"][data-view="List"].mk-ps-ba-list .mk-ps-filters__body {
+	min-width: 224px;
+	box-sizing: border-box;
+}
+
+body[data-module="ProductsServices"][data-view="List"].mk-ps-ba-list .mk-ps-filters__body {
+	max-height: calc(100vh - 200px);
+	overflow: auto;
+}
+
+body[data-module="ProductsServices"][data-view="List"].mk-ps-ba-list .mk-ps-ba-layout.mk-ps-filters-collapsed {
+	gap: 0;
+}
+
+body[data-module="ProductsServices"][data-view="List"].mk-ps-ba-list .mk-ps-ba-layout.mk-ps-filters-collapsed .mk-ps-filters {
+	flex: 0 0 0;
+	flex-basis: 0;
+	width: 0;
+	max-width: 0;
+	min-width: 0;
+	opacity: 0;
+	padding-top: 0 !important;
+	padding-bottom: 0 !important;
+	padding-left: 0 !important;
+	padding-right: 0 !important;
+	margin: 0 !important;
+	border-width: 0 !important;
+	overflow: hidden !important;
+	pointer-events: none !important;
+	transform: translateX(-6px);
+	visibility: hidden;
+	transition:
+		width 0.28s ease,
+		max-width 0.28s ease,
+		flex-basis 0.28s ease,
+		opacity 0.18s ease,
+		padding 0.28s ease,
+		margin 0.28s ease,
+		border-width 0.28s ease,
+		transform 0.28s ease,
+		visibility 0s linear 0.28s;
+}
+
+body[data-module="ProductsServices"][data-view="List"].mk-ps-ba-list .mk-ps-ba-layout.mk-ps-filters-collapsed .mk-ps-ba-main {
+	flex: 1 1 100%;
+	width: 100%;
+}
+
+@media (max-width: 1100px) {
+	body[data-module="ProductsServices"][data-view="List"].mk-ps-ba-list .mk-ps-ba-layout {
+		flex-direction: column;
+	}
+	body[data-module="ProductsServices"][data-view="List"].mk-ps-ba-list .mk-ps-filters,
+	body[data-module="ProductsServices"][data-view="List"].mk-ps-ba-list .mk-ps-filters[hidden] {
+		position: relative;
+		top: 0;
+		flex: 1 1 auto;
+		width: 100%;
+		max-width: none;
+		max-height: 70vh;
+		transform: none;
+		transition:
+			max-height 0.28s ease,
+			opacity 0.2s ease,
+			padding 0.28s ease,
+			margin 0.28s ease,
+			border-width 0.28s ease,
+			visibility 0s;
+	}
+	body[data-module="ProductsServices"][data-view="List"].mk-ps-ba-list .mk-ps-filters__head,
+	body[data-module="ProductsServices"][data-view="List"].mk-ps-ba-list .mk-ps-filters__body {
+		min-width: 0;
+	}
+	body[data-module="ProductsServices"][data-view="List"].mk-ps-ba-list .mk-ps-ba-layout.mk-ps-filters-collapsed .mk-ps-filters {
+		max-height: 0;
+		flex: 0 0 auto;
+		width: 100%;
+		max-width: none;
+		transform: none;
+		opacity: 0;
+		visibility: hidden;
+		transition:
+			max-height 0.28s ease,
+			opacity 0.18s ease,
+			padding 0.28s ease,
+			margin 0.28s ease,
+			border-width 0.28s ease,
+			visibility 0s linear 0.28s;
+	}
+}
+
+/* Laptop: keep mã hàng and tên hàng fully readable; scroll sideways instead of crushing columns. */
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"].mk-ps-ba-list #listViewContent #listview-table,
+body[data-module="ProductsServices"][data-view="List"].mk-ps-ba-list #listViewContent #listview-table {
+	min-width: 1664px !important;
+	width: max(100%, 1664px) !important;
+	max-width: none !important;
+	table-layout: auto !important;
+}
+
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"].mk-ps-ba-list #listViewContent #listview-table th.mk-col-ps-sku,
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"].mk-ps-ba-list #listViewContent #listview-table td.mk-col-ps-sku,
+body[data-module="ProductsServices"][data-view="List"].mk-ps-ba-list #listViewContent #listview-table th.mk-col-ps-sku,
+body[data-module="ProductsServices"][data-view="List"].mk-ps-ba-list #listViewContent #listview-table td.mk-col-ps-sku {
+	width: 240px !important;
+	min-width: 240px !important;
+	max-width: none !important;
+	white-space: nowrap !important;
+	overflow: visible !important;
+	text-overflow: clip !important;
+}
+
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"].mk-ps-ba-list #listViewContent #listview-table th.mk-col-ps-name,
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"].mk-ps-ba-list #listViewContent #listview-table td.mk-col-ps-name,
+body[data-module="ProductsServices"][data-view="List"].mk-ps-ba-list #listViewContent #listview-table th.mk-col-ps-name,
+body[data-module="ProductsServices"][data-view="List"].mk-ps-ba-list #listViewContent #listview-table td.mk-col-ps-name {
+	width: 360px !important;
+	min-width: 360px !important;
+	max-width: none !important;
+	height: auto !important;
+	white-space: normal !important;
+	overflow: visible !important;
+	text-overflow: clip !important;
+	vertical-align: middle !important;
+}
+
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"].mk-ps-ba-list #listViewContent #listview-table .mk-ps-name-text,
+body[data-module="ProductsServices"][data-view="List"].mk-ps-ba-list #listViewContent #listview-table .mk-ps-name-text,
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"].mk-ps-ba-list #listViewContent #listview-table td.mk-col-ps-name .value,
+body[data-module="ProductsServices"][data-view="List"].mk-ps-ba-list #listViewContent #listview-table td.mk-col-ps-name .value {
+	display: block;
+	max-width: none !important;
+	white-space: normal !important;
+	overflow: visible !important;
+	text-overflow: clip !important;
+	overflow-wrap: anywhere;
+	line-height: 1.35;
+}
+
+html.mk-ps-list-v2 body[data-module="ProductsServices"][data-view="List"].mk-ps-ba-list #listViewContent #listview-table tbody tr.listViewEntries td.mk-col-ps-name,
+body[data-module="ProductsServices"][data-view="List"].mk-ps-ba-list #listViewContent #listview-table tbody tr.listViewEntries td.mk-col-ps-name {
+	height: auto !important;
+}

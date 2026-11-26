@@ -1,0 +1,758 @@
+/**
+ * Users Edit / PreferenceEdit — CRM green, modern 2-col form
+ * Scope: .bace-users-pref-edit | .bace-users-settings-edit
+ * Fixes: skin .fieldBlockContainer .inputElement { width:200px }, Settings double-card
+ */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap');
+
+body[data-module="Users"] .bodyContents.mk-users-edit-page,
+.bodyContents .bace-users-pref-edit,
+.bodyContents .bace-users-settings-edit {
+	--mk-u-accent: #0F62FE;
+	--mk-u-accent-deep: #047857;
+	--mk-u-accent-soft: rgba(15, 98, 254, 0.12);
+	--mk-u-card: #ffffff;
+	--mk-u-surface: #f8fafc;
+	--mk-u-page: #f7f9fb;
+	--mk-u-border: #e2e8f0;
+	--mk-u-border-strong: #cbd5e1;
+	--mk-u-text: #0f172a;
+	--mk-u-muted: #64748b;
+	--mk-u-radius: 16px;
+	--mk-u-radius-sm: 10px;
+	--mk-u-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(15, 23, 42, 0.05);
+	font-family: Inter, system-ui, -apple-system, sans-serif;
+}
+
+/* Flatten Settings outer card — avoid box-in-box */
+body[data-parent="Settings"] .mk-settings-subpage .bodyContents .editViewPageDiv.bace-users-pref-edit,
+body[data-parent="Settings"] .mk-settings-subpage .bodyContents .editViewPageDiv.bace-users-settings-edit {
+	background: transparent !important;
+	border: 0 !important;
+	box-shadow: none !important;
+	padding: 0 !important;
+	margin: 0 !important;
+	overflow: visible !important;
+	border-radius: 0 !important;
+}
+
+body[data-parent="Settings"] .mk-settings-subpage .bodyContents .editViewPageDiv.bace-users-pref-edit::before,
+body[data-parent="Settings"] .mk-settings-subpage .bodyContents .editViewPageDiv.bace-users-settings-edit::before {
+	display: none !important;
+}
+
+.bodyContents .bace-users-pref-edit > .col-lg-12,
+.bodyContents .bace-users-settings-edit > .col-lg-12 {
+	padding: 0;
+	width: 100%;
+	float: none;
+}
+
+.bodyContents .bace-users-pref-edit form#EditView,
+.bodyContents .bace-users-settings-edit form#EditView {
+	margin: 0;
+	width: 100%;
+	max-width: none;
+}
+
+.bodyContents .bace-users-pref-edit .editViewHeader,
+.bodyContents .bace-users-settings-edit .editViewHeader,
+.bodyContents .bace-users-pref-edit form#EditView > hr,
+.bodyContents .bace-users-settings-edit form#EditView > hr {
+	display: none !important;
+}
+
+.bodyContents .bace-users-pref-edit .editViewBody,
+.bodyContents .bace-users-settings-edit .editViewBody,
+.bodyContents .bace-users-pref-edit .editViewContents,
+.bodyContents .bace-users-settings-edit .editViewContents {
+	padding: 0 !important;
+	width: 100% !important;
+	max-width: none !important;
+	float: none !important;
+}
+
+/* Kill Bootstrap form-horizontal side-effects */
+.bodyContents .bace-users-pref-edit form.form-horizontal .form-group,
+.bodyContents .bace-users-settings-edit form.form-horizontal .form-group {
+	margin-left: 0;
+	margin-right: 0;
+}
+
+/* ── Hero ── */
+.bodyContents .mk-users-edit-hero {
+	display: flex;
+	align-items: center;
+	gap: 18px;
+	padding: 22px 26px;
+	margin: 0 0 20px;
+	border-radius: var(--mk-u-radius);
+	background: linear-gradient(90deg, #0F62FE 0%, #059669 50%, #047857 100%);
+	box-shadow: 0 12px 32px rgba(15, 98, 254, 0.22);
+	color: #fff;
+	position: relative;
+	overflow: hidden;
+}
+
+.bodyContents .mk-users-edit-hero::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background:
+		radial-gradient(ellipse 60% 120% at 100% 0%, rgba(255, 255, 255, 0.16), transparent 55%);
+	pointer-events: none;
+}
+
+.bodyContents .mk-users-edit-hero::after {
+	content: "";
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	height: 3px;
+	background: rgba(255, 255, 255, 0.35);
+}
+
+.bodyContents .mk-users-edit-hero__icon {
+	flex: 0 0 auto;
+	width: 52px;
+	height: 52px;
+	border-radius: 14px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: rgba(255, 255, 255, 0.16);
+	border: 1px solid rgba(255, 255, 255, 0.22);
+	color: #fff;
+	position: relative;
+	z-index: 1;
+}
+
+.bodyContents .mk-users-edit-hero__text {
+	min-width: 0;
+	position: relative;
+	z-index: 1;
+}
+
+.bodyContents .mk-users-edit-hero__title {
+	margin: 0 0 4px;
+	font-family: 'Space Grotesk', Inter, sans-serif;
+	font-size: 22px;
+	font-weight: 700;
+	letter-spacing: -0.02em;
+	line-height: 1.25;
+	color: #fff;
+}
+
+.bodyContents .mk-users-edit-hero__subtitle {
+	margin: 0;
+	font-size: 14px;
+	font-weight: 500;
+	color: rgba(255, 255, 255, 0.85);
+	line-height: 1.45;
+}
+
+/* ── Section cards ── */
+.bodyContents .mk-users-edit-block,
+body[data-parent="Settings"] .bodyContents .mk-users-edit-block.fieldBlockContainer {
+	background: var(--mk-u-card) !important;
+	border: 1px solid var(--mk-u-border) !important;
+	border-radius: var(--mk-u-radius) !important;
+	box-shadow: var(--mk-u-shadow) !important;
+	margin: 0 0 16px !important;
+	padding: 0 !important;
+	overflow: hidden;
+}
+
+.bodyContents .mk-users-edit-block > hr,
+.bodyContents .mk-users-edit-block > br {
+	display: none !important;
+}
+
+.bodyContents .mk-users-edit-block__title {
+	margin: 0 !important;
+	padding: 16px 22px !important;
+	background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%) !important;
+	border-bottom: 1px solid var(--mk-u-border) !important;
+	font-size: 12px !important;
+	font-weight: 800 !important;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: var(--mk-u-text) !important;
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.bodyContents .mk-users-edit-block__title::before {
+	content: "";
+	flex: 0 0 auto;
+	width: 4px;
+	height: 16px;
+	border-radius: 99px;
+	background: var(--mk-u-accent);
+}
+
+/* ── 2-column field grid (force) ── */
+.bodyContents .mk-users-edit-fields-grid {
+	display: grid !important;
+	grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+	gap: 20px 28px !important;
+	padding: 22px 24px 26px !important;
+	width: 100% !important;
+	box-sizing: border-box;
+}
+
+.bodyContents .mk-users-edit-field {
+	display: flex !important;
+	flex-direction: column;
+	gap: 8px;
+	min-width: 0;
+	width: 100% !important;
+	float: none !important;
+}
+
+.bodyContents .mk-users-edit-field--full,
+.bodyContents .mk-users-edit-field--image {
+	grid-column: 1 / -1 !important;
+}
+
+.bodyContents .mk-users-edit-field:has(input.inputElement[type="checkbox"]) {
+	flex-direction: row;
+	align-items: center;
+	gap: 10px;
+	min-height: 44px;
+}
+
+.bodyContents .mk-users-edit-field:has(input.inputElement[type="checkbox"]) .mk-users-edit-field__label-text {
+	margin: 0;
+	text-transform: none;
+	letter-spacing: 0;
+	font-size: 14px;
+	font-weight: 600;
+	color: var(--mk-u-text);
+}
+
+.bodyContents .mk-users-edit-field__label,
+.bodyContents .bace-users-pref-edit .editViewContents .mk-users-edit-field .fieldLabel,
+.bodyContents .bace-users-settings-edit .editViewContents .mk-users-edit-field .fieldLabel {
+	margin: 0 !important;
+	padding: 0 !important;
+	width: 100% !important;
+	min-width: 0 !important;
+	max-width: 100% !important;
+	float: none !important;
+	display: block !important;
+	text-align: left !important;
+	font-weight: 700;
+}
+
+.bodyContents .mk-users-edit-field__label-text {
+	display: block;
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: 0.02em;
+	text-transform: none;
+	color: var(--mk-u-muted);
+	line-height: 1.4;
+	margin: 0;
+}
+
+.bodyContents .mk-users-edit-field__control,
+.bodyContents .bace-users-pref-edit .editViewContents .mk-users-edit-field .fieldValue,
+.bodyContents .bace-users-settings-edit .editViewContents .mk-users-edit-field .fieldValue {
+	position: relative;
+	min-width: 0 !important;
+	width: 100% !important;
+	max-width: 100% !important;
+	float: none !important;
+	display: block !important;
+	padding: 0 !important;
+}
+
+/* Override skin: .fieldBlockContainer .inputElement { width: 200px } */
+body[data-module="Users"] .bodyContents .fieldBlockContainer .inputElement,
+body[data-module="Users"] .bodyContents .mk-users-edit-field__control .inputElement,
+.bodyContents .bace-users-pref-edit .fieldBlockContainer .inputElement,
+.bodyContents .bace-users-settings-edit .fieldBlockContainer .inputElement,
+.bodyContents .mk-users-edit-field__control input.inputElement:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+.bodyContents .mk-users-edit-field__control textarea.inputElement,
+.bodyContents .mk-users-edit-field__control .form-control,
+.bodyContents .mk-users-edit-field__control select:not(.select2),
+.bodyContents .mk-users-edit-field__control .select2-container,
+.bodyContents .bace-users-pref-edit .editViewContents .input-group,
+.bodyContents .bace-users-settings-edit .editViewContents .input-group {
+	width: 100% !important;
+	max-width: 100% !important;
+	min-width: 0 !important;
+	box-sizing: border-box !important;
+	float: none !important;
+	height: auto !important;
+}
+
+.bodyContents .mk-users-edit-field__control select.select2,
+.bodyContents .mk-users-edit-field__control select.inputElement.select2 {
+	position: absolute !important;
+	width: 1px !important;
+	height: 1px !important;
+	padding: 0 !important;
+	margin: -1px !important;
+	overflow: hidden !important;
+	clip: rect(0, 0, 0, 0) !important;
+	border: 0 !important;
+	background: transparent !important;
+	min-height: 0 !important;
+	box-shadow: none !important;
+}
+
+.bodyContents .mk-users-edit-field__control input.inputElement:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+.bodyContents .mk-users-edit-field__control textarea.inputElement,
+.bodyContents .mk-users-edit-field__control .form-control,
+.bodyContents .mk-users-edit-field__control select:not(.select2) {
+	min-height: 44px !important;
+	border-radius: var(--mk-u-radius-sm) !important;
+	border: 1.5px solid var(--mk-u-border) !important;
+	padding: 10px 14px !important;
+	font-size: 14px !important;
+	font-weight: 500;
+	background: #fff !important;
+	color: var(--mk-u-text);
+	transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.bodyContents .mk-users-edit-field__control input.inputElement:not([type="checkbox"]):not([type="radio"]):focus,
+.bodyContents .mk-users-edit-field__control textarea.inputElement:focus,
+.bodyContents .mk-users-edit-field__control .form-control:focus,
+.bodyContents .mk-users-edit-field__control select:not(.select2):focus {
+	border-color: var(--mk-u-accent) !important;
+	box-shadow: 0 0 0 3px var(--mk-u-accent-soft) !important;
+	outline: none;
+}
+
+.bodyContents .mk-users-edit-field__control input.inputElement[type="checkbox"] {
+	width: 18px !important;
+	height: 18px !important;
+	min-height: 0 !important;
+	max-width: 18px !important;
+	margin: 0;
+	accent-color: var(--mk-u-accent);
+	cursor: pointer;
+}
+
+.bodyContents .mk-users-edit-field__control .select2-container {
+	display: block !important;
+}
+
+.bodyContents .mk-users-edit-field__control .select2-container .select2-choice,
+.bodyContents .mk-users-edit-field__control .select2-container--default .select2-selection--single,
+.bodyContents .mk-users-edit-field__control .select2-container--default .select2-selection--multiple {
+	min-height: 44px !important;
+	height: 44px !important;
+	border-radius: var(--mk-u-radius-sm) !important;
+	border: 1.5px solid var(--mk-u-border) !important;
+	background: #fff !important;
+	box-shadow: none !important;
+	padding: 6px 12px !important;
+	line-height: 28px !important;
+}
+
+.bodyContents .mk-users-edit-field__control .select2-container .select2-choice .select2-chosen,
+.bodyContents .mk-users-edit-field__control .select2-container--default .select2-selection--single .select2-selection__rendered {
+	line-height: 28px !important;
+	color: var(--mk-u-text);
+	padding: 0 !important;
+}
+
+.bodyContents .mk-users-edit-field__control .select2-container.select2-container-active .select2-choice,
+.bodyContents .mk-users-edit-field__control .select2-container--default.select2-container--focus .select2-selection--single,
+.bodyContents .mk-users-edit-field__control .select2-container--default.select2-container--open .select2-selection--single {
+	border-color: var(--mk-u-accent) !important;
+	box-shadow: 0 0 0 3px var(--mk-u-accent-soft) !important;
+}
+
+.bodyContents .mk-users-edit-field__control textarea {
+	min-height: 96px !important;
+	resize: vertical;
+}
+
+.bodyContents .mk-users-edit-field--image .mk-users-edit-field__control .fileUploadContainer {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	padding: 16px;
+	border: 1.5px dashed var(--mk-u-border-strong);
+	border-radius: var(--mk-u-radius-sm);
+	background: var(--mk-u-surface);
+}
+
+.bodyContents .mk-users-edit-field--image .fileUploadBtn {
+	border-radius: var(--mk-u-radius-sm) !important;
+	font-weight: 700 !important;
+}
+
+.bodyContents .mk-users-edit-field--image .mk-users-edit-field__control img {
+	max-width: 96px;
+	max-height: 96px;
+	border-radius: 12px;
+	object-fit: cover;
+}
+
+/* Legacy table fallback (if any block still uses table) */
+.bodyContents .bace-users-pref-edit .fieldBlockContainer:not(:has(.mk-users-edit-fields-grid)),
+.bodyContents .bace-users-settings-edit .fieldBlockContainer:not(:has(.mk-users-edit-fields-grid)) {
+	background: var(--mk-u-card);
+	border: 1px solid var(--mk-u-border);
+	border-radius: var(--mk-u-radius);
+	box-shadow: var(--mk-u-shadow);
+	margin: 0 0 16px;
+	padding: 0;
+	overflow: hidden;
+}
+
+.bodyContents .bace-users-pref-edit .fieldBlockContainer:not(:has(.mk-users-edit-fields-grid)) > hr,
+.bodyContents .bace-users-settings-edit .fieldBlockContainer:not(:has(.mk-users-edit-fields-grid)) > hr {
+	display: none;
+}
+
+.bodyContents .bace-users-pref-edit .fieldBlockContainer:not(:has(.mk-users-edit-fields-grid)) .fieldBlockHeader,
+.bodyContents .bace-users-settings-edit .fieldBlockContainer:not(:has(.mk-users-edit-fields-grid)) .fieldBlockHeader {
+	margin: 0 !important;
+	padding: 16px 22px !important;
+	background: #f8fafc !important;
+	border-bottom: 1px solid var(--mk-u-border) !important;
+	font-size: 12px !important;
+	font-weight: 800 !important;
+	text-transform: uppercase;
+}
+
+.bodyContents .bace-users-pref-edit .fieldBlockContainer:not(:has(.mk-users-edit-fields-grid)) table.table,
+.bodyContents .bace-users-settings-edit .fieldBlockContainer:not(:has(.mk-users-edit-fields-grid)) table.table {
+	display: block;
+	width: 100%;
+	margin: 0;
+	border: none;
+}
+
+.bodyContents .bace-users-pref-edit .fieldBlockContainer:not(:has(.mk-users-edit-fields-grid)) table.table tbody,
+.bodyContents .bace-users-settings-edit .fieldBlockContainer:not(:has(.mk-users-edit-fields-grid)) table.table tbody {
+	display: grid !important;
+	grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+	gap: 16px 24px;
+	padding: 22px 24px;
+}
+
+.bodyContents .bace-users-pref-edit .fieldBlockContainer:not(:has(.mk-users-edit-fields-grid)) table tr,
+.bodyContents .bace-users-settings-edit .fieldBlockContainer:not(:has(.mk-users-edit-fields-grid)) table tr {
+	display: contents;
+}
+
+.bodyContents .bace-users-pref-edit .fieldBlockContainer:not(:has(.mk-users-edit-fields-grid)) td.fieldLabel,
+.bodyContents .bace-users-settings-edit .fieldBlockContainer:not(:has(.mk-users-edit-fields-grid)) td.fieldLabel {
+	display: block !important;
+	width: 100% !important;
+	padding: 0 0 6px !important;
+	float: none !important;
+}
+
+.bodyContents .bace-users-pref-edit .fieldBlockContainer:not(:has(.mk-users-edit-fields-grid)) td.fieldValue,
+.bodyContents .bace-users-settings-edit .fieldBlockContainer:not(:has(.mk-users-edit-fields-grid)) td.fieldValue {
+	display: block !important;
+	width: 100% !important;
+	padding: 0 0 12px !important;
+	float: none !important;
+}
+
+.bodyContents .bace-users-pref-edit .fieldBlockContainer:not(:has(.mk-users-edit-fields-grid)) input.inputElement:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+.bodyContents .bace-users-settings-edit .fieldBlockContainer:not(:has(.mk-users-edit-fields-grid)) input.inputElement:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+.bodyContents .bace-users-pref-edit .fieldBlockContainer:not(:has(.mk-users-edit-fields-grid)) textarea.inputElement,
+.bodyContents .bace-users-settings-edit .fieldBlockContainer:not(:has(.mk-users-edit-fields-grid)) textarea.inputElement,
+.bodyContents .bace-users-pref-edit .fieldBlockContainer:not(:has(.mk-users-edit-fields-grid)) .form-control,
+.bodyContents .bace-users-settings-edit .fieldBlockContainer:not(:has(.mk-users-edit-fields-grid)) .form-control {
+	width: 100% !important;
+	max-width: 100% !important;
+	min-height: 44px !important;
+	border-radius: var(--mk-u-radius-sm) !important;
+}
+
+/* ── Footer ── */
+.bodyContents .bace-users-pref-edit .modal-overlay-footer,
+.bodyContents .bace-users-settings-edit .modal-overlay-footer {
+	position: sticky;
+	bottom: 0;
+	z-index: 5;
+	margin: 8px 0 0;
+	padding: 16px 22px;
+	background: rgba(255, 255, 255, 0.96);
+	backdrop-filter: blur(12px);
+	-webkit-backdrop-filter: blur(12px);
+	border: 1px solid var(--mk-u-border);
+	border-radius: var(--mk-u-radius);
+	box-shadow: 0 -8px 28px rgba(15, 23, 42, 0.06);
+}
+
+.bodyContents .bace-users-pref-edit .modal-overlay-footer .textAlignCenter,
+.bodyContents .bace-users-settings-edit .modal-overlay-footer .textAlignCenter {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 12px;
+	text-align: right;
+}
+
+.bodyContents .bace-users-pref-edit .saveButton,
+.bodyContents .bace-users-settings-edit .saveButton {
+	border-radius: var(--mk-u-radius-sm) !important;
+	font-weight: 700 !important;
+	padding: 11px 24px !important;
+	min-width: 120px;
+	min-height: 42px;
+	border: 1px solid var(--mk-u-accent) !important;
+	background: var(--mk-u-accent) !important;
+	color: #fff !important;
+	box-shadow: 0 4px 14px var(--mk-u-accent-soft);
+	transition: background 0.12s ease, transform 0.12s ease;
+}
+
+.bodyContents .bace-users-pref-edit .saveButton:hover,
+.bodyContents .bace-users-settings-edit .saveButton:hover {
+	background: var(--mk-u-accent-deep) !important;
+	border-color: var(--mk-u-accent-deep) !important;
+	color: #fff !important;
+	transform: translateY(-1px);
+}
+
+.bodyContents .bace-users-pref-edit .cancelLink,
+.bodyContents .bace-users-settings-edit .cancelLink {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 11px 20px;
+	min-height: 42px;
+	border-radius: var(--mk-u-radius-sm);
+	font-weight: 600;
+	color: var(--mk-u-muted) !important;
+	text-decoration: none !important;
+	border: 1.5px solid var(--mk-u-border-strong);
+	background: #fff;
+	transition: background 0.12s ease, color 0.12s ease;
+}
+
+.bodyContents .bace-users-pref-edit .cancelLink:hover,
+.bodyContents .bace-users-settings-edit .cancelLink:hover {
+	background: var(--mk-u-surface);
+	color: var(--mk-u-text) !important;
+}
+
+@media (max-width: 900px) {
+	.bodyContents .mk-users-edit-fields-grid,
+	.bodyContents .bace-users-pref-edit .fieldBlockContainer:not(:has(.mk-users-edit-fields-grid)) table.table tbody,
+	.bodyContents .bace-users-settings-edit .fieldBlockContainer:not(:has(.mk-users-edit-fields-grid)) table.table tbody {
+		grid-template-columns: 1fr !important;
+	}
+
+	.bodyContents .mk-users-edit-hero {
+		padding: 18px 16px;
+	}
+}
+
+html[data-theme="dark"] .bodyContents .mk-users-edit-block,
+html[data-theme="dark"] .bodyContents .bace-users-pref-edit .modal-overlay-footer,
+html[data-theme="dark"] .bodyContents .bace-users-settings-edit .modal-overlay-footer {
+	background: #171b24 !important;
+	border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+html[data-theme="dark"] .bodyContents .mk-users-edit-block__title {
+	background: #141a24 !important;
+	color: #f1f5f9 !important;
+	border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+html[data-theme="dark"] .bodyContents .mk-users-edit-field__control input.inputElement:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+html[data-theme="dark"] .bodyContents .mk-users-edit-field__control textarea.inputElement,
+html[data-theme="dark"] .bodyContents .mk-users-edit-field__control .form-control,
+html[data-theme="dark"] .bodyContents .mk-users-edit-field__control .select2-container .select2-choice {
+	background: #0f131a !important;
+	border-color: rgba(255, 255, 255, 0.12) !important;
+	color: #f1f5f9 !important;
+}
+
+/* ============================================================
+ * Nuclear overrides — Settings → Users Edit
+ * Fix: 1-col layout + Select2 double border (container + choice)
+ * ============================================================ */
+body[data-parent="Settings"][data-module="Users"] .mk-users-edit-fields-grid,
+body[data-module="Users"] .bace-users-settings-edit .mk-users-edit-fields-grid,
+body[data-module="Users"] .bace-users-pref-edit .mk-users-edit-fields-grid,
+body[data-module="Users"] .mk-users-edit-content .mk-users-edit-fields-grid {
+	display: grid !important;
+	grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+	gap: 22px 32px !important;
+	padding: 24px 28px 28px !important;
+	width: 100% !important;
+	max-width: none !important;
+	box-sizing: border-box !important;
+}
+
+body[data-parent="Settings"][data-module="Users"] .mk-users-edit-field,
+body[data-module="Users"] .mk-users-edit-content .mk-users-edit-field {
+	display: flex !important;
+	flex-direction: column !important;
+	gap: 8px !important;
+	width: 100% !important;
+	min-width: 0 !important;
+	max-width: none !important;
+	float: none !important;
+	clear: none !important;
+}
+
+body[data-parent="Settings"][data-module="Users"] .mk-users-edit-field--full,
+body[data-parent="Settings"][data-module="Users"] .mk-users-edit-field--image {
+	grid-column: 1 / -1 !important;
+}
+
+/* Checkbox row: input + label side by side */
+body[data-module="Users"] .mk-users-edit-field--check {
+	flex-direction: row !important;
+	align-items: center !important;
+	justify-content: flex-start !important;
+	min-height: 48px;
+	padding: 8px 0;
+}
+
+body[data-module="Users"] .mk-users-edit-field__control--check {
+	display: flex !important;
+	flex-direction: row !important;
+	align-items: center !important;
+	gap: 12px !important;
+	min-height: 0 !important;
+	width: 100% !important;
+}
+
+body[data-module="Users"] .mk-users-edit-field__check-label {
+	margin: 0 !important;
+	font-size: 14px !important;
+	font-weight: 600 !important;
+	color: #0f172a !important;
+	cursor: pointer;
+}
+
+body[data-module="Users"] .mk-users-edit-field__control--check input.inputElement[type="checkbox"] {
+	width: 18px !important;
+	height: 18px !important;
+	min-height: 0 !important;
+	max-width: 18px !important;
+	margin: 0 !important;
+	flex: 0 0 auto;
+	accent-color: #0F62FE;
+}
+
+/* Kill skin width:200px on ALL inputs in Users edit */
+body[data-parent="Settings"][data-module="Users"] .fieldBlockContainer .inputElement,
+body[data-parent="Settings"][data-module="Users"] .editViewContents .inputElement,
+body[data-module="Users"] .bace-users-settings-edit .fieldBlockContainer .inputElement,
+body[data-module="Users"] .bace-users-pref-edit .fieldBlockContainer .inputElement {
+	width: 100% !important;
+	max-width: 100% !important;
+	box-sizing: border-box !important;
+}
+
+/* Select2: outer container = transparent (SettingsCards paints .inputElement border here) */
+body[data-parent="Settings"][data-module="Users"] .editViewContents .select2-container.inputElement,
+body[data-parent="Settings"][data-module="Users"] .editViewContents .inputElement.select2-container,
+body[data-parent="Settings"][data-module="Users"] .mk-users-edit-field__control .select2-container,
+body[data-module="Users"] .mk-users-edit-field__control .select2-container.inputElement,
+body[data-module="Users"] .mk-users-edit-field__control .inputElement.select2-container {
+	border: none !important;
+	background: transparent !important;
+	box-shadow: none !important;
+	padding: 0 !important;
+	margin: 0 !important;
+	min-height: 0 !important;
+	height: auto !important;
+	border-radius: 0 !important;
+	width: 100% !important;
+	max-width: 100% !important;
+	display: block !important;
+}
+
+/* Native <select.select2> — fully hide (avoid second rectangle) */
+body[data-parent="Settings"][data-module="Users"] .editViewContents select.inputElement.select2,
+body[data-parent="Settings"][data-module="Users"] .editViewContents select.select2,
+body[data-module="Users"] .mk-users-edit-field__control select.inputElement.select2,
+body[data-module="Users"] .mk-users-edit-field__control select.select2 {
+	position: absolute !important;
+	left: -9999px !important;
+	width: 1px !important;
+	height: 1px !important;
+	opacity: 0 !important;
+	border: 0 !important;
+	padding: 0 !important;
+	margin: 0 !important;
+	min-height: 0 !important;
+	clip: rect(0, 0, 0, 0) !important;
+	pointer-events: none !important;
+}
+
+/* ONE clean rectangle on select2-choice only */
+body[data-parent="Settings"][data-module="Users"] .mk-users-edit-field__control .select2-container .select2-choice,
+body[data-parent="Settings"][data-module="Users"] .editViewContents .select2-container .select2-choice,
+body[data-module="Users"] .mk-users-edit-field__control .select2-container .select2-choice,
+body[data-module="Users"] .mk-users-edit-field__control .select2-container--default .select2-selection--single {
+	display: block !important;
+	width: 100% !important;
+	min-height: 44px !important;
+	height: 44px !important;
+	line-height: 42px !important;
+	padding: 0 36px 0 14px !important;
+	border: 1.5px solid #e2e8f0 !important;
+	border-radius: 10px !important;
+	background: #ffffff !important;
+	box-shadow: none !important;
+	color: #0f172a !important;
+	box-sizing: border-box !important;
+}
+
+body[data-parent="Settings"][data-module="Users"] .mk-users-edit-field__control .select2-container .select2-choice .select2-chosen,
+body[data-module="Users"] .mk-users-edit-field__control .select2-container .select2-choice .select2-chosen {
+	line-height: 42px !important;
+	margin-right: 0 !important;
+	padding: 0 !important;
+	color: #0f172a !important;
+}
+
+body[data-parent="Settings"][data-module="Users"] .mk-users-edit-field__control .select2-container .select2-choice .select2-arrow,
+body[data-module="Users"] .mk-users-edit-field__control .select2-container .select2-choice .select2-arrow {
+	border: none !important;
+	background: transparent !important;
+	width: 28px !important;
+	border-radius: 0 10px 10px 0 !important;
+}
+
+body[data-parent="Settings"][data-module="Users"] .mk-users-edit-field__control .select2-container-active .select2-choice,
+body[data-parent="Settings"][data-module="Users"] .mk-users-edit-field__control .select2-dropdown-open .select2-choice,
+body[data-module="Users"] .mk-users-edit-field__control .select2-container-active .select2-choice {
+	border-color: #0F62FE !important;
+	box-shadow: 0 0 0 3px rgba(15, 98, 254, 0.16) !important;
+}
+
+/* Text inputs — one clean rectangle, full column width */
+body[data-parent="Settings"][data-module="Users"] .mk-users-edit-field__control input.inputElement:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+body[data-parent="Settings"][data-module="Users"] .mk-users-edit-field__control textarea.inputElement,
+body[data-module="Users"] .mk-users-edit-field__control input.inputElement:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]) {
+	width: 100% !important;
+	max-width: 100% !important;
+	min-height: 44px !important;
+	border: 1.5px solid #e2e8f0 !important;
+	border-radius: 10px !important;
+	background: #fff !important;
+	box-shadow: none !important;
+	padding: 10px 14px !important;
+}
+
+@media (max-width: 900px) {
+	body[data-parent="Settings"][data-module="Users"] .mk-users-edit-fields-grid,
+	body[data-module="Users"] .mk-users-edit-content .mk-users-edit-fields-grid {
+		grid-template-columns: 1fr !important;
+	}
+}

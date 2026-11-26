@@ -1,0 +1,30 @@
+<?php
+/*+***********************************************************************************
+ * Cron — Quét Trung tâm cảnh báo / thông báo / lịch hẹn (1 giờ/lần).
+ *************************************************************************************/
+
+require_once 'modules/Vtiger/models/NoticeCenterService.php';
+require_once 'modules/Vtiger/models/NoticeCenterScanner.php';
+
+try {
+	global $current_user;
+	if (empty($current_user) || empty($current_user->id)) {
+		$current_user = Users::getActiveAdminUser();
+	}
+	Vtiger_NoticeCenterService::reviveSnoozed();
+	$stats = Vtiger_NoticeCenterScanner::scan(array('ownerid' => 0));
+	$total = 0;
+	foreach ($stats as $v) {
+		$total += (int) $v;
+	}
+	$parts = array();
+	foreach ($stats as $k => $v) {
+		if ((int) $v > 0) {
+			$parts[] = $k . '=' . (int) $v;
+		}
+	}
+	echo 'NoticeCenter scan: total=' . $total
+		. (empty($parts) ? '' : (' [' . implode(', ', $parts) . ']'));
+} catch (Exception $e) {
+	echo 'NoticeCenter scan exception: ' . $e->getMessage();
+}

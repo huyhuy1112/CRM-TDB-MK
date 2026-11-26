@@ -1,0 +1,147 @@
+/**
+ * Home / My Dashboard — premium chart polish (DashBoard view).
+ * Works with DashBoardChartsTheme.js (jqPlot wrapper).
+ */
+
+body[data-view="DashBoard"][data-module="Home"] .dashBoardTabContents ul li.dashboardWidget {
+	border-radius: 14px !important;
+	box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(15, 23, 42, 0.06) !important;
+}
+
+body[data-view="DashBoard"][data-module="Home"] .dashBoardTabContents ul li.dashboardWidget:hover {
+	box-shadow: 0 4px 6px rgba(15, 23, 42, 0.05), 0 16px 32px rgba(15, 23, 42, 0.08) !important;
+	border-color: rgba(15, 98, 254, 0.35) !important;
+}
+
+body[data-view="DashBoard"][data-module="Home"] .dashboardWidget .dashboardWidgetHeader {
+	background: linear-gradient(180deg, #ffffff 0%, #fafbfc 100%);
+}
+
+body[data-view="DashBoard"][data-module="Home"] .dashboardWidget[data-name="GroupedBySalesPerson"] .dashboardWidgetContent,
+body[data-view="DashBoard"][data-module="Home"] .dashboardWidget[data-name="PipelinedAmountPerSalesPerson"] .dashboardWidgetContent {
+	padding-bottom: 40px !important;
+	overflow: hidden !important;
+	display: flex !important;
+	flex-direction: column !important;
+}
+
+body[data-view="DashBoard"][data-module="Home"] .mk-chart-col .widgetChartContainer.mk-chart-stage {
+	flex: 1 1 auto !important;
+	min-height: 120px !important;
+	max-height: none !important;
+	height: auto !important;
+	padding: 8px 8px 2px !important;
+	background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+	border-radius: 0;
+}
+
+body[data-view="DashBoard"][data-module="Home"] .mk-chart-col .mk-dash-chart-xlabels {
+	display: flex !important;
+	padding: 4px 12px 6px;
+	min-height: 38px !important;
+	flex: 0 0 38px !important;
+	background: #ffffff;
+}
+
+body[data-view="DashBoard"][data-module="Home"] .mk-dash-chart-xlabel {
+	color: #334155 !important;
+	font-size: 12px !important;
+	font-weight: 600 !important;
+}
+
+body[data-view="DashBoard"][data-module="Home"] .mk-chart-col .mk-dash-chart-legend {
+	display: flex !important;
+	min-height: 44px;
+	border-radius: 0 0 12px 12px;
+}
+
+body[data-view="DashBoard"][data-module="Home"] .dashboardWidgetContent .noDataMsg {
+	color: #64748b;
+	font-size: 14px;
+	font-weight: 500;
+	letter-spacing: 0.01em;
+}
+
+body[data-view="DashBoard"][data-module="Home"] .dashboardWidget[data-name="History"] .dashboardWidgetContent,
+body[data-view="DashBoard"][data-module="Home"] .dashboardWidget[data-name="History"] .mk-history-feed {
+	min-height: 200px;
+}
+
+body[data-view="DashBoard"][data-module="Home"] .dashboardWidget[data-name="History"] .mk-history-widget-header {
+	display: block !important;
+}
+
+/* Activity list — overdue hint */
+body[data-view="DashBoard"][data-module="Home"] .dashboardWidget[data-name="CalendarActivities"] .dashboardWidgetData > div {
+	padding: 10px 4px;
+	border-bottom: 1px solid #f1f5f9;
+	transition: background 0.15s ease;
+}
+
+body[data-view="DashBoard"][data-module="Home"] .dashboardWidget[data-name="CalendarActivities"] .dashboardWidgetData > div:hover {
+	background: #ecfdf3;
+	border-radius: 8px;
+}
+
+body[data-view="DashBoard"][data-module="Home"] .dashboardWidget[data-name="CalendarActivities"] .dashboardWidgetData a {
+	color: #1e40af;
+	font-weight: 600;
+}
+
+body[data-view="DashBoard"][data-module="Home"] .dashboardWidget[data-name="CalendarActivities"] .dashboardWidgetData .muted small {
+	color: #94a3b8 !important;
+}
+
+/* —— Chart widgets: CRM-style jqPlot (complements DashBoardChartsTheme.js) —— */
+
+body[data-view="DashBoard"][data-module="Home"] .dashboardWidget .dashboardWidgetHeader .title {
+	font-size: 15px !important;
+	font-weight: 600 !important;
+	letter-spacing: -0.01em;
+	color: #0f172a !important;
+}
+
+body[data-view="DashBoard"][data-module="Home"] .widgetChartContainer {
+	background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%) !important;
+	border-radius: 0 0 12px 12px;
+}
+
+body[data-view="DashBoard"][data-module="Home"] .widgetChartContainer .jqplot-target {
+	min-height: 200px;
+}
+
+body[data-view="DashBoard"][data-module="Home"] .mk-chart-col .mk-dash-chart-legend,
+body[data-view="DashBoard"][data-module="Home"] .widgetChartContainer .mk-dash-chart-legend {
+	background: linear-gradient(180deg, #fafbfc 0%, #f8fafc 100%);
+}
+
+body[data-view="DashBoard"][data-module="Home"] .widgetChartContainer .jqplot-table-legend-swatch-outline {
+	border-radius: 4px !important;
+	width: 12px !important;
+	height: 12px !important;
+}
+
+body[data-view="DashBoard"][data-module="Home"] .widgetChartContainer .jqplot-table-legend-label {
+	color: #334155 !important;
+	font-weight: 500 !important;
+}
+
+body[data-view="DashBoard"][data-module="Home"] .widgetChartContainer .jqplot-xaxis-tick text {
+	font-size: 10px !important;
+	fill: #475569 !important;
+}
+
+body[data-view="DashBoard"][data-module="Home"] .widgetChartContainer .jqplot-yaxis-tick text {
+	font-size: 10px !important;
+	fill: #64748b !important;
+}
+
+body[data-view="DashBoard"][data-module="Home"] .widgetChartContainer .jqplot-grid-canvas {
+	opacity: 1;
+}
+
+/* Hover tooltip */
+body[data-view="DashBoard"][data-module="Home"] .mk-dash-jqplot-tooltip.jqplot-highlighter-tooltip {
+	border-radius: 10px !important;
+	font-size: 12px !important;
+}

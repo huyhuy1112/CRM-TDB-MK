@@ -1,0 +1,474 @@
+
+/* ============================================================
+ * CRM Reports BC1–BC4 — layout hiện đại, toolbar ổn định
+ * ============================================================ */
+
+#mkCrmReports {
+	--crm-accent: #0b3fb0;
+	--crm-accent-soft: #ecfdf3;
+	--crm-ink: #0f172a;
+	--crm-muted: #64748b;
+	--crm-line: #e2e8f0;
+	--crm-bg: #f8fafc;
+	--crm-card: #ffffff;
+	--crm-radius: 14px;
+	--crm-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(15, 23, 42, 0.04);
+}
+
+#mkCrmReports .mk-crm-shell {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+
+/* ---------- Toolbar (không rebuild khi đổi kỳ) ---------- */
+#mkCrmReports .mk-crm-toolbar {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	padding: 14px 16px;
+	background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+	border: 1px solid var(--crm-line);
+	border-radius: var(--crm-radius);
+	box-shadow: var(--crm-shadow);
+}
+
+#mkCrmReports .mk-crm-toolbar__row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px;
+}
+
+#mkCrmReports .mk-crm-seg {
+	display: inline-flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	padding: 4px;
+	background: var(--crm-bg);
+	border: 1px solid var(--crm-line);
+	border-radius: 12px;
+}
+
+#mkCrmReports .mk-crm-seg button {
+	appearance: none;
+	border: 0;
+	background: transparent;
+	color: var(--crm-muted);
+	font-size: 13px;
+	font-weight: 600;
+	line-height: 1.2;
+	padding: 8px 12px;
+	border-radius: 9px;
+	cursor: pointer;
+	transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+	white-space: nowrap;
+}
+
+#mkCrmReports .mk-crm-seg button:hover {
+	color: var(--crm-ink);
+	background: rgba(15, 23, 42, 0.04);
+}
+
+#mkCrmReports .mk-crm-seg button.is-on {
+	background: var(--crm-card);
+	color: var(--crm-accent);
+	box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08), 0 0 0 1px rgba(11, 110, 79, 0.12);
+}
+
+#mkCrmReports .mk-crm-seg--report button .mk-crm-seg__code {
+	display: inline-block;
+	margin-right: 6px;
+	padding: 1px 6px;
+	border-radius: 999px;
+	background: rgba(11, 110, 79, 0.08);
+	color: var(--crm-accent);
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.02em;
+}
+
+#mkCrmReports .mk-crm-seg--report button.is-on .mk-crm-seg__code {
+	background: var(--crm-accent-soft);
+}
+
+#mkCrmReports .mk-crm-period-scroll {
+	display: flex;
+	flex: 1 1 auto;
+	min-width: 0;
+	overflow-x: auto;
+	-webkit-overflow-scrolling: touch;
+	scrollbar-width: thin;
+}
+
+#mkCrmReports .mk-crm-seg--period {
+	flex-wrap: nowrap;
+}
+
+#mkCrmReports .mk-crm-dates {
+	display: inline-flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin-left: auto;
+}
+
+#mkCrmReports .mk-crm-dates label {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 12px;
+	font-weight: 600;
+	color: var(--crm-muted);
+}
+
+#mkCrmReports .mk-crm-dates input[type="date"] {
+	border: 1px solid var(--crm-line);
+	border-radius: 8px;
+	padding: 6px 8px;
+	font-size: 13px;
+	background: #fff;
+	color: var(--crm-ink);
+	min-height: 34px;
+}
+
+#mkCrmReports .mk-crm-dates input[type="date"]:focus {
+	outline: none;
+	border-color: rgba(11, 110, 79, 0.45);
+	box-shadow: 0 0 0 3px rgba(11, 110, 79, 0.12);
+}
+
+#mkCrmReports .mk-crm-btn {
+	appearance: none;
+	border: 1px solid var(--crm-accent);
+	background: var(--crm-accent);
+	color: #fff;
+	border-radius: 9px;
+	padding: 7px 14px;
+	font-size: 13px;
+	font-weight: 600;
+	cursor: pointer;
+	min-height: 34px;
+	transition: background 0.15s ease, transform 0.1s ease;
+}
+
+#mkCrmReports .mk-crm-btn:hover {
+	background: #095c42;
+}
+
+#mkCrmReports .mk-crm-btn:active {
+	transform: translateY(1px);
+}
+
+#mkCrmReports .mk-crm-btn--ghost {
+	background: #fff;
+	color: var(--crm-accent);
+}
+
+#mkCrmReports .mk-crm-btn--ghost:hover {
+	background: var(--crm-accent-soft);
+}
+
+#mkCrmReports .mk-crm-toolbar__meta {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	flex-wrap: wrap;
+	min-height: 22px;
+}
+
+#mkCrmReports .mk-crm-chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 4px 10px;
+	border-radius: 999px;
+	background: var(--crm-accent-soft);
+	color: var(--crm-accent);
+	font-size: 12px;
+	font-weight: 650;
+}
+
+#mkCrmReports .mk-crm-chip--muted {
+	background: #f1f5f9;
+	color: var(--crm-muted);
+}
+
+#mkCrmReports .mk-crm-status {
+	font-size: 12px;
+	color: var(--crm-muted);
+	opacity: 0;
+	transition: opacity 0.2s ease;
+}
+
+#mkCrmReports .mk-crm-shell.is-loading .mk-crm-status {
+	opacity: 1;
+}
+
+#mkCrmReports .mk-crm-status::before {
+	content: '';
+	display: inline-block;
+	width: 8px;
+	height: 8px;
+	margin-right: 6px;
+	border-radius: 50%;
+	border: 2px solid rgba(11, 110, 79, 0.25);
+	border-top-color: var(--crm-accent);
+	animation: mkCrmSpin 0.7s linear infinite;
+	vertical-align: -1px;
+}
+
+@keyframes mkCrmSpin {
+	to { transform: rotate(360deg); }
+}
+
+/* ---------- Content ---------- */
+#mkCrmReports .mk-crm-content {
+	position: relative;
+	min-height: 160px;
+	transition: opacity 0.18s ease;
+}
+
+#mkCrmReports .mk-crm-shell.is-loading .mk-crm-content {
+	opacity: 0.55;
+	pointer-events: none;
+}
+
+#mkCrmReports .mk-crm-content.is-empty {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 48px 16px;
+	color: var(--crm-muted);
+	background: var(--crm-bg);
+	border: 1px dashed var(--crm-line);
+	border-radius: var(--crm-radius);
+}
+
+#mkCrmReports .mk-crm-error {
+	padding: 18px 16px;
+	border-radius: var(--crm-radius);
+	background: #fff1f2;
+	border: 1px solid #fecdd3;
+	color: #9f1239;
+	font-weight: 600;
+}
+
+#mkCrmReports .mk-crm-note {
+	margin: 0 0 12px;
+	font-size: 13px;
+	line-height: 1.45;
+	color: var(--crm-muted);
+}
+
+#mkCrmReports .mk-crm-note strong {
+	color: var(--crm-ink);
+	font-weight: 650;
+}
+
+#mkCrmReports .mk-crm-section-title {
+	margin: 18px 0 10px;
+	font-size: 15px;
+	font-weight: 700;
+	color: var(--crm-ink);
+	letter-spacing: -0.01em;
+}
+
+#mkCrmReports .mk-crm-section-title:first-child {
+	margin-top: 0;
+}
+
+/* KPI cards */
+#mkCrmReports .mk-crm-kpi-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+	gap: 10px;
+	margin: 0 0 14px;
+}
+
+#mkCrmReports .mk-crm-kpi {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	padding: 14px 14px 12px;
+	background: var(--crm-card);
+	border: 1px solid var(--crm-line);
+	border-radius: 12px;
+	box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+	border-top: 3px solid #94a3b8;
+}
+
+#mkCrmReports .mk-crm-kpi[data-tone="blue"] { border-top-color: #3b82f6; }
+#mkCrmReports .mk-crm-kpi[data-tone="emerald"] { border-top-color: #10b981; }
+#mkCrmReports .mk-crm-kpi[data-tone="cyan"] { border-top-color: #06b6d4; }
+#mkCrmReports .mk-crm-kpi[data-tone="violet"] { border-top-color: #8b5cf6; }
+#mkCrmReports .mk-crm-kpi[data-tone="rose"] { border-top-color: #f43f5e; }
+#mkCrmReports .mk-crm-kpi[data-tone="amber"] { border-top-color: #f59e0b; }
+
+#mkCrmReports .mk-crm-kpi__label {
+	font-size: 12px;
+	font-weight: 600;
+	color: var(--crm-muted);
+}
+
+#mkCrmReports .mk-crm-kpi__value {
+	font-size: 20px;
+	font-weight: 750;
+	color: var(--crm-ink);
+	letter-spacing: -0.02em;
+	line-height: 1.2;
+	word-break: break-word;
+}
+
+#mkCrmReports .mk-crm-kpi__hint {
+	font-size: 11px;
+	color: #94a3b8;
+	font-weight: 500;
+}
+
+/* Blocks / tables */
+#mkCrmReports .mk-crm-block {
+	margin: 0 0 14px;
+	padding: 14px;
+	background: var(--crm-card);
+	border: 1px solid var(--crm-line);
+	border-radius: var(--crm-radius);
+	box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+}
+
+#mkCrmReports .mk-crm-block__head {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 10px;
+	margin-bottom: 8px;
+}
+
+#mkCrmReports .mk-crm-block__head h4 {
+	margin: 0;
+	font-size: 14px;
+	font-weight: 700;
+	color: var(--crm-ink);
+}
+
+#mkCrmReports .mk-crm-block__hint {
+	margin: 0 0 10px;
+	font-size: 12px;
+	color: var(--crm-muted);
+}
+
+#mkCrmReports .mk-crm-scroll {
+	overflow-x: auto;
+	max-width: 100%;
+	border: 1px solid var(--crm-line);
+	border-radius: 10px;
+}
+
+#mkCrmReports .mk-crm-table {
+	width: 100%;
+	min-width: 560px;
+	border-collapse: collapse;
+	font-size: 13px;
+}
+
+#mkCrmReports .mk-crm-table th,
+#mkCrmReports .mk-crm-table td {
+	padding: 9px 12px;
+	border-bottom: 1px solid #f1f5f9;
+	text-align: left;
+	vertical-align: top;
+}
+
+#mkCrmReports .mk-crm-table th {
+	position: sticky;
+	top: 0;
+	background: #f8fafc;
+	color: var(--crm-muted);
+	font-size: 11px;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	white-space: nowrap;
+	z-index: 1;
+}
+
+#mkCrmReports .mk-crm-table tbody tr:hover td {
+	background: #f8fafc;
+}
+
+#mkCrmReports .mk-crm-table .is-num {
+	text-align: right;
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+
+#mkCrmReports .mk-crm-table .mk-crm-empty {
+	text-align: center;
+	color: var(--crm-muted);
+	padding: 20px 12px;
+}
+
+#mkCrmReports .mk-crm-table a {
+	color: var(--crm-accent);
+	font-weight: 650;
+	text-decoration: none;
+}
+
+#mkCrmReports .mk-crm-table a:hover {
+	text-decoration: underline;
+}
+
+#mkCrmReports .mk-crm-table-wrap:not(.is-expanded) .mk-crm-row-extra {
+	display: none;
+}
+
+#mkCrmReports .mk-crm-table-more {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin-top: 10px;
+	flex-wrap: wrap;
+}
+
+#mkCrmReports .mk-crm-table-more__hint {
+	font-size: 12px;
+	color: var(--crm-muted);
+}
+
+#mkCrmReports .mk-crm-late {
+	color: #e11d48;
+	font-weight: 700;
+}
+
+/* BC3 board switch */
+#mkCrmReports .mk-crm-board-switch {
+	margin-bottom: 12px;
+}
+
+@media (max-width: 720px) {
+	#mkCrmReports .mk-crm-dates {
+		margin-left: 0;
+		width: 100%;
+	}
+
+	#mkCrmReports .mk-crm-seg--report button .mk-crm-seg__label {
+		display: none;
+	}
+
+	#mkCrmReports .mk-crm-seg--report button .mk-crm-seg__code {
+		margin-right: 0;
+	}
+
+	#mkCrmReports .mk-crm-kpi__value {
+		font-size: 18px;
+	}
+}
+
+/* Ẩn thanh cuộn ngang period cho gọn */
+#mkCrmReports .mk-crm-period-scroll::-webkit-scrollbar {
+	height: 4px;
+}
+#mkCrmReports .mk-crm-period-scroll::-webkit-scrollbar-thumb {
+	background: #cbd5e1;
+	border-radius: 999px;
+}

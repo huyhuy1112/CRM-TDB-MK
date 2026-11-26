@@ -1,0 +1,935 @@
+/**
+ * Campaigns enterprise — MARKETING Create/Edit luxury workspace.
+ * Scope: body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx
+ */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] {
+	--mkx-bg: linear-gradient(165deg, #f8f4ee 0%, #f0ebe3 38%, #eef2ff 100%);
+	--mkx-card: #ffffff;
+	--mkx-text: #1a1c1e;
+	--mkx-muted: #64748b;
+	--mkx-border: #e7e0d4;
+	--mkx-border-soft: #f3efe8;
+	--mkx-accent: #0F62FE;
+	--mkx-accent-deep: #0F62FE;
+	--mkx-violet: #7c3aed;
+	--mkx-blue: #2563eb;
+	--mkx-green: #059669;
+	--mkx-amber: #0B3FB0;
+	--mkx-radius: 18px;
+	--mkx-radius-sm: 14px;
+	--mkx-shadow: 0 16px 40px rgba(15, 23, 42, 0.08);
+	--mkx-shadow-sm: 0 6px 18px rgba(15, 23, 42, 0.06);
+	--mkx-font: Inter, system-ui, -apple-system, sans-serif;
+	--mkx-display: "Space Grotesk", Inter, system-ui, sans-serif;
+	--mk-dash-sidebar-w: 256px;
+	--mk-dash-topbar-h: 64px;
+	font-family: var(--mkx-font);
+	color: var(--mkx-text);
+}
+
+/* Shell */
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] #page,
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] #page.container-fluid {
+	padding-top: 0 !important;
+}
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-app-shell {
+	margin-left: var(--mk-dash-sidebar-w);
+	width: calc(100% - var(--mk-dash-sidebar-w));
+	min-height: 100vh;
+	padding-top: var(--mk-dash-topbar-h);
+	background: #f8f4ee;
+}
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-dash-main.mk-camp-edit-main {
+	background: var(--mkx-bg);
+	padding: 0 !important;
+	min-height: calc(100vh - var(--mk-dash-topbar-h));
+}
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .main-container.mk-camp-edit-page,
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-camp-edit-inner,
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-camp-edit-body {
+	padding: 0 !important;
+	margin: 0 !important;
+	background: transparent !important;
+	width: 100% !important;
+	max-width: none !important;
+}
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx #page > .container-fluid.app-nav,
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx .app-nav,
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx .navbar-fixed-top,
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx .editViewHeader,
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx .modal-overlay-footer,
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx #modnavigator,
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx #sidebar-essentials,
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx .editViewModNavigator,
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx .sidebarContainer,
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx .sideBarContents,
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx .leftPanel,
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx #leftPanel {
+	display: none !important;
+}
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-native {
+	position: absolute !important;
+	left: -99999px !important;
+	width: 1px !important;
+	height: 1px !important;
+	overflow: hidden !important;
+	opacity: 0 !important;
+	pointer-events: none !important;
+}
+
+/* Workspace */
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx {
+	padding: 20px 28px 40px;
+	max-width: 1280px;
+	margin: 0 auto;
+	box-sizing: border-box;
+	animation: mkCampxFadeIn 0.45s ease both;
+}
+
+@keyframes mkCampxFadeIn {
+	from { opacity: 0; transform: translateY(10px); }
+	to { opacity: 1; transform: translateY(0); }
+}
+
+/* Breadcrumb */
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-breadcrumb__list {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 0 0 16px;
+	padding: 0;
+	list-style: none;
+	font-size: 13px;
+}
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-breadcrumb__list a {
+	color: var(--mkx-muted);
+	text-decoration: none;
+	transition: color 0.15s ease;
+}
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-breadcrumb__list a:hover {
+	color: var(--mkx-accent-deep);
+}
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-breadcrumb__sep {
+	color: #cbd5e1;
+}
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-breadcrumb__current {
+	color: var(--mkx-text);
+	font-weight: 600;
+}
+
+/* Hero */
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-hero {
+	position: relative;
+	background: linear-gradient(180deg, #ffffff 0%, #fffaf0 55%, #ffffff 100%);
+	border: 1px solid rgba(231, 224, 212, 0.95);
+	border-radius: var(--mkx-radius);
+	box-shadow: var(--mkx-shadow-sm), 0 0 0 1px rgba(255, 255, 255, 0.55) inset;
+	padding: 22px 24px;
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 20px;
+	margin-bottom: 18px;
+	overflow: hidden;
+}
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-hero__glow {
+	position: absolute;
+	inset: 0;
+	background: radial-gradient(ellipse 70% 90% at 0% 0%, rgba(15, 98, 254, 0.18), transparent 58%),
+		radial-gradient(ellipse 50% 80% at 100% 100%, rgba(124, 58, 237, 0.10), transparent 52%);
+	pointer-events: none;
+}
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-hero__left,
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-hero__right {
+	position: relative;
+	z-index: 1;
+}
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-hero__brand {
+	display: flex;
+	align-items: flex-start;
+	gap: 16px;
+}
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-hero__icon {
+	width: 52px;
+	height: 52px;
+	border-radius: 14px;
+	background: linear-gradient(135deg, #0F62FE 0%, #f5d78e 100%);
+	color: #3d2e00;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 22px;
+	box-shadow: 0 8px 22px rgba(15, 98, 254, 0.35);
+	flex-shrink: 0;
+}
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-hero__eyebrow {
+	margin: 0 0 4px;
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	color: rgba(15, 98, 254, 0.9);
+}
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-hero__title {
+	margin: 0;
+	font-family: var(--mkx-display);
+	font-size: clamp(1.5rem, 2.5vw, 2rem);
+	font-weight: 600;
+	letter-spacing: -0.02em;
+	line-height: 1.15;
+	color: #0f172a;
+}
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-hero__meta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	padding-top: 10px;
+}
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-pill {
+	display: inline-flex;
+	align-items: center;
+	padding: 5px 12px;
+	border-radius: 999px;
+	font-size: 12px;
+	font-weight: 600;
+}
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-pill--type {
+	background: rgba(15, 98, 254, 0.18);
+	border: 1px solid rgba(15, 98, 254, 0.45);
+	color: #6b4b00;
+}
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-pill--muted {
+	background: rgba(15, 23, 42, 0.04);
+	border: 1px solid rgba(15, 23, 42, 0.08);
+	color: rgba(15, 23, 42, 0.7);
+}
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-hero__right {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	gap: 12px;
+}
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-hero__actions {
+	display: flex;
+	gap: 10px;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+}
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	min-height: 42px;
+	padding: 0 18px;
+	border-radius: 12px;
+	font-size: 13px;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	text-decoration: none;
+	border: 1px solid transparent;
+	cursor: pointer;
+	transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-btn--primary {
+	background: linear-gradient(135deg, #0F62FE 0%, #e5a50f 100%);
+	border-color: #e5a50f;
+	color: #1a1c1e;
+	box-shadow: 0 8px 22px rgba(15, 98, 254, 0.35);
+}
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-btn--primary:hover {
+	transform: translateY(-1px);
+	box-shadow: 0 12px 28px rgba(15, 98, 254, 0.45);
+}
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-btn--ghost {
+	background: rgba(15, 23, 42, 0.03);
+	border-color: rgba(15, 23, 42, 0.12);
+	color: #0f172a;
+}
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-btn--ghost:hover {
+	background: rgba(15, 98, 254, 0.14);
+	border-color: rgba(15, 98, 254, 0.55);
+}
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-badge {
+	display: inline-flex;
+	padding: 6px 12px;
+	border-radius: 999px;
+	font-size: 12px;
+	font-weight: 700;
+	border: 1px solid transparent;
+}
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-badge--blue { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-badge--green { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-badge--gray { background: #f1f5f9; color: #334155; border-color: #cbd5e1; }
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-badge--red { background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
+
+@media (max-width: 980px) {
+	body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-hero {
+		flex-direction: column;
+	}
+	body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-hero__right {
+		align-items: flex-start;
+		width: 100%;
+	}
+}
+
+/* KPI row */
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-kpis {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 14px;
+	margin-bottom: 18px;
+}
+
+@media (max-width: 1100px) {
+	body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-kpis { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 560px) {
+	body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-kpis { grid-template-columns: 1fr; }
+}
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-kpi {
+	background: var(--mkx-card);
+	border: 1px solid var(--mkx-border);
+	border-radius: var(--mkx-radius-sm);
+	box-shadow: var(--mkx-shadow-sm);
+	padding: 16px;
+	display: flex;
+	gap: 14px;
+	align-items: flex-start;
+	cursor: pointer;
+	transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-kpi:hover,
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-kpi:focus-visible {
+	transform: translateY(-2px);
+	box-shadow: 0 12px 28px rgba(15, 23, 42, 0.1);
+	outline: none;
+}
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-kpi--budget { border-top: 3px solid var(--mkx-amber); }
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-kpi--revenue { border-top: 3px solid var(--mkx-green); }
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-kpi--roi { border-top: 3px solid var(--mkx-violet); }
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-kpi--audience { border-top: 3px solid var(--mkx-blue); }
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-kpi--budget .mk-campx-kpi__ic { background: linear-gradient(135deg, #0F62FE, #0F62FE); }
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-kpi--revenue .mk-campx-kpi__ic { background: linear-gradient(135deg, #059669, #34d399); }
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-kpi--roi .mk-campx-kpi__ic { background: linear-gradient(135deg, #7c3aed, #a78bfa); }
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-kpi--audience .mk-campx-kpi__ic { background: linear-gradient(135deg, #2563eb, #60a5fa); }
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-kpi__ic {
+	width: 42px;
+	height: 42px;
+	border-radius: 12px;
+	color: #fff;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex: 0 0 auto;
+	font-size: 16px;
+	box-shadow: 0 6px 14px rgba(15, 23, 42, 0.12);
+}
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-kpi__label {
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--mkx-muted);
+}
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-kpi__value {
+	font-family: var(--mkx-display);
+	font-size: 1.5rem;
+	font-weight: 600;
+	letter-spacing: -0.02em;
+	padding-top: 4px;
+	color: var(--mkx-text);
+}
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-kpi__trend {
+	font-size: 11px;
+	color: var(--mkx-muted);
+	padding-top: 2px;
+}
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-kpi.mk-campx-kpi--live .mk-campx-kpi__trend {
+	color: var(--mkx-green);
+	font-weight: 600;
+}
+
+/* Cards */
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-card {
+	background: var(--mkx-card);
+	border: 1px solid var(--mkx-border);
+	border-radius: var(--mkx-radius);
+	box-shadow: var(--mkx-shadow-sm);
+	overflow: hidden;
+	transition: box-shadow 0.2s ease;
+}
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-card:hover {
+	box-shadow: var(--mkx-shadow);
+}
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-card--info .mk-campx-card__dot { background: var(--mkx-accent); }
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-card--expected .mk-campx-card__dot { background: var(--mkx-green); }
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-card--actual .mk-campx-card__dot { background: var(--mkx-blue); }
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-card--collab .mk-campx-card__dot { background: var(--mkx-violet); }
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-card--phases .mk-campx-card__dot { background: var(--mkx-amber); }
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-card__head {
+	padding: 16px 18px;
+	border-bottom: 1px solid var(--mkx-border-soft);
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	background: linear-gradient(180deg, #fff 0%, #fcfaf7 100%);
+}
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-card__title {
+	font-family: var(--mkx-display);
+	font-size: 13px;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: var(--mkx-text);
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+}
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-card__dot {
+	width: 8px;
+	height: 8px;
+	border-radius: 999px;
+	flex-shrink: 0;
+}
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-card__body {
+	padding: 18px;
+}
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-grid {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 16px;
+	margin-bottom: 16px;
+}
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-grid--two {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 980px) {
+	body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-grid--two { grid-template-columns: 1fr; }
+}
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-formGrid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 16px;
+}
+
+@media (max-width: 980px) {
+	body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-formGrid { grid-template-columns: 1fr; }
+}
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-field {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	min-width: 0;
+}
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-field__label {
+	font-size: 12px;
+	font-weight: 600;
+	color: var(--mkx-muted);
+}
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-field__label .mk-campx-req {
+	color: #dc2626;
+	padding-left: 3px;
+}
+
+/* Inputs — standalone fields (not inside composite input-group) */
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx .mk-campx-field__control > input.inputElement:not([type="hidden"]),
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx .mk-campx-field__control > select.inputElement,
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx .mk-campx-field__control > textarea.inputElement,
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx .mk-campx-field__control > .select2-container .select2-selection {
+	border-radius: 12px !important;
+	border: 1px solid var(--mkx-border) !important;
+	background: #fff !important;
+	min-height: 42px !important;
+	font-size: 14px !important;
+	box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04) !important;
+	transition: border-color 0.15s ease, box-shadow 0.15s ease !important;
+}
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx input.sourceField,
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx input[type="hidden"] {
+	min-height: 0 !important;
+	border: none !important;
+	box-shadow: none !important;
+	padding: 0 !important;
+	margin: 0 !important;
+}
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx textarea {
+	min-height: 96px !important;
+	resize: vertical;
+}
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx .mk-campx-field__control > input.inputElement:focus,
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx .mk-campx-field__control > select.inputElement:focus,
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx .mk-campx-field__control > textarea.inputElement:focus,
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx .mk-campx-field__control > .select2-container--default.select2-container--focus .select2-selection,
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx .mk-campx-field__control > .select2-container--open .select2-selection {
+	border-color: var(--mkx-accent) !important;
+	box-shadow: 0 0 0 4px rgba(15, 98, 254, 0.2) !important;
+	outline: none !important;
+}
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx .select2-container {
+	width: 100% !important;
+	max-width: 100% !important;
+}
+
+/* Composite controls: date, currency, %, reference — single unified border */
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx .referencefield-wrapper {
+	width: 100% !important;
+	min-width: 0;
+	position: relative;
+}
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx .input-group {
+	width: 100% !important;
+	display: flex !important;
+	align-items: stretch !important;
+	flex-wrap: nowrap !important;
+	border: 1px solid var(--mkx-border) !important;
+	border-radius: 12px !important;
+	background: #fff !important;
+	box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04) !important;
+	overflow: hidden !important;
+	min-height: 42px !important;
+	transition: border-color 0.15s ease, box-shadow 0.15s ease !important;
+}
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx .input-group:focus-within {
+	border-color: var(--mkx-accent) !important;
+	box-shadow: 0 0 0 4px rgba(15, 98, 254, 0.2) !important;
+}
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx .input-group .input-group {
+	border: none !important;
+	box-shadow: none !important;
+	border-radius: 0 !important;
+	flex: 1 1 auto !important;
+	min-width: 0 !important;
+}
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx .input-group .input-group:focus-within {
+	box-shadow: none !important;
+}
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx .input-group > .inputElement,
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx .input-group > input,
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx .input-group > select,
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx .input-group > textarea,
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx .input-group > .form-control {
+	flex: 1 1 auto !important;
+	width: 1% !important;
+	min-width: 0 !important;
+	border: none !important;
+	border-radius: 0 !important;
+	box-shadow: none !important;
+	background: transparent !important;
+	min-height: 40px !important;
+}
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx .input-group.inputElement {
+	float: none !important;
+	margin-bottom: 0 !important;
+}
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx .input-group-addon,
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx .add-on {
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	flex: 0 0 auto !important;
+	min-width: 42px !important;
+	padding: 0 12px !important;
+	background: #f8f4ee !important;
+	border: none !important;
+	border-left: 1px solid var(--mkx-border) !important;
+	border-radius: 0 !important;
+	color: var(--mkx-muted) !important;
+	cursor: pointer;
+}
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx .input-group-addon:first-child,
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx .input-group-addon.input-group-addon-right:first-child,
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx .input-group > .input-group-addon:first-child {
+	border-left: none !important;
+	border-right: 1px solid var(--mkx-border) !important;
+}
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx .input-group-addon.relatedPopup:hover,
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx .input-group-addon.createReferenceRecord:hover {
+	background: #fff3d6 !important;
+	color: var(--mkx-accent-deep) !important;
+}
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx .referencefield-wrapper .select2-container {
+	width: 100% !important;
+	flex: 1 1 auto !important;
+	min-width: 0 !important;
+}
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx .referencefield-wrapper .select2-choices {
+	min-height: 38px !important;
+	border: none !important;
+	background: transparent !important;
+	padding: 4px 8px !important;
+}
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx .referencefield-wrapper .select2-search-field input {
+	min-height: 28px !important;
+	padding: 2px 4px !important;
+}
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx .referencefield-wrapper .clearReferenceSelection {
+	position: absolute;
+	right: 88px;
+	top: 50%;
+	transform: translateY(-50%);
+	z-index: 2;
+}
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx .campaigns-roi-wrap {
+	width: 100% !important;
+	max-width: none !important;
+}
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx .campaigns-roi-wrap .input-group-btn > .btn {
+	min-height: 40px !important;
+	border: none !important;
+	border-left: 1px solid var(--mkx-border) !important;
+	border-radius: 0 !important;
+	background: #f8f4ee !important;
+	box-shadow: none !important;
+}
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx .campaigns-roi-wrap .input-group-btn > .btn:hover {
+	background: #fff3d6 !important;
+}
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-stat .campaigns-roi-wrap {
+	border: none !important;
+	box-shadow: none !important;
+	background: transparent !important;
+}
+
+/* Mini stats */
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-miniStats {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 12px;
+}
+
+@media (max-width: 560px) {
+	body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-miniStats { grid-template-columns: 1fr; }
+}
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-stat {
+	border: 1px solid var(--mkx-border);
+	border-radius: 14px;
+	padding: 14px;
+	background: linear-gradient(180deg, #fff 0%, #fcfaf7 100%);
+	transition: border-color 0.15s ease;
+}
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-stat:hover {
+	border-color: #d4c4ad;
+}
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-stat__label {
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: var(--mkx-muted);
+	margin-bottom: 8px;
+}
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-stat__control {
+	min-width: 0;
+}
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-stat .input-group {
+	border: none !important;
+	box-shadow: none !important;
+	background: transparent !important;
+	min-height: 38px !important;
+}
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-stat .input-group:focus-within {
+	box-shadow: none !important;
+}
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-stat .input-group-addon {
+	background: transparent !important;
+	border-color: var(--mkx-border-soft) !important;
+	min-width: 36px !important;
+}
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-stat .mk-campx-stat__control > select,
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-stat select.inputElement {
+	width: 100% !important;
+	border: none !important;
+	box-shadow: none !important;
+	background: transparent !important;
+	min-height: 38px !important;
+	padding-left: 0 !important;
+}
+
+/* Phase buttons */
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-card__actions {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	flex-wrap: wrap;
+}
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-miniBtn {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	height: 34px;
+	padding: 0 14px;
+	border-radius: 10px;
+	border: 1px solid var(--mkx-border);
+	background: #fff;
+	font-size: 12px;
+	font-weight: 700;
+	color: var(--mkx-text);
+	cursor: pointer;
+	transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-miniBtn:hover {
+	background: #fff9ed;
+	border-color: var(--mkx-accent);
+	transform: translateY(-1px);
+}
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-miniBtn--muted {
+	color: var(--mkx-muted);
+}
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-miniHint {
+	font-size: 12px;
+	color: var(--mkx-muted);
+}
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .js-campaign-phase-toolbar {
+	display: none !important;
+}
+
+/* Accordion */
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-acc {
+	border: 1px solid var(--mkx-border);
+	border-radius: var(--mkx-radius-sm);
+	overflow: hidden;
+	background: #fff;
+}
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-acc + .mk-campx-acc {
+	margin-top: 10px;
+}
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-acc__btn {
+	width: 100%;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 14px 16px;
+	border: none;
+	background: linear-gradient(180deg, #fff 0%, #f0fdf4 100%);
+	cursor: pointer;
+	transition: background 0.15s ease;
+}
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-acc__btn:hover {
+	background: #fff9ed;
+}
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-acc__ttl {
+	font-weight: 700;
+	font-size: 12px;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: var(--mkx-text);
+}
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-acc__panel {
+	display: none;
+	padding: 16px;
+	border-top: 1px solid var(--mkx-border-soft);
+}
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-acc[data-open="1"] .mk-campx-acc__panel {
+	display: block;
+}
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-accGrid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 12px;
+}
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-field--pulse {
+	animation: mkCampxFieldPulse 0.9s ease;
+}
+
+@keyframes mkCampxFieldPulse {
+	0%, 100% { box-shadow: none; }
+	40% { box-shadow: 0 0 0 4px rgba(15, 98, 254, 0.28); border-radius: 12px; }
+}
+
+/* Notes & attachments upload */
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-collab {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-attach {
+	margin-top: 4px;
+}
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-attach__title {
+	margin-bottom: 6px;
+	font-weight: 600;
+	color: var(--mkx-text);
+}
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-attach__help {
+	margin: 0 0 10px;
+	font-size: 13px;
+	color: var(--mkx-muted);
+}
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-attach__drop {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	min-height: 140px;
+	padding: 20px;
+	border: 2px dashed #c4b5fd;
+	border-radius: 16px;
+	background: linear-gradient(145deg, #faf5ff 0%, #f0f9ff 100%);
+	cursor: pointer;
+	text-align: center;
+	transition: border-color 0.2s, background 0.2s, transform 0.15s;
+	position: relative;
+}
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-attach__drop:hover {
+	border-color: #7c3aed;
+	background: linear-gradient(145deg, #f5f3ff 0%, #e0f2fe 100%);
+	transform: translateY(-1px);
+}
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-attach__drop input[type="file"] {
+	position: absolute;
+	inset: 0;
+	opacity: 0;
+	cursor: pointer;
+	width: 100%;
+	height: 100%;
+}
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-attach__icon {
+	font-size: 28px;
+	color: #7c3aed;
+}
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-attach__hint {
+	font-weight: 600;
+	color: var(--mkx-text);
+	font-size: 14px;
+}
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-attach__sub {
+	font-size: 12px;
+	color: var(--mkx-muted);
+}
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-attach__list {
+	margin: 10px 0 0;
+	padding: 0;
+}
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .mk-campx-attach__file {
+	padding: 6px 10px;
+	margin-bottom: 4px;
+	border-radius: 8px;
+	background: #f8fafc;
+	border: 1px solid var(--mkx-border-soft);
+	font-size: 13px;
+	color: var(--mkx-text);
+}
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .js-campaign-add-phase:disabled,
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"] .js-campaign-remove-phase:disabled {
+	opacity: 0.45;
+	cursor: not-allowed;
+}
+
+/* Reference popups must sit above campaign split shell / topbar */
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"].modal-open #popupModal {
+	z-index: 2000 !important;
+}
+
+body[data-module="Campaigns"][data-view="Edit"][data-app="MARKETING"].modal-open .modal-backdrop.in {
+	z-index: 1990 !important;
+}

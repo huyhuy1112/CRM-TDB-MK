@@ -1,0 +1,21 @@
+<?php
+/*+***********************************************************************************
+ * Lớp học Offline — nhắc huỷ kích hoạt (sau 3h) + tự huỷ lúc 22:00.
+ * Frequency: 15 phút.
+ *************************************************************************************/
+
+require_once 'modules/Leads/models/OfflineClassSessionService.php';
+
+try {
+	global $current_user;
+	if (empty($current_user) || empty($current_user->id)) {
+		$current_user = Users::getActiveAdminUser();
+	}
+	Leads_OfflineClassSessionService::ensureSchema();
+	$result = Leads_OfflineClassSessionService::cronTick();
+	echo 'Offline class sessions: reminded=' . (isset($result['reminded']) ? $result['reminded'] : 0)
+		. ' archived=' . (isset($result['archived']) ? $result['archived'] : 0)
+		. ' auto_deactivated=' . (isset($result['auto_deactivated']) ? $result['auto_deactivated'] : 0);
+} catch (Exception $e) {
+	echo 'Offline class sessions exception: ' . $e->getMessage();
+}

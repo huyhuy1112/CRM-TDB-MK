@@ -1,0 +1,1343 @@
+[
+  {
+    "name": "Trân châu đen Nguyên Khoa (1kg)",
+    "skus": [
+      "HH_TRANCHAUDEN1KG.2026"
+    ],
+    "sell_unit": "bich",
+    "per_thung": 20,
+    "rules": [
+      {
+        "min": 40,
+        "unit": "bich",
+        "tier": "gte_3m"
+      },
+      {
+        "min": 80,
+        "unit": "bich",
+        "tier": "gte_5m"
+      },
+      {
+        "min": 100,
+        "unit": "bich",
+        "tier": "gte_7m"
+      }
+    ]
+  },
+  {
+    "name": "Thạch dừa hương xoài Nguyên Khoa",
+    "skus": [],
+    "sell_unit": "hop",
+    "per_thung": 4,
+    "rules": [
+      {
+        "min": 2,
+        "unit": "thung",
+        "tier": "gte_3m"
+      },
+      {
+        "min": 4,
+        "unit": "thung",
+        "tier": "gte_5m"
+      },
+      {
+        "min": 6,
+        "unit": "thung",
+        "tier": "gte_7m"
+      }
+    ]
+  },
+  {
+    "name": "Thạch dừa hương xoài Nguyên Khoa (1kg)",
+    "skus": [
+      "HH_THACHXOAINK.2026"
+    ],
+    "sell_unit": "hop",
+    "per_thung": 20,
+    "rules": [
+      {
+        "min": 40,
+        "unit": "bich",
+        "tier": "gte_3m"
+      },
+      {
+        "min": 80,
+        "unit": "bich",
+        "tier": "gte_5m"
+      },
+      {
+        "min": 100,
+        "unit": "bich",
+        "tier": "gte_7m"
+      }
+    ]
+  },
+  {
+    "name": "Thạch dừa nguyên vị",
+    "skus": [
+      "HH_THACHDUANGUYENVI.2026"
+    ],
+    "sell_unit": "bich",
+    "per_thung": 20,
+    "rules": [
+      {
+        "min": 40,
+        "unit": "bich",
+        "tier": "gte_3m"
+      },
+      {
+        "min": 80,
+        "unit": "bich",
+        "tier": "gte_5m"
+      },
+      {
+        "min": 100,
+        "unit": "bich",
+        "tier": "gte_7m"
+      }
+    ]
+  },
+  {
+    "name": "Hạt Nổ Củ Năng trắng",
+    "skus": [
+      "HH_HATTHUYTINH.08"
+    ],
+    "sell_unit": "lon",
+    "per_thung": 12,
+    "rules": [
+      {
+        "min": 2,
+        "unit": "thung",
+        "tier": "gte_3m"
+      },
+      {
+        "min": 4,
+        "unit": "thung",
+        "tier": "gte_5m"
+      },
+      {
+        "min": 6,
+        "unit": "thung",
+        "tier": "gte_7m"
+      }
+    ]
+  },
+  {
+    "name": "Hạt Nổ Củ Năng hồng",
+    "skus": [
+      "HH_HATTHUYTINHHONG"
+    ],
+    "sell_unit": "lon",
+    "per_thung": 12,
+    "rules": [
+      {
+        "min": 2,
+        "unit": "thung",
+        "tier": "gte_3m"
+      },
+      {
+        "min": 4,
+        "unit": "thung",
+        "tier": "gte_5m"
+      },
+      {
+        "min": 6,
+        "unit": "thung",
+        "tier": "gte_7m"
+      }
+    ]
+  },
+  {
+    "name": "Hạt nổ củ năng hồng Zestty",
+    "skus": [
+      "HH_HATCUNANGHONG_ZESTTY.08"
+    ],
+    "sell_unit": "lon",
+    "per_thung": 12,
+    "rules": [
+      {
+        "min": 2,
+        "unit": "thung",
+        "tier": "gte_3m"
+      },
+      {
+        "min": 4,
+        "unit": "thung",
+        "tier": "gte_5m"
+      },
+      {
+        "min": 6,
+        "unit": "thung",
+        "tier": "gte_7m"
+      }
+    ]
+  },
+  {
+    "name": "Bột sữa Nguyên Khoa M32 ( 20Kg/bao)",
+    "skus": [
+      "HH_BOTKEMBEO20KG.2026"
+    ],
+    "sell_unit": "bao",
+    "per_thung": 0,
+    "rules": [
+      {
+        "min": 2,
+        "unit": "bao",
+        "tier": "gte_3m"
+      },
+      {
+        "min": 3,
+        "unit": "bao",
+        "tier": "gte_5m"
+      },
+      {
+        "min": 4,
+        "unit": "bao",
+        "tier": "gte_7m"
+      }
+    ]
+  },
+  {
+    "name": "Bột sữa Nguyên Khoa M32 ( 1Kg/bịch)",
+    "skus": [
+      "HH_BOTKEMBEO1KG.09"
+    ],
+    "sell_unit": "bich",
+    "per_thung": 0,
+    "rules": [
+      {
+        "min": 20,
+        "unit": "bich",
+        "tier": "gte_3m"
+      },
+      {
+        "min": 40,
+        "unit": "bich",
+        "tier": "gte_5m"
+      },
+      {
+        "min": 60,
+        "unit": "bich",
+        "tier": "gte_7m"
+      }
+    ]
+  },
+  {
+    "name": "Bột Trà sữa dưa lưới 1kg",
+    "skus": [],
+    "sell_unit": "bich",
+    "per_thung": 10,
+    "rules": [
+      {
+        "min": 10,
+        "unit": "bich",
+        "tier": "gte_3m"
+      },
+      {
+        "min": 15,
+        "unit": "bich",
+        "tier": "gte_5m"
+      },
+      {
+        "min": 20,
+        "unit": "bich",
+        "tier": "gte_7m"
+      }
+    ]
+  },
+  {
+    "name": "Bột Trà sữa Sầu Riêng 1kg",
+    "skus": [
+      "HH_BOTSAURIENG1KG"
+    ],
+    "sell_unit": "bich",
+    "per_thung": 10,
+    "rules": [
+      {
+        "min": 10,
+        "unit": "bich",
+        "tier": "gte_3m"
+      },
+      {
+        "min": 15,
+        "unit": "bich",
+        "tier": "gte_5m"
+      },
+      {
+        "min": 20,
+        "unit": "bich",
+        "tier": "gte_7m"
+      }
+    ]
+  },
+  {
+    "name": "Bột Trà sữa dâu 1kg",
+    "skus": [
+      "HH_BTSDAU"
+    ],
+    "sell_unit": "bich",
+    "per_thung": 11,
+    "rules": [
+      {
+        "min": 10,
+        "unit": "bich",
+        "tier": "gte_3m"
+      },
+      {
+        "min": 15,
+        "unit": "bich",
+        "tier": "gte_5m"
+      },
+      {
+        "min": 20,
+        "unit": "bich",
+        "tier": "gte_7m"
+      }
+    ]
+  },
+  {
+    "name": "Bột Trà sữa Khoai Môn Tím 1kg",
+    "skus": [
+      "HH_BOTTSKHOAIMONNK1KG.2026"
+    ],
+    "sell_unit": "bich",
+    "per_thung": 10,
+    "rules": [
+      {
+        "min": 10,
+        "unit": "bich",
+        "tier": "gte_3m"
+      },
+      {
+        "min": 15,
+        "unit": "bich",
+        "tier": "gte_5m"
+      },
+      {
+        "min": 20,
+        "unit": "bich",
+        "tier": "gte_7m"
+      }
+    ]
+  },
+  {
+    "name": "Bột Trà Sữa Vị Sô Cô La - Chocolate Milk Tea Powder (1kg-new-NK)",
+    "skus": [
+      "HH_BOTTSSOCOLA.08"
+    ],
+    "sell_unit": "bich",
+    "per_thung": 10,
+    "rules": [
+      {
+        "min": 10,
+        "unit": "bich",
+        "tier": "gte_3m"
+      },
+      {
+        "min": 15,
+        "unit": "bich",
+        "tier": "gte_5m"
+      },
+      {
+        "min": 20,
+        "unit": "bich",
+        "tier": "gte_7m"
+      }
+    ]
+  },
+  {
+    "name": "Bột trà sữa Matcha - Matcha milk tea powder (1kg-new NK)",
+    "skus": [
+      "HH_BOTTSMATCHA.08"
+    ],
+    "sell_unit": "bich",
+    "per_thung": 10,
+    "rules": [
+      {
+        "min": 10,
+        "unit": "bich",
+        "tier": "gte_3m"
+      },
+      {
+        "min": 15,
+        "unit": "bich",
+        "tier": "gte_5m"
+      },
+      {
+        "min": 20,
+        "unit": "bich",
+        "tier": "gte_7m"
+      }
+    ]
+  },
+  {
+    "name": "Pudding Dâu Nguyên Khoa 1kg",
+    "skus": [],
+    "sell_unit": "bich",
+    "per_thung": 10,
+    "rules": [
+      {
+        "min": 10,
+        "unit": "bich",
+        "tier": "gte_3m"
+      },
+      {
+        "min": 15,
+        "unit": "bich",
+        "tier": "gte_5m"
+      },
+      {
+        "min": 20,
+        "unit": "bich",
+        "tier": "gte_7m"
+      }
+    ]
+  },
+  {
+    "name": "Pudding Dưa lưới Nguyên Khoa 1kg",
+    "skus": [],
+    "sell_unit": "bich",
+    "per_thung": 10,
+    "rules": [
+      {
+        "min": 10,
+        "unit": "bich",
+        "tier": "gte_3m"
+      },
+      {
+        "min": 15,
+        "unit": "bich",
+        "tier": "gte_5m"
+      },
+      {
+        "min": 20,
+        "unit": "bich",
+        "tier": "gte_7m"
+      }
+    ]
+  },
+  {
+    "name": "Pudding Khoai Môn Nguyên Khoa 1kg",
+    "skus": [
+      "HH_PUDKHOAIMON"
+    ],
+    "sell_unit": "bich",
+    "per_thung": 10,
+    "rules": [
+      {
+        "min": 10,
+        "unit": "bich",
+        "tier": "gte_3m"
+      },
+      {
+        "min": 15,
+        "unit": "bich",
+        "tier": "gte_5m"
+      },
+      {
+        "min": 20,
+        "unit": "bich",
+        "tier": "gte_7m"
+      }
+    ]
+  },
+  {
+    "name": "Pudding Socola Nguyên Khoa 1kg",
+    "skus": [
+      "HH_PUDSOCOLA"
+    ],
+    "sell_unit": "bich",
+    "per_thung": 10,
+    "rules": [
+      {
+        "min": 10,
+        "unit": "bich",
+        "tier": "gte_3m"
+      },
+      {
+        "min": 15,
+        "unit": "bich",
+        "tier": "gte_5m"
+      },
+      {
+        "min": 20,
+        "unit": "bich",
+        "tier": "gte_7m"
+      }
+    ]
+  },
+  {
+    "name": "Pudding Trứng Nguyên Khoa 1kg",
+    "skus": [
+      "HH_PUDTRUNG"
+    ],
+    "sell_unit": "bich",
+    "per_thung": 10,
+    "rules": [
+      {
+        "min": 10,
+        "unit": "bich",
+        "tier": "gte_3m"
+      },
+      {
+        "min": 15,
+        "unit": "bich",
+        "tier": "gte_5m"
+      },
+      {
+        "min": 20,
+        "unit": "bich",
+        "tier": "gte_7m"
+      }
+    ]
+  },
+  {
+    "name": "Bột Khúc Bạch hoa đậu biếc Nguyên Khoa (1Kg)",
+    "skus": [],
+    "sell_unit": "bich",
+    "per_thung": 10,
+    "rules": [
+      {
+        "min": 5,
+        "unit": "bich",
+        "tier": "gte_3m"
+      },
+      {
+        "min": 10,
+        "unit": "bich",
+        "tier": "gte_5m"
+      },
+      {
+        "min": 15,
+        "unit": "bich",
+        "tier": "gte_7m"
+      }
+    ]
+  },
+  {
+    "name": "Bột khúc bạch nguyên vị (1kg-new-NK)",
+    "skus": [
+      "HH_BOTKHUCBACHNV.08"
+    ],
+    "sell_unit": "bich",
+    "per_thung": 10,
+    "rules": [
+      {
+        "min": 5,
+        "unit": "bich",
+        "tier": "gte_3m"
+      },
+      {
+        "min": 10,
+        "unit": "bich",
+        "tier": "gte_5m"
+      },
+      {
+        "min": 15,
+        "unit": "bich",
+        "tier": "gte_7m"
+      }
+    ]
+  },
+  {
+    "name": "Bột Kem Trứng Nguyên Khoa 1kg (sử dụng nước lạnh)",
+    "skus": [
+      "HH_BOTKEMTRUNGNK1KG"
+    ],
+    "sell_unit": "bich",
+    "per_thung": 10,
+    "rules": [
+      {
+        "min": 5,
+        "unit": "bich",
+        "tier": "gte_3m"
+      },
+      {
+        "min": 10,
+        "unit": "bich",
+        "tier": "gte_5m"
+      },
+      {
+        "min": 15,
+        "unit": "bich",
+        "tier": "gte_7m"
+      }
+    ]
+  },
+  {
+    "name": "Bột Kem Milk Foam Đa Năng 1kg (sử dụng nước lạnh)",
+    "skus": [
+      "HH_BOTDANANG"
+    ],
+    "sell_unit": "bich",
+    "per_thung": 10,
+    "rules": [
+      {
+        "min": 5,
+        "unit": "bich",
+        "tier": "gte_3m"
+      },
+      {
+        "min": 10,
+        "unit": "bich",
+        "tier": "gte_5m"
+      },
+      {
+        "min": 15,
+        "unit": "bich",
+        "tier": "gte_7m"
+      }
+    ]
+  },
+  {
+    "name": "Bột Cacao nguyên chất - Pure Cocoa Powder (500g-new)",
+    "skus": [
+      "HH_BOTCACAO.08"
+    ],
+    "sell_unit": "bich",
+    "per_thung": 10,
+    "rules": [
+      {
+        "min": 5,
+        "unit": "bich",
+        "tier": "gte_3m"
+      },
+      {
+        "min": 10,
+        "unit": "bich",
+        "tier": "gte_5m"
+      },
+      {
+        "min": 15,
+        "unit": "bich",
+        "tier": "gte_7m"
+      }
+    ]
+  },
+  {
+    "name": "Syrup Mật ong Nguyên Khoa 730ml",
+    "skus": [
+      "HH_SYRUPMATONG.08"
+    ],
+    "sell_unit": "binh",
+    "per_thung": 12,
+    "rules": [
+      {
+        "min": 2,
+        "unit": "thung",
+        "tier": "gte_3m"
+      },
+      {
+        "min": 4,
+        "unit": "thung",
+        "tier": "gte_5m"
+      },
+      {
+        "min": 6,
+        "unit": "thung",
+        "tier": "gte_7m"
+      }
+    ]
+  },
+  {
+    "name": "Syrup Đào Nguyên Khoa 730ml",
+    "skus": [
+      "HH_SYRUPDAO.08"
+    ],
+    "sell_unit": "chai",
+    "per_thung": 12,
+    "rules": [
+      {
+        "min": 2,
+        "unit": "thung",
+        "tier": "gte_3m"
+      },
+      {
+        "min": 4,
+        "unit": "thung",
+        "tier": "gte_5m"
+      },
+      {
+        "min": 6,
+        "unit": "thung",
+        "tier": "gte_7m"
+      }
+    ]
+  },
+  {
+    "name": "Syrup Bạc Hà Nguyên Khoa 730ml",
+    "skus": [
+      "HH_SYRUPBACHA"
+    ],
+    "sell_unit": "chai",
+    "per_thung": 12,
+    "rules": [
+      {
+        "min": 2,
+        "unit": "thung",
+        "tier": "gte_3m"
+      },
+      {
+        "min": 4,
+        "unit": "thung",
+        "tier": "gte_5m"
+      },
+      {
+        "min": 6,
+        "unit": "thung",
+        "tier": "gte_7m"
+      }
+    ]
+  },
+  {
+    "name": "Syrup Lá Dứa",
+    "skus": [
+      "HH_SYRUPLADUA"
+    ],
+    "sell_unit": "chai",
+    "per_thung": 12,
+    "rules": [
+      {
+        "min": 2,
+        "unit": "thung",
+        "tier": "gte_3m"
+      },
+      {
+        "min": 4,
+        "unit": "thung",
+        "tier": "gte_5m"
+      },
+      {
+        "min": 6,
+        "unit": "thung",
+        "tier": "gte_7m"
+      }
+    ]
+  },
+  {
+    "name": "Syrup Blue Curacao Nguyên Khoa 730ml",
+    "skus": [
+      "HH_SIROCURACAO.08"
+    ],
+    "sell_unit": "chai",
+    "per_thung": 12,
+    "rules": [
+      {
+        "min": 2,
+        "unit": "thung",
+        "tier": "gte_3m"
+      },
+      {
+        "min": 4,
+        "unit": "thung",
+        "tier": "gte_5m"
+      },
+      {
+        "min": 6,
+        "unit": "thung",
+        "tier": "gte_7m"
+      }
+    ]
+  },
+  {
+    "name": "Syrup Lựu Zestty",
+    "skus": [
+      "HH_SIROLUU.09"
+    ],
+    "sell_unit": "chai",
+    "per_thung": 12,
+    "rules": [
+      {
+        "min": 2,
+        "unit": "thung",
+        "tier": "gte_3m"
+      },
+      {
+        "min": 4,
+        "unit": "thung",
+        "tier": "gte_5m"
+      },
+      {
+        "min": 6,
+        "unit": "thung",
+        "tier": "gte_7m"
+      }
+    ]
+  },
+  {
+    "name": "Siro Việt Quất",
+    "skus": [
+      "HH_SYRUPVIETQUAT"
+    ],
+    "sell_unit": "chai",
+    "per_thung": 12,
+    "rules": [
+      {
+        "min": 2,
+        "unit": "thung",
+        "tier": "gte_3m"
+      },
+      {
+        "min": 4,
+        "unit": "thung",
+        "tier": "gte_5m"
+      },
+      {
+        "min": 6,
+        "unit": "thung",
+        "tier": "gte_7m"
+      }
+    ]
+  },
+  {
+    "name": "Siro hương xoài",
+    "skus": [
+      "HH_SYRUPXOAIRESSO2606",
+      "HH_SYRUPXOAIRESSO2606.2026"
+    ],
+    "sell_unit": "binh",
+    "per_thung": 6,
+    "rules": [
+      {
+        "min": 2,
+        "unit": "thung",
+        "tier": "gte_3m"
+      },
+      {
+        "min": 4,
+        "unit": "thung",
+        "tier": "gte_5m"
+      },
+      {
+        "min": 6,
+        "unit": "thung",
+        "tier": "gte_7m"
+      }
+    ]
+  },
+  {
+    "name": "Siro chanh dây",
+    "skus": [
+      "HH_SYRUPCDAYRESSO2606"
+    ],
+    "sell_unit": "binh",
+    "per_thung": 6,
+    "rules": [
+      {
+        "min": 2,
+        "unit": "thung",
+        "tier": "gte_3m"
+      },
+      {
+        "min": 4,
+        "unit": "thung",
+        "tier": "gte_5m"
+      },
+      {
+        "min": 6,
+        "unit": "thung",
+        "tier": "gte_7m"
+      }
+    ]
+  },
+  {
+    "name": "Siro Đường Đen MLS Nguyên Khoa 2.5kg",
+    "skus": [
+      "HH_SIROĐUONGENNK2.5KG.2026"
+    ],
+    "sell_unit": "binh",
+    "per_thung": 6,
+    "rules": [
+      {
+        "min": 2,
+        "unit": "thung",
+        "tier": "gte_3m"
+      },
+      {
+        "min": 4,
+        "unit": "thung",
+        "tier": "gte_5m"
+      },
+      {
+        "min": 6,
+        "unit": "thung",
+        "tier": "gte_7m"
+      }
+    ]
+  },
+  {
+    "name": "Syrup Bí Đao RESSO 2.5kg",
+    "skus": [
+      "HH_SRBIDAO.2026"
+    ],
+    "sell_unit": "binh",
+    "per_thung": 6,
+    "rules": [
+      {
+        "min": 2,
+        "unit": "thung",
+        "tier": "gte_3m"
+      },
+      {
+        "min": 4,
+        "unit": "thung",
+        "tier": "gte_5m"
+      },
+      {
+        "min": 6,
+        "unit": "thung",
+        "tier": "gte_7m"
+      }
+    ]
+  },
+  {
+    "name": "Sữa dừa nguyên chất",
+    "skus": [
+      "HH_SUADUANC"
+    ],
+    "sell_unit": "hop",
+    "per_thung": 12,
+    "rules": [
+      {
+        "min": 2,
+        "unit": "thung",
+        "tier": "gte_3m"
+      },
+      {
+        "min": 4,
+        "unit": "thung",
+        "tier": "gte_5m"
+      },
+      {
+        "min": 6,
+        "unit": "thung",
+        "tier": "gte_7m"
+      }
+    ]
+  },
+  {
+    "name": "Cà phê Hoàng Kim (Resso)",
+    "skus": [
+      "HH_CAPHEHOANGKIM"
+    ],
+    "sell_unit": "bich",
+    "per_thung": 10,
+    "rules": [
+      {
+        "min": 5,
+        "unit": "bich",
+        "tier": "gte_3m"
+      },
+      {
+        "min": 10,
+        "unit": "bich",
+        "tier": "gte_5m"
+      },
+      {
+        "min": 15,
+        "unit": "bich",
+        "tier": "gte_7m"
+      }
+    ]
+  },
+  {
+    "name": "Sốt Đào Resso 1L",
+    "skus": [
+      "HH_SDAORESSO.09"
+    ],
+    "sell_unit": "binh",
+    "per_thung": 12,
+    "rules": [
+      {
+        "min": 2,
+        "unit": "thung",
+        "tier": "gte_3m"
+      },
+      {
+        "min": 4,
+        "unit": "thung",
+        "tier": "gte_5m"
+      },
+      {
+        "min": 6,
+        "unit": "thung",
+        "tier": "gte_7m"
+      }
+    ]
+  },
+  {
+    "name": "Sốt Xoài Resso 1L",
+    "skus": [
+      "HH_SXOAIRESSO.2026"
+    ],
+    "sell_unit": "binh",
+    "per_thung": 12,
+    "rules": [
+      {
+        "min": 2,
+        "unit": "thung",
+        "tier": "gte_3m"
+      },
+      {
+        "min": 4,
+        "unit": "thung",
+        "tier": "gte_5m"
+      },
+      {
+        "min": 6,
+        "unit": "thung",
+        "tier": "gte_7m"
+      }
+    ]
+  },
+  {
+    "name": "Sốt Dâu Tây Resso 1L",
+    "skus": [
+      "HH_SDAUTAYRESSO.09"
+    ],
+    "sell_unit": "binh",
+    "per_thung": 12,
+    "rules": [
+      {
+        "min": 2,
+        "unit": "thung",
+        "tier": "gte_3m"
+      },
+      {
+        "min": 4,
+        "unit": "thung",
+        "tier": "gte_5m"
+      },
+      {
+        "min": 6,
+        "unit": "thung",
+        "tier": "gte_7m"
+      }
+    ]
+  },
+  {
+    "name": "Sốt Vải Resso 1L",
+    "skus": [],
+    "sell_unit": "binh",
+    "per_thung": 12,
+    "rules": [
+      {
+        "min": 2,
+        "unit": "thung",
+        "tier": "gte_3m"
+      },
+      {
+        "min": 4,
+        "unit": "thung",
+        "tier": "gte_5m"
+      },
+      {
+        "min": 6,
+        "unit": "thung",
+        "tier": "gte_7m"
+      }
+    ]
+  },
+  {
+    "name": "Sốt Việt quất Resso 1L",
+    "skus": [
+      "HH_SVQUATRESSO.2026"
+    ],
+    "sell_unit": "binh",
+    "per_thung": 12,
+    "rules": [
+      {
+        "min": 2,
+        "unit": "thung",
+        "tier": "gte_3m"
+      },
+      {
+        "min": 4,
+        "unit": "thung",
+        "tier": "gte_5m"
+      },
+      {
+        "min": 6,
+        "unit": "thung",
+        "tier": "gte_7m"
+      }
+    ]
+  },
+  {
+    "name": "Trà đen thượng hạng 1kg Nguyên Khoa",
+    "skus": [
+      "HH_TRADENTH1KG"
+    ],
+    "sell_unit": "bich",
+    "per_thung": 0,
+    "rules": [
+      {
+        "min": 10,
+        "unit": "bich",
+        "tier": "gte_3m"
+      },
+      {
+        "min": 20,
+        "unit": "bich",
+        "tier": "gte_5m"
+      },
+      {
+        "min": 30,
+        "unit": "bich",
+        "tier": "gte_7m"
+      }
+    ]
+  },
+  {
+    "name": "Trà Đen Mộc Vị NK 500g",
+    "skus": [
+      "HH_TRADENMOCVI"
+    ],
+    "sell_unit": "bich",
+    "per_thung": 0,
+    "rules": [
+      {
+        "min": 10,
+        "unit": "bich",
+        "tier": "gte_3m"
+      },
+      {
+        "min": 20,
+        "unit": "bich",
+        "tier": "gte_5m"
+      },
+      {
+        "min": 30,
+        "unit": "bich",
+        "tier": "gte_7m"
+      }
+    ]
+  },
+  {
+    "name": "Trà Đen NK 500g",
+    "skus": [
+      "HH_TRADENNK"
+    ],
+    "sell_unit": "bich",
+    "per_thung": 0,
+    "rules": [
+      {
+        "min": 10,
+        "unit": "bich",
+        "tier": "gte_3m"
+      },
+      {
+        "min": 20,
+        "unit": "bich",
+        "tier": "gte_5m"
+      },
+      {
+        "min": 30,
+        "unit": "bich",
+        "tier": "gte_7m"
+      }
+    ]
+  },
+  {
+    "name": "Lục Trà Lài Nguyên Khoa 500g",
+    "skus": [
+      "HH_LUCTRALAI500G",
+      "HH_LUCTRALAI500G.2026"
+    ],
+    "sell_unit": "bich",
+    "per_thung": 0,
+    "rules": [
+      {
+        "min": 10,
+        "unit": "bich",
+        "tier": "gte_3m"
+      },
+      {
+        "min": 20,
+        "unit": "bich",
+        "tier": "gte_5m"
+      },
+      {
+        "min": 30,
+        "unit": "bich",
+        "tier": "gte_7m"
+      }
+    ]
+  },
+  {
+    "name": "Trà Đào túi lọc 10g (Resso)",
+    "skus": [
+      "HH_TRADAO500GR"
+    ],
+    "sell_unit": "bich",
+    "per_thung": 10,
+    "rules": [
+      {
+        "min": 10,
+        "unit": "bich",
+        "tier": "gte_3m"
+      },
+      {
+        "min": 20,
+        "unit": "bich",
+        "tier": "gte_5m"
+      },
+      {
+        "min": 30,
+        "unit": "bich",
+        "tier": "gte_7m"
+      }
+    ]
+  },
+  {
+    "name": "Trà Hibiscus 200g (Resso)",
+    "skus": [
+      "HH_TRAHIBISCUS"
+    ],
+    "sell_unit": "bich",
+    "per_thung": 20,
+    "rules": [
+      {
+        "min": 10,
+        "unit": "bich",
+        "tier": "gte_3m"
+      },
+      {
+        "min": 20,
+        "unit": "bich",
+        "tier": "gte_5m"
+      },
+      {
+        "min": 30,
+        "unit": "bich",
+        "tier": "gte_7m"
+      }
+    ]
+  },
+  {
+    "name": "Hồng trà Cổ Phong (Resso)",
+    "skus": [
+      "HH_TRACOPHONG.2026"
+    ],
+    "sell_unit": "bich",
+    "per_thung": 10,
+    "rules": [
+      {
+        "min": 10,
+        "unit": "bich",
+        "tier": "gte_3m"
+      },
+      {
+        "min": 20,
+        "unit": "bich",
+        "tier": "gte_5m"
+      },
+      {
+        "min": 30,
+        "unit": "bich",
+        "tier": "gte_7m"
+      }
+    ]
+  },
+  {
+    "name": "Trà đen lài Resso 400g",
+    "skus": [
+      "HH_TRADENLAI2606.2026"
+    ],
+    "sell_unit": "bich",
+    "per_thung": 10,
+    "rules": [
+      {
+        "min": 10,
+        "unit": "bich",
+        "tier": "gte_3m"
+      },
+      {
+        "min": 20,
+        "unit": "bich",
+        "tier": "gte_5m"
+      },
+      {
+        "min": 30,
+        "unit": "bich",
+        "tier": "gte_7m"
+      }
+    ]
+  },
+  {
+    "name": "Trà Lài túi lọc 10g (Resso)",
+    "skus": [
+      "HH_TRALAITUILOCRESSO.09",
+      "HH_TRALAITUILOCRESSO.2026"
+    ],
+    "sell_unit": "bich",
+    "per_thung": 10,
+    "rules": [
+      {
+        "min": 5,
+        "unit": "bich",
+        "tier": "gte_3m"
+      },
+      {
+        "min": 10,
+        "unit": "bich",
+        "tier": "gte_5m"
+      },
+      {
+        "min": 15,
+        "unit": "bich",
+        "tier": "gte_7m"
+      }
+    ]
+  },
+  {
+    "name": "Trà Olong túi lọc 10g (Resso)",
+    "skus": [
+      "HH_TRAOLONGTL10G"
+    ],
+    "sell_unit": "bich",
+    "per_thung": 10,
+    "rules": [
+      {
+        "min": 5,
+        "unit": "bich",
+        "tier": "gte_3m"
+      },
+      {
+        "min": 10,
+        "unit": "bich",
+        "tier": "gte_5m"
+      },
+      {
+        "min": 15,
+        "unit": "bich",
+        "tier": "gte_7m"
+      }
+    ]
+  },
+  {
+    "name": "Trà đen Ngọc Tịnh túi lọc 10g (Resso)",
+    "skus": [
+      "HH_TRANGOCTINH"
+    ],
+    "sell_unit": "bich",
+    "per_thung": 10,
+    "rules": [
+      {
+        "min": 5,
+        "unit": "bich",
+        "tier": "gte_3m"
+      },
+      {
+        "min": 10,
+        "unit": "bich",
+        "tier": "gte_5m"
+      },
+      {
+        "min": 15,
+        "unit": "bich",
+        "tier": "gte_7m"
+      }
+    ]
+  }
+]

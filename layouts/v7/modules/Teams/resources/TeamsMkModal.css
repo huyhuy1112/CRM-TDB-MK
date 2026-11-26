@@ -1,0 +1,327 @@
+/**
+ * Teams — Add Person modal
+ * Header: CRM green; overlay: neutral dim
+ */
+
+.teams-overlay {
+	position: fixed;
+	inset: 0;
+	z-index: 1050;
+	background: rgba(15, 23, 42, 0.48);
+	backdrop-filter: blur(3px);
+	-webkit-backdrop-filter: blur(3px);
+	opacity: 0;
+	transition: opacity 0.22s ease;
+}
+
+.teams-overlay.teams-overlay-visible {
+	opacity: 1;
+}
+
+.teams-modal-shell {
+	position: fixed;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%) scale(0.97);
+	z-index: 1051;
+	width: min(640px, 94vw);
+	max-height: 92vh;
+	overflow: hidden;
+	display: flex;
+	flex-direction: column;
+	background: #ffffff;
+	border: 1px solid #e2e8f0;
+	border-radius: 16px;
+	box-shadow: 0 24px 48px rgba(15, 23, 42, 0.18);
+	transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.teams-overlay.teams-overlay-visible .teams-modal-shell {
+	transform: translate(-50%, -50%) scale(1);
+}
+
+.teams-modal-close {
+	position: absolute;
+	top: 14px;
+	right: 14px;
+	z-index: 3;
+	width: 34px;
+	height: 34px;
+	border: none;
+	border-radius: 999px;
+	background: #ffffff;
+	color: #0f172a;
+	font-size: 22px;
+	line-height: 1;
+	cursor: pointer;
+	box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
+	transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.teams-modal-close:hover {
+	background: #f8fafc;
+	transform: scale(1.04);
+}
+
+.teams-modal {
+	display: flex;
+	flex-direction: column;
+	min-height: 0;
+	max-height: 92vh;
+	font-family: Inter, system-ui, -apple-system, sans-serif;
+}
+
+.teams-modal-header {
+	position: relative;
+	flex: 0 0 auto;
+	padding: 22px 28px 20px;
+	background: linear-gradient(90deg, #0F62FE 0%, #059669 48%, #047857 100%);
+	border-bottom: none;
+	overflow: hidden;
+}
+
+.teams-modal-header::before {
+	content: "";
+	position: absolute;
+	left: 0;
+	right: 0;
+	top: 0;
+	height: 3px;
+	background: rgba(255, 255, 255, 0.45);
+}
+
+.teams-modal-kicker {
+	position: relative;
+	margin: 0 0 6px;
+	padding-right: 40px;
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: #bbf7d0;
+}
+
+.teams-modal-title {
+	position: relative;
+	margin: 0;
+	padding-right: 40px;
+	font-family: 'Space Grotesk', Inter, sans-serif;
+	font-size: 22px;
+	font-weight: 700;
+	letter-spacing: -0.02em;
+	line-height: 1.25;
+	color: #ffffff;
+}
+
+.teams-modal-subtitle {
+	position: relative;
+	margin: 8px 0 0;
+	padding-right: 40px;
+	font-size: 13px;
+	font-weight: 400;
+	color: rgba(255, 255, 255, 0.82);
+	line-height: 1.45;
+	max-width: 48ch;
+}
+
+.teams-modal-form {
+	flex: 1 1 auto;
+	min-height: 0;
+	overflow-y: auto;
+	padding: 20px 28px 8px;
+	scrollbar-width: thin;
+	background: #f8fafc;
+}
+
+.teams-modal-section {
+	margin-bottom: 16px;
+	padding: 16px 18px;
+	background: #fff;
+	border: 1px solid #e2e8f0;
+	border-radius: 12px;
+	box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+}
+
+.teams-modal-section-title {
+	margin: 0 0 14px;
+	padding-bottom: 10px;
+	font-size: 12px;
+	font-weight: 800;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: #64748b;
+	border-bottom: 1px solid #e2e8f0;
+}
+
+.teams-modal-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 14px 16px;
+}
+
+.teams-modal-field {
+	margin-top: 14px;
+}
+
+.teams-modal-grid .form-group,
+.teams-modal-section .form-group {
+	margin-bottom: 0;
+}
+
+.teams-modal .control-label {
+	display: block;
+	margin-bottom: 6px;
+	font-size: 12px;
+	font-weight: 700;
+	color: #334155;
+	letter-spacing: 0.01em;
+}
+
+.teams-modal .form-control,
+.teams-modal select.form-control {
+	height: 42px;
+	border-radius: 10px;
+	border: 1px solid #e2e8f0;
+	background: #ffffff;
+	box-shadow: none;
+	font-size: 14px;
+	color: #0f172a;
+	transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.teams-modal .form-control:focus,
+.teams-modal select.form-control:focus {
+	border-color: #0F62FE;
+	background: #ffffff;
+	box-shadow: 0 0 0 3px rgba(15, 98, 254, 0.18);
+	outline: none;
+}
+
+.teams-modal-field-hint {
+	margin: 8px 0 0;
+	font-size: 12px;
+	line-height: 1.4;
+	color: #64748b;
+}
+
+.teams-modal-field-hint strong {
+	color: #0f172a;
+	font-weight: 700;
+}
+
+.teams-modal-footer {
+	flex: 0 0 auto;
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 10px;
+	margin: 0;
+	padding: 14px 28px 18px;
+	border-top: 1px solid #e2e8f0;
+	background: #ffffff;
+}
+
+.teams-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 108px;
+	height: 40px;
+	padding: 0 16px;
+	border-radius: 10px;
+	font-size: 13px;
+	font-weight: 700;
+	cursor: pointer;
+	border: 1px solid transparent;
+	transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.teams-btn--primary {
+	background: #0F62FE;
+	border-color: #0F62FE;
+	color: #fff;
+}
+
+.teams-btn--primary:hover,
+.teams-btn--primary:focus {
+	background: #07903e;
+	border-color: #07903e;
+	color: #fff;
+}
+
+.teams-btn--outline {
+	background: #fff;
+	border-color: #e2e8f0;
+	color: #475569;
+}
+
+.teams-btn--outline:hover,
+.teams-btn--outline:focus {
+	background: #f8fafc;
+	border-color: #cbd5e1;
+	color: #0f172a;
+}
+
+@media (max-width: 560px) {
+	.teams-modal-grid {
+		grid-template-columns: 1fr;
+	}
+
+	.teams-modal-form,
+	.teams-modal-footer,
+	.teams-modal-header {
+		padding-left: 16px;
+		padding-right: 16px;
+	}
+}
+
+html[data-theme="dark"] .teams-modal-shell {
+	background: #171b24;
+	border-color: rgba(255, 255, 255, 0.08);
+}
+
+html[data-theme="dark"] .teams-modal-header,
+html[data-theme="dark"] .teams-modal-footer,
+html[data-theme="dark"] .teams-modal-section {
+	border-color: rgba(255, 255, 255, 0.08);
+}
+
+html[data-theme="dark"] .teams-modal-footer,
+html[data-theme="dark"] .teams-modal-section {
+	background: #171b24;
+}
+
+html[data-theme="dark"] .teams-modal-form {
+	background: #0f131a;
+}
+
+html[data-theme="dark"] .teams-modal-title {
+	color: #ffffff;
+}
+
+html[data-theme="dark"] .teams-modal-section-title,
+html[data-theme="dark"] .teams-modal-field-hint {
+	color: #94a3b8;
+}
+
+html[data-theme="dark"] .teams-modal .control-label {
+	color: #cbd5e1;
+}
+
+html[data-theme="dark"] .teams-modal .form-control,
+html[data-theme="dark"] .teams-modal select.form-control {
+	background: #0f131a;
+	border-color: rgba(255, 255, 255, 0.1);
+	color: #f1f5f9;
+}
+
+html[data-theme="dark"] .teams-btn--outline {
+	background: transparent;
+	border-color: rgba(255, 255, 255, 0.14);
+	color: #cbd5e1;
+}
+
+html[data-theme="dark"] .teams-modal-close {
+	background: #ffffff;
+	color: #0f172a;
+}

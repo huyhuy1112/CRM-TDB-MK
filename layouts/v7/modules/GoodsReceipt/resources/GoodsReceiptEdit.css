@@ -1,0 +1,549 @@
+/**
+ * GoodsReceipt Inbound Edit/Create (Inventory app).
+ * Scope: body[data-module="GoodsReceipt"][data-view="Edit"][data-app="INVENTORY"]
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+body[data-module="GoodsReceipt"][data-view="Edit"][data-app="INVENTORY"] #page,
+body[data-module="GoodsReceipt"][data-view="Edit"][data-app="INVENTORY"] #page.container-fluid {
+	padding-top: 0 !important;
+}
+
+body[data-module="GoodsReceipt"][data-view="Edit"][data-app="INVENTORY"] #page > .container-fluid.app-nav,
+body[data-module="GoodsReceipt"][data-view="Edit"][data-app="INVENTORY"] .app-nav,
+body[data-module="GoodsReceipt"][data-view="Edit"][data-app="INVENTORY"] .navbar-fixed-top {
+	display: none !important;
+	height: 0 !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	overflow: hidden !important;
+	visibility: hidden !important;
+}
+
+/* Padding/gutters: DashBoard.css (.mk-app-shell margin + .mk-dash-main 24px) */
+body[data-module="GoodsReceipt"][data-view="Edit"][data-app="INVENTORY"] .mk-dash-main.mk-gr-edit-main {
+	overflow-x: hidden;
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 100%;
+	min-width: 0;
+}
+
+body[data-module="GoodsReceipt"][data-view="Edit"][data-app="INVENTORY"] .main-container.mk-gr-edit-page {
+	position: relative !important;
+	width: 100% !important;
+	max-width: none !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	box-sizing: border-box !important;
+	min-height: 0 !important;
+}
+
+body[data-module="GoodsReceipt"][data-view="Edit"][data-app="INVENTORY"] .main-container.mk-gr-edit-page .content-area,
+body[data-module="GoodsReceipt"][data-view="Edit"][data-app="INVENTORY"] .main-container.mk-gr-edit-page .editViewContainer,
+body[data-module="GoodsReceipt"][data-view="Edit"][data-app="INVENTORY"] .main-container.mk-gr-edit-page .mk-gr-edit-inner.editViewContainer,
+body[data-module="GoodsReceipt"][data-view="Edit"][data-app="INVENTORY"] .main-container.mk-gr-edit-page #sidebar-essentials.sidebar-essentials.hide + .content-area {
+	padding-left: 0 !important;
+	padding-right: 0 !important;
+	margin-left: 0 !important;
+	margin-right: 0 !important;
+	width: 100% !important;
+	max-width: none !important;
+	min-width: 0 !important;
+	left: auto !important;
+	position: relative !important;
+	z-index: auto !important;
+	box-sizing: border-box !important;
+}
+
+body[data-module="GoodsReceipt"][data-view="Edit"][data-app="INVENTORY"] .main-container.mk-gr-edit-page #modnavigator,
+body[data-module="GoodsReceipt"][data-view="Edit"][data-app="INVENTORY"] .main-container.mk-gr-edit-page #sidebar-essentials,
+body[data-module="GoodsReceipt"][data-view="Edit"][data-app="INVENTORY"] .mk-gr-edit-hide-legacy {
+	display: none !important;
+}
+
+body[data-module="GoodsReceipt"][data-view="Edit"][data-app="INVENTORY"] .mk-gr-edit-inner.editViewContainer,
+body[data-module="GoodsReceipt"][data-view="Edit"][data-app="INVENTORY"] .mk-gr-edit-body {
+	width: 100% !important;
+	max-width: none !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	min-width: 0 !important;
+}
+
+body[data-module="GoodsReceipt"][data-view="Edit"][data-app="INVENTORY"] {
+	font-family: Inter, system-ui, -apple-system, sans-serif;
+	color: #2b2b2b;
+}
+
+body[data-module="GoodsReceipt"][data-view="Edit"][data-app="INVENTORY"] .mk-gi-page {
+	width: 100%;
+	max-width: 100%;
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+body[data-module="GoodsReceipt"][data-view="Edit"][data-app="INVENTORY"] .mk-gi-suite-card {
+	background: #ffffff;
+	border: 1px solid #d4c4ad;
+	border-radius: 12px;
+	box-shadow: 0 4px 14px rgba(25, 28, 30, 0.06);
+	overflow: hidden;
+	box-sizing: border-box;
+	width: 100%;
+}
+
+body[data-module="GoodsReceipt"][data-view="Edit"][data-app="INVENTORY"] .mk-wh-page-head.mk-gr-page-head {
+	padding: 22px 24px 18px;
+	border-bottom: 1px solid #f1f5f9;
+	background: #ffffff;
+}
+
+body[data-module="GoodsReceipt"][data-view="Edit"][data-app="INVENTORY"] .mk-wh-page-head .mk-gi-header {
+	padding: 0;
+}
+
+body[data-module="GoodsReceipt"][data-view="Edit"][data-app="INVENTORY"] .mk-inv-flow-bar {
+	padding: 16px 24px 18px;
+	background: #f8fafc;
+	border-bottom: 1px solid #e2e8f0;
+}
+
+body[data-module="GoodsReceipt"][data-view="Edit"][data-app="INVENTORY"] .mk-inv-flow-bar .mk-gi-topnav.mk-gi-topnav--pills {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px;
+	padding: 0;
+	margin: 0;
+	border: none;
+	background: transparent;
+}
+
+body[data-module="GoodsReceipt"][data-view="Edit"][data-app="INVENTORY"] .mk-inv-flow-bar .mk-gi-topnav--pills a {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 10px 22px;
+	font-size: 13px;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: #64748b;
+	text-decoration: none;
+	border: 1px solid transparent;
+	border-radius: 999px;
+	background: transparent;
+	transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+body[data-module="GoodsReceipt"][data-view="Edit"][data-app="INVENTORY"] .mk-inv-flow-bar .mk-gi-topnav--pills a:hover {
+	color: #0f172a;
+	background: #ffffff;
+	border-color: #e2e8f0;
+}
+
+body[data-module="GoodsReceipt"][data-view="Edit"][data-app="INVENTORY"] .mk-inv-flow-bar .mk-gi-topnav--pills a.is-active {
+	color: #b45309;
+	background: #ffffff;
+	border-color: #0F62FE;
+	box-shadow: 0 1px 4px rgba(180, 83, 9, 0.12);
+}
+
+body[data-module="GoodsReceipt"][data-view="Edit"][data-app="INVENTORY"] .mk-gr-edit-content {
+	padding: 20px 24px 28px;
+	background: #f8fafc;
+}
+
+body[data-module="GoodsReceipt"][data-view="Edit"][data-app="INVENTORY"] .mk-gr-edit-header__code {
+	margin-top: 8px;
+}
+
+body[data-module="GoodsReceipt"][data-view="Edit"][data-app="INVENTORY"] .mk-gi-breadcrumb__list {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin: 0 0 14px;
+	padding: 0;
+	list-style: none;
+	font-size: 13px;
+}
+
+body[data-module="GoodsReceipt"][data-view="Edit"][data-app="INVENTORY"] .mk-gi-breadcrumb__item a {
+	color: #64748b;
+	text-decoration: none;
+}
+
+body[data-module="GoodsReceipt"][data-view="Edit"][data-app="INVENTORY"] .mk-gi-breadcrumb__item a:hover {
+	color: #b45309;
+}
+
+body[data-module="GoodsReceipt"][data-view="Edit"][data-app="INVENTORY"] .mk-gi-breadcrumb__item--current span {
+	color: #0f172a;
+	font-weight: 500;
+}
+
+body[data-module="GoodsReceipt"][data-view="Edit"][data-app="INVENTORY"] .mk-gi-breadcrumb__sep {
+	color: #94a3b8;
+}
+
+body[data-module="GoodsReceipt"][data-view="Edit"][data-app="INVENTORY"] .mk-gi-action-header {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 16px;
+}
+
+body[data-module="GoodsReceipt"][data-view="Edit"][data-app="INVENTORY"] .mk-gi-action-header__brand {
+	display: flex;
+	align-items: flex-start;
+	gap: 14px;
+	min-width: 0;
+	flex: 1 1 280px;
+}
+
+body[data-module="GoodsReceipt"][data-view="Edit"][data-app="INVENTORY"] .mk-gi-action-header__icon {
+	flex: 0 0 auto;
+	width: 56px;
+	height: 56px;
+	border-radius: 12px;
+	background: #0F62FE;
+	color: #6d4d00;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	box-shadow: 0 4px 12px rgba(15, 98, 254, 0.35);
+}
+
+body[data-module="GoodsReceipt"][data-view="Edit"][data-app="INVENTORY"] .mk-gi-action-header__actions {
+	flex: 0 0 auto;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+body[data-module="GoodsReceipt"][data-view="Edit"][data-app="INVENTORY"] .mk-gi-action-header__title {
+	margin: 0;
+	font-family: 'Space Grotesk', Inter, sans-serif;
+	font-size: 32px;
+	font-weight: 500;
+	color: #0f172a;
+	line-height: 1.15;
+	letter-spacing: -0.02em;
+}
+
+body[data-module="GoodsReceipt"][data-view="Edit"][data-app="INVENTORY"] .mk-gi-action-header__subtitle {
+	margin: 6px 0 0;
+	font-size: 14px;
+	color: #64748b;
+	max-width: 52ch;
+}
+
+body[data-module="GoodsReceipt"][data-view="Edit"][data-app="INVENTORY"] .mk-gi-alert {
+	margin: 0 0 16px;
+	padding: 12px 16px;
+	border-radius: 10px;
+	font-size: 14px;
+	font-weight: 500;
+}
+
+body[data-module="GoodsReceipt"][data-view="Edit"][data-app="INVENTORY"] .mk-gi-alert--warn {
+	background: #ecfdf3;
+	border: 1px solid #4C8DFF;
+	color: #071A3D;
+}
+
+body[data-module="GoodsReceipt"][data-view="Edit"][data-app="INVENTORY"] .mk-gi-alert--danger {
+	background: #fef2f2;
+	border: 1px solid #fca5a5;
+	color: #991b1b;
+}
+
+body[data-module="GoodsReceipt"][data-view="Edit"][data-app="INVENTORY"] .mk-gr-edit-form {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+
+body[data-module="GoodsReceipt"][data-view="Edit"][data-app="INVENTORY"] .mk-gr-detail-card {
+	background: #fff;
+	border: 1px solid #e8dfd0;
+	border-radius: 12px;
+	box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+	overflow: hidden;
+}
+
+body[data-module="GoodsReceipt"][data-view="Edit"][data-app="INVENTORY"] .mk-gr-detail-card__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 14px 18px;
+	border-bottom: 1px solid #f1f5f9;
+	background: linear-gradient(180deg, #fffdf8 0%, #ffffff 100%);
+}
+
+body[data-module="GoodsReceipt"][data-view="Edit"][data-app="INVENTORY"] .mk-gr-detail-card__title {
+	margin: 0;
+	font-family: 'Space Grotesk', Inter, sans-serif;
+	font-size: 15px;
+	font-weight: 700;
+	color: #0f172a;
+	letter-spacing: 0.02em;
+}
+
+body[data-module="GoodsReceipt"][data-view="Edit"][data-app="INVENTORY"] .mk-gr-detail-card__body {
+	padding: 18px;
+}
+
+body[data-module="GoodsReceipt"][data-view="Edit"][data-app="INVENTORY"] .mk-gr-detail-card__body--flush {
+	padding: 0;
+}
+
+body[data-module="GoodsReceipt"][data-view="Edit"][data-app="INVENTORY"] .mk-gr-edit-fields {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 14px 16px;
+}
+
+@media (max-width: 767px) {
+	body[data-module="GoodsReceipt"][data-view="Edit"][data-app="INVENTORY"] .mk-gr-edit-fields {
+		grid-template-columns: 1fr;
+	}
+}
+
+body[data-module="GoodsReceipt"][data-view="Edit"][data-app="INVENTORY"] .mk-gr-edit-field--wide {
+	grid-column: 1 / -1;
+}
+
+body[data-module="GoodsReceipt"][data-view="Edit"][data-app="INVENTORY"] .mk-gr-edit-field__label {
+	display: block;
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: #94a3b8;
+	margin-bottom: 6px;
+}
+
+body[data-module="GoodsReceipt"][data-view="Edit"][data-app="INVENTORY"] .mk-gr-edit-input,
+body[data-module="GoodsReceipt"][data-view="Edit"][data-app="INVENTORY"] .mk-gr-edit-form .form-control {
+	width: 100%;
+	min-height: 40px;
+	padding: 8px 12px;
+	font-size: 14px;
+	color: #0f172a;
+	background: #fff;
+	border: 1px solid #e2e8f0;
+	border-radius: 10px;
+	box-shadow: none;
+	transition: border-color 0.15s ease, box-shadow 0.15s ease;
+	box-sizing: border-box;
+}
+
+body[data-module="GoodsReceipt"][data-view="Edit"][data-app="INVENTORY"] .mk-gr-edit-input:focus,
+body[data-module="GoodsReceipt"][data-view="Edit"][data-app="INVENTORY"] .mk-gr-edit-form .form-control:focus {
+	border-color: #0F62FE;
+	outline: none;
+	box-shadow: 0 0 0 3px rgba(15, 98, 254, 0.2);
+}
+
+body[data-module="GoodsReceipt"][data-view="Edit"][data-app="INVENTORY"] .mk-gr-edit-input[readonly] {
+	background: #f8fafc;
+	color: #64748b;
+}
+
+body[data-module="GoodsReceipt"][data-view="Edit"][data-app="INVENTORY"] .mk-gr-edit-hint {
+	margin: 6px 0 0;
+	font-size: 12px;
+	color: #94a3b8;
+}
+
+body[data-module="GoodsReceipt"][data-view="Edit"][data-app="INVENTORY"] .mk-gr-edit-hint--block {
+	margin: 0 0 12px;
+	padding: 12px 16px;
+	background: #ecfdf3;
+	border: 1px solid #bbf7d0;
+	border-radius: 10px;
+	font-size: 13px;
+	color: #071A3D;
+}
+
+body[data-module="GoodsReceipt"][data-view="Edit"][data-app="INVENTORY"] .mk-gr-edit-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	padding-top: 4px;
+}
+
+body[data-module="GoodsReceipt"][data-view="Edit"][data-app="INVENTORY"] .mk-gi-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	min-height: 40px;
+	padding: 0 18px;
+	border-radius: 10px;
+	font-size: 13px;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	text-decoration: none;
+	border: none;
+	cursor: pointer;
+	box-sizing: border-box;
+	transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+body[data-module="GoodsReceipt"][data-view="Edit"][data-app="INVENTORY"] .mk-gi-btn--primary {
+	background: #0F62FE;
+	color: #191c1e;
+}
+
+body[data-module="GoodsReceipt"][data-view="Edit"][data-app="INVENTORY"] .mk-gi-btn--primary:hover {
+	background: #0B3FB0;
+	color: #191c1e;
+}
+
+body[data-module="GoodsReceipt"][data-view="Edit"][data-app="INVENTORY"] .mk-gi-btn--filter {
+	background: #0F62FE;
+	color: #191c1e;
+}
+
+body[data-module="GoodsReceipt"][data-view="Edit"][data-app="INVENTORY"] .mk-gi-btn--filter:hover {
+	background: #0B3FB0;
+}
+
+body[data-module="GoodsReceipt"][data-view="Edit"][data-app="INVENTORY"] .mk-gi-btn--ghost {
+	background: #ffffff;
+	border: 1px solid #d4c4ad;
+	color: #40627e;
+}
+
+body[data-module="GoodsReceipt"][data-view="Edit"][data-app="INVENTORY"] .mk-gi-btn--ghost:hover {
+	background: #f8fafc;
+	border-color: #94a3b8;
+	color: #1e293b;
+}
+
+body[data-module="GoodsReceipt"][data-view="Edit"][data-app="INVENTORY"] .mk-gi-chip {
+	display: inline-flex;
+	align-items: center;
+	padding: 4px 10px;
+	border-radius: 999px;
+	font-size: 12px;
+	font-weight: 600;
+	color: #504533;
+	background: #fff7ed;
+	border: 1px solid #fed7aa;
+}
+
+body[data-module="GoodsReceipt"][data-view="Edit"][data-app="INVENTORY"] #GoodsReceiptItemsTable.mk-gr-edit-table {
+	margin: 0;
+	width: 100%;
+	border-collapse: separate;
+	border-spacing: 0;
+}
+
+body[data-module="GoodsReceipt"][data-view="Edit"][data-app="INVENTORY"] #GoodsReceiptItemsTable thead th {
+	background: #f8fafc;
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: #64748b;
+	padding: 12px 10px;
+	border-bottom: 1px solid #e2e8f0;
+	white-space: nowrap;
+}
+
+body[data-module="GoodsReceipt"][data-view="Edit"][data-app="INVENTORY"] #GoodsReceiptItemsTable tbody td {
+	padding: 12px 10px;
+	vertical-align: top;
+	border-bottom: 1px solid #f1f5f9;
+	background: #fff;
+}
+
+body[data-module="GoodsReceipt"][data-view="Edit"][data-app="INVENTORY"] #GoodsReceiptItemsTable tbody tr.row-item:hover {
+	background: rgba(15, 98, 254, 0.06);
+}
+
+body[data-module="GoodsReceipt"][data-view="Edit"][data-app="INVENTORY"] #GoodsReceiptItemsTable .product-input,
+body[data-module="GoodsReceipt"][data-view="Edit"][data-app="INVENTORY"] #GoodsReceiptItemsTable .qty-input,
+body[data-module="GoodsReceipt"][data-view="Edit"][data-app="INVENTORY"] #GoodsReceiptItemsTable .serial-select {
+	border-radius: 8px;
+}
+
+body[data-module="GoodsReceipt"][data-view="Edit"][data-app="INVENTORY"] #GoodsReceiptItemsTable .stock-badge {
+	display: inline-block;
+	padding: 3px 9px;
+	border-radius: 999px;
+	font-size: 11px;
+	font-weight: 600;
+	margin-top: 6px;
+}
+
+body[data-module="GoodsReceipt"][data-view="Edit"][data-app="INVENTORY"] #GoodsReceiptItemsTable .stock-badge.catalog {
+	background: rgba(46, 184, 92, 0.16);
+	color: #1d7f42;
+	border: 1px solid rgba(46, 184, 92, 0.35);
+}
+
+body[data-module="GoodsReceipt"][data-view="Edit"][data-app="INVENTORY"] #GoodsReceiptItemsTable .stock-badge.legacy {
+	background: rgba(255, 165, 0, 0.16);
+	color: #b06a00;
+	border: 1px solid rgba(255, 165, 0, 0.4);
+}
+
+body[data-module="GoodsReceipt"][data-view="Edit"][data-app="INVENTORY"] #GoodsReceiptItemsTable .stock-meta {
+	display: flex;
+	gap: 10px;
+	flex-wrap: wrap;
+	margin-top: 6px;
+	padding: 6px 8px;
+	border-radius: 8px;
+	background: rgba(15, 98, 254, 0.08);
+	color: #504533;
+	font-size: 12px;
+}
+
+body[data-module="GoodsReceipt"][data-view="Edit"][data-app="INVENTORY"] #GoodsReceiptItemsTable .legacy-warning {
+	display: none;
+	margin-top: 6px;
+	padding: 5px 8px;
+	border-left: 3px solid #f0ad4e;
+	background: rgba(255, 165, 0, 0.1);
+	border-radius: 6px;
+	color: #a76608;
+	font-size: 12px;
+}
+
+body[data-module="GoodsReceipt"][data-view="Edit"][data-app="INVENTORY"] #GoodsReceiptItemsTable tr.is-legacy .legacy-warning {
+	display: block;
+}
+
+body[data-module="GoodsReceipt"][data-view="Edit"][data-app="INVENTORY"] #GoodsReceiptItemsTable tr.is-legacy .product-input {
+	border-color: #f0ad4e;
+	box-shadow: 0 0 0 2px rgba(240, 173, 78, 0.12);
+}
+
+body[data-module="GoodsReceipt"][data-view="Edit"][data-app="INVENTORY"] .mk-gr-edit-add-row {
+	margin-top: 12px;
+}
+
+body[data-module="GoodsReceipt"][data-view="Edit"][data-app="INVENTORY"] .mk-gr-edit-attach-table {
+	width: 100%;
+	border-collapse: collapse;
+}
+
+body[data-module="GoodsReceipt"][data-view="Edit"][data-app="INVENTORY"] .mk-gr-edit-attach-table th,
+body[data-module="GoodsReceipt"][data-view="Edit"][data-app="INVENTORY"] .mk-gr-edit-attach-table td {
+	padding: 10px 12px;
+	border-bottom: 1px solid #f1f5f9;
+	font-size: 14px;
+}

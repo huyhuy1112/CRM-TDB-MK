@@ -1,0 +1,2504 @@
+/**
+ * Contacts Create Contacts — premium SALES workspace (content area only).
+ * Scope: body[data-module="Contacts"][data-view="Edit"][data-app="SALES"]
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+:root {
+	--mk-ct-yellow: #0F62FE;
+	--mk-ct-navy: #40627E;
+	--mk-ct-surface: #F7F9FB;
+	--mk-ct-surface-dim: #D8DADC;
+	--mk-ct-white: #FFFFFF;
+	--mk-ct-text: #1a2834;
+	--mk-ct-muted: #64748b;
+	--mk-ct-border: rgba(64, 98, 126, 0.14);
+	--mk-ct-radius: 16px;
+	--mk-ct-radius-sm: 10px;
+	--mk-ct-shadow: 0 8px 32px rgba(26, 40, 52, 0.08);
+	--mk-ct-shadow-lg: 0 20px 48px rgba(26, 40, 52, 0.12);
+	--mk-ct-font: 'Inter', system-ui, -apple-system, sans-serif;
+	--mk-ct-display: 'Space Grotesk', 'Inter', sans-serif;
+	--mk-dash-sidebar-w: 256px;
+	--mk-dash-topbar-h: 64px;
+}
+
+/* ========== Split shell ========== */
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] #mk-dash-split-root.mk-dash-split-root,
+body[data-module="Contacts"][data-view="Edit"][data-app="MARKETING"] #mk-dash-split-root.mk-dash-split-root {
+	position: relative;
+	display: block;
+	min-height: 0;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-app-shell,
+body[data-module="Contacts"][data-view="Edit"][data-app="MARKETING"] .mk-app-shell {
+	margin-left: var(--mk-dash-sidebar-w);
+	width: calc(100% - var(--mk-dash-sidebar-w));
+	max-width: calc(100% - var(--mk-dash-sidebar-w));
+	min-height: 100vh;
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: column;
+	background: var(--mk-ct-surface);
+	padding-top: var(--mk-dash-topbar-h);
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-topbar,
+body[data-module="Contacts"][data-view="Edit"][data-app="MARKETING"] .mk-topbar {
+	height: 0;
+	margin: 0;
+	padding: 0;
+	overflow: visible;
+	flex-shrink: 0;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-topbar .mk-dash-app-topbar,
+body[data-module="Contacts"][data-view="Edit"][data-app="MARKETING"] .mk-topbar .mk-dash-app-topbar {
+	position: fixed;
+	top: 0;
+	left: var(--mk-dash-sidebar-w);
+	right: 0;
+	width: auto;
+	min-height: var(--mk-dash-topbar-h);
+	height: var(--mk-dash-topbar-h);
+	z-index: 1030;
+	box-sizing: border-box;
+	border: none !important;
+	border-bottom: 1px solid var(--mk-ct-border) !important;
+	border-radius: 0;
+	box-shadow: none;
+	background: var(--mk-ct-white) !important;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] #page,
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] #page.container-fluid,
+body[data-module="Contacts"][data-view="Edit"][data-app="MARKETING"] #page,
+body[data-module="Contacts"][data-view="Edit"][data-app="MARKETING"] #page.container-fluid {
+	padding-top: 0 !important;
+	padding-left: 0 !important;
+	margin-left: 0 !important;
+	width: 100% !important;
+	max-width: none !important;
+	box-sizing: border-box !important;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] #page > .container-fluid.app-nav,
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .app-nav,
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] #modnavigator,
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] #sidebar-essentials,
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .module-action-bar,
+body[data-module="Contacts"][data-view="Edit"][data-app="MARKETING"] #page > .container-fluid.app-nav,
+body[data-module="Contacts"][data-view="Edit"][data-app="MARKETING"] .app-nav,
+body[data-module="Contacts"][data-view="Edit"][data-app="MARKETING"] #modnavigator,
+body[data-module="Contacts"][data-view="Edit"][data-app="MARKETING"] #sidebar-essentials,
+body[data-module="Contacts"][data-view="Edit"][data-app="MARKETING"] .module-action-bar {
+	display: none !important;
+	visibility: hidden !important;
+	height: 0 !important;
+	overflow: hidden !important;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-dash-main.mk-contacts-edit-main,
+body[data-module="Contacts"][data-view="Edit"][data-app="MARKETING"] .mk-dash-main.mk-contacts-edit-main {
+	width: 100%;
+	max-width: none;
+	min-width: 0;
+	padding: 0 !important;
+	background: linear-gradient(160deg, #f7f9fb 0%, #f8fafc 40%, #f7f9fb 100%);
+	box-sizing: border-box;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .main-container.mk-contacts-edit-page,
+body[data-module="Contacts"][data-view="Edit"][data-app="MARKETING"] .main-container.mk-contacts-edit-page {
+	width: 100%;
+	max-width: none;
+	margin: 0 !important;
+	padding: 0 !important;
+	background: transparent;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .editViewPageDiv.mk-contacts-edit-inner,
+body[data-module="Contacts"][data-view="Edit"][data-app="MARKETING"] .editViewPageDiv.mk-contacts-edit-inner {
+	padding: 0 !important;
+	margin: 0 !important;
+	background: transparent;
+	border: none;
+}
+
+/* ========== Workspace ========== */
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-create {
+	font-family: var(--mk-ct-font);
+	color: var(--mk-ct-text);
+	padding: 24px 40px 56px;
+	width: 100%;
+	max-width: none;
+	margin: 0;
+	box-sizing: border-box;
+}
+
+/* MARKETING app: same modern create content */
+body[data-module="Contacts"][data-view="Edit"][data-app="MARKETING"] .mk-ct-create {
+	font-family: var(--mk-ct-font);
+	color: var(--mk-ct-text);
+	padding: 24px 40px 56px;
+	width: 100%;
+	max-width: none;
+	margin: 0;
+	box-sizing: border-box;
+}
+
+@media (max-width: 991px) {
+	body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-create,
+	body[data-module="Contacts"][data-view="Edit"][data-app="MARKETING"] .mk-ct-create {
+		padding: 16px 16px 48px;
+	}
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="MARKETING"] .mk-ct-form-host form#EditView,
+body[data-module="Contacts"][data-view="Edit"][data-app="MARKETING"] .mk-ct-form-host .editViewContents,
+body[data-module="Contacts"][data-view="Edit"][data-app="MARKETING"] .mk-ct-form-host [name="editContent"] {
+	width: 100%;
+	max-width: 1120px;
+	margin-left: auto;
+	margin-right: auto;
+	box-sizing: border-box;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host form#EditView,
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host .editViewContents,
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host [name="editContent"] {
+	width: 100%;
+	max-width: 1120px;
+	margin-left: auto;
+	margin-right: auto;
+	box-sizing: border-box;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-hide-legacy {
+	display: none !important;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="MARKETING"] .mk-ct-hide-legacy {
+	display: none !important;
+}
+
+/* Ensure legacy inline header never shows */
+body[data-module="Contacts"][data-view="Edit"][data-app="MARKETING"] #mkCtFormHost .editViewHeader,
+body[data-module="Contacts"][data-view="Edit"][data-app="MARKETING"] #mkCtFormHost .editHeader,
+body[data-module="Contacts"][data-view="Edit"][data-app="MARKETING"] #mkCtFormHost h4.editHeader {
+	display: none !important;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host .mk-ct-form-container {
+	background: transparent !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	border: none !important;
+	box-shadow: none !important;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="MARKETING"] .mk-ct-form-host .mk-ct-form-container {
+	background: transparent !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	border: none !important;
+	box-shadow: none !important;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host .editViewPageDiv,
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host .content-area {
+	padding: 0 !important;
+	width: 100% !important;
+	max-width: 100% !important;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="MARKETING"] .mk-ct-form-host .editViewPageDiv,
+body[data-module="Contacts"][data-view="Edit"][data-app="MARKETING"] .mk-ct-form-host .content-area {
+	padding: 0 !important;
+	width: 100% !important;
+	max-width: 100% !important;
+}
+
+/* hard reset any legacy container offsets inside form host */
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] #mkCtFormHost .main-container,
+body[data-module="Contacts"][data-view="Edit"][data-app="MARKETING"] #mkCtFormHost .main-container {
+	margin: 0 !important;
+	padding: 0 !important;
+	border: none !important;
+	background: transparent !important;
+}
+
+/* ========== Page header (create) ========== */
+body[data-module="Contacts"][data-view="Edit"] .mk-ct-code-alert {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin: 0 0 18px;
+	padding: 12px 16px;
+	border-radius: 12px;
+	background: #fef2f2;
+	border: 1px solid #fecaca;
+	color: #b91c1c;
+	font-size: 13.5px;
+	font-weight: 600;
+	box-sizing: border-box;
+}
+body[data-module="Contacts"][data-view="Edit"] .mk-ct-code-alert i {
+	font-size: 15px;
+}
+
+/* Mã khách hàng — dòng thông báo dưới ô nhập */
+body[data-module="Contacts"][data-view="Edit"] .mk-ct-code-msg {
+	margin: 6px 0 0;
+	font-size: 12.5px;
+	font-weight: 600;
+	line-height: 1.4;
+}
+body[data-module="Contacts"][data-view="Edit"] .mk-ct-code-msg.mk-ct-code-msg--error {
+	color: #dc2626;
+}
+body[data-module="Contacts"][data-view="Edit"] .mk-ct-code-msg.mk-ct-code-msg--ok {
+	color: #15803d;
+}
+body[data-module="Contacts"][data-view="Edit"] input.mk-ct-code--error {
+	border-color: #ef4444 !important;
+	box-shadow: 0 0 0 3px rgba(239, 68, 68, .12) !important;
+}
+body[data-module="Contacts"][data-view="Edit"] input.mk-ct-code--ok {
+	border-color: #22c55e !important;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-page-head {
+	margin-bottom: 24px;
+	padding: 22px 28px;
+	max-width: 1120px;
+	margin-left: auto;
+	margin-right: auto;
+	border-radius: 18px;
+	background: var(--mk-ct-white);
+	border: 1px solid var(--mk-ct-border);
+	box-shadow: var(--mk-ct-shadow);
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-page-head__crumb {
+	font-size: 12px;
+	color: var(--mk-ct-muted);
+	margin-bottom: 12px;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-page-head__crumb a {
+	color: var(--mk-ct-navy);
+	text-decoration: none;
+	font-weight: 500;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-page-head__crumb span {
+	margin: 0 6px;
+	opacity: 0.5;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-page-head__row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 16px 24px;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-page-head__title {
+	margin: 0 0 6px;
+	font-family: var(--mk-ct-display);
+	font-size: 1.5rem;
+	font-weight: 700;
+	line-height: 1.2;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-page-head__sub {
+	margin: 0;
+	font-size: 13px;
+	color: var(--mk-ct-muted);
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-page-head__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	align-items: center;
+}
+
+/* MARKETING: same page head styling as SALES */
+body[data-module="Contacts"][data-view="Edit"][data-app="MARKETING"] .mk-ct-page-head {
+	margin-bottom: 24px;
+	padding: 22px 28px;
+	max-width: 1120px;
+	margin-left: auto;
+	margin-right: auto;
+	border-radius: 18px;
+	background: var(--mk-ct-white);
+	border: 1px solid var(--mk-ct-border);
+	box-shadow: var(--mk-ct-shadow);
+}
+
+/* Make top buttons look premium */
+body[data-module="Contacts"][data-view="Edit"][data-app="MARKETING"] .mk-ct-btn,
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-btn {
+	border-radius: 12px !important;
+	font-weight: 700 !important;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="MARKETING"] .mk-ct-btn--primary,
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-btn--primary {
+	box-shadow: 0 10px 22px rgba(64, 98, 126, 0.18) !important;
+}
+
+/* Slightly reduce block spacing to match tighter padding */
+body[data-module="Contacts"][data-view="Edit"][data-app="MARKETING"] .mk-ct-form-host .mk-ct-block,
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host .mk-ct-block {
+	margin-bottom: 28px;
+	padding: 28px 32px 32px;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="MARKETING"] .mk-ct-page-head__crumb {
+	font-size: 12px;
+	color: var(--mk-ct-muted);
+	margin-bottom: 12px;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="MARKETING"] .mk-ct-page-head__crumb a {
+	color: var(--mk-ct-navy);
+	text-decoration: none;
+	font-weight: 500;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="MARKETING"] .mk-ct-page-head__crumb span {
+	margin: 0 6px;
+	opacity: 0.5;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="MARKETING"] .mk-ct-page-head__row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 16px 24px;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="MARKETING"] .mk-ct-page-head__title {
+	margin: 0 0 6px;
+	font-family: var(--mk-ct-display);
+	font-size: 1.5rem;
+	font-weight: 700;
+	line-height: 1.2;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="MARKETING"] .mk-ct-page-head__sub {
+	margin: 0;
+	font-size: 13px;
+	color: var(--mk-ct-muted);
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="MARKETING"] .mk-ct-page-head__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	align-items: center;
+}
+
+/* Legacy hero (unused on simplified create) */
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-hero {
+	margin-bottom: 24px;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-hero__panel {
+	padding: 28px 32px 24px;
+	border-radius: var(--mk-ct-radius);
+	background:
+		radial-gradient(ellipse 80% 60% at 100% 0%, rgba(15, 98, 254, 0.14), transparent 55%),
+		radial-gradient(ellipse 60% 50% at 0% 100%, rgba(64, 98, 126, 0.07), transparent 50%),
+		var(--mk-ct-white);
+	border: 1px solid var(--mk-ct-border);
+	box-shadow: var(--mk-ct-shadow);
+	backdrop-filter: blur(12px);
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-hero__crumb {
+	font-size: 12px;
+	color: var(--mk-ct-muted);
+	margin-bottom: 16px;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-hero__crumb a {
+	color: var(--mk-ct-navy);
+	text-decoration: none;
+	font-weight: 500;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-hero__crumb-sep {
+	margin: 0 8px;
+	opacity: 0.5;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-hero__top {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 20px;
+	align-items: flex-start;
+	justify-content: space-between;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-hero__kicker {
+	margin: 0 0 6px;
+	font-size: 11px;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+	color: var(--mk-ct-navy);
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-hero__title {
+	font-family: var(--mk-ct-display);
+	font-size: clamp(1.5rem, 2.4vw, 2rem);
+	font-weight: 700;
+	letter-spacing: -0.02em;
+	margin: 0 0 8px;
+	line-height: 1.15;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-hero__subtitle {
+	margin: 0;
+	font-size: 14px;
+	color: var(--mk-ct-muted);
+	max-width: 52ch;
+	line-height: 1.5;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-hero__eyebrow {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-bottom: 8px;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-pill {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 4px 12px;
+	border-radius: 999px;
+	font-size: 11px;
+	font-weight: 600;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-pill--ai {
+	background: rgba(64, 98, 126, 0.1);
+	color: var(--mk-ct-navy);
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-pill--draft {
+	background: rgba(15, 98, 254, 0.18);
+	color: #7a5a12;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-pill__dot {
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background: var(--mk-ct-yellow);
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-pill__pulse {
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background: var(--mk-ct-navy);
+	animation: mkCtPulse 1.4s ease infinite;
+}
+
+@keyframes mkCtPulse {
+	0%, 100% { opacity: 0.4; transform: scale(0.9); }
+	50% { opacity: 1; transform: scale(1.1); }
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-hero__actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-health {
+	text-align: center;
+	padding: 6px 12px;
+	background: var(--mk-ct-surface);
+	border-radius: var(--mk-ct-radius-sm);
+	border: 1px solid var(--mk-ct-border);
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-health__label {
+	display: block;
+	font-size: 10px;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	color: var(--mk-ct-muted);
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-health__chip {
+	display: inline-block;
+	margin-top: 4px;
+	padding: 4px 12px;
+	border-radius: 999px;
+	font-size: 12px;
+	font-weight: 600;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-health__chip--warm {
+	background: rgba(15, 98, 254, 0.2);
+	color: #7a5a12;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-health__chip--good {
+	background: rgba(34, 197, 94, 0.15);
+	color: #15803d;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-health__chip--cool {
+	background: rgba(64, 98, 126, 0.12);
+	color: var(--mk-ct-navy);
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-owner {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 8px 14px;
+	background: var(--mk-ct-surface);
+	border-radius: var(--mk-ct-radius-sm);
+	border: 1px solid var(--mk-ct-border);
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-owner__avatar {
+	width: 36px;
+	height: 36px;
+	border-radius: 10px;
+	background: linear-gradient(135deg, var(--mk-ct-navy), #2d4a5e);
+	color: #fff;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-weight: 700;
+	font-size: 13px;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-owner__label {
+	display: block;
+	font-size: 10px;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	color: var(--mk-ct-muted);
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-owner__name {
+	font-size: 13px;
+	font-weight: 600;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-forecast-preview {
+	padding: 8px 16px;
+	border-radius: var(--mk-ct-radius-sm);
+	background: rgba(15, 98, 254, 0.12);
+	border: 1px solid rgba(15, 98, 254, 0.35);
+	min-width: 120px;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-forecast-preview__label {
+	display: block;
+	font-size: 10px;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	color: var(--mk-ct-muted);
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-forecast-preview__value {
+	font-family: var(--mk-ct-display);
+	font-size: 18px;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-forecast-preview__sub {
+	display: block;
+	font-size: 11px;
+	color: var(--mk-ct-muted);
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-forecast-preview[hidden] {
+	display: none !important;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	padding: 10px 18px;
+	border-radius: var(--mk-ct-radius-sm);
+	font-size: 13px;
+	font-weight: 600;
+	font-family: inherit;
+	border: none;
+	cursor: pointer;
+	transition: transform 0.15s ease, box-shadow 0.15s ease;
+	text-decoration: none;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-btn--primary {
+	background: var(--mk-ct-yellow);
+	color: var(--mk-ct-text);
+	box-shadow: 0 4px 16px rgba(15, 98, 254, 0.45);
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-btn--primary:hover {
+	transform: translateY(-1px);
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-btn--secondary {
+	background: var(--mk-ct-white);
+	color: var(--mk-ct-navy);
+	border: 1px solid var(--mk-ct-border);
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-btn--ghost {
+	background: transparent;
+	color: var(--mk-ct-navy);
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-btn--sm {
+	padding: 8px 14px;
+	font-size: 12px;
+}
+
+/* ========== Pipeline (in hero) ========== */
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-pipeline-wrap {
+	margin: 22px 0 0;
+	padding-top: 20px;
+	border-top: 1px solid var(--mk-ct-border);
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-pipeline-wrap[hidden] {
+	display: none !important;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-pipeline-wrap__head {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 12px 20px;
+	flex-wrap: wrap;
+	margin-bottom: 14px;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-pipeline-wrap__label {
+	margin: 0;
+	font-size: 11px;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.07em;
+	color: var(--mk-ct-muted);
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-pipeline-wrap__hint {
+	margin: 0;
+	font-size: 14px;
+	font-weight: 600;
+	color: var(--mk-ct-navy);
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-pipeline {
+	display: flex;
+	justify-content: space-between;
+	gap: 4px;
+	position: relative;
+	padding-top: 12px;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-pipeline__track {
+	position: absolute;
+	top: 22px;
+	left: 8%;
+	right: 8%;
+	height: 4px;
+	background: var(--mk-ct-surface-dim);
+	border-radius: 4px;
+	overflow: hidden;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-pipeline__fill {
+	display: block;
+	height: 100%;
+	width: 20%;
+	background: linear-gradient(90deg, var(--mk-ct-navy), var(--mk-ct-yellow));
+	border-radius: 4px;
+	transition: width 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-pipeline__stage {
+	flex: 1;
+	min-width: 0;
+	background: none;
+	border: none;
+	cursor: pointer;
+	padding: 8px 4px;
+	text-align: center;
+	font-family: inherit;
+	position: relative;
+	z-index: 1;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-pipeline__stage:hover {
+	transform: translateY(-2px);
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-pipeline__dot {
+	display: block;
+	width: 14px;
+	height: 14px;
+	margin: 0 auto 8px;
+	border-radius: 50%;
+	background: var(--mk-ct-white);
+	border: 2px solid var(--mk-ct-surface-dim);
+	transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-pipeline__stage.is-passed .mk-ct-pipeline__dot,
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-pipeline__stage.is-active .mk-ct-pipeline__dot {
+	border-color: var(--mk-ct-navy);
+	background: var(--mk-ct-yellow);
+	box-shadow: 0 0 0 4px rgba(15, 98, 254, 0.25);
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-pipeline__name {
+	display: block;
+	font-size: 11px;
+	font-weight: 600;
+	color: var(--mk-ct-muted);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-pipeline__stage.is-active .mk-ct-pipeline__name {
+	color: var(--mk-ct-text);
+}
+
+/* Virtual insights panel removed */
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-create__layout,
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-create__insights,
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-float-bar {
+	display: none !important;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-create__insights {
+	position: sticky;
+	top: calc(var(--mk-dash-topbar-h) + 16px);
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	max-height: calc(100vh - var(--mk-dash-topbar-h) - 48px);
+	overflow-y: auto;
+	padding-right: 4px;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-insight-card {
+	padding: 18px 20px;
+	border-radius: var(--mk-ct-radius);
+	background: var(--mk-ct-white);
+	border: 1px solid var(--mk-ct-border);
+	box-shadow: var(--mk-ct-shadow);
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-insight-card--hero {
+	background:
+		linear-gradient(160deg, rgba(15, 98, 254, 0.08), transparent 45%),
+		var(--mk-ct-white);
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-insight-card__title {
+	margin: 0 0 12px;
+	font-family: var(--mk-ct-display);
+	font-size: 14px;
+	font-weight: 600;
+	color: var(--mk-ct-navy);
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-insight-card__hint {
+	margin: 8px 0 0;
+	font-size: 12px;
+	color: var(--mk-ct-muted);
+	line-height: 1.4;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-gauge {
+	position: relative;
+	text-align: center;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-gauge__svg {
+	width: 100%;
+	max-width: 160px;
+	margin: 0 auto;
+	display: block;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-gauge__track {
+	fill: none;
+	stroke: var(--mk-ct-surface-dim);
+	stroke-width: 8;
+	stroke-linecap: round;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-gauge__fill {
+	fill: none;
+	stroke: var(--mk-ct-yellow);
+	stroke-width: 8;
+	stroke-linecap: round;
+	stroke-dasharray: 157;
+	stroke-dashoffset: 157;
+	transition: stroke-dashoffset 0.5s ease;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-gauge__value {
+	display: block;
+	font-family: var(--mk-ct-display);
+	font-size: 28px;
+	font-weight: 700;
+	margin-top: -8px;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-insight-metric {
+	margin: 0;
+	font-family: var(--mk-ct-display);
+	font-size: 24px;
+	font-weight: 700;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-rec-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-rec {
+	display: flex;
+	gap: 10px;
+	align-items: flex-start;
+	font-size: 13px;
+	color: var(--mk-ct-muted);
+	padding: 10px 12px;
+	border-radius: var(--mk-ct-radius-sm);
+	background: var(--mk-ct-surface);
+	border: 1px solid var(--mk-ct-border);
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-rec--done {
+	color: var(--mk-ct-text);
+	border-color: rgba(15, 98, 254, 0.35);
+	background: rgba(15, 98, 254, 0.08);
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-rec__icon {
+	color: var(--mk-ct-navy);
+	font-weight: 700;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-risk__bar {
+	display: block;
+	height: 8px;
+	background: var(--mk-ct-surface);
+	border-radius: 4px;
+	overflow: hidden;
+	margin-bottom: 8px;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-risk__fill {
+	display: block;
+	height: 100%;
+	width: 50%;
+	background: linear-gradient(90deg, var(--mk-ct-yellow), #e85d4c);
+	border-radius: 4px;
+	transition: width 0.4s ease;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-risk__label {
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--mk-ct-navy);
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-action-chips {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-action-chip {
+	padding: 8px 12px;
+	border-radius: 999px;
+	border: 1px solid var(--mk-ct-border);
+	background: var(--mk-ct-surface);
+	font-size: 12px;
+	font-weight: 600;
+	color: var(--mk-ct-navy);
+	cursor: not-allowed;
+	opacity: 0.7;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-timeline {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-timeline__item {
+	display: grid;
+	grid-template-columns: 12px 1fr auto;
+	gap: 10px;
+	align-items: start;
+	padding: 10px 0;
+	border-bottom: 1px solid var(--mk-ct-border);
+	font-size: 13px;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-timeline__item:last-child {
+	border-bottom: none;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-timeline__dot {
+	width: 10px;
+	height: 10px;
+	border-radius: 50%;
+	background: var(--mk-ct-surface-dim);
+	margin-top: 4px;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-timeline__item.is-active .mk-ct-timeline__dot {
+	background: var(--mk-ct-yellow);
+	box-shadow: 0 0 0 3px rgba(15, 98, 254, 0.35);
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-timeline__item time {
+	font-size: 11px;
+	color: var(--mk-ct-muted);
+}
+
+/* ========== Form blocks — Project Task–style (wide, label above field) ========== */
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host .mk-ct-block {
+	margin-bottom: 28px;
+	padding: 28px 32px 32px;
+	border-radius: 18px;
+	background: var(--mk-ct-white);
+	border: 1px solid #e2e8f0;
+	box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.04);
+	width: 100%;
+	box-sizing: border-box;
+	position: relative;
+	overflow: hidden;
+}
+
+/* MARKETING app: same create content styling as SALES */
+body[data-module="Contacts"][data-view="Edit"][data-app="MARKETING"] .mk-ct-form-host .mk-ct-block {
+	margin-bottom: 28px;
+	padding: 28px 32px 32px;
+	border-radius: 18px;
+	background: var(--mk-ct-white);
+	border: 1px solid #e2e8f0;
+	box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.04);
+	width: 100%;
+	box-sizing: border-box;
+	position: relative;
+	overflow: hidden;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="MARKETING"] .mk-ct-form-host .mk-ct-block::before {
+	content: "";
+	position: absolute;
+	left: 0;
+	top: 0;
+	bottom: 0;
+	width: 4px;
+	background: linear-gradient(180deg, var(--mk-ct-yellow) 0%, var(--mk-ct-navy) 100%);
+	border-radius: 18px 0 0 18px;
+	opacity: 0.95;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="MARKETING"] .mk-ct-form-host .mk-ct-block .fieldBlockHeader,
+body[data-module="Contacts"][data-view="Edit"][data-app="MARKETING"] .mk-ct-form-host .mk-ct-block .mk-ct-block__header {
+	display: block !important;
+	font-family: var(--mk-ct-display);
+	font-size: 1.45rem;
+	font-weight: 700;
+	color: var(--mk-ct-navy);
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	margin: 0 0 28px 0 !important;
+	padding: 0 0 14px 10px !important;
+	border-bottom: 2px solid rgba(15, 98, 254, 0.45);
+	line-height: 1.3;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="MARKETING"] .mk-ct-form-host .mk-ct-block > table.table,
+body[data-module="Contacts"][data-view="Edit"][data-app="MARKETING"] .mk-ct-form-host .mk-ct-block > table.table-borderless {
+	display: block !important;
+	width: 100% !important;
+	margin: 0 !important;
+	border: none !important;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="MARKETING"] .mk-ct-form-host .mk-ct-block > table > tbody {
+	display: block !important;
+	width: 100%;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="MARKETING"] .mk-ct-form-host .mk-ct-block > table > tbody > tr:not(.mk-ct-hide-field) {
+	display: grid !important;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	column-gap: 40px;
+	row-gap: 0;
+	width: 100%;
+	margin: 0 0 28px;
+	padding: 0;
+	border: none;
+	box-sizing: border-box;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="MARKETING"] .mk-ct-form-host .mk-ct-block > table > tbody > tr:last-child {
+	margin-bottom: 0;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="MARKETING"] .mk-ct-form-host .mk-ct-block > table > tbody > tr:has(> td.fieldValueWidth80),
+body[data-module="Contacts"][data-view="Edit"][data-app="MARKETING"] .mk-ct-form-host .mk-ct-block > table > tbody > tr:has(> td.fieldValue[colspan]),
+body[data-module="Contacts"][data-view="Edit"][data-app="MARKETING"] .mk-ct-form-host .mk-ct-block > table > tbody > tr:not(:has(> td.fieldLabel ~ td.fieldLabel)) {
+	grid-template-columns: 1fr !important;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="MARKETING"] .mk-ct-form-host .mk-ct-block td:not(.mk-ct-hide-field) {
+	display: block !important;
+	width: 100% !important;
+	max-width: 100% !important;
+	padding: 0 !important;
+	margin: 0 !important;
+	border: none !important;
+	box-sizing: border-box;
+	float: none !important;
+	position: static !important;
+	vertical-align: top !important;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="MARKETING"] .mk-ct-form-host .mk-ct-block td:empty {
+	display: none !important;
+	height: 0 !important;
+	padding: 0 !important;
+	margin: 0 !important;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="MARKETING"] .mk-ct-form-host .mk-ct-block td.fieldLabel {
+	font-size: 14px !important;
+	font-weight: 600 !important;
+	color: #334155 !important;
+	line-height: 1.4;
+	padding: 0 0 10px !important;
+	text-align: left !important;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="MARKETING"] .mk-ct-form-host .mk-ct-block td.fieldValue {
+	padding: 0 0 4px !important;
+	min-width: 0;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="MARKETING"] .mk-ct-form-host .mk-ct-block > table > tbody > tr > td.fieldLabel:nth-child(1) { grid-column: 1; grid-row: 1; }
+body[data-module="Contacts"][data-view="Edit"][data-app="MARKETING"] .mk-ct-form-host .mk-ct-block > table > tbody > tr > td.fieldValue:nth-child(2) { grid-column: 1; grid-row: 2; }
+body[data-module="Contacts"][data-view="Edit"][data-app="MARKETING"] .mk-ct-form-host .mk-ct-block > table > tbody > tr > td.fieldLabel:nth-child(3) { grid-column: 2; grid-row: 1; }
+body[data-module="Contacts"][data-view="Edit"][data-app="MARKETING"] .mk-ct-form-host .mk-ct-block > table > tbody > tr > td.fieldValue:nth-child(4) { grid-column: 2; grid-row: 2; }
+
+body[data-module="Contacts"][data-view="Edit"][data-app="MARKETING"] .mk-ct-form-host .mk-ct-block > table > tbody > tr:has(> td.fieldValueWidth80) > td.fieldLabel,
+body[data-module="Contacts"][data-view="Edit"][data-app="MARKETING"] .mk-ct-form-host .mk-ct-block > table > tbody > tr:not(:has(> td.fieldLabel ~ td.fieldLabel)) > td.fieldLabel {
+	grid-column: 1 !important;
+	grid-row: 1 !important;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="MARKETING"] .mk-ct-form-host .mk-ct-block > table > tbody > tr:has(> td.fieldValueWidth80) > td.fieldValue,
+body[data-module="Contacts"][data-view="Edit"][data-app="MARKETING"] .mk-ct-form-host .mk-ct-block > table > tbody > tr:not(:has(> td.fieldLabel ~ td.fieldLabel)) > td.fieldValue {
+	grid-column: 1 !important;
+	grid-row: 2 !important;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="MARKETING"] .mk-ct-form-host .mk-ct-block td.fieldValue > * {
+	max-width: 100%;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="MARKETING"] .mk-ct-form-host .mk-ct-block .referencefield-wrapper {
+	width: 100% !important;
+	max-width: 100% !important;
+	box-sizing: border-box;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="MARKETING"] .mk-ct-form-host .mk-ct-block .input-group,
+body[data-module="Contacts"][data-view="Edit"][data-app="MARKETING"] .mk-ct-form-host .mk-ct-block .referencefield-wrapper .input-group {
+	display: flex !important;
+	align-items: center !important;
+	flex-wrap: nowrap;
+	width: 100% !important;
+	max-width: 100% !important;
+	margin: 0 !important;
+	border: 1px solid #e2e8f0 !important;
+	border-radius: 12px !important;
+	overflow: hidden;
+	background: #fafafa !important;
+	box-shadow: none !important;
+	box-sizing: border-box;
+	transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="MARKETING"] .mk-ct-form-host .mk-ct-block .input-group:focus-within,
+body[data-module="Contacts"][data-view="Edit"][data-app="MARKETING"] .mk-ct-form-host .mk-ct-block .referencefield-wrapper .input-group:focus-within {
+	border-color: var(--mk-ct-navy) !important;
+	box-shadow: 0 0 0 4px rgba(64, 98, 126, 0.1) !important;
+	background: #fff !important;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host .mk-ct-block::before {
+	content: "";
+	position: absolute;
+	left: 0;
+	top: 0;
+	bottom: 0;
+	width: 4px;
+	background: linear-gradient(180deg, var(--mk-ct-yellow) 0%, var(--mk-ct-navy) 100%);
+	border-radius: 18px 0 0 18px;
+	opacity: 0.95;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host .mk-ct-block .fieldBlockHeader,
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host .mk-ct-block .mk-ct-block__header {
+	display: block !important;
+	font-family: var(--mk-ct-display);
+	font-size: 1.45rem;
+	font-weight: 700;
+	color: var(--mk-ct-navy);
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	margin: 0 0 28px 0 !important;
+	padding: 0 0 14px 10px !important;
+	border-bottom: 2px solid rgba(15, 98, 254, 0.45);
+	line-height: 1.3;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host .mk-ct-block > table.table,
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host .mk-ct-block > table.table-borderless {
+	display: block !important;
+	width: 100% !important;
+	margin: 0 !important;
+	border: none !important;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host .mk-ct-block > table > tbody {
+	display: block !important;
+	width: 100%;
+}
+
+/* Each vtiger row → 2-column grid; label stacked above input */
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host .mk-ct-block > table > tbody > tr:not(.mk-ct-hide-field) {
+	display: grid !important;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	column-gap: 40px;
+	row-gap: 0;
+	width: 100%;
+	margin: 0 0 28px;
+	padding: 0;
+	border: none;
+	box-sizing: border-box;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host .mk-ct-block > table > tbody > tr:last-child {
+	margin-bottom: 0;
+}
+
+/* Single full-width field (description, etc.) */
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host .mk-ct-block > table > tbody > tr:has(> td.fieldValueWidth80),
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host .mk-ct-block > table > tbody > tr:has(> td.fieldValue[colspan]) {
+	grid-template-columns: 1fr !important;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host .mk-ct-block > table > tbody > tr:not(:has(> td.fieldLabel ~ td.fieldLabel)) {
+	grid-template-columns: 1fr !important;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host .mk-ct-block td:not(.mk-ct-hide-field) {
+	display: block !important;
+	width: 100% !important;
+	max-width: 100% !important;
+	padding: 0 !important;
+	margin: 0 !important;
+	border: none !important;
+	box-sizing: border-box;
+	float: none !important;
+	position: static !important;
+	vertical-align: top !important;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host .mk-ct-block td:empty {
+	display: none !important;
+	height: 0 !important;
+	padding: 0 !important;
+	margin: 0 !important;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host .mk-ct-block td.fieldLabel {
+	font-size: 14px !important;
+	font-weight: 600 !important;
+	color: #334155 !important;
+	line-height: 1.4;
+	padding: 0 0 10px !important;
+	text-align: left !important;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host .mk-ct-block td.fieldValue {
+	padding: 0 0 4px !important;
+	min-width: 0;
+}
+
+/* Grid cell placement: col1 label row1, col1 value row2, col2 label row1, col2 value row2 */
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host .mk-ct-block > table > tbody > tr > td.fieldLabel:nth-child(1) {
+	grid-column: 1;
+	grid-row: 1;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host .mk-ct-block > table > tbody > tr > td.fieldValue:nth-child(2) {
+	grid-column: 1;
+	grid-row: 2;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host .mk-ct-block > table > tbody > tr > td.fieldLabel:nth-child(3) {
+	grid-column: 2;
+	grid-row: 1;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host .mk-ct-block > table > tbody > tr > td.fieldValue:nth-child(4) {
+	grid-column: 2;
+	grid-row: 2;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host .mk-ct-block > table > tbody > tr:has(> td.fieldValueWidth80) > td.fieldLabel,
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host .mk-ct-block > table > tbody > tr:not(:has(> td.fieldLabel ~ td.fieldLabel)) > td.fieldLabel {
+	grid-column: 1 !important;
+	grid-row: 1 !important;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host .mk-ct-block > table > tbody > tr:has(> td.fieldValueWidth80) > td.fieldValue,
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host .mk-ct-block > table > tbody > tr:not(:has(> td.fieldLabel ~ td.fieldLabel)) > td.fieldValue {
+	grid-column: 1 !important;
+	grid-row: 2 !important;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host .mk-ct-block td.fieldValue > * {
+	max-width: 100%;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host .mk-ct-block .referencefield-wrapper {
+	width: 100% !important;
+	max-width: 100% !important;
+	box-sizing: border-box;
+}
+
+/* Composite fields (amount $, reference search, date): one rounded box — no double rectangles */
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host .mk-ct-block .input-group,
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host .mk-ct-block .referencefield-wrapper .input-group {
+	display: flex !important;
+	align-items: center !important;
+	flex-wrap: nowrap;
+	width: 100% !important;
+	max-width: 100% !important;
+	margin: 0 !important;
+	border: 1px solid #e2e8f0 !important;
+	border-radius: 12px !important;
+	overflow: hidden;
+	background: #fafafa !important;
+	box-shadow: none !important;
+	box-sizing: border-box;
+	transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host .mk-ct-block .input-group:focus-within,
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host .mk-ct-block .referencefield-wrapper .input-group:focus-within {
+	border-color: var(--mk-ct-navy) !important;
+	box-shadow: 0 0 0 4px rgba(64, 98, 126, 0.1) !important;
+	background: #fff !important;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host .mk-ct-block .input-group input,
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host .mk-ct-block .input-group .form-control,
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host .mk-ct-block .input-group .autoComplete,
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host .mk-ct-block .input-group .currencyField,
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host .mk-ct-block .input-group .dateField {
+	flex: 1 1 auto;
+	min-width: 0;
+	width: auto !important;
+	max-width: none !important;
+	height: 46px !important;
+	min-height: 46px !important;
+	margin: 0 !important;
+	padding: 0 14px !important;
+	border: none !important;
+	border-radius: 0 !important;
+	box-shadow: none !important;
+	background: transparent !important;
+	font-size: 15px !important;
+	line-height: 46px !important;
+	box-sizing: border-box !important;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host .mk-ct-block .input-group .input-group-addon {
+	flex: 0 0 48px;
+	width: 48px;
+	min-width: 48px;
+	height: 46px !important;
+	min-height: 46px !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	border: none !important;
+	border-left: 1px solid #e2e8f0 !important;
+	border-radius: 0 !important;
+	background: #f1f5f9 !important;
+	display: flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	box-shadow: none !important;
+	line-height: 1 !important;
+	font-size: 15px !important;
+	font-weight: 600;
+	color: #64748b;
+	text-align: center;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host .mk-ct-block .input-group .input-group-addon:first-child {
+	border-left: none !important;
+	border-right: 1px solid #e2e8f0 !important;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host .mk-ct-block .input-group .input-group-addon .fa,
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host .mk-ct-block .input-group .input-group-addon i {
+	display: block !important;
+	line-height: 1 !important;
+	margin: 0 !important;
+	font-size: 14px !important;
+	color: #64748b !important;
+	vertical-align: middle;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host .mk-ct-block .input-group .input-group-addon.relatedPopup:hover,
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host .mk-ct-block .input-group .input-group-addon.createReferenceRecord:hover {
+	background: var(--mk-ct-navy) !important;
+	color: #fff !important;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host .mk-ct-block .input-group .clearReferenceSelection {
+	flex: 0 0 auto;
+	align-self: center;
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	margin: 0 4px;
+	padding: 0 10px;
+	height: 32px;
+	min-width: 28px;
+	border: none !important;
+	border-radius: 8px;
+	background: #e2e8f0;
+	color: #475569;
+	text-decoration: none;
+	line-height: 1;
+}
+
+/* Checkbox / boolean — compact (not full-width text field) */
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host .mk-ct-block td.fieldValue > input[type="checkbox"],
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host .mk-ct-block td.fieldValue > input[type="checkbox"].inputElement,
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host .mk-ct-block td.fieldValue input[type="checkbox"][data-fieldtype="checkbox"] {
+	width: 18px !important;
+	height: 18px !important;
+	min-width: 18px !important;
+	max-width: 18px !important;
+	min-height: 18px !important;
+	max-height: 18px !important;
+	margin: 4px 0 0 !important;
+	padding: 0 !important;
+	border-radius: 4px !important;
+	border: 1px solid #cbd5e1 !important;
+	background: #fff !important;
+	box-shadow: none !important;
+	accent-color: var(--mk-ct-navy);
+	cursor: pointer;
+	flex: 0 0 auto;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host .mk-ct-block td.fieldValue:has(> input[type="checkbox"]) {
+	display: flex !important;
+	align-items: flex-start !important;
+	width: auto !important;
+	max-width: max-content !important;
+	min-height: 0 !important;
+}
+
+/* Simple standalone inputs (text, select, textarea) */
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host .mk-ct-block td.fieldValue > input.inputElement:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host .mk-ct-block td.fieldValue > select.inputElement,
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host .mk-ct-block td.fieldValue > textarea.inputElement,
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host .mk-ct-block td.fieldValue > .form-control:not([type="checkbox"]) {
+	width: 100% !important;
+	max-width: 100% !important;
+	min-height: 46px !important;
+	padding: 12px 16px !important;
+	border-radius: 12px !important;
+	border: 1px solid #e2e8f0 !important;
+	background: #fafafa !important;
+	font-size: 15px !important;
+	font-family: var(--mk-ct-font) !important;
+	box-sizing: border-box !important;
+	transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease !important;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host .mk-ct-block td.fieldValue > textarea.inputElement,
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host .mk-ct-block td.fieldValue > textarea.form-control {
+	min-height: 120px !important;
+	resize: vertical;
+}
+
+/* Select2 (single/multi): style outer container as the field; remove inner border to avoid double frames */
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host .mk-ct-block td.fieldValue > .select2-container {
+	width: 100% !important;
+	max-width: 100% !important;
+	display: block !important;
+	position: relative;
+	box-sizing: border-box !important;
+	border: 1px solid #e2e8f0 !important;
+	border-radius: 12px !important;
+	background: #fafafa !important;
+	padding: 0 !important;
+	height: 46px !important;
+	min-height: 46px !important;
+	transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease !important;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host .mk-ct-block td.fieldValue > .select2-container:hover {
+	background: #fff !important;
+	border-color: #cbd5e1 !important;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host .mk-ct-block td.fieldValue > .select2-container.select2-container--focus,
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host .mk-ct-block td.fieldValue > .select2-container:focus-within {
+	border-color: var(--mk-ct-navy) !important;
+	box-shadow: 0 0 0 4px rgba(64, 98, 126, 0.1) !important;
+	background: #fff !important;
+	outline: none !important;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host .mk-ct-block .select2-container--default .select2-selection--single,
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host .mk-ct-block .select2-container--default .select2-selection--multiple {
+	display: flex !important;
+	align-items: center !important;
+	height: 46px !important;
+	min-height: 46px !important;
+	padding: 0 36px 0 0 !important;
+	border-radius: 0 !important;
+	border: none !important;
+	background: transparent !important;
+	box-shadow: none !important;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host .mk-ct-block .select2-container--default .select2-selection--single .select2-selection__rendered {
+	flex: 1 1 auto;
+	padding: 0 14px !important;
+	line-height: 46px !important;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host .mk-ct-block .select2-container--default .select2-selection--single .select2-selection__arrow {
+	position: absolute !important;
+	top: 0 !important;
+	right: 0 !important;
+	bottom: 0 !important;
+	height: auto !important;
+	width: 36px !important;
+	display: flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host .mk-ct-block .select2-container--default .select2-selection--single .select2-selection__arrow b {
+	margin-top: 0 !important;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host .mk-ct-block td.fieldValue > input.inputElement:not([type="checkbox"]):not([type="radio"]):hover,
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host .mk-ct-block td.fieldValue > select.inputElement:hover,
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host .mk-ct-block td.fieldValue > textarea.inputElement:hover,
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host .mk-ct-block .select2-container--default .select2-selection--single:hover {
+	background: #fff !important;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host .mk-ct-block td.fieldValue > input.inputElement:not([type="checkbox"]):not([type="radio"]):focus,
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host .mk-ct-block td.fieldValue > select.inputElement:focus,
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host .mk-ct-block td.fieldValue > textarea.inputElement:focus,
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host .mk-ct-block .select2-container--default.select2-container--focus .select2-selection--single {
+	background: #fff !important;
+	outline: none !important;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host .mk-ct-block .select2-container {
+	width: 100% !important;
+	max-width: 100% !important;
+	display: block;
+	margin-bottom: 0;
+}
+
+/* No virtual chips/slider on create */
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-chips-wrap,
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-slider-wrap,
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-choice-row {
+	display: none !important;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host .mk-ct-form-footer {
+	display: none !important;
+	margin: 32px auto 0;
+	padding: 28px 32px;
+	max-width: 1120px;
+	width: 100%;
+	box-sizing: border-box;
+	border: 1px solid rgba(15, 98, 254, 0.35);
+	border-radius: 18px;
+	background: linear-gradient(180deg, #ffffff 0%, #ecfdf3 100%);
+	box-shadow: 0 8px 28px rgba(64, 98, 126, 0.08);
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host .mk-ct-form-footer .saveButton {
+	background: linear-gradient(135deg, var(--mk-ct-yellow) 0%, #0B3FB0 100%) !important;
+	border: none !important;
+	color: #1a2834 !important;
+	padding: 14px 32px !important;
+	font-size: 16px !important;
+	font-weight: 700 !important;
+	border-radius: 12px !important;
+	min-height: 48px;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host .mk-ct-form-footer .cancelLink {
+	margin-left: 16px !important;
+	padding: 12px 22px !important;
+	border-radius: 12px !important;
+	border: 1px solid #e2e8f0 !important;
+	background: #fff !important;
+	font-weight: 600 !important;
+}
+
+/* Select2 v3 (vtiger default): single box + centered text & arrow */
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host .mk-ct-block td.fieldValue > .select2-container .select2-choice,
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host .mk-ct-block td.fieldValue > .select2-container .select2-choices {
+	display: flex !important;
+	align-items: center !important;
+	border: none !important;
+	border-radius: 0 !important;
+	background: transparent !important;
+	box-shadow: none !important;
+	height: 46px !important;
+	min-height: 46px !important;
+	line-height: normal !important;
+	padding: 0 40px 0 14px !important;
+	box-sizing: border-box !important;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host .mk-ct-block td.fieldValue > .select2-container .select2-chosen,
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host .mk-ct-block td.fieldValue > .select2-container .select2-choice > span:first-child {
+	display: block;
+	line-height: 46px !important;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host .mk-ct-block td.fieldValue > .select2-container .select2-arrow {
+	position: absolute !important;
+	top: 0 !important;
+	right: 0 !important;
+	bottom: 0 !important;
+	width: 40px !important;
+	height: auto !important;
+	border: none !important;
+	background: transparent !important;
+	display: flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host .mk-ct-block td.fieldValue > .select2-container .select2-arrow b {
+	position: static !important;
+	display: block !important;
+	margin: 0 auto !important;
+	background-position: center center !important;
+}
+
+/* Date field calendar addon */
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host .mk-ct-block .input-group.inputElement .input-group-addon,
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host .mk-ct-block .input-group:has(.dateField) .input-group-addon {
+	border-left: 1px solid #e2e8f0 !important;
+}
+
+/* Float bar removed on simplified create */
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-float-bar {
+	display: none !important;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-float-bar.is-elevated {
+	transform: translateY(-2px);
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-float-bar__status {
+	font-size: 12px;
+	color: var(--mk-ct-muted);
+	font-weight: 500;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-float-bar__right {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	flex-wrap: wrap;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-float-bar__keys {
+	font-size: 11px;
+	color: var(--mk-ct-muted);
+	margin-right: 8px;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-float-bar__keys kbd {
+	padding: 2px 5px;
+	border-radius: 4px;
+	background: var(--mk-ct-surface);
+	border: 1px solid var(--mk-ct-border);
+	font-size: 10px;
+}
+
+/* ========== Responsive ========== */
+@media (max-width: 1280px) {
+	body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-create__layout {
+		grid-template-columns: 1fr;
+	}
+	body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-create__insights {
+		position: static;
+		max-height: none;
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+	}
+}
+
+@media (max-width: 900px) {
+	body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-create {
+		padding: 16px 16px 48px;
+	}
+
+	body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host .mk-ct-block > table > tbody > tr {
+		grid-template-columns: 1fr !important;
+	}
+
+	body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host .mk-ct-block > table > tbody > tr > td.fieldLabel:nth-child(3),
+	body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host .mk-ct-block > table > tbody > tr > td.fieldValue:nth-child(4) {
+		grid-column: 1 !important;
+	}
+
+	body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host .mk-ct-block > table > tbody > tr > td.fieldLabel:nth-child(3) {
+		grid-row: 3 !important;
+	}
+
+	body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host .mk-ct-block > table > tbody > tr > td.fieldValue:nth-child(4) {
+		grid-row: 4 !important;
+	}
+	body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-choice-row--3,
+	body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-choice-row--4 {
+		grid-template-columns: 1fr 1fr;
+	}
+	body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-float-bar {
+		left: 16px;
+		right: 16px;
+		flex-direction: column;
+		align-items: stretch;
+	}
+}
+/* Line items — CPQ-style table */
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host .mk-ct-block--line-items {
+	padding-bottom: 12px;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host #lineItemTab {
+	border-collapse: separate;
+	border-spacing: 0;
+	border-radius: 12px;
+	overflow: hidden;
+	border: 1px solid var(--mk-ct-border) !important;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host #lineItemTab thead tr {
+	background: #f8fafc;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host #lineItemTab thead th {
+	font-size: 12px;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	color: var(--mk-ct-navy);
+	padding: 12px 10px !important;
+	border-bottom: 1px solid var(--mk-ct-border) !important;
+	position: sticky;
+	top: 0;
+	z-index: 2;
+	background: #f8fafc;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host #lineItemTab tbody tr.lineItemRow:nth-child(even) {
+	background: #fafbfc;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host #lineItemTab tbody tr.lineItemRow:hover {
+	background: #ecfdf3;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host #lineItemTab tbody td {
+	padding: 10px !important;
+	vertical-align: middle !important;
+	border-color: #f1f5f9 !important;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host #lineItemResult.lineItemTable {
+	border-radius: var(--mk-ct-radius);
+	overflow: hidden;
+	margin-top: 16px;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host #lineItemResult .lineItemInputBox {
+	border-radius: 8px !important;
+	border: 1px solid #e2e8f0 !important;
+}
+
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host .mk-ct-block--totals {
+	background: linear-gradient(180deg, #fff 0%, #f8fafc 100%);
+}
+
+/* Add product row buttons */
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host #addProductsServices,
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host .addProduct,
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host .addService {
+	border-radius: 10px !important;
+	font-weight: 600;
+}
+
+/* Hide stock fields — MUST beat `.mk-ct-block td { display:block !important }` */
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host .mk-ct-block td.mk-ct-hide-field,
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host .mk-ct-block tr.mk-ct-hide-field,
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host .mk-ct-hide-block,
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host .mk-ct-hide-legacy,
+body[data-module="Contacts"][data-view="Edit"][data-app="MARKETING"] .mk-ct-form-host .mk-ct-block td.mk-ct-hide-field,
+body[data-module="Contacts"][data-view="Edit"][data-app="MARKETING"] .mk-ct-form-host .mk-ct-block tr.mk-ct-hide-field,
+body[data-module="Contacts"][data-view="Edit"][data-app="MARKETING"] .mk-ct-form-host .mk-ct-hide-block,
+body[data-module="Contacts"][data-view="Edit"][data-app="MARKETING"] .mk-ct-form-host .mk-ct-hide-legacy,
+body[data-module="Contacts"][data-view="Edit"] #mkCtFormHost .mk-ct-hide-field,
+body[data-module="Contacts"][data-view="Edit"] #mkCtFormHost .mk-ct-hide-block,
+body[data-module="Contacts"][data-view="Edit"] #mkCtFormHost .mk-ct-hide-legacy,
+body[data-module="Contacts"][data-view="Edit"] .mk-ct-hide-field,
+body[data-module="Contacts"][data-view="Edit"] .mk-ct-hide-block,
+body[data-module="Contacts"][data-view="Edit"] .mk-ct-hide-legacy {
+	display: none !important;
+	height: 0 !important;
+	max-height: 0 !important;
+	overflow: hidden !important;
+	padding: 0 !important;
+	margin: 0 !important;
+	border: 0 !important;
+	visibility: hidden !important;
+	pointer-events: none !important;
+}
+
+/* CSS :has fallback — hide noise even if JS class miss / race */
+body[data-module="Contacts"][data-view="Edit"] #mkCtFormHost td.fieldValue:has([name="firstname"]),
+body[data-module="Contacts"][data-view="Edit"] #mkCtFormHost td.fieldLabel:has(+ td.fieldValue [name="firstname"]),
+body[data-module="Contacts"][data-view="Edit"] #mkCtFormHost td.fieldValue:has([name="lastname"]),
+body[data-module="Contacts"][data-view="Edit"] #mkCtFormHost td.fieldLabel:has(+ td.fieldValue [name="lastname"]),
+body[data-module="Contacts"][data-view="Edit"] #mkCtFormHost td.fieldValue:has([name="salutationtype"]),
+body[data-module="Contacts"][data-view="Edit"] #mkCtFormHost td.fieldLabel:has(+ td.fieldValue [name="salutationtype"]),
+body[data-module="Contacts"][data-view="Edit"] #mkCtFormHost td.fieldValue:has([name="mobile"]),
+body[data-module="Contacts"][data-view="Edit"] #mkCtFormHost td.fieldLabel:has(+ td.fieldValue [name="mobile"]),
+body[data-module="Contacts"][data-view="Edit"] #mkCtFormHost td.fieldValue:has([name="homephone"]),
+body[data-module="Contacts"][data-view="Edit"] #mkCtFormHost td.fieldLabel:has(+ td.fieldValue [name="homephone"]),
+body[data-module="Contacts"][data-view="Edit"] #mkCtFormHost td.fieldValue:has([name="otherphone"]),
+body[data-module="Contacts"][data-view="Edit"] #mkCtFormHost td.fieldLabel:has(+ td.fieldValue [name="otherphone"]),
+body[data-module="Contacts"][data-view="Edit"] #mkCtFormHost td.fieldValue:has([name="fax"]),
+body[data-module="Contacts"][data-view="Edit"] #mkCtFormHost td.fieldLabel:has(+ td.fieldValue [name="fax"]),
+body[data-module="Contacts"][data-view="Edit"] #mkCtFormHost td.fieldValue:has([name="birthday"]),
+body[data-module="Contacts"][data-view="Edit"] #mkCtFormHost td.fieldLabel:has(+ td.fieldValue [name="birthday"]),
+body[data-module="Contacts"][data-view="Edit"] #mkCtFormHost td.fieldValue:has([name="reportsto"]),
+body[data-module="Contacts"][data-view="Edit"] #mkCtFormHost td.fieldLabel:has(+ td.fieldValue [name="reportsto"]),
+body[data-module="Contacts"][data-view="Edit"] #mkCtFormHost td.fieldValue:has([name="reportsto_display"]),
+body[data-module="Contacts"][data-view="Edit"] #mkCtFormHost td.fieldLabel:has(+ td.fieldValue [name="reportsto_display"]),
+body[data-module="Contacts"][data-view="Edit"] #mkCtFormHost td.fieldValue:has([name="title"]),
+body[data-module="Contacts"][data-view="Edit"] #mkCtFormHost td.fieldLabel:has(+ td.fieldValue [name="title"]),
+body[data-module="Contacts"][data-view="Edit"] #mkCtFormHost td.fieldValue:has([name="department"]),
+body[data-module="Contacts"][data-view="Edit"] #mkCtFormHost td.fieldLabel:has(+ td.fieldValue [name="department"]),
+body[data-module="Contacts"][data-view="Edit"] #mkCtFormHost td.fieldValue:has([name="leadsource"]),
+body[data-module="Contacts"][data-view="Edit"] #mkCtFormHost td.fieldLabel:has(+ td.fieldValue [name="leadsource"]),
+body[data-module="Contacts"][data-view="Edit"] #mkCtFormHost td.fieldValue:has([name="assistant"]),
+body[data-module="Contacts"][data-view="Edit"] #mkCtFormHost td.fieldLabel:has(+ td.fieldValue [name="assistant"]),
+body[data-module="Contacts"][data-view="Edit"] #mkCtFormHost td.fieldValue:has([name="assistantphone"]),
+body[data-module="Contacts"][data-view="Edit"] #mkCtFormHost td.fieldLabel:has(+ td.fieldValue [name="assistantphone"]),
+body[data-module="Contacts"][data-view="Edit"] #mkCtFormHost td.fieldValue:has([name="secondaryemail"]),
+body[data-module="Contacts"][data-view="Edit"] #mkCtFormHost td.fieldLabel:has(+ td.fieldValue [name="secondaryemail"]),
+body[data-module="Contacts"][data-view="Edit"] #mkCtFormHost td.fieldValue:has([name="emailoptout"]),
+body[data-module="Contacts"][data-view="Edit"] #mkCtFormHost td.fieldLabel:has(+ td.fieldValue [name="emailoptout"]),
+body[data-module="Contacts"][data-view="Edit"] #mkCtFormHost td.fieldValue:has([name="donotcall"]),
+body[data-module="Contacts"][data-view="Edit"] #mkCtFormHost td.fieldLabel:has(+ td.fieldValue [name="donotcall"]),
+body[data-module="Contacts"][data-view="Edit"] #mkCtFormHost td.fieldValue:has([name="reference"]),
+body[data-module="Contacts"][data-view="Edit"] #mkCtFormHost td.fieldLabel:has(+ td.fieldValue [name="reference"]),
+body[data-module="Contacts"][data-view="Edit"] #mkCtFormHost td.fieldValue:has([name="notify_owner"]),
+body[data-module="Contacts"][data-view="Edit"] #mkCtFormHost td.fieldLabel:has(+ td.fieldValue [name="notify_owner"]),
+body[data-module="Contacts"][data-view="Edit"] #mkCtFormHost td.fieldValue:has([name="support_start_date"]),
+body[data-module="Contacts"][data-view="Edit"] #mkCtFormHost td.fieldLabel:has(+ td.fieldValue [name="support_start_date"]),
+body[data-module="Contacts"][data-view="Edit"] #mkCtFormHost td.fieldValue:has([name="support_end_date"]),
+body[data-module="Contacts"][data-view="Edit"] #mkCtFormHost td.fieldLabel:has(+ td.fieldValue [name="support_end_date"]),
+body[data-module="Contacts"][data-view="Edit"] #mkCtFormHost td.fieldValue:has([name="mailingcity"]),
+body[data-module="Contacts"][data-view="Edit"] #mkCtFormHost td.fieldLabel:has(+ td.fieldValue [name="mailingcity"]),
+body[data-module="Contacts"][data-view="Edit"] #mkCtFormHost td.fieldValue:has([name="mailingstate"]),
+body[data-module="Contacts"][data-view="Edit"] #mkCtFormHost td.fieldLabel:has(+ td.fieldValue [name="mailingstate"]),
+body[data-module="Contacts"][data-view="Edit"] #mkCtFormHost td.fieldValue:has([name="mailingzip"]),
+body[data-module="Contacts"][data-view="Edit"] #mkCtFormHost td.fieldLabel:has(+ td.fieldValue [name="mailingzip"]),
+body[data-module="Contacts"][data-view="Edit"] #mkCtFormHost td.fieldValue:has([name="mailingcountry"]),
+body[data-module="Contacts"][data-view="Edit"] #mkCtFormHost td.fieldLabel:has(+ td.fieldValue [name="mailingcountry"]),
+body[data-module="Contacts"][data-view="Edit"] #mkCtFormHost td.fieldValue:has([name="mailingpobox"]),
+body[data-module="Contacts"][data-view="Edit"] #mkCtFormHost td.fieldLabel:has(+ td.fieldValue [name="mailingpobox"]),
+body[data-module="Contacts"][data-view="Edit"] #mkCtFormHost td.fieldValue:has([name="othercity"]),
+body[data-module="Contacts"][data-view="Edit"] #mkCtFormHost td.fieldLabel:has(+ td.fieldValue [name="othercity"]),
+body[data-module="Contacts"][data-view="Edit"] #mkCtFormHost td.fieldValue:has([name="otherstate"]),
+body[data-module="Contacts"][data-view="Edit"] #mkCtFormHost td.fieldLabel:has(+ td.fieldValue [name="otherstate"]),
+body[data-module="Contacts"][data-view="Edit"] #mkCtFormHost td.fieldValue:has([name="otherzip"]),
+body[data-module="Contacts"][data-view="Edit"] #mkCtFormHost td.fieldLabel:has(+ td.fieldValue [name="otherzip"]),
+body[data-module="Contacts"][data-view="Edit"] #mkCtFormHost td.fieldValue:has([name="othercountry"]),
+body[data-module="Contacts"][data-view="Edit"] #mkCtFormHost td.fieldLabel:has(+ td.fieldValue [name="othercountry"]),
+body[data-module="Contacts"][data-view="Edit"] #mkCtFormHost td.fieldValue:has([name="otherpobox"]),
+body[data-module="Contacts"][data-view="Edit"] #mkCtFormHost td.fieldLabel:has(+ td.fieldValue [name="otherpobox"]),
+body[data-module="Contacts"][data-view="Edit"] #mkCtFormHost td.fieldValue:has([name="otherstreet"]),
+body[data-module="Contacts"][data-view="Edit"] #mkCtFormHost td.fieldLabel:has(+ td.fieldValue [name="otherstreet"]),
+body[data-module="Contacts"][data-view="Edit"] #mkCtFormHost .fieldBlockContainer[data-block="LBL_DESCRIPTION_INFORMATION"],
+body[data-module="Contacts"][data-view="Edit"] #mkCtFormHost .fieldBlockContainer[data-block="LBL_CUSTOM_INFORMATION"],
+body[data-module="Contacts"][data-view="Edit"] #mkCtFormHost .fieldBlockContainer[data-block="LBL_IMAGE_INFORMATION"],
+body[data-module="Contacts"][data-view="Edit"] #mkCtFormHost .fieldBlockContainer[data-block="LBL_PORTAL_INFORMATION"],
+body[data-module="Contacts"][data-view="Edit"] #mkCtFormHost .fieldBlockContainer[data-block="LBL_ADDRESS_INFORMATION"] {
+	display: none !important;
+	height: 0 !important;
+	overflow: hidden !important;
+	padding: 0 !important;
+	margin: 0 !important;
+	border: 0 !important;
+}
+
+/* Also hide full rows when every field cell is hidden via :has */
+body[data-module="Contacts"][data-view="Edit"][data-app="SALES"] .mk-ct-form-host .mk-ct-block > table > tbody > tr.mk-ct-hide-field,
+body[data-module="Contacts"][data-view="Edit"][data-app="MARKETING"] .mk-ct-form-host .mk-ct-block > table > tbody > tr.mk-ct-hide-field {
+	display: none !important;
+	grid-template-columns: none !important;
+	margin: 0 !important;
+	height: 0 !important;
+}
+
+body[data-module="Contacts"][data-view="Edit"] .mk-ct-extras {
+	margin: 28px 0 0;
+	padding: 0;
+}
+body[data-module="Contacts"][data-view="Edit"] .mk-ct-extras__divider {
+	height: 1px;
+	margin: 0 0 22px;
+	background: linear-gradient(90deg, rgba(15, 98, 254, 0.4), rgba(64, 98, 126, 0.14), transparent);
+}
+body[data-module="Contacts"][data-view="Edit"] .mk-ct-extras__head {
+	margin-bottom: 16px;
+}
+body[data-module="Contacts"][data-view="Edit"] .mk-ct-extras__title {
+	margin: 0 0 6px;
+	font-family: var(--mk-ct-display);
+	font-size: 1.05rem;
+	font-weight: 700;
+	color: var(--mk-ct-navy);
+	letter-spacing: 0.02em;
+	text-transform: uppercase;
+}
+body[data-module="Contacts"][data-view="Edit"] .mk-ct-extras__hint {
+	margin: 0;
+	font-size: 13px;
+	color: var(--mk-ct-muted);
+}
+body[data-module="Contacts"][data-view="Edit"] .mk-ct-tag-group {
+	margin-bottom: 14px;
+	padding: 14px 16px 16px;
+	border-radius: 14px;
+	background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+	border: 1px solid rgba(64, 98, 126, 0.1);
+	box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset;
+}
+body[data-module="Contacts"][data-view="Edit"] .mk-ct-tag-group__title {
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+	color: #64748b;
+	margin-bottom: 12px;
+}
+body[data-module="Contacts"][data-view="Edit"] .mk-ct-tag-group__chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+/* Chăm sóc / trạng thái — đúng 2 hàng, mỗi hàng scroll ngang nếu dài */
+body[data-module="Contacts"][data-view="Edit"] .mk-ct-tag-group[data-group="care"] .mk-ct-tag-group__chips,
+body[data-module="Contacts"][data-view="Edit"] .mk-ct-tag-group__chips--cols2,
+body[data-module="Contacts"][data-view="Edit"] .mk-ct-tag-group__chips--wrap,
+body[data-module="Contacts"][data-view="Edit"] .mk-ct-tag-group__chips--2rows {
+	display: flex;
+	flex-direction: column;
+	flex-wrap: nowrap;
+	gap: 8px;
+	align-items: stretch;
+	max-width: 100%;
+	min-width: 0;
+	overflow: visible;
+	padding: 0;
+}
+body[data-module="Contacts"][data-view="Edit"] .mk-ct-tag-group__row {
+	display: flex;
+	flex-wrap: nowrap;
+	gap: 8px;
+	align-items: center;
+	min-width: 0;
+	max-width: 100%;
+	overflow-x: auto;
+	overflow-y: hidden;
+	-webkit-overflow-scrolling: touch;
+	overscroll-behavior-x: contain;
+	scrollbar-width: thin;
+	scrollbar-color: #94a3b8 #f1f5f9;
+	padding: 2px 2px 8px;
+}
+body[data-module="Contacts"][data-view="Edit"] .mk-ct-tag-group__row::-webkit-scrollbar {
+	height: 8px;
+}
+body[data-module="Contacts"][data-view="Edit"] .mk-ct-tag-group__row::-webkit-scrollbar-track {
+	background: #f1f5f9;
+	border-radius: 999px;
+}
+body[data-module="Contacts"][data-view="Edit"] .mk-ct-tag-group__row::-webkit-scrollbar-thumb {
+	background: #94a3b8;
+	border-radius: 999px;
+}
+body[data-module="Contacts"][data-view="Edit"] .mk-ct-tag-group[data-group="care"] .mk-ct-tag-group__col,
+body[data-module="Contacts"][data-view="Edit"] .mk-ct-tag-group__chips--cols2 .mk-ct-tag-group__col {
+	display: contents;
+}
+body[data-module="Contacts"][data-view="Edit"] .mk-ct-tag-group[data-group="care"] .mk-ct-tag-chip,
+body[data-module="Contacts"][data-view="Edit"] .mk-ct-tag-group__chips--2rows .mk-ct-tag-chip,
+body[data-module="Contacts"][data-view="Edit"] .mk-ct-tag-group__row .mk-ct-tag-chip {
+	flex: 0 0 auto;
+	max-width: none;
+	white-space: nowrap;
+	padding: 6px 11px;
+	font-size: 12.5px;
+	line-height: 1.25;
+}
+@media (max-width: 720px) {
+	body[data-module="Contacts"][data-view="Edit"] .mk-ct-tag-group[data-group="care"] .mk-ct-tag-group__chips,
+	body[data-module="Contacts"][data-view="Edit"] .mk-ct-tag-group__chips--2rows {
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+		overflow: visible;
+	}
+}
+body[data-module="Contacts"][data-view="Edit"] .mk-ct-tag-chip {
+	appearance: none;
+	border: 1px solid #e2e8f0;
+	background: #fff;
+	color: #334155;
+	border-radius: 999px;
+	padding: 7px 12px;
+	font-size: 13px;
+	font-weight: 600;
+	line-height: 1.25;
+	cursor: pointer;
+	transition: transform 0.12s ease, box-shadow 0.15s ease, border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+	box-shadow: 0 1px 1px rgba(15, 23, 42, 0.03);
+}
+/* Palette colors (LeadsMkTagPalette) win for chips that have data-tag */
+body[data-module="Contacts"][data-view="Edit"] .mk-ct-tag-chip[data-tag]:hover {
+	transform: translateY(-1px);
+	filter: brightness(0.97);
+}
+body[data-module="Contacts"][data-view="Edit"] .mk-ct-tag-chip:not([data-tag]):hover {
+	border-color: #cbd5e1;
+	background: #f8fafc;
+	transform: translateY(-1px);
+	box-shadow: 0 4px 10px rgba(15, 23, 42, 0.06);
+}
+body[data-module="Contacts"][data-view="Edit"] .mk-ct-tag-chip.is-on {
+	font-weight: 700;
+	box-shadow: 0 0 0 2px rgba(15, 98, 254, 0.35), 0 4px 12px rgba(15, 23, 42, 0.08);
+}
+body[data-module="Contacts"][data-view="Edit"] .mk-ct-tag-chip.is-on:not([data-tag]) {
+	border-color: #86efac;
+	background: linear-gradient(180deg, #ecfdf5 0%, #d1fae5 100%);
+	color: #047857;
+}
+
+/* Tên khách hàng — Opp search bar */
+body[data-module="Contacts"][data-view="Edit"] .mk-ct-cust-ref {
+	position: relative;
+	width: 100%;
+}
+body[data-module="Contacts"][data-view="Edit"] .mk-ct-cust-bar {
+	display: flex;
+	align-items: stretch;
+	width: 100%;
+	min-height: 46px;
+	border: 1px solid #e2e8f0;
+	border-radius: 12px;
+	background: #fafafa;
+	overflow: hidden;
+	box-sizing: border-box;
+	transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+body[data-module="Contacts"][data-view="Edit"] .mk-ct-cust-bar:focus-within {
+	border-color: var(--mk-ct-navy);
+	background: #fff;
+	box-shadow: 0 0 0 4px rgba(64, 98, 126, 0.1);
+}
+body[data-module="Contacts"][data-view="Edit"] .mk-ct-cust-display {
+	flex: 1 1 auto;
+	min-width: 0;
+	height: 46px !important;
+	min-height: 46px !important;
+	margin: 0 !important;
+	padding: 0 16px !important;
+	border: none !important;
+	border-radius: 0 !important;
+	background: transparent !important;
+	box-shadow: none !important;
+	font-size: 15px !important;
+}
+body[data-module="Contacts"][data-view="Edit"] .mk-ct-cust-actions {
+	display: flex;
+	align-items: stretch;
+	flex: 0 0 auto;
+	border-left: 1px solid #e2e8f0;
+	background: #f8fafc;
+}
+body[data-module="Contacts"][data-view="Edit"] .mk-ct-cust-btn {
+	appearance: none;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 44px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-right: 1px solid #e2e8f0;
+	background: transparent;
+	color: #64748b;
+	cursor: pointer;
+}
+body[data-module="Contacts"][data-view="Edit"] .mk-ct-cust-btn:last-child {
+	border-right: 0;
+}
+body[data-module="Contacts"][data-view="Edit"] .mk-ct-cust-btn:hover {
+	background: #ecfdf5;
+	color: #166534;
+}
+body[data-module="Contacts"][data-view="Edit"] .mk-ct-cust-btn.hide {
+	display: none !important;
+}
+body[data-module="Contacts"][data-view="Edit"] .mk-ct-cust-suggest {
+	position: absolute;
+	left: 0;
+	right: 0;
+	top: calc(100% + 6px);
+	z-index: 40;
+	max-height: 260px;
+	overflow: auto;
+	background: #fff;
+	border: 1px solid rgba(64, 98, 126, 0.16);
+	border-radius: 12px;
+	box-shadow: 0 16px 36px rgba(26, 40, 52, 0.14);
+	padding: 6px;
+}
+body[data-module="Contacts"][data-view="Edit"] .mk-ct-cust-suggest__item {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 2px;
+	width: 100%;
+	border: 0;
+	background: transparent;
+	text-align: left;
+	padding: 10px 12px;
+	border-radius: 8px;
+	cursor: pointer;
+}
+body[data-module="Contacts"][data-view="Edit"] .mk-ct-cust-suggest__item:hover {
+	background: #ecfdf5;
+}
+body[data-module="Contacts"][data-view="Edit"] .mk-ct-cust-suggest__name {
+	font-size: 14px;
+	font-weight: 600;
+	color: #1a2834;
+}
+body[data-module="Contacts"][data-view="Edit"] .mk-ct-cust-suggest__sub {
+	font-size: 12px;
+	color: #64748b;
+}
+
+body.mk-ct-opp-picker-open {
+	overflow: hidden;
+}
+.mk-ct-opp-picker {
+	position: fixed;
+	inset: 0;
+	z-index: 12000;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 24px;
+}
+.mk-ct-opp-picker[hidden] {
+	display: none !important;
+}
+.mk-ct-opp-picker__backdrop {
+	position: absolute;
+	inset: 0;
+	background: rgba(15, 23, 42, 0.45);
+}
+.mk-ct-opp-picker__panel {
+	position: relative;
+	z-index: 1;
+	width: min(960px, 100%);
+	max-height: min(80vh, 720px);
+	display: flex;
+	flex-direction: column;
+	background: #fff;
+	border-radius: 16px;
+	box-shadow: 0 24px 60px rgba(15, 23, 42, 0.22);
+	overflow: hidden;
+}
+.mk-ct-opp-picker__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 16px 20px;
+	border-bottom: 1px solid #e2e8f0;
+}
+.mk-ct-opp-picker__head h3 {
+	margin: 0;
+	font-size: 1.1rem;
+	font-weight: 700;
+	color: #1a2834;
+}
+.mk-ct-opp-picker__close {
+	appearance: none;
+	border: 0;
+	background: #f1f5f9;
+	width: 36px;
+	height: 36px;
+	border-radius: 10px;
+	font-size: 22px;
+	line-height: 1;
+	cursor: pointer;
+	color: #475569;
+}
+.mk-ct-opp-picker__search {
+	padding: 14px 20px;
+	border-bottom: 1px solid #eef2f7;
+}
+.mk-ct-opp-picker__search .inputElement {
+	width: 100%;
+	min-height: 42px;
+	border-radius: 10px;
+	border: 1px solid #e2e8f0;
+	padding: 8px 12px;
+}
+.mk-ct-opp-picker__table-wrap {
+	overflow: auto;
+	flex: 1 1 auto;
+}
+.mk-ct-opp-picker__table {
+	width: 100%;
+	border-collapse: collapse;
+}
+.mk-ct-opp-picker__table th,
+.mk-ct-opp-picker__table td {
+	padding: 12px 16px;
+	text-align: left;
+	border-bottom: 1px solid #f1f5f9;
+	font-size: 13.5px;
+}
+.mk-ct-opp-picker__table th {
+	font-size: 12px;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	color: #64748b;
+	background: #f8fafc;
+	position: sticky;
+	top: 0;
+}
+.mk-ct-opp-picker__row {
+	cursor: pointer;
+}
+.mk-ct-opp-picker__row:hover {
+	background: #ecfdf5;
+}
+.mk-ct-opp-picker__empty {
+	text-align: center;
+	color: #94a3b8;
+	padding: 28px !important;
+}
+
+/* Slim create layout — 1 field per card, 2-column balanced grid */
+body[data-module="Contacts"][data-view="Edit"] .mk-ct-form-host .mk-ct-block--slim > table > tbody {
+	display: grid !important;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	column-gap: 40px;
+	row-gap: 22px;
+	width: 100%;
+}
+body[data-module="Contacts"][data-view="Edit"] .mk-ct-form-host .mk-ct-block--slim > table > tbody > tr.mk-ct-field-row,
+body[data-module="Contacts"][data-view="Edit"] .mk-ct-form-host .mk-ct-block--slim > table > tbody > tr:not(.mk-ct-hide-field) {
+	display: flex !important;
+	flex-direction: column;
+	align-items: stretch;
+	gap: 10px;
+	margin: 0 !important;
+	padding: 0 !important;
+	grid-template-columns: none !important;
+	width: auto !important;
+}
+body[data-module="Contacts"][data-view="Edit"] .mk-ct-form-host .mk-ct-block--slim > table > tbody > tr > td.fieldLabel,
+body[data-module="Contacts"][data-view="Edit"] .mk-ct-form-host .mk-ct-block--slim > table > tbody > tr > td.fieldValue {
+	grid-column: auto !important;
+	grid-row: auto !important;
+	width: 100% !important;
+	padding: 0 !important;
+}
+body[data-module="Contacts"][data-view="Edit"] .mk-ct-page-head__crumb,
+body[data-module="Contacts"][data-view="Edit"] .mk-ct-page-head__sub {
+	display: none !important;
+}
+@media (max-width: 720px) {
+	body[data-module="Contacts"][data-view="Edit"] .mk-ct-form-host .mk-ct-block--slim > table > tbody {
+		grid-template-columns: 1fr !important;
+	}
+}
+
+/* Opp picker — premium modal */
+.mk-ct-opp-picker__panel {
+	width: min(1040px, 100%);
+	max-height: min(84vh, 820px);
+	border-radius: 20px;
+	border: 1px solid rgba(64, 98, 126, 0.12);
+	box-shadow: 0 28px 80px rgba(15, 23, 42, 0.28);
+	background:
+		radial-gradient(700px 280px at 0% 0%, rgba(15, 98, 254, 0.1), transparent 55%),
+		#fff;
+}
+.mk-ct-opp-picker__backdrop {
+	background: rgba(15, 23, 42, 0.52);
+	backdrop-filter: blur(2px);
+}
+.mk-ct-opp-picker__head {
+	padding: 22px 24px 16px;
+	border-bottom: 1px solid rgba(226, 232, 240, 0.9);
+	align-items: flex-start;
+	gap: 16px;
+}
+.mk-ct-opp-picker__eyebrow {
+	margin: 0 0 4px;
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: #0f62fe;
+}
+.mk-ct-opp-picker__head h3 {
+	margin: 0;
+	font-size: 1.35rem;
+	font-weight: 700;
+	color: #0f172a;
+	letter-spacing: -0.02em;
+}
+.mk-ct-opp-picker__sub {
+	margin: 6px 0 0;
+	font-size: 13px;
+	color: #64748b;
+}
+.mk-ct-opp-picker__close {
+	width: 40px;
+	height: 40px;
+	border-radius: 12px;
+	background: #f8fafc;
+	border: 1px solid #e2e8f0;
+	color: #475569;
+	flex-shrink: 0;
+}
+.mk-ct-opp-picker__close:hover {
+	background: #ecfdf5;
+	border-color: #86efac;
+	color: #166534;
+}
+.mk-ct-opp-picker__search {
+	position: relative;
+	padding: 16px 24px 8px;
+	border-bottom: 0;
+}
+.mk-ct-opp-picker__search-ic {
+	position: absolute;
+	left: 40px;
+	top: 50%;
+	transform: translateY(-30%);
+	color: #94a3b8;
+	pointer-events: none;
+}
+.mk-ct-opp-picker__search .inputElement {
+	width: 100%;
+	min-height: 48px;
+	border-radius: 14px;
+	border: 1px solid #e2e8f0;
+	padding: 12px 16px 12px 44px;
+	background: #f8fafc;
+	font-size: 15px;
+	transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+.mk-ct-opp-picker__search .inputElement:focus {
+	outline: none;
+	border-color: #0f62fe;
+	background: #fff;
+	box-shadow: 0 0 0 4px rgba(15, 98, 254, 0.14);
+}
+.mk-ct-opp-picker__meta {
+	padding: 0 24px 12px;
+	font-size: 12px;
+	font-weight: 600;
+	color: #64748b;
+}
+.mk-ct-opp-picker__table-wrap {
+	margin: 0 12px 12px;
+	border: 1px solid #eef2f7;
+	border-radius: 16px;
+	overflow: auto;
+	background: #fff;
+}
+.mk-ct-opp-picker__table th {
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: #64748b;
+	background: #f8fafc;
+	padding: 14px 16px;
+	border-bottom: 1px solid #eef2f7;
+}
+.mk-ct-opp-picker__table td {
+	padding: 14px 16px;
+	font-size: 14px;
+	color: #334155;
+	border-bottom: 1px solid #f1f5f9;
+	vertical-align: middle;
+}
+.mk-ct-opp-picker__row {
+	cursor: pointer;
+	transition: background 0.12s ease;
+}
+.mk-ct-opp-picker__row:hover {
+	background: #ecfdf5 !important;
+}
+.mk-ct-opp-picker__row:hover td {
+	color: #0f172a;
+}
+.mk-ct-opp-picker__name {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	min-width: 0;
+}
+.mk-ct-opp-picker__avatar {
+	flex: 0 0 auto;
+	width: 36px;
+	height: 36px;
+	border-radius: 11px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 12px;
+	font-weight: 700;
+	color: #166534;
+	background: linear-gradient(145deg, #dcfce7, #bbf7d0);
+}
+.mk-ct-opp-picker__name-text {
+	font-weight: 650;
+	color: #0f172a;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.mk-ct-opp-picker__addr {
+	display: inline-block;
+	max-width: 280px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	color: #64748b;
+}
+.mk-ct-opp-picker__empty {
+	padding: 0 !important;
+	border: 0 !important;
+}
+.mk-ct-opp-picker__empty-card {
+	margin: 28px;
+	padding: 28px;
+	text-align: center;
+	border-radius: 14px;
+	background: #f8fafc;
+	color: #94a3b8;
+	font-weight: 600;
+}
+
+/* Keep mailing street visible after slim rebuild (was hidden with leftover address fields). */
+body[data-module="Contacts"][data-view="Edit"] #mkCtFormHost .mk-ct-block--slim td.fieldValue:has([name="mailingstreet"]),
+body[data-module="Contacts"][data-view="Edit"] #mkCtFormHost .mk-ct-block--slim td.fieldLabel:has(+ td.fieldValue [name="mailingstreet"]),
+body[data-module="Contacts"][data-view="Edit"] #mkCtFormHost .mk-ct-block--slim tr.mk-ct-field-row:has([name="mailingstreet"]) {
+	display: block !important;
+	height: auto !important;
+	overflow: visible !important;
+	visibility: visible !important;
+	padding: 0 !important;
+	margin: 0 0 28px !important;
+	border: 0 !important;
+}
+body[data-module="Contacts"][data-view="Edit"] #mkCtFormHost .mk-ct-block--slim tr.mk-ct-field-row:has([name="mailingstreet"]) {
+	display: grid !important;
+	grid-template-columns: 1fr !important;
+}
+body[data-module="Contacts"][data-view="Edit"] #mkCtFormHost a[name="copyAddress"] {
+	display: none !important;
+}

@@ -1,0 +1,2105 @@
+/**
+ * ServiceContracts Create ServiceContract — premium SALES workspace (content area only).
+ * Scope: body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"]
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+:root {
+	--mk-sc-yellow: #0F62FE;
+	--mk-sc-navy: #40627E;
+	--mk-sc-surface: #F7F9FB;
+	--mk-sc-surface-dim: #D8DADC;
+	--mk-sc-white: #FFFFFF;
+	--mk-sc-text: #1a2834;
+	--mk-sc-muted: #64748b;
+	--mk-sc-border: rgba(64, 98, 126, 0.14);
+	--mk-sc-radius: 16px;
+	--mk-sc-radius-sm: 10px;
+	--mk-sc-shadow: 0 8px 32px rgba(26, 40, 52, 0.08);
+	--mk-sc-shadow-lg: 0 20px 48px rgba(26, 40, 52, 0.12);
+	--mk-sc-font: 'Inter', system-ui, -apple-system, sans-serif;
+	--mk-sc-display: 'Space Grotesk', 'Inter', sans-serif;
+	--mk-dash-sidebar-w: 256px;
+	--mk-dash-topbar-h: 64px;
+}
+
+/* ========== Split shell ========== */
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] #mk-dash-split-root.mk-dash-split-root {
+	position: relative;
+	display: block;
+	min-height: 0;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-app-shell {
+	margin-left: var(--mk-dash-sidebar-w);
+	width: calc(100% - var(--mk-dash-sidebar-w));
+	max-width: calc(100% - var(--mk-dash-sidebar-w));
+	min-height: 100vh;
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: column;
+	background: var(--mk-sc-surface);
+	padding-top: var(--mk-dash-topbar-h);
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-topbar {
+	height: 0;
+	margin: 0;
+	padding: 0;
+	overflow: visible;
+	flex-shrink: 0;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-topbar .mk-dash-app-topbar {
+	position: fixed;
+	top: 0;
+	left: var(--mk-dash-sidebar-w);
+	right: 0;
+	width: auto;
+	min-height: var(--mk-dash-topbar-h);
+	height: var(--mk-dash-topbar-h);
+	z-index: 1030;
+	box-sizing: border-box;
+	border: none !important;
+	border-bottom: 1px solid var(--mk-sc-border) !important;
+	border-radius: 0;
+	box-shadow: none;
+	background: var(--mk-sc-white) !important;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] #page,
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] #page.container-fluid {
+	padding-top: 0 !important;
+	padding-left: 0 !important;
+	margin-left: 0 !important;
+	width: 100% !important;
+	max-width: none !important;
+	box-sizing: border-box !important;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] #page > .container-fluid.app-nav,
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .app-nav,
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] #modnavigator,
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] #sidebar-essentials,
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .module-action-bar {
+	display: none !important;
+	visibility: hidden !important;
+	height: 0 !important;
+	overflow: hidden !important;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-dash-main.mk-sc-edit-main {
+	width: 100%;
+	max-width: none;
+	min-width: 0;
+	padding: 0 !important;
+	background: linear-gradient(160deg, #f7f9fb 0%, #f8fafc 40%, #f7f9fb 100%);
+	box-sizing: border-box;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .main-container.mk-sc-edit-page {
+	width: 100%;
+	max-width: none;
+	margin: 0 !important;
+	padding: 0 !important;
+	background: transparent;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .editViewPageDiv.mk-sc-edit-inner {
+	padding: 0 !important;
+	margin: 0 !important;
+	background: transparent;
+	border: none;
+}
+
+/* ========== Workspace ========== */
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-create {
+	font-family: var(--mk-sc-font);
+	color: var(--mk-sc-text);
+	padding: 24px 40px 56px;
+	width: 100%;
+	max-width: none;
+	margin: 0;
+	box-sizing: border-box;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-form-host form#EditView,
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-form-host .editViewContents,
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-form-host [name="editContent"] {
+	width: 100%;
+	max-width: 1120px;
+	margin-left: auto;
+	margin-right: auto;
+	box-sizing: border-box;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-hide-legacy {
+	display: none !important;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-form-host .mk-sc-form-container {
+	background: transparent !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	border: none !important;
+	box-shadow: none !important;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-form-host .editViewPageDiv,
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-form-host .content-area {
+	padding: 0 !important;
+	width: 100% !important;
+	max-width: 100% !important;
+}
+
+/* ========== Page header (create) ========== */
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-page-head {
+	margin-bottom: 24px;
+	padding: 22px 28px;
+	max-width: 1120px;
+	margin-left: auto;
+	margin-right: auto;
+	border-radius: 18px;
+	background: var(--mk-sc-white);
+	border: 1px solid var(--mk-sc-border);
+	box-shadow: var(--mk-sc-shadow);
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-page-head__crumb {
+	font-size: 12px;
+	color: var(--mk-sc-muted);
+	margin-bottom: 12px;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-page-head__crumb a {
+	color: var(--mk-sc-navy);
+	text-decoration: none;
+	font-weight: 500;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-page-head__crumb span {
+	margin: 0 6px;
+	opacity: 0.5;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-page-head__row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 16px 24px;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-page-head__title {
+	margin: 0 0 6px;
+	font-family: var(--mk-sc-display);
+	font-size: 1.5rem;
+	font-weight: 700;
+	line-height: 1.2;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-page-head__sub {
+	margin: 0;
+	font-size: 13px;
+	color: var(--mk-sc-muted);
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-page-head__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	align-items: center;
+}
+
+/* Legacy hero (unused on simplified create) */
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-hero {
+	margin-bottom: 24px;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-hero__panel {
+	padding: 28px 32px 24px;
+	border-radius: var(--mk-sc-radius);
+	background:
+		radial-gradient(ellipse 80% 60% at 100% 0%, rgba(15, 98, 254, 0.14), transparent 55%),
+		radial-gradient(ellipse 60% 50% at 0% 100%, rgba(64, 98, 126, 0.07), transparent 50%),
+		var(--mk-sc-white);
+	border: 1px solid var(--mk-sc-border);
+	box-shadow: var(--mk-sc-shadow);
+	backdrop-filter: blur(12px);
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-hero__crumb {
+	font-size: 12px;
+	color: var(--mk-sc-muted);
+	margin-bottom: 16px;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-hero__crumb a {
+	color: var(--mk-sc-navy);
+	text-decoration: none;
+	font-weight: 500;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-hero__crumb-sep {
+	margin: 0 8px;
+	opacity: 0.5;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-hero__top {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 20px;
+	align-items: flex-start;
+	justify-content: space-between;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-hero__kicker {
+	margin: 0 0 6px;
+	font-size: 11px;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+	color: var(--mk-sc-navy);
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-hero__title {
+	font-family: var(--mk-sc-display);
+	font-size: clamp(1.5rem, 2.4vw, 2rem);
+	font-weight: 700;
+	letter-spacing: -0.02em;
+	margin: 0 0 8px;
+	line-height: 1.15;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-hero__subtitle {
+	margin: 0;
+	font-size: 14px;
+	color: var(--mk-sc-muted);
+	max-width: 52ch;
+	line-height: 1.5;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-hero__eyebrow {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-bottom: 8px;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-pill {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 4px 12px;
+	border-radius: 999px;
+	font-size: 11px;
+	font-weight: 600;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-pill--ai {
+	background: rgba(64, 98, 126, 0.1);
+	color: var(--mk-sc-navy);
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-pill--draft {
+	background: rgba(15, 98, 254, 0.18);
+	color: #7a5a12;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-pill__dot {
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background: var(--mk-sc-yellow);
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-pill__pulse {
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background: var(--mk-sc-navy);
+	animation: mkScPulse 1.4s ease infinite;
+}
+
+@keyframes mkScPulse {
+	0%, 100% { opacity: 0.4; transform: scale(0.9); }
+	50% { opacity: 1; transform: scale(1.1); }
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-hero__actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-health {
+	text-align: center;
+	padding: 6px 12px;
+	background: var(--mk-sc-surface);
+	border-radius: var(--mk-sc-radius-sm);
+	border: 1px solid var(--mk-sc-border);
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-health__label {
+	display: block;
+	font-size: 10px;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	color: var(--mk-sc-muted);
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-health__chip {
+	display: inline-block;
+	margin-top: 4px;
+	padding: 4px 12px;
+	border-radius: 999px;
+	font-size: 12px;
+	font-weight: 600;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-health__chip--warm {
+	background: rgba(15, 98, 254, 0.2);
+	color: #7a5a12;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-health__chip--good {
+	background: rgba(34, 197, 94, 0.15);
+	color: #15803d;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-health__chip--cool {
+	background: rgba(64, 98, 126, 0.12);
+	color: var(--mk-sc-navy);
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-owner {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 8px 14px;
+	background: var(--mk-sc-surface);
+	border-radius: var(--mk-sc-radius-sm);
+	border: 1px solid var(--mk-sc-border);
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-owner__avatar {
+	width: 36px;
+	height: 36px;
+	border-radius: 10px;
+	background: linear-gradient(135deg, var(--mk-sc-navy), #2d4a5e);
+	color: #fff;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-weight: 700;
+	font-size: 13px;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-owner__label {
+	display: block;
+	font-size: 10px;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	color: var(--mk-sc-muted);
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-owner__name {
+	font-size: 13px;
+	font-weight: 600;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-forecast-preview {
+	padding: 8px 16px;
+	border-radius: var(--mk-sc-radius-sm);
+	background: rgba(15, 98, 254, 0.12);
+	border: 1px solid rgba(15, 98, 254, 0.35);
+	min-width: 120px;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-forecast-preview__label {
+	display: block;
+	font-size: 10px;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	color: var(--mk-sc-muted);
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-forecast-preview__value {
+	font-family: var(--mk-sc-display);
+	font-size: 18px;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-forecast-preview__sub {
+	display: block;
+	font-size: 11px;
+	color: var(--mk-sc-muted);
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-forecast-preview[hidden] {
+	display: none !important;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	padding: 10px 18px;
+	border-radius: var(--mk-sc-radius-sm);
+	font-size: 13px;
+	font-weight: 600;
+	font-family: inherit;
+	border: none;
+	cursor: pointer;
+	transition: transform 0.15s ease, box-shadow 0.15s ease;
+	text-decoration: none;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-btn--primary {
+	background: var(--mk-sc-yellow);
+	color: var(--mk-sc-text);
+	box-shadow: 0 4px 16px rgba(15, 98, 254, 0.45);
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-btn--primary:hover {
+	transform: translateY(-1px);
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-btn--secondary {
+	background: var(--mk-sc-white);
+	color: var(--mk-sc-navy);
+	border: 1px solid var(--mk-sc-border);
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-btn--ghost {
+	background: transparent;
+	color: var(--mk-sc-navy);
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-btn--sm {
+	padding: 8px 14px;
+	font-size: 12px;
+}
+
+/* ========== Pipeline (in hero) ========== */
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-pipeline-wrap {
+	margin: 22px 0 0;
+	padding-top: 20px;
+	border-top: 1px solid var(--mk-sc-border);
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-pipeline-wrap[hidden] {
+	display: none !important;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-pipeline-wrap__head {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 12px 20px;
+	flex-wrap: wrap;
+	margin-bottom: 14px;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-pipeline-wrap__label {
+	margin: 0;
+	font-size: 11px;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.07em;
+	color: var(--mk-sc-muted);
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-pipeline-wrap__hint {
+	margin: 0;
+	font-size: 14px;
+	font-weight: 600;
+	color: var(--mk-sc-navy);
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-pipeline {
+	display: flex;
+	justify-content: space-between;
+	gap: 4px;
+	position: relative;
+	padding-top: 12px;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-pipeline__track {
+	position: absolute;
+	top: 22px;
+	left: 8%;
+	right: 8%;
+	height: 4px;
+	background: var(--mk-sc-surface-dim);
+	border-radius: 4px;
+	overflow: hidden;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-pipeline__fill {
+	display: block;
+	height: 100%;
+	width: 20%;
+	background: linear-gradient(90deg, var(--mk-sc-navy), var(--mk-sc-yellow));
+	border-radius: 4px;
+	transition: width 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-pipeline__stage {
+	flex: 1;
+	min-width: 0;
+	background: none;
+	border: none;
+	cursor: pointer;
+	padding: 8px 4px;
+	text-align: center;
+	font-family: inherit;
+	position: relative;
+	z-index: 1;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-pipeline__stage:hover {
+	transform: translateY(-2px);
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-pipeline__dot {
+	display: block;
+	width: 14px;
+	height: 14px;
+	margin: 0 auto 8px;
+	border-radius: 50%;
+	background: var(--mk-sc-white);
+	border: 2px solid var(--mk-sc-surface-dim);
+	transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-pipeline__stage.is-passed .mk-sc-pipeline__dot,
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-pipeline__stage.is-active .mk-sc-pipeline__dot {
+	border-color: var(--mk-sc-navy);
+	background: var(--mk-sc-yellow);
+	box-shadow: 0 0 0 4px rgba(15, 98, 254, 0.25);
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-pipeline__name {
+	display: block;
+	font-size: 11px;
+	font-weight: 600;
+	color: var(--mk-sc-muted);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-pipeline__stage.is-active .mk-sc-pipeline__name {
+	color: var(--mk-sc-text);
+}
+
+/* Virtual insights panel removed */
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-create__layout,
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-create__insights,
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-float-bar {
+	display: none !important;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-create__insights {
+	position: sticky;
+	top: calc(var(--mk-dash-topbar-h) + 16px);
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	max-height: calc(100vh - var(--mk-dash-topbar-h) - 48px);
+	overflow-y: auto;
+	padding-right: 4px;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-insight-card {
+	padding: 18px 20px;
+	border-radius: var(--mk-sc-radius);
+	background: var(--mk-sc-white);
+	border: 1px solid var(--mk-sc-border);
+	box-shadow: var(--mk-sc-shadow);
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-insight-card--hero {
+	background:
+		linear-gradient(160deg, rgba(15, 98, 254, 0.08), transparent 45%),
+		var(--mk-sc-white);
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-insight-card__title {
+	margin: 0 0 12px;
+	font-family: var(--mk-sc-display);
+	font-size: 14px;
+	font-weight: 600;
+	color: var(--mk-sc-navy);
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-insight-card__hint {
+	margin: 8px 0 0;
+	font-size: 12px;
+	color: var(--mk-sc-muted);
+	line-height: 1.4;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-gauge {
+	position: relative;
+	text-align: center;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-gauge__svg {
+	width: 100%;
+	max-width: 160px;
+	margin: 0 auto;
+	display: block;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-gauge__track {
+	fill: none;
+	stroke: var(--mk-sc-surface-dim);
+	stroke-width: 8;
+	stroke-linecap: round;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-gauge__fill {
+	fill: none;
+	stroke: var(--mk-sc-yellow);
+	stroke-width: 8;
+	stroke-linecap: round;
+	stroke-dasharray: 157;
+	stroke-dashoffset: 157;
+	transition: stroke-dashoffset 0.5s ease;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-gauge__value {
+	display: block;
+	font-family: var(--mk-sc-display);
+	font-size: 28px;
+	font-weight: 700;
+	margin-top: -8px;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-insight-metric {
+	margin: 0;
+	font-family: var(--mk-sc-display);
+	font-size: 24px;
+	font-weight: 700;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-rec-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-rec {
+	display: flex;
+	gap: 10px;
+	align-items: flex-start;
+	font-size: 13px;
+	color: var(--mk-sc-muted);
+	padding: 10px 12px;
+	border-radius: var(--mk-sc-radius-sm);
+	background: var(--mk-sc-surface);
+	border: 1px solid var(--mk-sc-border);
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-rec--done {
+	color: var(--mk-sc-text);
+	border-color: rgba(15, 98, 254, 0.35);
+	background: rgba(15, 98, 254, 0.08);
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-rec__icon {
+	color: var(--mk-sc-navy);
+	font-weight: 700;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-risk__bar {
+	display: block;
+	height: 8px;
+	background: var(--mk-sc-surface);
+	border-radius: 4px;
+	overflow: hidden;
+	margin-bottom: 8px;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-risk__fill {
+	display: block;
+	height: 100%;
+	width: 50%;
+	background: linear-gradient(90deg, var(--mk-sc-yellow), #e85d4c);
+	border-radius: 4px;
+	transition: width 0.4s ease;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-risk__label {
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--mk-sc-navy);
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-action-chips {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-action-chip {
+	padding: 8px 12px;
+	border-radius: 999px;
+	border: 1px solid var(--mk-sc-border);
+	background: var(--mk-sc-surface);
+	font-size: 12px;
+	font-weight: 600;
+	color: var(--mk-sc-navy);
+	cursor: not-allowed;
+	opacity: 0.7;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-timeline {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-timeline__item {
+	display: grid;
+	grid-template-columns: 12px 1fr auto;
+	gap: 10px;
+	align-items: start;
+	padding: 10px 0;
+	border-bottom: 1px solid var(--mk-sc-border);
+	font-size: 13px;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-timeline__item:last-child {
+	border-bottom: none;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-timeline__dot {
+	width: 10px;
+	height: 10px;
+	border-radius: 50%;
+	background: var(--mk-sc-surface-dim);
+	margin-top: 4px;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-timeline__item.is-active .mk-sc-timeline__dot {
+	background: var(--mk-sc-yellow);
+	box-shadow: 0 0 0 3px rgba(15, 98, 254, 0.35);
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-timeline__item time {
+	font-size: 11px;
+	color: var(--mk-sc-muted);
+}
+
+/* ========== Form blocks — Project Task–style (wide, label above field) ========== */
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-form-host .mk-sc-block {
+	margin-bottom: 28px;
+	padding: 28px 32px 32px;
+	border-radius: 18px;
+	background: var(--mk-sc-white);
+	border: 1px solid #e2e8f0;
+	box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.04);
+	width: 100%;
+	box-sizing: border-box;
+	position: relative;
+	overflow: hidden;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-form-host .mk-sc-block::before {
+	content: "";
+	position: absolute;
+	left: 0;
+	top: 0;
+	bottom: 0;
+	width: 4px;
+	background: linear-gradient(180deg, var(--mk-sc-yellow) 0%, var(--mk-sc-navy) 100%);
+	border-radius: 18px 0 0 18px;
+	opacity: 0.95;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-form-host .mk-sc-block .fieldBlockHeader,
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-form-host .mk-sc-block .mk-sc-block__header {
+	display: block !important;
+	font-family: var(--mk-sc-display);
+	font-size: 1.45rem;
+	font-weight: 700;
+	color: var(--mk-sc-navy);
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	margin: 0 0 28px 0 !important;
+	padding: 0 0 14px 10px !important;
+	border-bottom: 2px solid rgba(15, 98, 254, 0.45);
+	line-height: 1.3;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-form-host .mk-sc-block > table.table,
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-form-host .mk-sc-block > table.table-borderless {
+	display: block !important;
+	width: 100% !important;
+	margin: 0 !important;
+	border: none !important;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-form-host .mk-sc-block > table > tbody {
+	display: block !important;
+	width: 100%;
+}
+
+/* Each vtiger row → 2-column grid; label stacked above input */
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-form-host .mk-sc-block > table > tbody > tr {
+	display: grid !important;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	column-gap: 40px;
+	row-gap: 0;
+	width: 100%;
+	margin: 0 0 28px;
+	padding: 0;
+	border: none;
+	box-sizing: border-box;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-form-host .mk-sc-block > table > tbody > tr:last-child {
+	margin-bottom: 0;
+}
+
+/* Single full-width field (description, etc.) */
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-form-host .mk-sc-block > table > tbody > tr:has(> td.fieldValueWidth80),
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-form-host .mk-sc-block > table > tbody > tr:has(> td.fieldValue[colspan]) {
+	grid-template-columns: 1fr !important;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-form-host .mk-sc-block > table > tbody > tr:not(:has(> td.fieldLabel ~ td.fieldLabel)) {
+	grid-template-columns: 1fr !important;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-form-host .mk-sc-block td {
+	display: block !important;
+	width: 100% !important;
+	max-width: 100% !important;
+	padding: 0 !important;
+	margin: 0 !important;
+	border: none !important;
+	box-sizing: border-box;
+	float: none !important;
+	position: static !important;
+	vertical-align: top !important;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-form-host .mk-sc-block td:empty {
+	display: none !important;
+	height: 0 !important;
+	padding: 0 !important;
+	margin: 0 !important;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-form-host .mk-sc-block td.fieldLabel {
+	font-size: 13px !important;
+	font-weight: 600 !important;
+	color: #475569 !important;
+	line-height: 1.4;
+	padding: 0 0 10px !important;
+	text-align: left !important;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-form-host .mk-sc-block td.fieldValue {
+	padding: 0 0 4px !important;
+	min-width: 0;
+}
+
+/* Grid cell placement: col1 label row1, col1 value row2, col2 label row1, col2 value row2 */
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-form-host .mk-sc-block > table > tbody > tr > td.fieldLabel:nth-child(1) {
+	grid-column: 1;
+	grid-row: 1;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-form-host .mk-sc-block > table > tbody > tr > td.fieldValue:nth-child(2) {
+	grid-column: 1;
+	grid-row: 2;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-form-host .mk-sc-block > table > tbody > tr > td.fieldLabel:nth-child(3) {
+	grid-column: 2;
+	grid-row: 1;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-form-host .mk-sc-block > table > tbody > tr > td.fieldValue:nth-child(4) {
+	grid-column: 2;
+	grid-row: 2;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-form-host .mk-sc-block > table > tbody > tr:has(> td.fieldValueWidth80) > td.fieldLabel,
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-form-host .mk-sc-block > table > tbody > tr:not(:has(> td.fieldLabel ~ td.fieldLabel)) > td.fieldLabel {
+	grid-column: 1 !important;
+	grid-row: 1 !important;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-form-host .mk-sc-block > table > tbody > tr:has(> td.fieldValueWidth80) > td.fieldValue,
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-form-host .mk-sc-block > table > tbody > tr:not(:has(> td.fieldLabel ~ td.fieldLabel)) > td.fieldValue {
+	grid-column: 1 !important;
+	grid-row: 2 !important;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-form-host .mk-sc-block td.fieldValue > * {
+	max-width: 100%;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-form-host .mk-sc-block .referencefield-wrapper {
+	width: 100% !important;
+	max-width: 100% !important;
+	box-sizing: border-box;
+}
+
+/* Composite fields (amount $, reference search, date): one rounded box — no double rectangles */
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-form-host .mk-sc-block .input-group,
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-form-host .mk-sc-block .referencefield-wrapper .input-group {
+	display: flex !important;
+	align-items: center !important;
+	flex-wrap: nowrap;
+	width: 100% !important;
+	max-width: 100% !important;
+	margin: 0 !important;
+	border: 1px solid #e2e8f0 !important;
+	border-radius: 12px !important;
+	overflow: hidden;
+	background: #fafafa !important;
+	box-shadow: none !important;
+	box-sizing: border-box;
+	transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-form-host .mk-sc-block .input-group:focus-within,
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-form-host .mk-sc-block .referencefield-wrapper .input-group:focus-within {
+	border-color: var(--mk-sc-navy) !important;
+	box-shadow: 0 0 0 4px rgba(64, 98, 126, 0.1) !important;
+	background: #fff !important;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-form-host .mk-sc-block .input-group input,
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-form-host .mk-sc-block .input-group .form-control,
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-form-host .mk-sc-block .input-group .autoComplete,
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-form-host .mk-sc-block .input-group .currencyField,
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-form-host .mk-sc-block .input-group .dateField {
+	flex: 1 1 auto;
+	min-width: 0;
+	width: auto !important;
+	max-width: none !important;
+	height: 46px !important;
+	min-height: 46px !important;
+	margin: 0 !important;
+	padding: 0 14px !important;
+	border: none !important;
+	border-radius: 0 !important;
+	box-shadow: none !important;
+	background: transparent !important;
+	font-size: 15px !important;
+	line-height: 46px !important;
+	box-sizing: border-box !important;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-form-host .mk-sc-block .input-group .input-group-addon {
+	flex: 0 0 48px;
+	width: 48px;
+	min-width: 48px;
+	height: 46px !important;
+	min-height: 46px !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	border: none !important;
+	border-left: 1px solid #e2e8f0 !important;
+	border-radius: 0 !important;
+	background: #f1f5f9 !important;
+	display: flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	box-shadow: none !important;
+	line-height: 1 !important;
+	font-size: 15px !important;
+	font-weight: 600;
+	color: #64748b;
+	text-align: center;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-form-host .mk-sc-block .input-group .input-group-addon:first-child {
+	border-left: none !important;
+	border-right: 1px solid #e2e8f0 !important;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-form-host .mk-sc-block .input-group .input-group-addon .fa,
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-form-host .mk-sc-block .input-group .input-group-addon i {
+	display: block !important;
+	line-height: 1 !important;
+	margin: 0 !important;
+	font-size: 14px !important;
+	color: #64748b !important;
+	vertical-align: middle;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-form-host .mk-sc-block .input-group .input-group-addon.relatedPopup:hover,
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-form-host .mk-sc-block .input-group .input-group-addon.createReferenceRecord:hover {
+	background: var(--mk-sc-navy) !important;
+	color: #fff !important;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-form-host .mk-sc-block .input-group .clearReferenceSelection {
+	flex: 0 0 auto;
+	align-self: center;
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	margin: 0 4px;
+	padding: 0 10px;
+	height: 32px;
+	min-width: 28px;
+	border: none !important;
+	border-radius: 8px;
+	background: #e2e8f0;
+	color: #475569;
+	text-decoration: none;
+	line-height: 1;
+}
+
+/* Simple standalone inputs (text, select, textarea) */
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-form-host .mk-sc-block td.fieldValue > input.inputElement,
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-form-host .mk-sc-block td.fieldValue > select.inputElement,
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-form-host .mk-sc-block td.fieldValue > textarea.inputElement,
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-form-host .mk-sc-block td.fieldValue > .form-control {
+	width: 100% !important;
+	max-width: 100% !important;
+	min-height: 46px !important;
+	padding: 12px 16px !important;
+	border-radius: 12px !important;
+	border: 1px solid #e2e8f0 !important;
+	background: #fafafa !important;
+	font-size: 15px !important;
+	font-family: var(--mk-sc-font) !important;
+	box-sizing: border-box !important;
+	transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease !important;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-form-host .mk-sc-block td.fieldValue > textarea.inputElement,
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-form-host .mk-sc-block td.fieldValue > textarea.form-control {
+	min-height: 120px !important;
+	resize: vertical;
+}
+
+/* Select2 (single/multi): style outer container as the field; remove inner border to avoid double frames */
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-form-host .mk-sc-block td.fieldValue > .select2-container {
+	width: 100% !important;
+	max-width: 100% !important;
+	display: block !important;
+	position: relative;
+	box-sizing: border-box !important;
+	border: 1px solid #e2e8f0 !important;
+	border-radius: 12px !important;
+	background: #fafafa !important;
+	padding: 0 !important;
+	height: 46px !important;
+	min-height: 46px !important;
+	transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease !important;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-form-host .mk-sc-block td.fieldValue > .select2-container:hover {
+	background: #fff !important;
+	border-color: #cbd5e1 !important;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-form-host .mk-sc-block td.fieldValue > .select2-container.select2-container--focus,
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-form-host .mk-sc-block td.fieldValue > .select2-container:focus-within {
+	border-color: var(--mk-sc-navy) !important;
+	box-shadow: 0 0 0 4px rgba(64, 98, 126, 0.1) !important;
+	background: #fff !important;
+	outline: none !important;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-form-host .mk-sc-block .select2-container--default .select2-selection--single,
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-form-host .mk-sc-block .select2-container--default .select2-selection--multiple {
+	display: flex !important;
+	align-items: center !important;
+	height: 46px !important;
+	min-height: 46px !important;
+	padding: 0 36px 0 0 !important;
+	border-radius: 0 !important;
+	border: none !important;
+	background: transparent !important;
+	box-shadow: none !important;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-form-host .mk-sc-block .select2-container--default .select2-selection--single .select2-selection__rendered {
+	flex: 1 1 auto;
+	padding: 0 14px !important;
+	line-height: 46px !important;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-form-host .mk-sc-block .select2-container--default .select2-selection--single .select2-selection__arrow {
+	position: absolute !important;
+	top: 0 !important;
+	right: 0 !important;
+	bottom: 0 !important;
+	height: auto !important;
+	width: 36px !important;
+	display: flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-form-host .mk-sc-block .select2-container--default .select2-selection--single .select2-selection__arrow b {
+	margin-top: 0 !important;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-form-host .mk-sc-block td.fieldValue > input.inputElement:hover,
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-form-host .mk-sc-block td.fieldValue > select.inputElement:hover,
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-form-host .mk-sc-block td.fieldValue > textarea.inputElement:hover,
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-form-host .mk-sc-block .select2-container--default .select2-selection--single:hover {
+	background: #fff !important;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-form-host .mk-sc-block td.fieldValue > input.inputElement:focus,
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-form-host .mk-sc-block td.fieldValue > select.inputElement:focus,
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-form-host .mk-sc-block td.fieldValue > textarea.inputElement:focus,
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-form-host .mk-sc-block .select2-container--default.select2-container--focus .select2-selection--single {
+	background: #fff !important;
+	outline: none !important;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-form-host .mk-sc-block .select2-container {
+	width: 100% !important;
+	max-width: 100% !important;
+	display: block;
+	margin-bottom: 0;
+}
+
+/* No virtual chips/slider on create */
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-chips-wrap,
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-slider-wrap,
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-choice-row {
+	display: none !important;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-form-host .mk-sc-form-footer {
+	display: none !important;
+	margin: 32px auto 0;
+	padding: 28px 32px;
+	max-width: 1120px;
+	width: 100%;
+	box-sizing: border-box;
+	border: 1px solid rgba(15, 98, 254, 0.35);
+	border-radius: 18px;
+	background: linear-gradient(180deg, #ffffff 0%, #ecfdf3 100%);
+	box-shadow: 0 8px 28px rgba(64, 98, 126, 0.08);
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-form-host .mk-sc-form-footer .saveButton {
+	background: linear-gradient(135deg, var(--mk-sc-yellow) 0%, #0B3FB0 100%) !important;
+	border: none !important;
+	color: #1a2834 !important;
+	padding: 14px 32px !important;
+	font-size: 16px !important;
+	font-weight: 700 !important;
+	border-radius: 12px !important;
+	min-height: 48px;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-form-host .mk-sc-form-footer .cancelLink {
+	margin-left: 16px !important;
+	padding: 12px 22px !important;
+	border-radius: 12px !important;
+	border: 1px solid #e2e8f0 !important;
+	background: #fff !important;
+	font-weight: 600 !important;
+}
+
+/* Select2 v3 (vtiger default): single box + centered text & arrow */
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-form-host .mk-sc-block td.fieldValue > .select2-container .select2-choice,
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-form-host .mk-sc-block td.fieldValue > .select2-container .select2-choices {
+	display: flex !important;
+	align-items: center !important;
+	border: none !important;
+	border-radius: 0 !important;
+	background: transparent !important;
+	box-shadow: none !important;
+	height: 46px !important;
+	min-height: 46px !important;
+	line-height: normal !important;
+	padding: 0 40px 0 14px !important;
+	box-sizing: border-box !important;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-form-host .mk-sc-block td.fieldValue > .select2-container .select2-chosen,
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-form-host .mk-sc-block td.fieldValue > .select2-container .select2-choice > span:first-child {
+	display: block;
+	line-height: 46px !important;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-form-host .mk-sc-block td.fieldValue > .select2-container .select2-arrow {
+	position: absolute !important;
+	top: 0 !important;
+	right: 0 !important;
+	bottom: 0 !important;
+	width: 40px !important;
+	height: auto !important;
+	border: none !important;
+	background: transparent !important;
+	display: flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-form-host .mk-sc-block td.fieldValue > .select2-container .select2-arrow b {
+	position: static !important;
+	display: block !important;
+	margin: 0 auto !important;
+	background-position: center center !important;
+}
+
+/* Date field calendar addon */
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-form-host .mk-sc-block .input-group.inputElement .input-group-addon,
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-form-host .mk-sc-block .input-group:has(.dateField) .input-group-addon {
+	border-left: 1px solid #e2e8f0 !important;
+}
+
+/* Float bar removed on simplified create */
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-float-bar {
+	display: none !important;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-float-bar.is-elevated {
+	transform: translateY(-2px);
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-float-bar__status {
+	font-size: 12px;
+	color: var(--mk-sc-muted);
+	font-weight: 500;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-float-bar__right {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	flex-wrap: wrap;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-float-bar__keys {
+	font-size: 11px;
+	color: var(--mk-sc-muted);
+	margin-right: 8px;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-float-bar__keys kbd {
+	padding: 2px 5px;
+	border-radius: 4px;
+	background: var(--mk-sc-surface);
+	border: 1px solid var(--mk-sc-border);
+	font-size: 10px;
+}
+
+/* ========== Responsive ========== */
+@media (max-width: 1280px) {
+	body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-create__layout {
+		grid-template-columns: 1fr;
+	}
+	body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-create__insights {
+		position: static;
+		max-height: none;
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+	}
+}
+
+@media (max-width: 900px) {
+	body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-create {
+		padding: 16px 16px 48px;
+	}
+
+	body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-form-host .mk-sc-block > table > tbody > tr {
+		grid-template-columns: 1fr !important;
+	}
+
+	body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-form-host .mk-sc-block > table > tbody > tr > td.fieldLabel:nth-child(3),
+	body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-form-host .mk-sc-block > table > tbody > tr > td.fieldValue:nth-child(4) {
+		grid-column: 1 !important;
+	}
+
+	body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-form-host .mk-sc-block > table > tbody > tr > td.fieldLabel:nth-child(3) {
+		grid-row: 3 !important;
+	}
+
+	body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-form-host .mk-sc-block > table > tbody > tr > td.fieldValue:nth-child(4) {
+		grid-row: 4 !important;
+	}
+	body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-choice-row--3,
+	body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-choice-row--4 {
+		grid-template-columns: 1fr 1fr;
+	}
+	body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-float-bar {
+		left: 16px;
+		right: 16px;
+		flex-direction: column;
+		align-items: stretch;
+	}
+}
+
+/* ========== Franchise spreadsheet Create/Edit form ========== */
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-franchise-form {
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+	max-width: 980px;
+	margin: 0 auto;
+	padding: 8px 4px 48px;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-franchise-card {
+	background: var(--mk-sc-white);
+	border: 1px solid var(--mk-sc-border);
+	border-radius: var(--mk-sc-radius);
+	box-shadow: var(--mk-sc-shadow);
+	padding: 20px 22px 8px;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-franchise-card__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin-bottom: 16px;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-franchise-card__head h2 {
+	margin: 0;
+	font-family: var(--mk-sc-display);
+	font-size: 18px;
+	font-weight: 700;
+	color: var(--mk-sc-navy);
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-franchise-aff-slot {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	flex-wrap: wrap;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-franchise-aff {
+	display: inline-flex;
+	align-items: center;
+	padding: 4px 10px;
+	border-radius: 999px;
+	background: #ecfdf5;
+	border: 1px solid #86efac;
+	color: #047857;
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: 0.02em;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-btn--sm {
+	min-height: 34px;
+	padding: 6px 12px;
+	font-size: 13px;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-aff-toggle {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0;
+	padding: 4px 10px;
+	border-radius: 999px;
+	border: 1px solid #e2e8f0;
+	background: #fff;
+	cursor: pointer;
+	font-size: 12px;
+	font-weight: 700;
+	color: #334155;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-aff-toggle input {
+	position: absolute;
+	opacity: 0;
+	width: 0;
+	height: 0;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-aff-toggle__ui {
+	width: 32px;
+	height: 18px;
+	border-radius: 999px;
+	background: #cbd5e1;
+	position: relative;
+	flex: 0 0 32px;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-aff-toggle__ui::after {
+	content: "";
+	position: absolute;
+	top: 2px;
+	left: 2px;
+	width: 14px;
+	height: 14px;
+	border-radius: 50%;
+	background: #fff;
+	box-shadow: 0 1px 3px rgba(15, 23, 42, 0.2);
+	transition: transform 0.18s ease;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-aff-toggle input:checked + .mk-sc-aff-toggle__ui {
+	background: #16a34a;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-aff-toggle input:checked + .mk-sc-aff-toggle__ui::after {
+	transform: translateX(14px);
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-aff-toggle input:disabled + .mk-sc-aff-toggle__ui {
+	opacity: 0.55;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-franchise-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 14px 18px;
+	margin-bottom: 14px;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-franchise-grid--stack {
+	grid-template-columns: 1fr;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-field {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	min-width: 0;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-field--wide {
+	grid-column: 1 / -1;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-field__label {
+	font-size: 12.5px;
+	font-weight: 600;
+	color: #334155;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-field__label em {
+	color: #dc2626;
+	font-style: normal;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-input {
+	width: 100%;
+	box-sizing: border-box;
+	min-height: 40px;
+	padding: 8px 12px;
+	border: 1px solid #cbd5e1;
+	border-radius: var(--mk-sc-radius-sm);
+	background: #fff;
+	color: var(--mk-sc-text);
+	font: inherit;
+	font-size: 14px;
+	line-height: 1.35;
+	transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-input:focus {
+	outline: none;
+	border-color: #86efac;
+	box-shadow: 0 0 0 3px rgba(15, 98, 254, 0.15);
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-textarea {
+	min-height: 88px;
+	resize: vertical;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-franchise-foot {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 10px;
+	padding: 4px 0 24px;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-franchise-error {
+	flex: 1 1 100%;
+	margin: 0 0 4px;
+	padding: 10px 12px;
+	border-radius: 10px;
+	background: #fef2f2;
+	border: 1px solid #fecaca;
+	color: #b91c1c;
+	font-size: 13px;
+	font-weight: 600;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-franchise-form.is-saving {
+	opacity: 0.72;
+	pointer-events: none;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-page-head__actions .mk-sc-btn,
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-franchise-foot .mk-sc-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 40px;
+	padding: 0 16px;
+	border-radius: 10px;
+	font-weight: 600;
+	font-size: 14px;
+	text-decoration: none;
+	cursor: pointer;
+	border: 1px solid transparent;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-btn--primary {
+	background: var(--mk-sc-yellow);
+	color: #fff;
+	border-color: var(--mk-sc-yellow);
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-btn--ghost {
+	background: #fff;
+	color: var(--mk-sc-navy);
+	border-color: var(--mk-sc-border);
+}
+
+@media (max-width: 720px) {
+	body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-franchise-grid {
+		grid-template-columns: 1fr;
+	}
+}
+
+/* Nguồn data channel tiles (replaces Fanpage) */
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-field__hint {
+	margin: 0 0 10px;
+	font-size: 12px;
+	color: #64748b;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-choice-row {
+	display: grid;
+	grid-template-columns: repeat(5, minmax(0, 1fr));
+	gap: 10px;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-choice {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	min-height: 84px;
+	padding: 12px 8px;
+	border: 1px solid #e2e8f0;
+	border-radius: 12px;
+	background: #fff;
+	color: #334155;
+	cursor: pointer;
+	transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-choice:hover {
+	border-color: #94a3b8;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-choice.is-on {
+	border-color: #0b3fb0;
+	background: #ecfdf3;
+	box-shadow: 0 0 0 2px rgba(11, 110, 79, 0.15);
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-choice__ico {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 28px;
+	height: 28px;
+	border-radius: 8px;
+	background: #f1f5f9;
+	font-weight: 700;
+	font-size: 14px;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-choice__ico--fb {
+	background: #1877f2;
+	color: #fff;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-choice__ico--zalo {
+	background: #0068ff;
+	color: #fff;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-choice__label {
+	font-size: 13px;
+	font-weight: 600;
+}
+
+@media (max-width: 720px) {
+	body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-choice-row {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+
+/* Franchise create layout: form + tags aside */
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-form-layout {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 280px;
+	gap: 24px;
+	align-items: start;
+	max-width: 1180px;
+	margin: 0 auto;
+	padding: 8px 4px 48px;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-form-layout .mk-sc-franchise-form {
+	max-width: none;
+	margin: 0;
+	padding: 0;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-create-aside {
+	position: sticky;
+	top: 88px;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-tags-panel {
+	background: #fff;
+	border: 1px solid var(--mk-sc-border);
+	border-radius: var(--mk-sc-radius);
+	box-shadow: var(--mk-sc-shadow);
+	padding: 16px 18px 18px;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-tags-panel__head {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-bottom: 6px;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-tags-panel__title {
+	margin: 0;
+	font-size: 15px;
+	font-weight: 700;
+	color: var(--mk-sc-navy);
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-tags-panel__desc {
+	margin: 0 0 12px;
+	font-size: 12px;
+	line-height: 1.45;
+	color: #64748b;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-tags-panel__list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	min-height: 36px;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-tag-pill {
+	display: inline-flex;
+	align-items: center;
+	padding: 4px 10px;
+	border-radius: 999px;
+	background: #eff6ff;
+	border: 1px solid #bfdbfe;
+	color: #1d4ed8;
+	font-size: 12px;
+	font-weight: 600;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-tag-empty,
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-muted {
+	color: #94a3b8;
+	font-size: 13px;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-tag-chooser {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	padding-bottom: 12px;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-tag-group__label {
+	font-size: 12px;
+	font-weight: 700;
+	color: #64748b;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	margin-bottom: 8px;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-tag-group__pills {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-tag-choice {
+	appearance: none;
+	border: 1px solid var(--mk-sc-border);
+	background: #fff;
+	color: var(--mk-sc-navy);
+	border-radius: 999px;
+	padding: 6px 12px;
+	font-size: 13px;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-tag-choice.is-on {
+	background: #fff7ed;
+	border-color: #fdba74;
+	color: #c2410c;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-input--readonly,
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-system-value {
+	background: #f8fafc !important;
+	color: #0f172a;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] select.mk-sc-input--readonly:disabled,
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] #mkScDataSource:disabled,
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] #mkScReferrerAff:disabled {
+	cursor: not-allowed;
+	opacity: 1;
+	pointer-events: none;
+	-webkit-appearance: none;
+	appearance: none;
+	background-image: none !important;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-system-value {
+	min-height: 40px;
+	display: flex;
+	align-items: center;
+	padding: 0 12px;
+	border: 1px solid var(--mk-sc-border);
+	border-radius: 10px;
+	font-size: 14px;
+	font-weight: 600;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-system-value.is-ok {
+	background: #ecfdf5;
+	border-color: #86efac;
+	color: #047857;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-system-value.is-warn {
+	background: #fffbeb;
+	border-color: #fcd34d;
+	color: #b45309;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-system-value.is-bad {
+	background: #fef2f2;
+	border-color: #fca5a5;
+	color: #b91c1c;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-field--materials .mk-sc-textarea {
+	border-color: #86efac;
+	background: #f0fdf4;
+}
+
+/* Searchable Select2 for referrer + sale owner — keep same look as native .mk-sc-input */
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-franchise-form .select2-container {
+	width: 100% !important;
+	display: block;
+	padding: 0 !important;
+	border: none !important;
+	background: transparent !important;
+	box-shadow: none !important;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-franchise-form .select2-container .select2-choice {
+	min-height: 40px;
+	height: 40px;
+	padding: 8px 36px 8px 12px;
+	border: 1px solid #cbd5e1 !important;
+	border-radius: var(--mk-sc-radius-sm, 10px) !important;
+	background: #fff !important;
+	background-image: none !important;
+	color: var(--mk-sc-text, #0f172a);
+	font: inherit;
+	font-size: 14px;
+	line-height: 22px;
+	box-shadow: none !important;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-franchise-form .select2-container .select2-choice > .select2-chosen {
+	margin-right: 0;
+	line-height: 22px;
+	color: inherit;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-franchise-form .select2-container .select2-choice .select2-arrow {
+	width: 28px;
+	top: 0;
+	bottom: 0;
+	border: none !important;
+	background: transparent !important;
+	background-image: none !important;
+	border-radius: 0 var(--mk-sc-radius-sm, 10px) var(--mk-sc-radius-sm, 10px) 0;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-franchise-form .select2-container .select2-choice .select2-arrow b {
+	background-position: center !important;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-franchise-form .select2-container .select2-choice .select2-search-choice-close {
+	right: 28px;
+	top: 12px;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-franchise-form .select2-container.select2-container-active .select2-choice,
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-franchise-form .select2-dropdown-open .select2-choice {
+	border-color: #86efac !important;
+	box-shadow: 0 0 0 3px rgba(15, 98, 254, 0.15) !important;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-franchise-form select.mk-sc-select.select2-offscreen,
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-franchise-form select.select2-offscreen {
+	position: absolute !important;
+	left: -10000px !important;
+	width: 1px !important;
+	height: 1px !important;
+	border: 0 !important;
+	padding: 0 !important;
+	margin: 0 !important;
+	overflow: hidden !important;
+	clip: rect(0, 0, 0, 0) !important;
+}
+
+.select2-drop.mk-sc-s2-drop {
+	border: 1px solid #cbd5e1;
+	border-radius: 0 0 10px 10px;
+	box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
+	margin-top: -1px;
+}
+
+.select2-drop.mk-sc-s2-drop .select2-search {
+	padding: 8px;
+}
+
+.select2-drop.mk-sc-s2-drop .select2-search input {
+	min-height: 36px;
+	border: 1px solid #e2e8f0 !important;
+	border-radius: 8px;
+	background: #f8fafc !important;
+	background-image: none !important;
+	font-size: 14px;
+	box-shadow: none !important;
+}
+
+.select2-drop.mk-sc-s2-drop .select2-results .select2-highlighted {
+	background: #e8f5e9;
+	color: #0f172a;
+}
+
+/* Duplicate check banner — right under phone/email */
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-dup-slot {
+	grid-column: 1 / -1;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-dup-banner {
+	border-radius: 12px;
+	padding: 14px 16px;
+	border: 1px solid transparent;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-dup-banner--warn {
+	background: #fff1f0;
+	border-color: #ffa39e;
+	color: #a8071a;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-dup-banner--ok {
+	background: #f6ffed;
+	border-color: #b7eb8f;
+	color: #237804;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-dup-banner__title {
+	font-size: 15px;
+	font-weight: 700;
+	margin: 0 0 10px;
+	line-height: 1.35;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-dup-banner__grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 8px 16px;
+	margin-bottom: 8px;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-dup-banner__grid span {
+	display: block;
+	font-size: 12px;
+	opacity: 0.75;
+	margin-bottom: 2px;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-dup-banner__grid strong {
+	font-size: 14px;
+	font-weight: 600;
+	word-break: break-word;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-dup-banner__note {
+	margin: 0;
+	font-size: 13px;
+	line-height: 1.4;
+	opacity: 0.9;
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-input--dup {
+	border-color: #ff7875 !important;
+	box-shadow: 0 0 0 3px rgba(255, 77, 79, 0.15) !important;
+}
+
+@media (max-width: 640px) {
+	body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-dup-banner__grid {
+		grid-template-columns: 1fr;
+	}
+}
+
+@media (max-width: 980px) {
+	body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-form-layout {
+		grid-template-columns: 1fr;
+	}
+	body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-create-aside {
+		position: static;
+	}
+}
+
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-last-touch-box {
+	border: 1px solid var(--mk-sc-border);
+	border-radius: 14px;
+	padding: 14px 16px;
+	background: #fff;
+}
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-last-touch-box__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin-bottom: 8px;
+}
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-last-touch-box__title-wrap {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-last-touch-box__badge {
+	display: inline-flex;
+	padding: 2px 8px;
+	border-radius: 999px;
+	font-size: 12px;
+	font-weight: 700;
+	background: #ccfbf1;
+	color: #0f766e;
+}
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-last-touch-box__badge.is-done {
+	background: #e2e8f0;
+	color: #475569;
+}
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-last-touch-box__btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	border: 0;
+	border-radius: 10px;
+	padding: 10px 14px;
+	background: #0f5132;
+	color: #fff;
+	font-weight: 600;
+	cursor: pointer;
+}
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-last-touch-box__btn:disabled {
+	opacity: 0.55;
+	cursor: not-allowed;
+}
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-last-touch-box__hint {
+	margin: 0 0 10px;
+	color: #64748b;
+	font-size: 13px;
+}
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-last-touch-box__list {
+	list-style: none;
+	margin: 0;
+	padding: 10px 12px;
+	border: 1px solid #e2e8f0;
+	border-radius: 10px;
+	background: #f8fafc;
+	min-height: 56px;
+}
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-last-touch-box__empty,
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-last-touch-box__item {
+	font-size: 13px;
+	color: #475569;
+	margin: 0 0 6px;
+}
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-textarea--xl {
+	min-height: 180px;
+	font-size: 15px;
+	line-height: 1.5;
+	padding: 14px 16px;
+}
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-lt-modal .mk-sc-lt-modal__dialog {
+	width: min(640px, calc(100vw - 32px));
+}
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-lt-modal .mk-lead-lt-modal__note {
+	min-height: 140px;
+	height: auto !important;
+	color: #0f172a !important;
+	font-size: 15px;
+	line-height: 1.45;
+	padding: 12px 14px;
+	box-sizing: border-box;
+}
+body[data-module="ServiceContracts"][data-view="Edit"][data-app="SALES"] .mk-sc-lt-modal .mk-lead-lt-modal__select {
+	display: block;
+	width: 100%;
+	min-height: 44px !important;
+	height: auto !important;
+	max-height: none !important;
+	padding: 10px 12px !important;
+	margin-bottom: 12px;
+	font-size: 15px !important;
+	line-height: 1.4 !important;
+	color: #0f172a !important;
+	background: #fff !important;
+	border: 1px solid #cbd5e1;
+	border-radius: 8px;
+	box-sizing: border-box;
+	appearance: auto;
+	-webkit-appearance: menulist;
+	overflow: visible;
+}

@@ -1,0 +1,2390 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+/* Main shell padding: DashBoard.css (24px); keep class hook for module overrides */
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-dash-main.mk-project-list-main {
+	box-sizing: border-box;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .main-container.mk-project-list-page #modnavigator.module-nav,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .main-container.mk-project-list-page #sidebar-essentials.sidebar-essentials,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .main-container.mk-project-list-page #sidebar-essentials .sidebar-menu,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .main-container.mk-project-list-page #sidebar-essentials .lists-menu-container,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .main-container.mk-project-list-page .essentials-toggle,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-project-hide-legacy {
+	display: none !important;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .main-container.mk-project-list-page {
+	position: relative !important;
+	width: 100% !important;
+	max-width: 100% !important;
+	margin: 0 !important;
+	padding: 0 !important;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .main-container.mk-project-list-page .listViewPageDiv.content-area,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .main-container.mk-project-list-page #listViewContent.listViewPageDiv,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .main-container.mk-project-list-page #listViewContent.listViewPageDiv.content-area,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .main-container.mk-project-list-page #listViewContent.listViewPageDiv.content-area.full-width {
+	padding: 0 !important;
+	padding-left: 0 !important;
+	margin: 0 !important;
+	margin-left: 0 !important;
+	width: 100% !important;
+	max-width: none !important;
+	min-width: 0 !important;
+	left: auto !important;
+	position: relative !important;
+	box-sizing: border-box !important;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-project-page,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-project-list-mgmt-root {
+	width: 100% !important;
+	max-width: none !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	box-sizing: border-box;
+	overflow: visible;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-project-page > .col-sm-12,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-project-list-mgmt-root > .col-sm-12 {
+	padding-left: 0 !important;
+	padding-right: 0 !important;
+	margin: 0 !important;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-project-header,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-opportunity-header {
+	margin: 0 0 20px;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-project-breadcrumb,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-opportunity-breadcrumb {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 13px;
+	font-weight: 500;
+	color: #6b6358;
+	margin: 0 0 10px;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-opportunity-breadcrumb a {
+	color: #504533;
+	text-decoration: none;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-opportunity-breadcrumb__sep {
+	color: #a79a88;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-project-action-header,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-opportunity-action-header {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 14px 22px;
+	width: 100%;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-project-action-header__text,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-opportunity-action-header__text {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-project-action-header__actions,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-opportunity-action-header__actions {
+	display: inline-flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 12px;
+	flex: 0 0 auto;
+	margin-left: auto;
+	justify-content: flex-end;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-project-action-header__title,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-opportunity-action-header__title {
+	margin: 0;
+	font-family: 'Space Grotesk', Inter, sans-serif;
+	font-size: 38px;
+	line-height: 1.1;
+	letter-spacing: -0.02em;
+	font-weight: 700;
+	color: #191c1e;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-project-btn,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-opportunity-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	min-height: 40px;
+	padding: 0 18px;
+	border-radius: 10px;
+	cursor: pointer;
+	border: 1px solid transparent;
+	box-sizing: border-box;
+	font-size: 14px;
+	font-weight: 600;
+	transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-project-btn--primary,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-opportunity-btn--primary {
+	background: #0F62FE !important;
+	border-color: #d4c4ad !important;
+	color: #6d4d00 !important;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-project-btn--primary:hover,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-opportunity-btn--primary:hover {
+	background: #ffc85c !important;
+	border-color: #0F62FE !important;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-project-btn--outline,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-opportunity-btn--outline {
+	background: #ffffff !important;
+	border-color: #40627e !important;
+	color: #40627e !important;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-project-btn--outline:hover,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-opportunity-btn--outline:hover {
+	background: #f2f4f6 !important;
+	border-color: #2f4f66 !important;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-project-btn__ic,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-opportunity-btn__ic {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	color: inherit;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-project-settings-wrap,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-opportunity-settings-wrap {
+	position: relative;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-project-settings-menu,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-opportunity-settings-menu {
+	min-width: 210px;
+	border-radius: 10px;
+	border: 1px solid #d4c4ad;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-opportunity-action-header__subtitle {
+	margin: 6px 0 0;
+	font-size: 15px;
+	font-weight: 500;
+	color: #5d5246;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-opportunity-action-header__actions {
+	display: inline-flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 12px;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-opportunity-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	min-height: 40px;
+	padding: 0 18px;
+	border-radius: 10px;
+	cursor: pointer;
+	border: 1px solid transparent;
+	box-sizing: border-box;
+	font-size: 14px;
+	font-weight: 600;
+	transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-opportunity-btn--primary {
+	background: #0F62FE;
+	border-color: #0B3FB0;
+	color: #191c1e;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-opportunity-btn--primary:hover {
+	background: #ffc85c;
+	border-color: #0F62FE;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-opportunity-btn--outline {
+	background: #ffffff;
+	border-color: #40627e;
+	color: #191c1e;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-opportunity-btn--outline:hover {
+	background: #f0fdf4;
+	border-color: #2f4f66;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-opportunity-btn--icononly .mk-opportunity-btn__txt {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-opportunity-btn__ic {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	color: #40627e;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-opportunity-btn--primary .mk-opportunity-btn__ic {
+	color: #191c1e;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-opportunity-btn .mk-dash-topbar-svg {
+	width: 20px;
+	height: 20px;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-opportunity-settings-wrap {
+	position: relative;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-opportunity-settings-menu {
+	min-width: 210px;
+	border-radius: 10px;
+	border: 1px solid #d4c4ad;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-project-table-card {
+	background: #ffffff;
+	border: 1px solid #d4c4ad;
+	border-radius: 12px;
+	box-shadow: 0 4px 14px rgba(25, 28, 30, 0.06);
+	overflow: visible;
+	box-sizing: border-box;
+	margin: 0;
+	width: 100%;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-project-table-card > .col-sm-12 {
+	padding-left: 0 !important;
+	padding-right: 0 !important;
+	margin: 0 !important;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-project-page .module-action-bar {
+	display: none !important;
+}
+
+/* ---- Filter row (server-rendered ListViewActions.tpl) ---- */
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listViewContent #listview-actions.listview-actions-container.mk-so-filter-row {
+	background: #eceef0 !important;
+	border: none !important;
+	border-bottom: 1px solid #d4c4ad !important;
+	border-radius: 0 !important;
+	min-height: 73px;
+	margin: 0 !important;
+	padding: 0 !important;
+	width: 100% !important;
+	max-width: none !important;
+	box-sizing: border-box !important;
+	position: relative !important;
+	left: auto !important;
+	display: flex;
+	flex-direction: column;
+	flex-shrink: 0;
+}
+
+/* Footer pagination is moved after #table-content by MkSalesListShared.js */
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-actions > .mk-so-filter-row__footer {
+	display: none !important;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-so-filter-row__inner {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: nowrap;
+	gap: 10px 14px;
+	min-height: 73px;
+	padding: 0 14px 0 12px;
+	box-sizing: border-box;
+	flex: 1 1 auto;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-so-filter-row__start {
+	display: flex;
+	align-items: center;
+	flex-wrap: nowrap;
+	gap: 12px 18px;
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+/* ---- List / grid toggle (toolbar only — separate icon buttons, no white pill) ---- */
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-actions .mk-project-layout-toggles,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-actions .mk-so-toolbar-toggles {
+	display: inline-flex !important;
+	flex-direction: row !important;
+	flex-wrap: nowrap !important;
+	align-items: center !important;
+	align-self: center !important;
+	gap: 6px !important;
+	flex-shrink: 0;
+	width: auto !important;
+	height: auto !important;
+	min-height: 0 !important;
+	max-height: none !important;
+	padding: 0 !important;
+	margin: 0 !important;
+	box-sizing: border-box !important;
+	overflow: visible !important;
+	vertical-align: middle;
+	background: transparent !important;
+	border: none !important;
+	border-radius: 0 !important;
+	box-shadow: none !important;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-actions .mk-so-toolbar-toggles .mk-so-icon-btn {
+	width: 38px !important;
+	height: 38px !important;
+	min-width: 38px !important;
+	min-height: 38px !important;
+	max-width: 38px !important;
+	max-height: 38px !important;
+	flex: 0 0 38px !important;
+	padding: 0 !important;
+	margin: 0 !important;
+	border: 1px solid #d4c4ad !important;
+	border-radius: 10px !important;
+	background: #ffffff !important;
+	box-shadow: none !important;
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	cursor: pointer;
+	box-sizing: border-box !important;
+	-webkit-appearance: none;
+	appearance: none;
+	line-height: 1 !important;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-actions .mk-so-toolbar-toggles .mk-so-icon-btn__ic {
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	width: auto !important;
+	height: auto !important;
+	min-width: 0 !important;
+	min-height: 0 !important;
+	max-width: none !important;
+	max-height: none !important;
+	overflow: visible !important;
+	color: #40627e;
+	line-height: 1 !important;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-actions .mk-so-toolbar-toggles .mk-so-icon-btn__ic .fa {
+	font-size: 15px !important;
+	line-height: 1 !important;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-actions .mk-so-toolbar-toggles .mk-so-toggle-layout.is-active,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-actions .mk-so-toolbar-toggles .mk-so-toggle-layout[aria-pressed="true"] {
+	background: #fff8eb !important;
+	border-color: #0B3FB0 !important;
+	box-shadow: inset 0 0 0 1px rgba(229, 168, 32, 0.35) !important;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-actions .mk-so-toolbar-toggles .mk-so-toggle-layout.is-active .mk-so-icon-btn__ic,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-actions .mk-so-toolbar-toggles .mk-so-toggle-layout[aria-pressed="true"] .mk-so-icon-btn__ic {
+	color: #0B3FB0 !important;
+}
+
+/* Never show list/grid toggle inside table header .table-actions (checkbox column only) */
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table .table-actions .mk-so-toolbar-toggles,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table .table-actions .mk-project-layout-toggles {
+	display: none !important;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table thead tr.listViewContentHeader th .table-actions {
+	display: flex !important;
+	flex-direction: row !important;
+	flex-wrap: nowrap !important;
+	align-items: center !important;
+	justify-content: flex-start !important;
+	gap: 8px !important;
+	width: 100% !important;
+	min-height: 0 !important;
+	max-width: 100% !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	background: transparent !important;
+	border: none !important;
+	box-shadow: none !important;
+	overflow: hidden !important;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table thead tr.listViewContentHeader th #listColumnFilterContainer {
+	display: none !important;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table thead tr.listViewContentHeader th .table-actions .listViewEntriesMainCheckBox {
+	width: 16px !important;
+	height: 16px !important;
+	margin: 0 !important;
+	cursor: pointer;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table tr.searchRow th.inline-search-btn .table-actions {
+	display: flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	gap: 6px !important;
+	min-height: 40px !important;
+	height: auto !important;
+	background: transparent !important;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-so-filter-row__right .mk-so-icon-btn {
+	width: 40px;
+	height: 40px;
+	padding: 0;
+	border: 1px solid #d4c4ad;
+	border-radius: 10px;
+	background: #ffffff;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+	box-sizing: border-box;
+	-webkit-appearance: none;
+	appearance: none;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-so-filter-row__right .mk-so-icon-btn:hover:not(:disabled) {
+	background: #f2f4f6;
+	border-color: #c4b49a;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-so-mass-actions,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-opportunity-mass-actions {
+	display: inline-flex !important;
+	align-items: center !important;
+	flex-wrap: nowrap !important;
+	gap: 6px !important;
+	flex: 0 0 auto !important;
+	margin: 0 0 0 8px !important;
+	padding: 0 0 0 12px !important;
+	border-left: 1px solid #d4c4ad;
+	vertical-align: middle;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-so-mass-actions .btn-group {
+	display: inline-flex !important;
+	align-items: center !important;
+	margin: 0 !important;
+	float: none !important;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-so-mass-actions .btn-group > .btn {
+	float: none !important;
+	border-radius: 10px !important;
+	margin: 0 !important;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-so-toolbar-count {
+	display: flex;
+	align-items: center;
+	min-width: 0;
+	flex: 1 1 auto;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-opportunity-toolbar-count {
+	min-width: 0;
+	flex: 1 1 auto;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-so-filter-row__right {
+	flex: 0 0 auto;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-left: auto;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-so-page-numbers {
+	display: inline-block;
+	font-size: 14px;
+	font-weight: 500;
+	color: #504533;
+	line-height: 1.4;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-so-page-numbers .pageNumbersText {
+	font-weight: 600;
+	color: #191c1e;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-so-page-numbers .mk-so-page-numbers__prefix,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-so-page-numbers .mk-so-page-numbers__suffix {
+	color: #504533;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-so-page-numbers .totalNumberOfRecords,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-so-page-numbers .mk-so-total-count {
+	font-weight: 600;
+	color: #191c1e;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-opportunity-icon-btn {
+	width: 40px;
+	height: 40px;
+	padding: 0;
+	border: 1px solid #d4c4ad;
+	border-radius: 10px;
+	background: #ffffff;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+	box-sizing: border-box;
+	transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-opportunity-icon-btn:hover:not(:disabled) {
+	background: #f2f4f6;
+	border-color: #c4b49a;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-opportunity-icon-btn:disabled {
+	opacity: 0.55;
+	cursor: default;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-so-icon-btn__ic {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	color: #40627e;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-opportunity-mass-btn {
+	min-width: 40px;
+	height: 40px;
+	padding: 0 10px;
+	border-radius: 10px;
+	border: 1px solid #d4c4ad !important;
+	background: #fff !important;
+	opacity: 0.92;
+	box-shadow: none;
+	font-weight: 500;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-so-mass-more {
+	height: 40px;
+	border-radius: 10px !important;
+	border: 1px solid #d4c4ad !important;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-actions > .row {
+	display: none !important;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-actions .messageContainer {
+	display: none !important;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listViewContent .mk-project-table-card > .col-sm-12,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listViewContent .mk-project-table-card > .col-xs-12 {
+	display: flex;
+	flex-direction: column;
+}
+
+/* Toolbar/table/footer layout: MkSalesListShared.css (mk-so-filter-row) */
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-so-pagination,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-opportunity-pagination {
+	display: flex;
+	justify-content: center;
+	width: 100%;
+	padding: 12px 0 16px;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-so-pagination .mk-so-page-btn,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-opportunity-pagination .mk-so-page-btn,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-so-pagination .btn,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-opportunity-pagination .btn {
+	min-width: 40px;
+	height: 40px;
+	border-radius: 10px !important;
+	border: 1px solid #d4c4ad !important;
+	background: #fff !important;
+	color: #191c1e;
+	margin: 0 2px;
+	font-weight: 600;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-so-pagination .mk-so-page-btn:hover:not(:disabled),
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-so-pagination .btn:hover:not(:disabled),
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-opportunity-pagination .mk-so-page-btn:hover:not(:disabled),
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-opportunity-pagination .btn:hover:not(:disabled) {
+	background: #0F62FE !important;
+	border-color: #d4c4ad !important;
+	color: #6d4d00 !important;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-so-pagination .pagination .active > a,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-so-pagination .pagination .active > span {
+	background: #0F62FE !important;
+	border-color: #d4c4ad !important;
+	color: #6d4d00 !important;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #table-content.table-container {
+	margin: 0;
+	border: none;
+	max-height: calc(100vh - 320px);
+	overflow-x: auto;
+	overflow-y: auto;
+	padding-bottom: 8px;
+	box-sizing: border-box;
+	-webkit-overflow-scrolling: touch;
+	/* Allow datepicker popover (appended to body) — thead filter row stays visible */
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #table-content.table-container thead tr.searchRow th {
+	overflow: visible !important;
+	position: relative;
+	z-index: 3;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table {
+	width: 100%;
+	min-width: 1450px;
+	border-collapse: collapse;
+	table-layout: fixed;
+	font-family: Inter, system-ui, -apple-system, sans-serif;
+}
+
+/* --------------------------------------------------------------------------
+ * CONFLICT AUDIT FIXES — scoped neutralization of Vtiger base list skin
+ * Source: layouts/v7/skins/{marketing,sales,...}/style.css
+ * Properties pre-empted here so layout is stable from first paint (no JS race).
+ * -------------------------------------------------------------------------- */
+
+/* Neutralize base skin: `.listview-table tr td:first-child, .listview-table tr th:first-child { width: 130px }`
+ * Pre-size first column to our control width so floatThead / table-layout:fixed
+ * cannot commit a stale 130px before JS adds `.mk-col-control`. */
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table tr td:first-child,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table tr th:first-child {
+	width: 134px;
+	min-width: 134px;
+	max-width: 134px;
+}
+
+/* Neutralize base skin: `.listview-table > tbody > tr > td .value { padding: 0 5px }`
+ * Inner `.value` div was adding a phantom 5px to each side, pinching content. */
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table > tbody > tr > td .value,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table > tfoot > tr > td .value {
+	padding: 0;
+}
+
+/* Neutralize base skin: `.listview-table > * > tr > td .fieldValue { display: inline-block; width: 100% }`
+ * Keep block flow inside the cell so vertical alignment + clamping works. */
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table > thead > tr > td .fieldValue,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table > tbody > tr > td .fieldValue,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table > tfoot > tr > td .fieldValue {
+	display: block;
+	width: 100%;
+	box-sizing: border-box;
+}
+
+/* Neutralize base skin: `.listview-table .table-actions { font-size: 15px; color: #555 }`
+ * (width/margin already overridden a few rules above; here we fix font + color leak). */
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table .table-actions {
+	font-size: 14px;
+	color: #2b2b2b;
+}
+
+/* Clamp overflowing content in narrow columns. Together with table-layout: fixed,
+ * this prevents text expansion from defeating our width:Xpx rules. */
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table th.mk-col-name,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table td.mk-col-name,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table th.mk-col-related,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table td.mk-col-related,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table th.mk-col-status,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table td.mk-col-status,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table th.mk-col-progress,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table td.mk-col-progress,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table th.mk-col-start-date,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table td.mk-col-start-date,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table th.mk-col-end-date,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table td.mk-col-end-date,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table th.mk-col-assigned,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table td.mk-col-assigned,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table tbody td.mk-col-control {
+	overflow: hidden;
+	box-sizing: border-box;
+}
+
+/* Filter row: allow select2 dropdowns; do not clip multi-select UI */
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table thead tr.searchRow th {
+	overflow: visible !important;
+	box-sizing: border-box;
+}
+
+/* Keep row action icons inside the control column (no bleed into category pill). */
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table td.listViewRecordActions,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table td.mk-col-control {
+	overflow: hidden;
+	box-sizing: border-box;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table td.listViewRecordActions .table-actions {
+	max-width: 100%;
+	overflow: hidden;
+	flex-wrap: nowrap;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table td.mk-col-status .value,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table td.mk-col-progress .value {
+	overflow: hidden;
+	max-width: 100%;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table .value,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table .fieldValue,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table .referencefield-wrapper {
+	max-width: 100%;
+	box-sizing: border-box;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table .referencefield-wrapper {
+	display: block;
+	overflow: hidden;
+}
+
+/* floatThead disabled in List.js for SALES; hide any clone left by Vtiger timing. */
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .floatThead-container,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .floatThead-table.floatThead-table {
+	display: none !important;
+	visibility: hidden !important;
+	pointer-events: none !important;
+	height: 0 !important;
+	overflow: hidden !important;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table thead tr.listViewContentHeader th {
+	height: auto;
+	min-height: 48px;
+	border-bottom: 1px solid #d4c4ad;
+	background: #f2f4f6 !important;
+	font-family: 'Space Grotesk', system-ui, sans-serif;
+	font-size: 13px;
+	font-weight: 500;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: #40627e !important;
+	padding: 10px 12px;
+	vertical-align: middle;
+	white-space: normal;
+	line-height: 1.25;
+	overflow: hidden;
+	box-sizing: border-box;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table thead tr.listViewContentHeader th a.listViewContentHeaderValues {
+	white-space: normal;
+	line-height: 1.25;
+	color: #40627e !important;
+}
+
+/* ---- Column filter row: uniform white inputs, full column width ---- */
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table thead tr.searchRow th {
+	background: #ffffff;
+	border-bottom: 1px solid #d4c4ad;
+	padding: 12px !important;
+	vertical-align: middle;
+	text-align: left;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table thead tr.searchRow th .row-fluid,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table thead tr.searchRow th > div:not(.table-actions),
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table thead tr.searchRow th .select2_search_div {
+	width: 100%;
+	max-width: 100%;
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+	display: block;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table thead tr.searchRow .select2_input_element {
+	display: none !important;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table thead tr.searchRow input.listSearchContributor:not(.select2_input_element):not(.mk-date-search-input),
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table thead tr.searchRow input.listSearchContributor.inputElement:not(.mk-date-search-input),
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table thead tr.searchRow select.listSearchContributor {
+	display: block;
+	height: 40px;
+	min-height: 40px;
+	padding: 0 12px;
+	border-radius: 8px;
+	border: 1px solid #d4c4ad !important;
+	background: #ffffff;
+	font-size: 14px;
+	font-family: Inter, system-ui, -apple-system, sans-serif;
+	color: #191c1e;
+	width: 100% !important;
+	max-width: 100%;
+	min-width: 0;
+	box-sizing: border-box;
+	margin: 0;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table thead tr.searchRow .select2-container {
+	width: 100% !important;
+	max-width: 100% !important;
+	min-width: 0;
+	display: block;
+	box-sizing: border-box;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table thead tr.searchRow .select2-container .select2-choice {
+	height: 40px;
+	line-height: 38px;
+	border-radius: 8px;
+	border: 1px solid #d4c4ad;
+	background: #ffffff;
+	width: 100%;
+	box-sizing: border-box;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table thead tr.searchRow .select2-container-multi .select2-choices {
+	min-height: 40px;
+	padding: 3px 8px;
+	border-radius: 8px;
+	border: 1px solid #d4c4ad !important;
+	background: #ffffff !important;
+	width: 100% !important;
+	box-sizing: border-box;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table thead tr.searchRow .select2-container-multi .select2-choices .select2-search-field input {
+	height: 32px;
+	min-height: 32px;
+	margin: 0;
+	padding: 0 6px;
+	font-size: 14px;
+	width: 100% !important;
+	min-width: 4em;
+	border: none;
+	background: transparent;
+	box-shadow: none;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table thead tr.searchRow .select2-container-multi .select2-search-choice {
+	margin: 2px 4px 2px 0 !important;
+	padding: 5px 10px 5px 26px !important;
+	position: relative !important;
+	border-radius: 6px !important;
+	font-size: 13px !important;
+	line-height: 1.35 !important;
+	border: 1px solid #e2d6c4 !important;
+	background: #f8fafc !important;
+	color: #334155 !important;
+	max-width: 100%;
+	box-sizing: border-box;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table thead tr.searchRow .select2-container-multi .select2-search-choice .select2-search-choice-close {
+	left: 7px !important;
+	right: auto !important;
+	top: 50% !important;
+	margin-top: -7px !important;
+	width: 12px !important;
+	height: 12px !important;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table thead tr.searchRow li.select2-search-choice div {
+	display: inline-block;
+	padding: 0 !important;
+	margin: 0 !important;
+	max-width: calc(100% - 4px);
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	vertical-align: middle;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table thead tr.searchRow .inputElement.select2-container {
+	border: none;
+	padding: 0;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table thead tr.searchRow th {
+	overflow: visible !important;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table thead tr.searchRow .mk-date-search-group {
+	display: flex !important;
+	align-items: stretch;
+	width: 100%;
+	margin: 0;
+	border-collapse: separate;
+	border-spacing: 0;
+	box-sizing: border-box;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table thead tr.searchRow .mk-date-search-group .mk-date-search-input,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table thead tr.searchRow .mk-date-search-group input.dateField {
+	display: block !important;
+	flex: 1 1 auto;
+	vertical-align: middle;
+	width: 100% !important;
+	min-width: 0 !important;
+	min-height: 40px !important;
+	height: 40px !important;
+	padding: 0 12px !important;
+	margin: 0 !important;
+	box-sizing: border-box !important;
+	border: 1px solid #d4c4ad !important;
+	border-right: none !important;
+	border-radius: 8px 0 0 8px !important;
+	background: #fff !important;
+	font-size: 14px !important;
+	font-family: Inter, system-ui, -apple-system, sans-serif !important;
+	color: #191c1e !important;
+	text-align: left !important;
+	box-shadow: none !important;
+	cursor: pointer;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table thead tr.searchRow .mk-date-search-group .mk-date-search-input::placeholder {
+	color: #94a3b8;
+	font-weight: 500;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table thead tr.searchRow .mk-date-search-group .mk-date-search-trigger {
+	display: flex !important;
+	align-items: center;
+	justify-content: center;
+	flex: 0 0 40px;
+	vertical-align: middle;
+	width: 40px !important;
+	min-width: 40px !important;
+	min-height: 40px !important;
+	height: 40px !important;
+	padding: 0 !important;
+	margin: 0 !important;
+	border: 1px solid #d4c4ad !important;
+	border-left: none !important;
+	border-radius: 0 8px 8px 0 !important;
+	background: #f8fafc !important;
+	color: #64748b !important;
+	cursor: pointer;
+	box-sizing: border-box;
+	text-align: center;
+	white-space: nowrap;
+	float: none !important;
+	pointer-events: auto !important;
+	position: relative;
+	z-index: 2;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table thead tr.searchRow .mk-date-search-group .mk-date-search-input,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table thead tr.searchRow .mk-date-search-group input.dateField {
+	pointer-events: auto !important;
+	position: relative;
+	z-index: 2;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table thead tr.searchRow .mk-date-search-group .mk-date-search-trigger:hover {
+	background: #eef2ff !important;
+	color: #2563eb !important;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table thead tr.searchRow .mk-date-search-group:focus-within .mk-date-search-input,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table thead tr.searchRow .mk-date-search-group:focus-within .mk-date-search-trigger {
+	border-color: #2563eb !important;
+}
+
+html.mk-project-list-management body[data-module="Project"][data-view="List"] .datepicker.datepicker-dropdown,
+html.mk-project-list-management body[data-module="Project"][data-view="List"] .datepicker.dropdown-menu,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .datepicker.datepicker-dropdown,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .datepicker.dropdown-menu {
+	z-index: 200000 !important;
+	pointer-events: auto !important;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .datepicker.dropdown-menu {
+	border: 1px solid #e2e8f0;
+	border-radius: 12px;
+	box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14);
+	padding: 10px 12px 8px;
+	font-family: Inter, system-ui, -apple-system, sans-serif;
+	font-size: 13px;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .datepicker.dropdown-menu td.active.active,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .datepicker.dropdown-menu td.active.highlighted.active {
+	background: #2563eb !important;
+	background-image: none !important;
+	color: #fff !important;
+	border-radius: 8px;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table tr.searchRow th.inline-search-btn .table-actions {
+	display: flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	gap: 6px !important;
+	min-height: 40px !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	background: transparent !important;
+}
+
+/* Inline filter-row search (green) + clear (X) — match SALES lists */
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table tr.searchRow th.inline-search-btn [data-trigger="listSearch"],
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table tr.searchRow th.inline-search-btn [data-trigger="clearListSearch"] {
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	width: 40px !important;
+	height: 40px !important;
+	min-width: 40px !important;
+	min-height: 40px !important;
+	padding: 0 !important;
+	border-radius: 10px !important;
+	font-size: 0 !important;
+	line-height: 1 !important;
+	box-shadow: none !important;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table tr.searchRow th.inline-search-btn [data-trigger="listSearch"] {
+	background: #2e7d32 !important;
+	border: 1px solid #2e7d32 !important;
+	color: #fff !important;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table tr.searchRow th.inline-search-btn [data-trigger="listSearch"]:hover,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table tr.searchRow th.inline-search-btn [data-trigger="listSearch"]:focus {
+	background: #256628 !important;
+	border-color: #256628 !important;
+	color: #fff !important;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table tr.searchRow th.inline-search-btn [data-trigger="clearListSearch"] {
+	background: #fff !important;
+	border: 1px solid #d4c4ad !important;
+	color: #5c4a3a !important;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table tr.searchRow th.inline-search-btn [data-trigger="clearListSearch"]:hover,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table tr.searchRow th.inline-search-btn [data-trigger="clearListSearch"]:focus {
+	background: #fff8f0 !important;
+	border-color: #c4a882 !important;
+	color: #3d3028 !important;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table tr.searchRow th.inline-search-btn [data-trigger="listSearch"] i,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table tr.searchRow th.inline-search-btn [data-trigger="clearListSearch"] i {
+	font-size: 14px !important;
+	line-height: 1 !important;
+	margin: 0 !important;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table tr.searchRow th.inline-search-btn [data-trigger="listSearch"] .s2-btn-text {
+	display: none !important;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table tr.searchRow th.inline-search-btn {
+	padding: 10px 8px !important;
+	vertical-align: middle;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table tbody tr.listViewEntries td {
+	min-height: 64px;
+	border-bottom: 1px solid #ececec;
+	font-size: 14px;
+	vertical-align: middle;
+	padding: 10px 12px;
+	line-height: 1.35;
+	white-space: normal;
+	word-break: break-word;
+	text-align: center;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table tbody tr.listViewEntries td.listViewRecordActions {
+	text-align: center;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table thead tr.listViewContentHeader th:not(:has(.table-actions)) {
+	text-align: center;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table thead tr.listViewContentHeader th a.listViewContentHeaderValues {
+	display: inline-block;
+	text-align: center;
+	width: 100%;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table tbody tr.listViewEntries td .value,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table tbody tr.listViewEntries td .fieldValue,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table tbody tr.listViewEntries td .referencefield-wrapper {
+	text-align: center;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table td.mk-col-status .value,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table td.mk-col-progress .value {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+
+/* Override base skin .listview-table .table-actions { width:120px; margin-left:7px } */
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table thead tr.listViewContentHeader th .table-actions {
+	width: 100%;
+	margin-left: 0;
+}
+
+/* Stable column layout driven by classes (header + search + body share widths) */
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table th.mk-col-control,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table td.mk-col-control,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table thead tr.searchRow th.mk-col-control {
+	width: 134px !important;
+	min-width: 134px !important;
+	max-width: 134px !important;
+	box-sizing: border-box;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table th.mk-col-name,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table td.mk-col-name,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table thead tr.searchRow th.mk-col-name {
+	width: 260px;
+	min-width: 260px;
+	max-width: 260px;
+	box-sizing: border-box;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table th.mk-col-related,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table td.mk-col-related,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table thead tr.searchRow th.mk-col-related {
+	width: 200px;
+	min-width: 200px;
+	max-width: 200px;
+	box-sizing: border-box;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table th.mk-col-status,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table td.mk-col-status,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table thead tr.searchRow th.mk-col-status {
+	width: 150px;
+	min-width: 150px;
+	max-width: 150px;
+	box-sizing: border-box;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table th.mk-col-progress,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table td.mk-col-progress,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table thead tr.searchRow th.mk-col-progress {
+	width: 125px;
+	min-width: 125px;
+	max-width: 125px;
+	box-sizing: border-box;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table th.mk-col-start-date,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table td.mk-col-start-date,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table thead tr.searchRow th.mk-col-start-date {
+	width: 165px;
+	min-width: 165px;
+	max-width: 165px;
+	box-sizing: border-box;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table th.mk-col-end-date,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table td.mk-col-end-date,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table thead tr.searchRow th.mk-col-end-date {
+	width: 165px;
+	min-width: 165px;
+	max-width: 165px;
+	box-sizing: border-box;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table th.mk-col-assigned,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table td.mk-col-assigned,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table thead tr.searchRow th.mk-col-assigned {
+	width: 200px;
+	min-width: 200px;
+	max-width: 200px;
+	box-sizing: border-box;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table tbody tr.listViewEntries:hover {
+	background: #fafbfc;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table thead tr.searchRow {
+	display: none !important;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table thead tr.searchRow th {
+	display: none !important;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table .mk-project-status-pill {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	min-height: 28px;
+	padding: 4px 14px;
+	border-radius: 999px;
+	font-size: 13px;
+	font-weight: 600;
+	white-space: nowrap;
+	max-width: 100%;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	border: 1px solid transparent;
+	box-sizing: border-box;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table .mk-project-status-pill__dot {
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	flex-shrink: 0;
+	background: currentColor;
+	opacity: 0.85;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table .mk-project-status-pill--in-progress {
+	background: #dbeafe;
+	color: #1d4ed8;
+	border-color: #93c5fd;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table .mk-project-status-pill--initiated,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table .mk-project-status-pill--prospecting {
+	background: #e0e7ff;
+	color: #4338ca;
+	border-color: #a5b4fc;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table .mk-project-status-pill--on-hold,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table .mk-project-status-pill--waiting {
+	background: #dcfce7;
+	color: #b45309;
+	border-color: #4C8DFF;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table .mk-project-status-pill--completed,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table .mk-project-status-pill--delivered {
+	background: #dcfce7;
+	color: #15803d;
+	border-color: #86efac;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table .mk-project-status-pill--archived {
+	background: #f1f5f9;
+	color: #475569;
+	border-color: #cbd5e1;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table .mk-project-status-pill--default {
+	background: #c8f5d8;
+	color: #1a5c32;
+	border-color: #86efac;
+}
+
+/* Picklist fallback before JS enhancement */
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table td[data-name="projectstatus"] .picklist-color {
+	display: inline-flex;
+	align-items: center;
+	min-height: 28px;
+	padding: 4px 14px;
+	border-radius: 999px;
+	background: #dbeafe;
+	color: #1d4ed8 !important;
+	font-size: 13px;
+	font-weight: 600;
+	border: 1px solid #93c5fd;
+	line-height: 1.2;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table .mk-project-progress {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+	width: 100%;
+	max-width: 160px;
+	margin: 0 auto;
+	vertical-align: middle;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table .mk-project-progress__track {
+	flex: 1 1 auto;
+	height: 10px;
+	min-width: 72px;
+	background: #e8edf2;
+	border-radius: 999px;
+	overflow: hidden;
+	border: 1px solid #d4c4ad;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table .mk-project-progress__fill {
+	display: block;
+	height: 100%;
+	min-width: 0;
+	border-radius: 999px;
+	transition: width 0.25s ease;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table .mk-project-progress--low .mk-project-progress__fill {
+	background: linear-gradient(90deg, #60a5fa 0%, #3b82f6 100%);
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table .mk-project-progress--mid .mk-project-progress__fill {
+	background: linear-gradient(90deg, #38bdf8 0%, #0ea5e9 100%);
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table .mk-project-progress--high .mk-project-progress__fill {
+	background: linear-gradient(90deg, #0F62FE 0%, #0F62FE 100%);
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table .mk-project-progress--done .mk-project-progress__fill {
+	background: linear-gradient(90deg, #0F62FE 0%, #0B3FB0 100%);
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table .mk-project-progress--empty .mk-project-progress__fill {
+	background: #bbdeff;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table .mk-project-progress__label {
+	flex: 0 0 auto;
+	font-size: 12px;
+	font-weight: 700;
+	color: #40627e;
+	min-width: 2.5em;
+	text-align: right;
+	font-variant-numeric: tabular-nums;
+}
+
+/* Plain progress text fallback (before JS) */
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table td[data-name="progress"] .value:not(:has(.mk-project-progress)) {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 52px;
+	min-height: 28px;
+	padding: 2px 10px;
+	border-radius: 8px;
+	font-weight: 700;
+	font-size: 13px;
+	color: #0369a1 !important;
+	background: #e0f2fe;
+	border: 1px solid #7dd3fc;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table td[data-name="startdate"] .value,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table td[data-name="targetenddate"] .value {
+	color: #0891b2 !important;
+	font-weight: 600;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table td[data-name="linktoaccountscontacts"] .value {
+	color: #334155 !important;
+	font-weight: 500;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table .mk-project-name-link,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table td[data-name="projectname"] a {
+	color: #191c1e;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table .mk-project-name-link:hover,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table td[data-name="projectname"] a:hover {
+	color: #40627e;
+	text-decoration: underline;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table .mk-project-assignee {
+	display: inline-flex;
+	align-items: center;
+	justify-content: flex-start;
+	gap: 8px;
+	max-width: 100%;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table .mk-project-assignee__avatar {
+	width: 28px;
+	height: 28px;
+	border-radius: 50%;
+	background: #ffdea7;
+	color: #191c1e;
+	font-size: 11px;
+	font-weight: 700;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table .mk-project-assignee__name {
+	font-size: 14px;
+	color: #191c1e;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #scroller_wrapper.bottom-fixed-scroll {
+	display: none !important;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table td[data-name="projectname"] .value,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table td[data-name="projectid"] .value,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table td[data-name="related_to"] .value {
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+	line-height: 1.35;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table td[data-name="startdate"],
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table td[data-name="enddate"],
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table td[data-name="date_start"],
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table td[data-name="due_date"] {
+	white-space: nowrap;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] tr.searchRow.listViewSearchContainer {
+	display: none !important;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] tr.searchRow th {
+	border-bottom: 1px solid #d4c4ad;
+}
+
+/* Column widths by field (stable first paint without JS mk-col-* classes) */
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table td.listViewRecordActions,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table thead tr.listViewContentHeader th:has(.table-actions),
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table thead tr.searchRow th:has(.table-actions) {
+	width: 134px !important;
+	min-width: 134px !important;
+	max-width: 134px !important;
+	box-sizing: border-box;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table td[data-name="projectname"],
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table thead tr.listViewContentHeader th:has(a[data-columnname="projectname"]),
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table thead tr.searchRow th:has([name="projectname"]) {
+	width: 260px;
+	min-width: 260px;
+	max-width: 260px;
+	box-sizing: border-box;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table td[data-name="linktoaccountscontacts"],
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table td[data-name="projectid"],
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table td[data-name="related_to"],
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table thead tr.listViewContentHeader th:has(a[data-columnname="linktoaccountscontacts"]),
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table thead tr.listViewContentHeader th:has(a[data-columnname="projectid"]),
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table thead tr.listViewContentHeader th:has(a[data-columnname="related_to"]),
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table thead tr.searchRow th:has([name="linktoaccountscontacts"]),
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table thead tr.searchRow th:has([name="projectid"]),
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table thead tr.searchRow th:has([name="related_to"]) {
+	width: 200px;
+	min-width: 200px;
+	max-width: 200px;
+	box-sizing: border-box;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table td[data-name="projectstatus"],
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table thead tr.listViewContentHeader th:has(a[data-columnname="projectstatus"]),
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table thead tr.searchRow th:has([name="projectstatus"]) {
+	width: 150px;
+	min-width: 150px;
+	max-width: 150px;
+	box-sizing: border-box;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table td[data-name="progress"],
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table thead tr.listViewContentHeader th:has(a[data-columnname="progress"]),
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table thead tr.searchRow th:has([name="progress"]) {
+	width: 125px;
+	min-width: 125px;
+	max-width: 125px;
+	box-sizing: border-box;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table td[data-name="startdate"],
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table td[data-name="targetenddate"],
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table td[data-name="enddate"],
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table thead tr.listViewContentHeader th:has(a[data-columnname="startdate"]),
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table thead tr.listViewContentHeader th:has(a[data-columnname="targetenddate"]),
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table thead tr.listViewContentHeader th:has(a[data-columnname="enddate"]),
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table thead tr.searchRow th:has([name="startdate"]),
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table thead tr.searchRow th:has([name="targetenddate"]),
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table thead tr.searchRow th:has([name="enddate"]) {
+	width: 165px;
+	min-width: 165px;
+	max-width: 165px;
+	box-sizing: border-box;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table td[data-name="assigned_user_id"],
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table thead tr.listViewContentHeader th:has(a[data-columnname="assigned_user_id"]),
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table thead tr.searchRow th:has([name="assigned_user_id"]) {
+	width: 200px;
+	min-width: 200px;
+	max-width: 200px;
+	box-sizing: border-box;
+}
+
+@media (max-width: 1200px) {
+	body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table {
+		min-width: 1120px;
+	}
+}
+
+@media (max-width: 991px) {
+	body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-opportunity-action-header {
+		flex-direction: column;
+	}
+}
+
+@media (max-width: 767px) {
+	body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-opportunity-header {
+		padding: 10px 12px 0;
+	}
+
+	body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-opportunity-action-header__actions {
+		width: 100%;
+	}
+
+	body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-opportunity-btn {
+		flex: 1 1 100%;
+	}
+}
+
+/* Neutralize legacy custom.css green Project list skin on MANAGEMENT dashboard list */
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] {
+	font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .main-container.mk-project-list-page .listViewPageDiv.content-area,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .main-container.mk-project-list-page #listViewContent.listViewPageDiv,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .main-container.mk-project-list-page #listViewContent.list-view-sidebar-offset {
+	margin-left: 0 !important;
+	padding-left: 0 !important;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listViewContent.list-view-sidebar-offset .listview-actions-container,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listViewContent .listview-actions-container.mk-so-filter-row {
+	background: #eceef0 !important;
+	border: none !important;
+	border-bottom: 1px solid #d4c4ad !important;
+	border-radius: 0 !important;
+	box-shadow: none !important;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table.listview-table > thead > tr.listViewContentHeader > th,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listViewContent.list-view-sidebar-offset .listview-table > thead > tr.listViewContentHeader > th {
+	background: #f2f4f6 !important;
+	color: #40627e !important;
+	text-shadow: none !important;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table.listview-table > tbody > tr.listViewEntries:nth-child(even),
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listViewContent.list-view-sidebar-offset .listview-table > tbody > tr.listViewEntries:nth-child(even) {
+	background: #ffffff !important;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table.listview-table > tbody > tr.listViewEntries:hover,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listViewContent.list-view-sidebar-offset .listview-table > tbody > tr.listViewEntries:hover {
+	background: #f7f9fb !important;
+	box-shadow: none !important;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table a,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table .listViewEntries a {
+	color: #191c1e !important;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .app-nav .addButton.module-buttons,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-project-btn--primary,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-opportunity-btn--primary {
+	background: #0F62FE !important;
+	color: #6d4d00 !important;
+	border: 1px solid #d4c4ad !important;
+	box-shadow: none !important;
+}
+
+/* Kill legacy blue/cyan gradient on table header (marketing/sales skins) */
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table.listview-table > thead > tr.listViewContentHeader > th,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table > thead > tr.listViewContentHeader > th,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .listview-table > thead > tr.listViewContentHeader > th {
+	background: #f2f4f6 !important;
+	background-image: none !important;
+	color: #40627e !important;
+	border-bottom: 1px solid #d4c4ad !important;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table > thead > tr.listViewContentHeader > th a,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table > thead > tr.listViewContentHeader > th a.listViewContentHeaderValues {
+	color: #40627e !important;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .app-nav .btn-default.module-buttons,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-opportunity-btn--outline {
+	background: #ffffff !important;
+	color: #40627e !important;
+	border: 1px solid #40627e !important;
+	box-shadow: none !important;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-so-mass-btn,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-opportunity-mass-btn {
+	width: 40px !important;
+	min-width: 40px !important;
+	height: 40px !important;
+	min-height: 40px !important;
+	padding: 0 !important;
+	margin: 0 !important;
+	border-radius: 10px !important;
+	border: 1px solid #d4c4ad !important;
+	background: #ffffff !important;
+	color: #40627e !important;
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	box-shadow: none !important;
+	line-height: 1 !important;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-so-mass-more {
+	height: 40px !important;
+	min-height: 40px !important;
+	min-width: 72px !important;
+	padding: 0 12px !important;
+	margin: 0 !important;
+	border-radius: 10px !important;
+	border: 1px solid #d4c4ad !important;
+	background: #ffffff !important;
+	color: #40627e !important;
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	box-shadow: none !important;
+	line-height: 1.2 !important;
+	font-size: 14px !important;
+}
+
+/* ---- Dark mode only: list/grid toggle + table-actions ---- */
+html[data-theme="dark"] body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-actions .mk-so-toolbar-toggles,
+html.dark-mode body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-actions .mk-so-toolbar-toggles {
+	display: inline-flex !important;
+	flex-direction: row !important;
+	align-items: center !important;
+	gap: 6px !important;
+	padding: 0 !important;
+	height: auto !important;
+	background: transparent !important;
+	border: none !important;
+	box-shadow: none !important;
+}
+
+html[data-theme="dark"] body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-actions .mk-so-toolbar-toggles .mk-so-icon-btn,
+html.dark-mode body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-actions .mk-so-toolbar-toggles .mk-so-icon-btn {
+	width: 38px !important;
+	height: 38px !important;
+	min-width: 38px !important;
+	min-height: 38px !important;
+	max-width: 38px !important;
+	max-height: 38px !important;
+	flex: 0 0 38px !important;
+	border: 1px solid rgba(255, 255, 255, 0.12) !important;
+	border-radius: 10px !important;
+	background: #252d3d !important;
+	box-shadow: none !important;
+}
+
+html[data-theme="dark"] body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-actions .mk-so-toolbar-toggles .mk-so-icon-btn__ic,
+html.dark-mode body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-actions .mk-so-toolbar-toggles .mk-so-icon-btn__ic {
+	color: #cbd5e1 !important;
+}
+
+html[data-theme="dark"] body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-actions .mk-so-toolbar-toggles .mk-so-toggle-layout.is-active,
+html[data-theme="dark"] body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-actions .mk-so-toolbar-toggles .mk-so-toggle-layout[aria-pressed="true"],
+html.dark-mode body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-actions .mk-so-toolbar-toggles .mk-so-toggle-layout.is-active,
+html.dark-mode body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-actions .mk-so-toolbar-toggles .mk-so-toggle-layout[aria-pressed="true"] {
+	background: rgba(15, 98, 254, 0.18) !important;
+	border-color: rgba(15, 98, 254, 0.55) !important;
+	box-shadow: inset 0 0 0 1px rgba(15, 98, 254, 0.35) !important;
+}
+
+html[data-theme="dark"] body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-actions .mk-so-toolbar-toggles .mk-so-toggle-layout.is-active .mk-so-icon-btn__ic,
+html[data-theme="dark"] body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-actions .mk-so-toolbar-toggles .mk-so-toggle-layout[aria-pressed="true"] .mk-so-icon-btn__ic,
+html.dark-mode body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-actions .mk-so-toolbar-toggles .mk-so-toggle-layout.is-active .mk-so-icon-btn__ic {
+	color: #0F62FE !important;
+}
+
+html.mk-project-list-management body[data-module="Project"][data-view="List"] #listview-table .table-actions .mk-so-toolbar-toggles,
+html[data-theme="dark"] body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table .table-actions .mk-so-toolbar-toggles {
+	display: none !important;
+}
+
+html.mk-project-list-management body[data-module="Project"][data-view="List"] #listview-table thead tr.listViewContentHeader th .table-actions,
+html[data-theme="dark"] body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table thead tr.listViewContentHeader th .table-actions {
+	background: transparent !important;
+}
+
+html.mk-project-list-management body[data-module="Project"][data-view="List"] #listViewContent .listColumnFilter,
+html[data-theme="dark"] body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listViewContent .listColumnFilter,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listViewContent .listColumnFilter,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listViewContent.list-view-sidebar-offset .listColumnFilter {
+	display: none !important;
+	width: auto !important;
+	height: auto !important;
+	background: transparent !important;
+	border: none !important;
+	box-shadow: none !important;
+}
+
+html[data-theme="dark"] body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-so-filter-row__right .mk-so-icon-btn,
+html[data-theme="dark"].mk-project-list-management body[data-module="Project"][data-view="List"] .mk-so-filter-row__right .mk-so-icon-btn {
+	background: #252d3d !important;
+	border-color: rgba(255, 255, 255, 0.1) !important;
+	color: #cbd5e1 !important;
+	-webkit-appearance: none !important;
+	appearance: none !important;
+}
+
+html[data-theme="dark"] body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-so-filter-row__right .mk-so-icon-btn__ic,
+html[data-theme="dark"].mk-project-list-management body[data-module="Project"][data-view="List"] .mk-so-filter-row__right .mk-so-icon-btn__ic {
+	color: #cbd5e1 !important;
+}
+
+/* =============================================================================
+ * Toolbar alignment, mass actions, checkboxes, control column
+ * ============================================================================= */
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-actions .mk-so-filter-row__start {
+	align-items: center !important;
+	gap: 14px !important;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-actions .mk-so-toolbar-toggles .mk-so-toggle-layout:not(.is-active):not([aria-pressed="true"]) {
+	background: #ffffff !important;
+	border-color: #d4c4ad !important;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-actions .mk-so-toolbar-toggles .mk-so-toggle-layout:not(.is-active):not([aria-pressed="true"]) .mk-so-icon-btn__ic {
+	color: #40627e !important;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-so-page-numbers,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-so-page-numbers .mk-so-page-numbers__prefix,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-so-page-numbers .mk-so-page-numbers__suffix {
+	color: #504533 !important;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-so-page-numbers .pageNumbersText,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-so-page-numbers .totalNumberOfRecords {
+	color: #191c1e !important;
+	font-weight: 600;
+}
+
+/* Control column: header / filter / body share padding + alignment */
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table thead tr.listViewContentHeader th:first-child,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table thead tr.searchRow th:first-child,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table thead tr.searchRow th.inline-search-btn,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table tbody td.listViewRecordActions,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table th.mk-col-control,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table td.mk-col-control {
+	text-align: center !important;
+	vertical-align: middle !important;
+	padding-left: 10px !important;
+	padding-right: 10px !important;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table .table-actions {
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	gap: 12px !important;
+	flex-wrap: nowrap !important;
+	width: 100% !important;
+	max-width: 100% !important;
+	min-width: 0 !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	box-sizing: border-box !important;
+	font-size: 14px !important;
+	color: #40627e !important;
+	height: 100%;
+	min-height: 44px;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table .table-actions > .input,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table .table-actions > span,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table .table-actions > .action-star,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table .table-actions > .action-more,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table .table-actions > .more {
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	flex: 0 0 24px !important;
+	width: 24px !important;
+	height: 24px !important;
+	min-width: 24px !important;
+	min-height: 24px !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	line-height: 1 !important;
+	vertical-align: middle !important;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table .table-actions .markStar,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table .table-actions .more.dropdown,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table .table-actions .more .dropdown-toggle {
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	width: 24px !important;
+	height: 24px !important;
+	min-width: 24px !important;
+	min-height: 24px !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	line-height: 1 !important;
+	float: none !important;
+	box-sizing: border-box !important;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table .table-actions .markStar.fa,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table .table-actions .fa.fa-ellipsis-v.icon {
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	width: 20px !important;
+	height: 20px !important;
+	font-size: 16px !important;
+	line-height: 1 !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	text-align: center !important;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table .table-actions .dropdown {
+	float: none !important;
+	display: inline-flex !important;
+	align-items: center !important;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table .table-actions .fa.action,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table .table-actions .fa.icon,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table .table-actions .fa.fa-ellipsis-v {
+	font-size: 16px !important;
+	line-height: 1 !important;
+	color: #64748b !important;
+	width: 20px;
+	text-align: center;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table .table-actions .fa-star.active {
+	color: #0F62FE !important;
+}
+
+/* Checkboxes — clear border + gold fill when checked */
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table input[type="checkbox"].listViewEntriesCheckBox,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table input[type="checkbox"].listViewEntriesMainCheckBox {
+	-webkit-appearance: none !important;
+	appearance: none !important;
+	width: 18px !important;
+	height: 18px !important;
+	min-width: 18px !important;
+	min-height: 18px !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	flex-shrink: 0;
+	cursor: pointer;
+	border: 2px solid #94a3b8 !important;
+	border-radius: 5px !important;
+	background: #ffffff !important;
+	box-shadow: none !important;
+	position: relative;
+	vertical-align: middle;
+	box-sizing: border-box !important;
+	opacity: 1 !important;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table input[type="checkbox"].listViewEntriesCheckBox:hover,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table input[type="checkbox"].listViewEntriesMainCheckBox:hover {
+	border-color: #0B3FB0 !important;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table input[type="checkbox"].listViewEntriesCheckBox:checked,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table input[type="checkbox"].listViewEntriesMainCheckBox:checked {
+	background: #0F62FE !important;
+	border-color: #0F62FE !important;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table input[type="checkbox"].listViewEntriesCheckBox:checked::after,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table input[type="checkbox"].listViewEntriesMainCheckBox:checked::after {
+	content: '' !important;
+	position: absolute;
+	left: 5px;
+	top: 1px;
+	width: 5px;
+	height: 10px;
+	border: solid #ffffff;
+	border-width: 0 2.5px 2.5px 0;
+	transform: rotate(45deg);
+	display: block;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table tbody tr.listViewEntries:has(.listViewEntriesCheckBox:checked),
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table tbody tr.listViewEntries.mk-project-row-selected {
+	background: rgba(15, 98, 254, 0.12) !important;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table tbody tr.listViewEntries:has(.listViewEntriesCheckBox:checked) td,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table tbody tr.listViewEntries.mk-project-row-selected td {
+	border-bottom-color: rgba(15, 98, 254, 0.25) !important;
+}
+
+/* Filter row: same horizontal padding as header for column alignment */
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table thead tr.searchRow th {
+	padding: 10px 12px !important;
+}
+
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table thead tr.searchRow th.inline-search-btn {
+	padding: 10px !important;
+}
+
+html[data-theme="dark"].mk-project-list-management body[data-module="Project"][data-view="List"] .mk-so-page-numbers,
+html[data-theme="dark"].mk-project-list-management body[data-module="Project"][data-view="List"] .mk-so-page-numbers .mk-so-page-numbers__prefix,
+html[data-theme="dark"].mk-project-list-management body[data-module="Project"][data-view="List"] .mk-so-page-numbers .mk-so-page-numbers__suffix,
+html[data-theme="dark"] body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-so-page-numbers {
+	color: #cbd5e1 !important;
+}
+
+html[data-theme="dark"].mk-project-list-management body[data-module="Project"][data-view="List"] .mk-so-page-numbers .pageNumbersText,
+html[data-theme="dark"].mk-project-list-management body[data-module="Project"][data-view="List"] .mk-so-page-numbers .totalNumberOfRecords,
+html[data-theme="dark"].mk-project-list-management body[data-module="Project"][data-view="List"] .mk-so-page-numbers .mk-so-total-count,
+html[data-theme="dark"] body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-so-page-numbers .pageNumbersText {
+	color: #f1f5f9 !important;
+}
+
+html[data-theme="dark"] body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-actions .mk-so-toolbar-toggles .mk-so-toggle-layout:not(.is-active):not([aria-pressed="true"]) {
+	background: #252d3d !important;
+	border-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+html[data-theme="dark"] body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-actions .mk-so-toolbar-toggles .mk-so-toggle-layout:not(.is-active):not([aria-pressed="true"]) .mk-so-icon-btn__ic {
+	color: #cbd5e1 !important;
+}
+
+html[data-theme="dark"] body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table input[type="checkbox"].listViewEntriesCheckBox,
+html[data-theme="dark"] body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table input[type="checkbox"].listViewEntriesMainCheckBox {
+	border: 2px solid rgba(255, 255, 255, 0.35) !important;
+	background: #1a2230 !important;
+}
+
+html[data-theme="dark"] body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table input[type="checkbox"].listViewEntriesCheckBox:checked,
+html[data-theme="dark"] body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table input[type="checkbox"].listViewEntriesMainCheckBox:checked {
+	background: #0F62FE !important;
+	border-color: #0B3FB0 !important;
+}
+
+html.mk-project-list-management body[data-module="Project"][data-view="List"] #listview-table tbody tr.listViewEntries:has(.listViewEntriesCheckBox:checked),
+html.mk-project-list-management body[data-module="Project"][data-view="List"] #listview-table tbody tr.listViewEntries.mk-project-row-selected,
+html[data-theme="dark"] body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table tbody tr.listViewEntries:has(.listViewEntriesCheckBox:checked),
+html[data-theme="dark"] body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listview-table tbody tr.listViewEntries.mk-project-row-selected {
+	background: rgba(15, 98, 254, 0.14) !important;
+}
+
+html[data-theme="dark"] body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-so-mass-btn,
+html[data-theme="dark"] body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-so-mass-more {
+	background: #252d3d !important;
+	border-color: rgba(255, 255, 255, 0.12) !important;
+	color: #cbd5e1 !important;
+}
+
+/* Beat layouts/v7/resources/custom.css Project table-actions flex */
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listViewContent.list-view-sidebar-offset .listview-table .table-actions,
+body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listViewContent .listview-table .table-actions {
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	gap: 12px !important;
+	min-width: 0 !important;
+	width: 100% !important;
+	max-width: 100% !important;
+	margin-left: 0 !important;
+	padding-left: 0 !important;
+	overflow: visible !important;
+	min-height: 44px;
+}
+
+/* Light mode guard: MkThemeDarkManagement.css loads globally — keep toggles white */
+html.mk-project-list-management:not([data-theme="dark"]):not(.dark-mode) body[data-module="Project"][data-view="List"] #listViewContent #listview-actions .mk-so-toolbar-toggles .mk-so-icon-btn.mk-so-toggle-layout {
+	background: #ffffff !important;
+	border: 1px solid #d4c4ad !important;
+	box-shadow: none !important;
+}
+
+html.mk-project-list-management:not([data-theme="dark"]):not(.dark-mode) body[data-module="Project"][data-view="List"] #listViewContent #listview-actions .mk-so-toolbar-toggles .mk-so-icon-btn__ic {
+	color: #40627e !important;
+}
+
+html.mk-project-list-management:not([data-theme="dark"]):not(.dark-mode) body[data-module="Project"][data-view="List"] #listViewContent #listview-actions .mk-so-toolbar-toggles .mk-so-toggle-layout.is-active,
+html.mk-project-list-management:not([data-theme="dark"]):not(.dark-mode) body[data-module="Project"][data-view="List"] #listViewContent #listview-actions .mk-so-toolbar-toggles .mk-so-toggle-layout[aria-pressed="true"] {
+	background: #fff8eb !important;
+	border-color: #0B3FB0 !important;
+	box-shadow: inset 0 0 0 1px rgba(229, 168, 32, 0.35) !important;
+}
+
+html.mk-project-list-management:not([data-theme="dark"]):not(.dark-mode) body[data-module="Project"][data-view="List"] #listViewContent #listview-actions .mk-so-toolbar-toggles .mk-so-toggle-layout.is-active .mk-so-icon-btn__ic,
+html.mk-project-list-management:not([data-theme="dark"]):not(.dark-mode) body[data-module="Project"][data-view="List"] #listViewContent #listview-actions .mk-so-toolbar-toggles .mk-so-toggle-layout[aria-pressed="true"] .mk-so-icon-btn__ic {
+	color: #0B3FB0 !important;
+}
+
+/* ---- Grid card view — Plans-style stacked rows (label / value) ---- */
+html.mk-project-list-management #listViewContent.mk-so-is-view-grid {
+	font-family: Inter, system-ui, -apple-system, sans-serif !important;
+}
+
+html.mk-project-list-management #listViewContent.mk-so-is-view-grid #listview-table {
+	display: block !important;
+	width: 100% !important;
+	min-width: 0 !important;
+	max-width: 100% !important;
+}
+
+html.mk-project-list-management #listViewContent.mk-so-is-view-grid #table-content.table-container {
+	width: 100% !important;
+	max-width: 100% !important;
+	max-height: none !important;
+	overflow-y: visible !important;
+	overflow-x: hidden !important;
+}
+
+html.mk-project-list-management #listViewContent.mk-so-is-view-grid #listview-table tbody {
+	display: grid !important;
+	grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)) !important;
+	gap: 14px !important;
+	padding: 14px !important;
+	width: 100% !important;
+	box-sizing: border-box !important;
+}
+
+html.mk-project-list-management #listViewContent.mk-so-is-view-grid #listview-table tbody tr.listViewEntries {
+	display: flex !important;
+	flex-direction: column !important;
+	width: 100% !important;
+	max-width: none !important;
+	min-width: 0 !important;
+	margin: 0 !important;
+	height: auto !important;
+	border: 1px solid #d4c4ad !important;
+	border-radius: 12px !important;
+	background: #fff !important;
+	box-shadow: 0 2px 8px rgba(25, 28, 30, 0.06) !important;
+	overflow: hidden;
+	font-family: Inter, system-ui, -apple-system, sans-serif !important;
+}
+
+html.mk-project-list-management #listViewContent.mk-so-is-view-grid #listview-table tbody tr.listViewEntries:hover {
+	background: #fffdf8 !important;
+	border-color: #c4a882 !important;
+}
+
+html.mk-project-list-management #listViewContent.mk-so-is-view-grid #listview-table tbody td.listViewRecordActions {
+	order: -1 !important;
+	display: block !important;
+	padding: 10px 12px !important;
+	border-bottom: 1px solid #eceef0 !important;
+	background: #f7f9fb !important;
+}
+
+html.mk-project-list-management #listViewContent.mk-so-is-view-grid #listview-table tbody td.listViewRecordActions .table-actions {
+	display: flex !important;
+	align-items: center !important;
+	justify-content: flex-start !important;
+	gap: 6px;
+	margin: 0 !important;
+	width: 100% !important;
+}
+
+html.mk-project-list-management #listViewContent.mk-so-is-view-grid #listview-table tbody tr.listViewEntries td.listViewEntryValue {
+	display: block !important;
+	height: auto !important;
+	min-height: 0 !important;
+	padding: 10px 14px !important;
+	border-bottom: 1px solid #eceef0 !important;
+	border-right: none !important;
+	border-top: none !important;
+	background: #fff !important;
+	white-space: normal !important;
+	text-align: left !important;
+	width: 100% !important;
+	box-sizing: border-box !important;
+}
+
+html.mk-project-list-management #listViewContent.mk-so-is-view-grid #listview-table tbody tr.listViewEntries td.listViewEntryValue:last-of-type {
+	border-bottom: none !important;
+}
+
+html.mk-project-list-management #listViewContent.mk-so-is-view-grid #listview-table tbody tr.listViewEntries td.listViewEntryValue::before {
+	content: attr(data-field-label);
+	display: block;
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.03em;
+	text-transform: capitalize;
+	color: #40627e;
+	margin-bottom: 4px;
+	text-align: left;
+	font-family: Inter, system-ui, sans-serif;
+}
+
+html.mk-project-list-management #listViewContent.mk-so-is-view-grid #listview-table tbody tr.listViewEntries td.listViewEntryValue .fieldValue,
+html.mk-project-list-management #listViewContent.mk-so-is-view-grid #listview-table tbody tr.listViewEntries td.listViewEntryValue .value {
+	display: block !important;
+	text-align: left !important;
+	width: 100% !important;
+	margin: 0 !important;
+	font-family: Inter, system-ui, sans-serif !important;
+	font-size: 14px;
+	font-weight: 500;
+	color: #334155;
+	line-height: 1.45;
+}
+
+html.mk-project-list-management #listViewContent.mk-so-is-view-grid #listview-table tbody tr.listViewEntries td[data-name='linktoaccountscontacts'].mk-project-grid-empty-related {
+	display: none !important;
+}
+
+html.mk-project-list-management #listViewContent.mk-so-is-view-grid #listview-table tbody tr.listViewEntries td[data-name='projectname'] .value,
+html.mk-project-list-management #listViewContent.mk-so-is-view-grid #listview-table tbody tr.listViewEntries td[data-name='projectname'] a.mk-project-name-link,
+html.mk-project-list-management #listViewContent.mk-so-is-view-grid #listview-table tbody tr.listViewEntries td[data-name='projectname'] a {
+	font-size: 15px !important;
+	font-weight: 600 !important;
+	color: #1d6fdc !important;
+	text-decoration: none !important;
+	line-height: 1.4;
+}
+
+html.mk-project-list-management #listViewContent.mk-so-is-view-grid #listview-table tbody tr.listViewEntries td[data-name='projectname'] a:hover {
+	text-decoration: underline !important;
+}
+
+html.mk-project-list-management #listViewContent.mk-so-is-view-grid #listview-table tbody tr.listViewEntries td[data-name='startdate'] .value,
+html.mk-project-list-management #listViewContent.mk-so-is-view-grid #listview-table tbody tr.listViewEntries td[data-name='targetenddate'] .value {
+	font-size: 14px;
+	font-weight: 500;
+	color: #334155 !important;
+	font-variant-numeric: tabular-nums;
+}
+
+html.mk-project-list-management #listViewContent.mk-so-is-view-grid #listview-table tbody tr.listViewEntries td[data-name='progress'] .mk-project-progress {
+	display: flex !important;
+	flex-direction: row !important;
+	align-items: center !important;
+	gap: 10px;
+	width: 100%;
+	max-width: 100%;
+	margin: 0 !important;
+}
+
+html.mk-project-list-management #listViewContent.mk-so-is-view-grid #listview-table tbody tr.listViewEntries td[data-name='progress'] .mk-project-progress__track {
+	flex: 1 1 auto;
+	min-width: 0;
+	height: 6px;
+	border-radius: 999px;
+	background: #e2e8f0;
+}
+
+html.mk-project-list-management #listViewContent.mk-so-is-view-grid #listview-table tbody tr.listViewEntries td[data-name='progress'] .mk-project-progress__label {
+	flex: 0 0 auto;
+	font-size: 13px;
+	font-weight: 600;
+	color: #334155;
+}
+
+html.mk-project-list-management #listViewContent.mk-so-is-view-grid #listview-table tbody tr.listViewEntries td[data-name='progress'] .value:not(:has(.mk-project-progress)) {
+	display: inline !important;
+	font-weight: 600;
+	color: #334155 !important;
+	background: transparent !important;
+	padding: 0 !important;
+	border-radius: 0 !important;
+}
+
+html.mk-project-list-management #listViewContent.mk-so-is-view-grid #listview-table tbody tr.listViewEntries td[data-name='projectstatus'] .mk-project-status-pill {
+	display: inline-flex !important;
+	align-items: center;
+	gap: 8px;
+	margin: 0 !important;
+	padding: 0 !important;
+	background: transparent !important;
+	border: none !important;
+	font-size: 14px;
+	font-weight: 500;
+}
+
+html.mk-project-list-management #listViewContent.mk-so-is-view-grid #listview-table tbody tr.listViewEntries td[data-name='projectstatus'] .mk-project-status-pill__text {
+	color: #334155 !important;
+}
+
+html.mk-project-list-management #listViewContent.mk-so-is-view-grid #listview-table tbody tr.listViewEntries td[data-name='projectstatus'] .mk-project-status-pill__dot {
+	width: 10px;
+	height: 10px;
+	border-radius: 50%;
+	flex: 0 0 10px;
+	background: currentColor;
+	opacity: 1;
+}
+
+html.mk-project-list-management #listViewContent.mk-so-is-view-grid #listview-table tbody tr.listViewEntries .mk-project-assignee {
+	display: inline-flex !important;
+	align-items: center;
+	gap: 8px;
+	margin: 0 !important;
+}
+
+html.mk-project-list-management #listViewContent.mk-so-is-view-grid #listview-table tbody tr.listViewEntries .mk-project-assignee__avatar {
+	width: 24px;
+	height: 24px;
+	border-radius: 6px;
+	background: #f1f5f9;
+	border: 1px solid #e2e8f0;
+	color: #475569;
+	font-size: 10px;
+	font-weight: 700;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+}
+
+html.mk-project-list-management #listViewContent.mk-so-is-view-grid #listview-table tbody tr.listViewEntries .mk-project-assignee__name {
+	font-size: 14px;
+	font-weight: 500;
+	color: #334155;
+}
+
+html.mk-project-list-management body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #listViewContent.mk-so-is-view-grid #table-content.table-container {
+	max-height: none !important;
+	overflow-y: visible !important;
+}
+
+/* ========================================================================== */
+/* List — app footer inside mk-app-shell + pagination bar                     */
+/* ========================================================================== */
+
+html.mk-project-list-management body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] {
+	--mk-app-footer-h: 0px;
+}
+
+html.mk-project-list-management body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #page > .app-footer {
+	display: none !important;
+}
+
+html.mk-project-list-management body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #page {
+	display: flex !important;
+	flex-direction: column !important;
+	min-height: 100vh !important;
+	padding-bottom: 0 !important;
+}
+
+html.mk-project-list-management body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #mk-dash-split-root.mk-dash-split-root {
+	display: flex !important;
+	flex: 1 1 auto !important;
+	flex-direction: row !important;
+	align-items: stretch !important;
+	min-height: 100vh !important;
+}
+
+html.mk-project-list-management body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-app-shell {
+	display: flex !important;
+	flex: 1 1 auto !important;
+	flex-direction: column !important;
+	min-height: 100vh !important;
+	overflow: visible !important;
+}
+
+html.mk-project-list-management body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-app-shell > #overlayPageContent:not(.in):not(.show) {
+	display: none !important;
+	flex: 0 0 0 !important;
+	height: 0 !important;
+	overflow: hidden !important;
+}
+
+html.mk-project-list-management body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-dash-main,
+html.mk-project-list-management body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-dash-main.mk-project-list-main {
+	flex: 1 1 auto !important;
+	min-height: calc(100vh - var(--mk-dash-topbar-h, 64px)) !important;
+	overflow: visible !important;
+}
+
+html.mk-project-list-management body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-app-shell > .mk-project-shell-footer.app-footer.mk-app-footer {
+	display: none !important;
+}
+
+/* Pagination footer dưới bảng */
+html.mk-project-list-management body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #table-content + .mk-so-filter-row__footer,
+html.mk-project-list-management body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-project-table-card > .col-sm-12 > .mk-so-filter-row__footer:last-child,
+html.mk-project-list-management body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] .mk-project-table-card > .col-xs-12 > .mk-so-filter-row__footer:last-child {
+	display: flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	margin: 0 !important;
+	padding: 12px 16px 16px !important;
+	border-top: 1px solid #eef2f6 !important;
+	background: linear-gradient(180deg, #fafbfc 0%, #ffffff 100%) !important;
+	border-radius: 0 0 14px 14px !important;
+}
+
+/* v6 — remove ghost global footer */
+html.mk-project-list-management body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #page > footer.app-footer,
+html.mk-project-list-management body[data-module="Project"][data-view="List"][data-app="MANAGEMENT"] #page > .app-footer:not(.mk-project-shell-footer) {
+	display: none !important;
+	visibility: hidden !important;
+	height: 0 !important;
+	max-height: 0 !important;
+	overflow: hidden !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	opacity: 0 !important;
+	pointer-events: none !important;
+}

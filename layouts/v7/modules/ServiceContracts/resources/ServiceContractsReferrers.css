@@ -1,0 +1,631 @@
+/**
+ * ServiceContracts — "Người giới thiệu" (Tuibao).
+ * Scope: body[data-module="ServiceContracts"][data-view="Referrers"]
+ */
+
+body[data-module="ServiceContracts"][data-view="Referrers"] #page,
+body[data-module="ServiceContracts"][data-view="Referrers"] #page.container-fluid {
+	padding-top: 0 !important;
+}
+
+body[data-module="ServiceContracts"][data-view="Referrers"] #page > .container-fluid.app-nav {
+	display: none !important;
+	height: 0 !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	overflow: hidden !important;
+	visibility: hidden !important;
+}
+
+body[data-module="ServiceContracts"][data-view="Referrers"] .main-container.mk-sc-ref-page {
+	position: relative !important;
+	width: 100% !important;
+	max-width: none !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	padding-top: 0 !important;
+	box-sizing: border-box !important;
+	min-height: 0 !important;
+	background: transparent !important;
+}
+
+body[data-module="ServiceContracts"][data-view="Referrers"] .main-container.mk-sc-ref-page .content-area,
+body[data-module="ServiceContracts"][data-view="Referrers"] .main-container.mk-sc-ref-page #listViewContent {
+	padding-left: 0 !important;
+	padding-right: 0 !important;
+	margin-left: 0 !important;
+	margin-right: 0 !important;
+}
+
+/* ------------------------------------------------------------- page */
+
+.mk-ref {
+	padding: 24px;
+}
+
+.mk-ref__head {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 16px;
+	flex-wrap: wrap;
+	margin-bottom: 20px;
+}
+
+.mk-ref__title {
+	margin: 0 0 6px;
+	font-size: 22px;
+	font-weight: 700;
+	letter-spacing: -0.01em;
+	color: #1f2937;
+}
+
+.mk-ref__sub {
+	margin: 0;
+	font-size: 13px;
+	line-height: 1.6;
+	color: #6b7280;
+	max-width: 820px;
+}
+
+/* ------------------------------------------------------------- buttons */
+
+.mk-ref-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	border: 1px solid transparent;
+	border-radius: 10px;
+	padding: 9px 16px;
+	font-size: 13px;
+	font-weight: 600;
+	line-height: 1.2;
+	cursor: pointer;
+	transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.mk-ref-btn--primary {
+	background: #4f46e5;
+	border-color: #4f46e5;
+	color: #fff;
+}
+
+.mk-ref-btn--primary:hover {
+	background: #4338ca;
+	border-color: #4338ca;
+}
+
+.mk-ref-btn--ghost {
+	background: transparent;
+	border-color: #d1d5db;
+	color: #4b5563;
+}
+
+.mk-ref-btn--ghost:hover {
+	background: #f3f4f6;
+}
+
+.mk-ref-btn:disabled {
+	opacity: 0.6;
+	cursor: not-allowed;
+}
+
+/* ------------------------------------------------------------- toolbar */
+
+.mk-ref__toolbar {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	flex-wrap: wrap;
+	margin-bottom: 14px;
+}
+
+.mk-ref-search {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	flex: 0 1 340px;
+	min-width: 220px;
+}
+
+.mk-ref-search__icon {
+	position: absolute;
+	left: 12px;
+	color: #9ca3af;
+	pointer-events: none;
+}
+
+.mk-ref-search__input {
+	width: 100%;
+	height: 38px;
+	padding: 0 12px 0 34px;
+	border: 1px solid #d1d5db;
+	border-radius: 10px;
+	font-size: 13px;
+	color: #111827;
+	background: #fff;
+	outline: none;
+}
+
+.mk-ref-search__input:focus {
+	border-color: #4f46e5;
+	box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+}
+
+.mk-ref-filter {
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+	font-size: 13px;
+	color: #4b5563;
+	cursor: pointer;
+	user-select: none;
+}
+
+.mk-ref__count {
+	font-size: 12px;
+	color: #9ca3af;
+}
+
+/* ------------------------------------------------------------- alert */
+
+.mk-ref__alert {
+	margin-bottom: 14px;
+	padding: 10px 14px;
+	border-radius: 10px;
+	border: 1px solid #a7f3d0;
+	background: #ecfdf5;
+	color: #065f46;
+	font-size: 13px;
+}
+
+.mk-ref__alert--error {
+	border-color: #fecaca;
+	background: #fef2f2;
+	color: #991b1b;
+}
+
+/* ------------------------------------------------------------- table */
+
+.mk-ref__table-wrap {
+	overflow-x: auto;
+	border: 1px solid #e5e7eb;
+	border-radius: 14px;
+	background: #fff;
+}
+
+.mk-ref__table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 13px;
+}
+
+.mk-ref__table thead th {
+	text-align: left;
+	font-weight: 600;
+	font-size: 11px;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: #6b7280;
+	background: #f9fafb;
+	padding: 11px 12px;
+	border-bottom: 1px solid #e5e7eb;
+	white-space: nowrap;
+}
+
+.mk-ref__table tbody td {
+	padding: 11px 12px;
+	border-bottom: 1px solid #f3f4f6;
+	color: #374151;
+	vertical-align: middle;
+}
+
+.mk-ref__table tbody tr:last-child td {
+	border-bottom: none;
+}
+
+.mk-ref__table tbody tr:hover {
+	background: #fafafa;
+}
+
+.mk-ref-row--off {
+	opacity: 0.62;
+}
+
+.mk-ref-td-date {
+	white-space: nowrap;
+	color: #6b7280;
+}
+
+.mk-ref-td-name strong {
+	color: #111827;
+	font-weight: 600;
+}
+
+.mk-ref-td-phone {
+	white-space: nowrap;
+	font-variant-numeric: tabular-nums;
+}
+
+.mk-ref-code {
+	display: inline-block;
+	padding: 2px 8px;
+	border-radius: 6px;
+	background: #eef2ff;
+	color: #4338ca;
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.02em;
+}
+
+.mk-ref-td-valid {
+	white-space: nowrap;
+	font-size: 12px;
+	color: #6b7280;
+}
+
+.mk-ref-td-reward {
+	white-space: nowrap;
+	font-variant-numeric: tabular-nums;
+	color: #047857;
+	font-weight: 600;
+}
+
+.mk-ref-td-active {
+	white-space: nowrap;
+}
+
+.mk-ref-td-actions {
+	text-align: right;
+	white-space: nowrap;
+}
+
+/* ------------------------------------------------------------- badge / switch */
+
+.mk-ref-badge {
+	display: inline-block;
+	margin-left: 8px;
+	padding: 2px 8px;
+	border-radius: 999px;
+	font-size: 11px;
+	font-weight: 600;
+}
+
+.mk-ref-badge--on {
+	background: #ecfdf5;
+	color: #047857;
+}
+
+.mk-ref-badge--off {
+	background: #f3f4f6;
+	color: #6b7280;
+}
+
+.mk-ref-switch {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	cursor: pointer;
+	user-select: none;
+}
+
+.mk-ref-switch input {
+	position: absolute !important;
+	/* skins/<app>/style.css có `input[type=checkbox]:checked { opacity: 1 }`
+	   (specificity 0,2,1) → đè lên opacity:0 của ta, chỉ lộ khi mã ĐANG BẬT.
+	   => !important là bắt buộc ở đây. */
+	opacity: 0 !important;
+	/* todc-bootstrap: input[type=checkbox] { width:13px; height:13px; border:1px solid #dcdcdc }
+	   → phải zero border/padding/margin nếu không sẽ còn lại ô 2×2px. */
+	width: 0 !important;
+	height: 0 !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	border: 0 !important;
+	background: transparent !important;
+	box-shadow: none !important;
+	-webkit-appearance: none !important;
+	appearance: none !important;
+	/* Input ẩn hoàn toàn (0×0) nên không có vùng bấm riêng — click được thông qua
+	   <label class="mk-ref-switch"> bao ngoài. cursor giúp vẫn thấy con trỏ tay. */
+	cursor: pointer;
+}
+
+/* TODC bootstrap draws a tick at top:-6px; left:-5px on input[type=checkbox]:checked::after
+   (specificity 0,2,1 beats .mk-ref-switch input 0,1,1) → native box + tick leaked through
+   the hidden input. Kill the pseudo-elements explicitly (same fix as WarehousePrototype.css). */
+.mk-ref-switch input::before,
+.mk-ref-switch input::after,
+.mk-ref-switch input:checked::before,
+.mk-ref-switch input:checked::after {
+	content: none !important;
+	display: none !important;
+	background: none !important;
+	background-image: none !important;
+}
+
+.mk-ref-switch__track {
+	position: relative;
+	display: inline-block;
+	width: 38px;
+	height: 21px;
+	border-radius: 999px;
+	background: #d1d5db;
+	transition: background 0.15s ease;
+	flex: 0 0 auto;
+}
+
+.mk-ref-switch__track::after {
+	content: "";
+	position: absolute;
+	top: 2px;
+	left: 2px;
+	width: 17px;
+	height: 17px;
+	border-radius: 50%;
+	background: #fff;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+	transition: transform 0.15s ease;
+}
+
+/* Dùng '~' (general sibling) chứ không phải '+' (adjacent sibling):
+   - Modal (Referrers.tpl):      input → span.__text → span.__track  (track KHÔNG liền ngay)
+   - List  (Referrers.js):       input → span.__track                 (liền ngay)
+   '+' chỉ khớp phần tử NGAY SAU input nên ở modal sẽ khớp nhầm span.__text
+   → track không đổi màu, quả cầu không nhích (nhìn như "không bật được").
+   '~' khớp được cả hai vị trí. Convention: WarehousePrototype.css:1153 */
+.mk-ref-switch input:checked ~ .mk-ref-switch__track {
+	background: #10b981;
+}
+
+.mk-ref-switch input:checked ~ .mk-ref-switch__track::after {
+	transform: translateX(17px);
+}
+
+/* Input bị ẩn hoàn toàn nên browser không vẽ focus ring — vẽ tay trên track. */
+.mk-ref-switch input:focus-visible ~ .mk-ref-switch__track {
+	outline: 2px solid #10b981;
+	outline-offset: 2px;
+}
+
+.mk-ref-switch__text {
+	display: inline-flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.mk-ref-switch__text strong {
+	font-size: 13px;
+	font-weight: 600;
+	color: #111827;
+}
+
+.mk-ref-switch__text small {
+	font-size: 12px;
+	color: #6b7280;
+}
+
+/* ------------------------------------------------------------- icon buttons */
+
+.mk-ref-icon-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 30px;
+	height: 30px;
+	margin-left: 4px;
+	border: 1px solid #e5e7eb;
+	border-radius: 8px;
+	background: #fff;
+	color: #6b7280;
+	cursor: pointer;
+	transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.mk-ref-icon-btn:hover {
+	background: #f3f4f6;
+	color: #4f46e5;
+	border-color: #c7d2fe;
+}
+
+/* ------------------------------------------------------------- empty */
+
+.mk-ref__empty {
+	padding: 48px 24px;
+	text-align: center;
+	border: 1px dashed #d1d5db;
+	border-radius: 14px;
+	background: #fff;
+}
+
+.mk-ref__empty-title {
+	margin: 0 0 6px;
+	font-size: 15px;
+	font-weight: 600;
+	color: #374151;
+}
+
+.mk-ref__empty-sub {
+	margin: 0;
+	font-size: 13px;
+	color: #9ca3af;
+}
+
+/* ------------------------------------------------------------- modal */
+
+.mk-ref-modal {
+	position: fixed;
+	inset: 0;
+	z-index: 10000;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 24px;
+}
+
+.mk-ref-modal[hidden] {
+	display: none;
+}
+
+.mk-ref-modal__backdrop {
+	position: absolute;
+	inset: 0;
+	background: rgba(17, 24, 39, 0.45);
+}
+
+.mk-ref-modal__dialog {
+	position: relative;
+	width: 100%;
+	max-width: 720px;
+	max-height: 90vh;
+	overflow-y: auto;
+	background: #fff;
+	border-radius: 16px;
+	box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+}
+
+.mk-ref-modal__dialog--sm {
+	max-width: 460px;
+}
+
+.mk-ref-modal__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 18px 22px;
+	border-bottom: 1px solid #e5e7eb;
+}
+
+.mk-ref-modal__title {
+	margin: 0;
+	font-size: 16px;
+	font-weight: 700;
+	color: #111827;
+}
+
+.mk-ref-modal__close {
+	border: none;
+	background: transparent;
+	font-size: 24px;
+	line-height: 1;
+	color: #9ca3af;
+	cursor: pointer;
+	padding: 0 4px;
+}
+
+.mk-ref-modal__close:hover {
+	color: #4b5563;
+}
+
+.mk-ref-modal__body {
+	padding: 20px 22px;
+}
+
+.mk-ref-modal__note {
+	margin: 10px 0 0;
+	font-size: 12px;
+	color: #6b7280;
+	line-height: 1.6;
+}
+
+.mk-ref-modal__error {
+	margin-top: 14px;
+	padding: 9px 12px;
+	border-radius: 8px;
+	border: 1px solid #fecaca;
+	background: #fef2f2;
+	color: #991b1b;
+	font-size: 12.5px;
+}
+
+.mk-ref-modal__foot {
+	display: flex;
+	justify-content: flex-end;
+	gap: 10px;
+	margin-top: 20px;
+}
+
+/* ------------------------------------------------------------- form */
+
+.mk-ref-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 14px 16px;
+}
+
+.mk-ref-field {
+	display: flex;
+	flex-direction: column;
+	gap: 5px;
+}
+
+.mk-ref-field--full {
+	grid-column: 1 / -1;
+}
+
+.mk-ref-field__label {
+	font-size: 12px;
+	font-weight: 600;
+	color: #4b5563;
+}
+
+.mk-ref-field__label em {
+	font-style: normal;
+	font-weight: 400;
+	color: #9ca3af;
+}
+
+.mk-ref-field__label b {
+	color: #dc2626;
+}
+
+.mk-ref-field__hint {
+	font-size: 11.5px;
+	color: #9ca3af;
+}
+
+.mk-ref-input {
+	width: 100%;
+	height: 38px;
+	padding: 0 11px;
+	border: 1px solid #d1d5db;
+	border-radius: 9px;
+	font-size: 13px;
+	color: #111827;
+	background: #fff;
+	outline: none;
+}
+
+.mk-ref-input:focus {
+	border-color: #4f46e5;
+	box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+}
+
+.mk-ref-select {
+	appearance: none;
+	background-image: url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236b7280' d='M6 8.5L1.5 4h9z'/%3E%3C/svg%3E");
+	background-repeat: no-repeat;
+	background-position: right 11px center;
+	padding-right: 30px;
+}
+
+.mk-ref-textarea {
+	height: auto;
+	padding: 9px 11px;
+	line-height: 1.5;
+	resize: vertical;
+}
+
+.mk-ref-modal .mk-ref-switch {
+	margin-top: 18px;
+}
+
+/* ------------------------------------------------------------- responsive */
+
+@media (max-width: 900px) {
+	.mk-ref-grid {
+		grid-template-columns: 1fr;
+	}
+}

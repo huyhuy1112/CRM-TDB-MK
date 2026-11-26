@@ -1,0 +1,1335 @@
+/*+***********************************************************************************
+ * Accounts Detail (Danh sách chủ quán) — Lane tabs / Thông tin / Tài chính.
+ * Port từ layouts/v7/modules/Contacts/resources/ContactsDetail.css (phần lane + finance).
+ *
+ * Dùng prefix `mk-acc-lane-*` / `mk-acc-info-grid` / `mk-acc-finance-*` để không
+ * xung đột với `.mk-acc-detail-card` (grid 3 cột sẵn có của Accounts).
+ ***********************************************************************************/
+body[data-module="Accounts"][data-view="Detail"][data-app="SALES"] .mk-acc-purchase__empty,
+body[data-module="Accounts"][data-view="Detail"][data-app="MARKETING"] .mk-acc-purchase__empty {
+	margin: 8px 0 0;
+	color: #8a7d6e;
+	font-size: 13px;
+}
+
+/* ===== Contact lanes: Khóa học / Nguyên liệu / Nhượng quyền ===== */
+.mk-acc-lane-tabs {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 0 0 14px;
+	padding: 0 2px;
+}
+
+.mk-acc-lane-tabs__btn {
+	appearance: none;
+	border: 1px solid #d1d5db;
+	background: #fff;
+	color: #374151;
+	font-size: 13px;
+	font-weight: 600;
+	padding: 8px 14px;
+	border-radius: 999px;
+	cursor: pointer;
+	transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.mk-acc-lane-tabs__btn:hover {
+	border-color: #9ca3af;
+	background: #f9fafb;
+}
+
+.mk-acc-lane-tabs__btn.is-active {
+	background: #0f766e;
+	border-color: #0f766e;
+	color: #fff;
+}
+
+/* Lane layout: one tab fills the row, inactive tabs take no space. */
+body[data-module="Accounts"][data-view="Detail"] #mk-dash-split-root .mk-acc-lanes {
+	display: block;
+	width: 100%;
+	min-width: 0;
+}
+
+body[data-module="Accounts"][data-view="Detail"] #mk-dash-split-root .mk-acc-lane--courses,
+body[data-module="Accounts"][data-view="Detail"] #mk-dash-split-root .mk-acc-lane--materials {
+	display: grid !important;
+	grid-template-columns: minmax(220px, 300px) minmax(0, 1fr);
+	gap: 14px;
+	align-items: stretch;
+	width: 100%;
+}
+
+body[data-module="Accounts"][data-view="Detail"] #mk-dash-split-root .mk-acc-lane--franchise {
+	display: block !important;
+	width: 100%;
+}
+
+body[data-module="Accounts"][data-view="Detail"] #mk-dash-split-root .mk-acc-lane__key,
+body[data-module="Accounts"][data-view="Detail"] #mk-dash-split-root .mk-acc-lane__main {
+	min-width: 0;
+	min-height: 0;
+}
+
+@media (max-width: 1100px) {
+body[data-module="Accounts"][data-view="Detail"] #mk-dash-split-root .mk-acc-lane--courses,
+	body[data-module="Accounts"][data-view="Detail"] #mk-dash-split-root .mk-acc-lane--materials {
+		grid-template-columns: 1fr !important;
+	}
+}
+
+/* Card info phải full-width — AccountsDetail.css đặt align-self:start khiến co hẹp 1 cột */
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-detail-card--info {
+	width: 100%;
+	align-self: stretch;
+	box-sizing: border-box;
+}
+
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-info-grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 10px 14px;
+	padding: 6px 20px 18px;
+	width: 100%;
+	box-sizing: border-box;
+}
+
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-info-grid__item {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	padding: 8px 12px;
+	border-radius: 10px;
+	background: #fbf7f1;
+	border: 1px solid #eee1cd;
+	min-width: 0;
+}
+
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-info-grid__item.is-wide {
+	grid-column: 1 / -1;
+}
+
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-info-grid__label {
+	font-size: 11.5px;
+	text-transform: uppercase;
+	letter-spacing: .3px;
+	color: #9a8464;
+	font-weight: 600;
+}
+
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-info-grid__value {
+	font-size: 13.5px;
+	color: #3c3229;
+	font-weight: 600;
+	word-break: break-word;
+}
+
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-info-grid__value.is-empty {
+	color: #b3a894;
+	font-weight: 400;
+	font-style: italic;
+}
+
+@media (max-width: 1100px) {
+	body[data-module="Accounts"][data-view="Detail"] .mk-acc-info-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 700px) {
+	body[data-module="Accounts"][data-view="Detail"] .mk-acc-info-grid {
+		grid-template-columns: 1fr;
+	}
+}
+
+/* --- Tài chính --- */
+body[data-module="Accounts"][data-view="Detail"] #mk-dash-split-root .mk-acc-lane--finance {
+	display: block !important;
+	width: 100%;
+}
+
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-lane--finance {
+	grid-template-columns: 1fr !important;
+}
+
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-finance-summary,
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-finance-orders,
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-finance-adjustments {
+	padding: 0 24px 18px;
+}
+
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-finance-summary__tiles {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+	gap: 12px;
+}
+
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-finance-summary__tile {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	padding: 12px 14px;
+	border-radius: 12px;
+	border: 1px solid #eee1cd;
+	background: #fffdf9;
+}
+
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-finance-summary__tile.is-ok {
+	border-color: #bfe3cc;
+	background: #f3fbf5;
+}
+
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-finance-summary__tile.is-warn {
+	border-color: #f0c9a6;
+	background: #fff8ef;
+}
+
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-finance-summary__label {
+	font-size: 11.5px;
+	text-transform: uppercase;
+	letter-spacing: .3px;
+	color: #9a8464;
+	font-weight: 600;
+}
+
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-finance-summary__value {
+	font-size: 17px;
+	font-weight: 700;
+	color: #3c3229;
+}
+
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-finance-summary__tile.is-warn .mk-acc-finance-summary__value {
+	color: #b5561f;
+}
+
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-finance-summary__tile.is-ok .mk-acc-finance-summary__value {
+	color: #1f7a44;
+}
+
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-finance-summary__foot {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-top: 12px;
+}
+
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-finance-summary__badge {
+	display: inline-flex;
+	align-items: center;
+	padding: 5px 12px;
+	border-radius: 999px;
+	font-size: 12.5px;
+	font-weight: 700;
+}
+
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-finance-summary__badge.is-debt {
+	background: #fdece0;
+	color: #b5561f;
+}
+
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-finance-summary__badge.is-clear {
+	background: #e6f6ec;
+	color: #1f7a44;
+}
+
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-finance-summary__count {
+	font-size: 12.5px;
+	color: #8d7c66;
+}
+
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-finance-subtitle {
+	margin: 18px 0 8px;
+	font-size: 14px;
+	font-weight: 700;
+	color: #4a3f33;
+}
+
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-finance-table-wrap {
+	overflow-x: auto;
+	border: 1px solid #eee1cd;
+	border-radius: 10px;
+}
+
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-finance-table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 13px;
+}
+
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-finance-table th,
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-finance-table td {
+	padding: 9px 12px;
+	border-bottom: 1px solid #f1e7d7;
+	text-align: left;
+	vertical-align: top;
+	white-space: nowrap;
+}
+
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-finance-table th {
+	background: #fbf7f1;
+	color: #8d7c66;
+	font-size: 11.5px;
+	text-transform: uppercase;
+	letter-spacing: .3px;
+}
+
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-finance-table tr:last-child td {
+	border-bottom: none;
+}
+
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-finance-table__method {
+	font-weight: 600;
+	color: #5b4a38;
+}
+
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-finance-order__method-select {
+	height: 28px;
+	margin-left: 6px;
+	padding: 0 6px;
+	border: 1px solid #ddd0b8;
+	border-radius: 6px;
+	background: #fff;
+	color: #4a3f33;
+	font-size: 12px;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-finance-order__method-select:focus {
+	outline: none;
+	border-color: #d29a4a;
+	box-shadow: 0 0 0 3px rgba(210, 154, 74, 0.15);
+}
+
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-finance-order__no,
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-purchase__order-link {
+	background: none;
+	border: none;
+	padding: 0;
+	color: #1f6fb2;
+	font-weight: 700;
+	font-size: 13px;
+	cursor: pointer;
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-finance-order__no:hover,
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-purchase__order-link:hover {
+	color: #15537f;
+}
+
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-finance-order__subject,
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-purchase__order-subject {
+	font-size: 12px;
+	color: #8d7c66;
+	white-space: normal;
+	max-width: 260px;
+}
+
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-finance-order__extra {
+	color: #1f7a44;
+	font-style: normal;
+	font-size: 11.5px;
+}
+
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-finance-hint {
+	margin: 0 0 10px;
+	font-size: 12.5px;
+	color: #7a6a55;
+}
+
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-finance-order__money.is-editable {
+	cursor: pointer;
+}
+
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-finance-order__money-btn {
+	display: inline-flex;
+	align-items: baseline;
+	gap: 4px;
+	margin: 0;
+	padding: 2px 6px;
+	border: 1px dashed transparent;
+	border-radius: 4px;
+	background: transparent;
+	color: inherit;
+	font: inherit;
+	text-align: left;
+	cursor: pointer;
+}
+
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-finance-order__money.is-editable:hover .mk-acc-finance-order__money-btn,
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-finance-order__money-btn:focus {
+	border-color: #c9b79a;
+	background: #fffaf2;
+	outline: none;
+}
+
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-finance-order__money-input {
+	width: 118px;
+	max-width: 100%;
+	padding: 4px 8px;
+	border: 1px solid #c9b79a;
+	border-radius: 4px;
+	background: #fff;
+	font: inherit;
+	color: #2b241c;
+}
+
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-finance-order__money.is-saving {
+	opacity: 0.55;
+	pointer-events: none;
+}
+
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-finance-order__money.is-locked {
+	color: #8d7c66;
+}
+
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-finance-order__lock {
+	display: inline-block;
+	margin-left: 4px;
+	padding: 1px 6px;
+	border-radius: 3px;
+	background: #f1e7d7;
+	color: #7a6a55;
+	font-size: 10px;
+	font-weight: 700;
+	letter-spacing: 0.03em;
+}
+
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-finance-order__remaining.is-debt {
+	color: #b5561f;
+	font-weight: 600;
+}
+
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-finance-order__remaining.is-clear {
+	color: #1f7a44;
+	font-weight: 600;
+}
+
+/* --- Cột "Lịch sử" + nút Xem --- */
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-finance-order__history {
+	white-space: nowrap;
+	text-align: center;
+}
+
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-finance-history-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	padding: 4px 9px;
+	border-radius: 999px;
+	border: 1px solid #ddd0b8;
+	background: #fffdf9;
+	color: #a9762f;
+	font-size: 11.5px;
+	font-weight: 700;
+	line-height: 1.4;
+	cursor: pointer;
+	transition: background .15s ease, border-color .15s ease, color .15s ease;
+}
+
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-finance-history-btn:hover {
+	background: #fbf7f1;
+	border-color: #d29a4a;
+	color: #946520;
+}
+
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-finance-history-btn:focus {
+	outline: none;
+	border-color: #d29a4a;
+	box-shadow: 0 0 0 3px rgba(210, 154, 74, .15);
+}
+
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-finance-history-btn .fa {
+	font-size: 11.5px;
+}
+
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-finance-history-btn__count {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 17px;
+	height: 17px;
+	padding: 0 5px;
+	border-radius: 999px;
+	background: #a9762f;
+	color: #fff;
+	font-size: 10.5px;
+	font-weight: 700;
+	line-height: 1;
+}
+
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-finance-history-btn:hover .mk-acc-finance-history-btn__count {
+	background: #946520;
+}
+
+/* --- Hình thức thanh toán (icon + chữ) --- */
+.mk-acc-payhist-method {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	white-space: nowrap;
+	font-weight: 600;
+}
+
+.mk-acc-payhist-method .fa {
+	font-size: 11.5px;
+}
+
+.mk-acc-payhist-method.is-cash {
+	color: #a9762f;
+}
+
+.mk-acc-payhist-method.is-transfer {
+	color: #1f6fb2;
+}
+
+.mk-acc-payhist-method.is-unknown {
+	color: #9a8464;
+	font-weight: 500;
+	font-style: italic;
+}
+
+/* --- Bảng lịch sử chi trả --- */
+/* Bảng dùng layout cố định + colgroup để các cột luôn thẳng hàng,
+   không bị lệch khi nội dung (số tiền, thời điểm) dài khác nhau. */
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-payhist-table {
+	table-layout: fixed;
+	width: 100%;
+	min-width: 760px;
+}
+
+/* Tổng 100% để các cột vừa khít bảng, không tràn ngang. */
+.mk-acc-payhist-table__col-seq {
+	width: 5%;
+}
+
+.mk-acc-payhist-table__col-when {
+	width: 19%;
+}
+
+.mk-acc-payhist-table__col-editor {
+	width: 17%;
+}
+
+.mk-acc-payhist-table__col-method {
+	width: 16%;
+}
+
+.mk-acc-payhist-table__col-amount {
+	width: 24%;
+}
+
+.mk-acc-payhist-table__col-remaining {
+	width: 19%;
+}
+
+/* Ô tiêu đề dùng đúng căn lề như ô dữ liệu để 2 phần thẳng cột. */
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-payhist-table th.mk-acc-payhist-table__seq,
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-payhist-table td.mk-acc-payhist-table__seq {
+	width: 5%;
+	text-align: center !important;
+	color: #9a8464;
+	font-weight: 600;
+}
+
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-payhist-table th.mk-acc-payhist-table__when,
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-payhist-table td.mk-acc-payhist-table__when {
+	width: 19%;
+	text-align: left !important;
+	white-space: normal;
+	color: #5b4a38;
+}
+
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-payhist-table th.mk-acc-payhist-table__editor,
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-payhist-table td.mk-acc-payhist-table__editor {
+	width: 17%;
+	text-align: left !important;
+	white-space: normal;
+	overflow-wrap: anywhere;
+}
+
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-payhist-table th.mk-acc-payhist-table__method,
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-payhist-table td.mk-acc-payhist-table__method {
+	width: 16%;
+	text-align: left !important;
+	white-space: normal;
+	overflow-wrap: anywhere;
+}
+
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-payhist-table th.mk-acc-payhist-table__amount,
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-payhist-table td.mk-acc-payhist-table__amount {
+	width: 24%;
+	text-align: right !important;
+	white-space: normal;
+	overflow-wrap: anywhere;
+	font-weight: 700;
+	color: #1f7a44;
+}
+
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-payhist-table th.mk-acc-payhist-table__remaining,
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-payhist-table td.mk-acc-payhist-table__remaining {
+	width: 19%;
+	text-align: right !important;
+	white-space: normal;
+	overflow-wrap: anywhere;
+	color: #5b4a38;
+}
+
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-payhist-table td.mk-acc-payhist-table__amount.is-negative {
+	color: #b5561f;
+}
+
+.mk-acc-payhist-table__adj {
+	display: inline-block;
+	margin-right: 6px;
+	padding: 1px 6px;
+	border-radius: 999px;
+	background: #fdeee6;
+	color: #b5561f;
+	font-size: 10.5px;
+	font-style: normal;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: .2px;
+	vertical-align: middle;
+}
+
+.mk-acc-payhist-table tr.is-negative td {
+	background: #fffaf7;
+}
+
+/* --- Chip "Người nhập" (avatar tròn + tên) --- */
+.mk-acc-payhist-editor {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	max-width: 100%;
+	min-width: 0;
+}
+.mk-acc-payhist-editor__avatar {
+	flex: 0 0 auto;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 22px;
+	height: 22px;
+	border-radius: 50%;
+	background: linear-gradient(135deg, #0f766e 0%, #14b8a6 100%);
+	color: #fff;
+	font-size: 11px;
+	font-weight: 700;
+	line-height: 1;
+	text-transform: uppercase;
+	box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .28);
+}
+.mk-acc-payhist-editor__avatar.is-empty {
+	background: #efe7d9;
+	color: #9a8464;
+	box-shadow: inset 0 0 0 1px #e3d6bf;
+}
+.mk-acc-payhist-editor__name {
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	color: #4a3f33;
+	font-size: 12.5px;
+	font-weight: 600;
+}
+.mk-acc-payhist-editor.is-unknown .mk-acc-payhist-editor__name {
+	color: #a2937d;
+	font-weight: 500;
+	font-style: italic;
+}
+
+/* --- Chip "Chuyển dư" (khách trả nhiều hơn tổng tiền đơn) --- */
+.mk-acc-payhist-table__surplus {
+	display: inline-block;
+	margin-right: 6px;
+	padding: 1px 7px;
+	border-radius: 999px;
+	background: #e6f7ee;
+	color: #0f7a4a;
+	font-size: 10.5px;
+	font-style: normal;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: .2px;
+	vertical-align: middle;
+	box-shadow: inset 0 0 0 1px #b8e6cd;
+}
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-payhist-table td.mk-acc-payhist-table__amount.is-surplus {
+	color: #0f7a4a;
+}
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-payhist-table tr.is-surplus td {
+	background: #f2fbf6;
+}
+/* Ô meta "Tiền khách chuyển dư" trong header modal */
+.mk-acc-order-modal__meta-item.is-surplus strong,
+.mk-acc-order-modal__surplus {
+	color: #0f7a4a !important;
+}
+.mk-acc-order-modal__meta-item.is-surplus span {
+	color: #0f7a4a;
+	font-weight: 700;
+}
+/* Tile "Tiền khách chuyển dư" trong summary */
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-finance-summary__tile.is-surplus {
+	background: #eefaf4;
+	border-color: #b8e6cd;
+}
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-finance-summary__tile.is-surplus .mk-acc-finance-summary__label {
+	color: #0f7a4a;
+}
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-finance-summary__tile.is-surplus .mk-acc-finance-summary__value {
+	color: #0f7a4a;
+}
+
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-finance-order__state {
+	display: inline-block;
+	margin-left: 4px;
+	font-size: 11px;
+	font-weight: 600;
+	padding: 2px 7px;
+	border-radius: 999px;
+	background: #f1e7d7;
+	color: #7a6a55;
+}
+
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-finance-order__remaining.is-debt .mk-acc-finance-order__state {
+	background: #fdece0;
+	color: #b5561f;
+}
+
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-finance-order__remaining.is-clear .mk-acc-finance-order__state {
+	background: #e6f6ec;
+	color: #1f7a44;
+}
+
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-finance-adjust__amount.is-up {
+	color: #b5561f;
+	font-weight: 700;
+}
+
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-finance-adjust__amount.is-down {
+	color: #1f7a44;
+	font-weight: 700;
+}
+
+/* --- Modal --- */
+.mk-acc-finance-modal {
+	position: fixed;
+	inset: 0;
+	z-index: 100000;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.mk-acc-finance-modal__backdrop {
+	position: absolute;
+	inset: 0;
+	background: rgba(30, 24, 16, .45);
+}
+
+.mk-acc-finance-modal__card {
+	position: relative;
+	background: #fff;
+	border-radius: 14px;
+	box-shadow: 0 18px 48px rgba(0, 0, 0, .24);
+	width: min(860px, calc(100vw - 40px));
+	max-height: calc(100vh - 80px);
+	overflow: auto;
+	padding: 20px 22px;
+}
+
+.mk-acc-finance-modal__title {
+	margin: 0 0 14px;
+	font-size: 17px;
+	font-weight: 700;
+	color: #3c3229;
+}
+
+.mk-acc-finance-modal__body {
+	font-size: 13.5px;
+	color: #4a3f33;
+}
+
+.mk-acc-finance-modal__hint {
+	margin: 0 0 12px;
+	padding: 9px 12px;
+	border-radius: 8px;
+	background: #fbf7f1;
+	border: 1px solid #eee1cd;
+}
+
+.mk-acc-finance-modal__label {
+	display: block;
+	margin: 12px 0 4px;
+	font-size: 12px;
+	font-weight: 600;
+	color: #8d7c66;
+}
+
+.mk-acc-finance-modal__input {
+	width: 100%;
+	box-sizing: border-box;
+	padding: 8px 10px;
+	border: 1px solid #ddd0b8;
+	border-radius: 8px;
+	font-size: 13.5px;
+	background: #fffdf9;
+}
+
+.mk-acc-finance-modal__input:focus {
+	outline: none;
+	border-color: #d9b382;
+	box-shadow: 0 0 0 2px rgba(217, 179, 130, .25);
+}
+
+.mk-acc-finance-modal__actions {
+	display: flex;
+	justify-content: flex-end;
+	gap: 8px;
+	margin-top: 18px;
+}
+
+.mk-acc-finance-modal__btn {
+	padding: 8px 16px;
+	border-radius: 8px;
+	border: 1px solid #ddd0b8;
+	background: #fff;
+	color: #4a3f33;
+	font-size: 13px;
+	font-weight: 600;
+	cursor: pointer;
+	text-decoration: none;
+}
+
+.mk-acc-finance-modal__btn:hover {
+	background: #fbf7f1;
+}
+
+.mk-acc-finance-modal__btn.is-primary {
+	background: #a9762f;
+	border-color: #a9762f;
+	color: #fff;
+}
+
+.mk-acc-finance-modal__btn.is-primary:hover {
+	background: #946520;
+}
+
+.mk-acc-finance-modal__btn.is-link {
+	background: none;
+	border: none;
+	color: #1f6fb2;
+	margin-right: auto;
+	text-decoration: underline;
+}
+
+.mk-acc-order-modal__meta {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+	gap: 10px;
+	margin-bottom: 12px;
+}
+
+.mk-acc-order-modal__meta > div {
+	padding: 9px 12px;
+	border-radius: 10px;
+	background: #fbf7f1;
+	border: 1px solid #eee1cd;
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.mk-acc-order-modal__meta span {
+	font-size: 11px;
+	text-transform: uppercase;
+	letter-spacing: .3px;
+	color: #9a8464;
+	font-weight: 600;
+}
+
+.mk-acc-order-modal__meta strong {
+	font-size: 14px;
+	color: #3c3229;
+}
+
+.mk-acc-order-modal__meta strong.is-debt {
+	color: #b5561f;
+}
+
+.mk-acc-order-modal__meta strong.is-clear {
+	color: #1f7a44;
+}
+
+.mk-acc-order-modal__subject {
+	margin: 0 0 10px;
+	color: #6b5c47;
+	font-style: italic;
+}
+
+/* Lane ẩn (nguyên liệu / nhượng quyền) */
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-lane--hidden,
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-lane-tabs__btn[data-mk-acc-lane="materials"],
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-lane-tabs__btn[data-mk-acc-lane="franchise"] {
+	display: none !important;
+}
+
+/* Toolbar tài chính — nút CK thanh toán luôn nổi bật */
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-finance-toolbar {
+	display: flex !important;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px;
+	padding: 4px 24px 16px;
+	visibility: visible !important;
+	opacity: 1 !important;
+}
+
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-finance-toolbar__btn {
+	display: inline-flex !important;
+	align-items: center;
+	justify-content: center;
+	min-height: 42px;
+	padding: 10px 18px;
+	border-radius: 10px;
+	font-size: 14px;
+	font-weight: 700;
+	line-height: 1.2;
+	cursor: pointer;
+	border: 1.5px solid transparent;
+	box-shadow: none;
+	visibility: visible !important;
+	opacity: 1 !important;
+}
+
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-finance-toolbar__btn--primary {
+	background: #0f766e !important;
+	border-color: #0f766e !important;
+	color: #ffffff !important;
+}
+
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-finance-toolbar__btn--primary:hover,
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-finance-toolbar__btn--primary:focus {
+	background: #0d9488 !important;
+	border-color: #0d9488 !important;
+	color: #ffffff !important;
+}
+
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-finance-toolbar__btn--ghost {
+	background: #fff !important;
+	border-color: #cbd5e1 !important;
+	color: #334155 !important;
+}
+
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-finance-toolbar__btn--ghost:hover,
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-finance-toolbar__btn--ghost:focus {
+	border-color: #0f766e !important;
+	color: #0f766e !important;
+	background: #f0fdfa !important;
+}
+
+/* Finance summary foot: badge + số đơn cùng hàng, không lệch */
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-finance-summary__foot {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	margin-top: 12px;
+}
+
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-finance-summary__badge {
+	display: inline-flex;
+	align-items: center;
+	padding: 6px 12px;
+	border-radius: 999px;
+	font-size: 13px;
+	font-weight: 700;
+}
+
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-finance-summary__badge.is-debt {
+	background: #fff1e6;
+	color: #b5561f;
+	border: 1px solid #f0c9a6;
+}
+
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-finance-summary__badge.is-clear {
+	background: #eefbf3;
+	color: #1f7a44;
+	border: 1px solid #bfe3cc;
+}
+
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-finance-summary__count {
+	font-size: 13px;
+	color: #64748b;
+	font-weight: 600;
+}
+
+/* Info grid v2 */
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-summary-wrap--v2 .mk-acc-info-grid {
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-summary-wrap--v2 .mk-acc-info-grid__item {
+	background: #f8fafc;
+	border-color: #e2e8f0;
+}
+
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-summary-wrap--v2 .mk-acc-info-grid__label {
+	color: #64748b;
+}
+
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-summary-wrap--v2 .mk-acc-lane-tabs__btn.is-active {
+	background: #0f766e;
+	border-color: #0f766e;
+}
+
+@media (max-width: 1100px) {
+	body[data-module="Accounts"][data-view="Detail"] .mk-acc-summary-wrap--v2 .mk-acc-info-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 700px) {
+	body[data-module="Accounts"][data-view="Detail"] .mk-acc-summary-wrap--v2 .mk-acc-info-grid {
+		grid-template-columns: 1fr;
+	}
+}
+
+/* ===== Lane visibility (2 lane: Tổng quan / Tài chính) ===== */
+body[data-module="Accounts"][data-view="Detail"] #mk-dash-split-root .mk-acc-lane.is-off {
+	display: none !important;
+}
+
+body[data-module="Accounts"][data-view="Detail"] #mk-dash-split-root .mk-acc-lane {
+	display: block;
+	width: 100%;
+	min-width: 0;
+}
+
+/* Lane Tổng quan: info grid + 2 cột (key fields | activities) + documents */
+body[data-module="Accounts"][data-view="Detail"] #mk-dash-split-root .mk-acc-lane--overview {
+	display: flex !important;
+	flex-direction: column;
+	gap: 14px;
+	width: 100%;
+}
+
+body[data-module="Accounts"][data-view="Detail"] #mk-dash-split-root .mk-acc-lane__grid {
+	display: grid !important;
+	grid-template-columns: minmax(300px, 1fr) minmax(320px, 1.15fr);
+	gap: 14px;
+	align-items: start;
+	width: 100%;
+}
+
+body[data-module="Accounts"][data-view="Detail"] #mk-dash-split-root .mk-acc-detail-grid__key,
+body[data-module="Accounts"][data-view="Detail"] #mk-dash-split-root .mk-acc-detail-grid__activities,
+body[data-module="Accounts"][data-view="Detail"] #mk-dash-split-root .mk-acc-detail-grid__documents {
+	grid-area: auto;
+	width: 100%;
+	max-width: none;
+	min-width: 0;
+}
+
+@media (max-width: 1100px) {
+	body[data-module="Accounts"][data-view="Detail"] #mk-dash-split-root .mk-acc-lane__grid {
+		grid-template-columns: 1fr !important;
+	}
+}
+
+/* Ẩn dòng key-field rỗng */
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-detail-kv-wrap tr.mk-acc-kv-empty {
+	display: none !important;
+}
+
+/* ==========================================================================
+ * LỊCH SỬ CẬP NHẬT (Updates) — layouts/v7/modules/Accounts/RecentActivities.tpl
+ * Phải reset layout cũ của skin (absolute + margin âm) trước khi trang trí.
+ * ========================================================================== */
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-history {
+	padding: 4px 0 0;
+}
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-history__body {
+	position: relative;
+}
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-history__list {
+	list-style: none;
+	margin: 0;
+	padding: 6px 6px 6px 30px;
+	position: relative;
+}
+/* Đường dọc của timeline */
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-history__list:before {
+	content: "";
+	position: absolute;
+	left: 14px;
+	top: 18px;
+	bottom: 18px;
+	width: 2px;
+	border-radius: 2px;
+	background: var(--mk-border-color, #d8e3dc);
+}
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-history__item {
+	position: relative;
+	display: grid !important;
+	grid-template-columns: 36px minmax(0, 1fr) auto;
+	grid-template-areas:
+		"avatar main  time"
+		"avatar main  time";
+	gap: 0 14px;
+	align-items: start;
+	min-height: 0 !important;
+	top: auto !important;
+	z-index: auto !important;
+	margin: 0 0 12px;
+	padding: 14px 16px;
+	background: var(--mk-card-bg, #fff);
+	border: 1px solid var(--mk-border-color, #e7ece9);
+	border-radius: 14px;
+	box-shadow: 0 1px 2px rgba(15, 23, 42, .04);
+	transition: border-color .15s ease, box-shadow .15s ease;
+}
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-history__item:hover {
+	border-color: var(--mk-primary, #0f766e);
+	box-shadow: 0 4px 14px rgba(15, 23, 42, .06);
+}
+/* Chấm tròn trên đường timeline */
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-history__item:before {
+	content: "";
+	position: absolute;
+	left: -22px;
+	top: 22px;
+	width: 10px;
+	height: 10px;
+	border-radius: 50%;
+	background: var(--mk-primary, #0f766e);
+	border: 2px solid var(--mk-card-bg, #fff);
+	box-shadow: 0 0 0 2px rgba(15, 118, 110, .2);
+}
+
+/* Avatar người thao tác */
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-history__avatar {
+	grid-area: avatar;
+}
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-history__main {
+	grid-area: main;
+}
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-history__time {
+	grid-area: time;
+}
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-history__item .update_icon {
+	grid-area: avatar;
+	display: flex !important;
+	position: static !important;
+	left: auto !important;
+	top: auto !important;
+	align-items: center;
+	justify-content: center;
+	width: 36px !important;
+	height: 36px !important;
+	min-width: 36px !important;
+	line-height: 1 !important;
+	margin: 0 !important;
+	border-radius: 50%;
+	overflow: hidden;
+	color: #fff;
+	background: var(--mk-primary, #0f766e);
+	box-shadow: 0 0 0 3px var(--mk-bg-primary, #f0fdfa);
+}
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-history__item .update_icon .update_image {
+	position: static !important;
+	left: auto !important;
+	font-size: 14px;
+	line-height: 1;
+	width: auto;
+	height: auto;
+}
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-history__item .update_icon img.update_image {
+	position: static !important;
+	left: auto !important;
+	width: 36px !important;
+	height: 36px !important;
+	max-width: 36px !important;
+	max-height: 36px !important;
+	object-fit: cover;
+	border-radius: 50%;
+	display: block;
+}
+
+/* Nội dung */
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-history__item .update_info {
+	grid-area: main;
+	position: static !important;
+	top: auto !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	min-width: 0;
+}
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-history__title {
+	margin: 0 0 6px !important;
+	font-size: 14px;
+	line-height: 1.45;
+	font-weight: 600;
+	color: var(--mk-text-primary, #1f2937);
+}
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-history__title .field-name {
+	color: var(--mk-primary, #0f766e) !important;
+	font-weight: 700;
+}
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-history__verb {
+	color: var(--mk-text-secondary, #64748b);
+	font-weight: 500;
+}
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-history__title .field-name + .mk-acc-history__verb::before {
+	content: " ";
+}
+
+/* Dòng thay đổi field */
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-history__field {
+	margin: 0 0 6px !important;
+	padding: 0 !important;
+	font-size: 13px;
+	line-height: 1.5;
+	color: var(--mk-text-secondary, #475569);
+}
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-history__field:last-child {
+	margin-bottom: 0 !important;
+}
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-history__field-name {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	flex-wrap: wrap;
+	margin: 0 0 3px !important;
+}
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-history__field-name .field-name {
+	display: inline-block;
+	padding: 2px 9px;
+	border-radius: 999px;
+	background: var(--mk-bg-hover, #f1f5f9);
+	border: 1px solid var(--mk-border-color, #e2e8f0);
+	color: var(--mk-text-primary, #334155) !important;
+	font-size: 11.5px;
+	font-weight: 700;
+	line-height: 1.5;
+	white-space: normal;
+}
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-history__note {
+	font-size: 11.5px;
+	font-weight: 600;
+	color: var(--mk-text-muted, #94a3b8);
+}
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-history__from,
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-history__to {
+	display: flex;
+	align-items: flex-start;
+	gap: 6px;
+	margin: 0 !important;
+	max-width: 100% !important;
+	white-space: normal !important;
+	overflow: visible !important;
+	text-overflow: clip !important;
+}
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-history__from em,
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-history__to em {
+	color: var(--mk-text-secondary, #64748b);
+	font-style: normal;
+	font-weight: 500;
+	word-break: break-word;
+}
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-history__from.is-deleted del {
+	color: var(--mk-danger, #b91c1c);
+	background: rgba(239, 68, 68, .08);
+	border-radius: 5px;
+	padding: 1px 6px;
+	text-decoration: line-through;
+}
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-history__to em {
+	color: var(--mk-text-primary, #0f172a);
+	font-weight: 600;
+}
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-history__arrow {
+	color: var(--mk-primary, #0f766e);
+	font-size: 11px;
+	margin-top: 3px;
+	flex: 0 0 auto;
+}
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-history__linked-name {
+	color: var(--mk-primary, #0f766e);
+	font-weight: 600;
+	word-break: break-word;
+}
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-history__linked-name:hover {
+	text-decoration: underline;
+}
+
+/* Thời gian */
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-history__item .update_time {
+	grid-area: time;
+	position: static !important;
+	width: auto !important;
+	margin: 0 !important;
+	padding: 2px 0 0 !important;
+	background: transparent !important;
+	text-align: right !important;
+	font-size: 12px !important;
+	font-style: normal !important;
+	color: var(--mk-text-muted, #94a3b8) !important;
+	white-space: nowrap;
+	justify-self: end;
+}
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-history__item .update_time small {
+	font-size: 12px;
+	color: inherit;
+	white-space: nowrap;
+}
+
+/* Nút "Xem thêm" */
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-history__more {
+	display: block !important;
+	position: static !important;
+	margin: 4px 0 0 !important;
+	padding: 0 !important;
+	border: 0 !important;
+}
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-history__more .update_icon {
+	display: block !important;
+	position: static !important;
+	width: auto !important;
+	height: auto !important;
+	margin: 0 !important;
+	background: transparent !important;
+	border: 0 !important;
+	border-radius: 0 !important;
+	box-shadow: none !important;
+}
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-history__more .moreRecentUpdates {
+	border-radius: 999px !important;
+	font-size: 13px !important;
+	padding: 8px 18px !important;
+	background: var(--mk-primary, #0f766e) !important;
+	border: 1px solid var(--mk-primary, #0f766e) !important;
+	color: #fff !important;
+	font-weight: 600;
+}
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-history__more .moreRecentUpdates:hover {
+	background: var(--mk-primary-hover, #0d9488) !important;
+	border-color: var(--mk-primary-hover, #0d9488) !important;
+}
+body[data-module="Accounts"][data-view="Detail"] .mk-acc-history__empty {
+	padding: 28px 16px;
+	text-align: center;
+	color: var(--mk-text-muted, #94a3b8);
+}
+
